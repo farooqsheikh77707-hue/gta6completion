@@ -1,0 +1,307 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import { track } from "@/lib/analytics";
+import {
+  applyImport,
+  buildExport,
+  clearProgress,
+  createProgress,
+  exportFilename,
+  loadProgress,
+  previewImport,
+  saveProgress,
+  setChecked as setCheckedId,
+  setLastCategory,
+  toggleChecked,
+  updateSettings,
+} from "@/lib/progress";
+import type { ImportMode, ImportPreview } from "@/lib/progress";
+import type { Progress, ProgressExport, ProgressSettings } from "@/lib/types";
+
+const UNDO_WINDOW_MS = 5000;
+
+export type UndoState = {
+  id: string;
+  label: string;
+  /** What the item became, so the toast can say "Checked" or "Unchecked". */
+  nowChecked: boolean;
+};
+
+export type ImportCandidate = {
+  data: ProgressExport;
+  preview: ImportPreview;
+};
+
+type ProgressContextValue = {
+  /** False until storage has been read, so the server and client first paint match. */
+  ready: boolean;
+  checked: ReadonlySet<string>;
+  settings: ProgressSettings;
+  /** False when saves will not stick; the UI shows a quiet banner. */
+  canPersist: boolean;
+  checkedCount: number;
+  toggle: (id: string, label: string) => void;
+  isChecked: (id: string) => boolean;
+  uncheck: (id: string) => void;
+  setSetting: (patch: Partial<ProgressSettings>) => void;
+  noteCategory: (groupId: string) => void;
+  reset: () => void;
+  exportNow: (contentVersion: number) => void;
+  readImportFile: (
+    text: string,
+  ) => Promise<{ ok: true } | { ok: false; message: string }>;
+  importCandidate: ImportCandidate | null;
+  cancelImport: () => void;
+  commitImport: (mode: ImportMode) => void;
+  undo: UndoState | null;
+  undoLast: () => void;
+  dismissUndo: () => void;
+};
+
+const ProgressContext = createContext<ProgressContextValue | null>(null);
+
+export function useProgress(): ProgressContextValue {
+  const context = useContext(ProgressContext);
+  if (!context) {
+    throw new Error("useProgress must be used inside <ProgressProvider>");
+  }
+  return context;
+}
+
+export function ProgressProvider({
+  contentVersion,
+  children,
+}: {
+  contentVersion: number;
+  children: React.ReactNode;
+}) {
+  // First render must not touch storage: the server renders the same empty
+  // state, so hydration matches and nothing shifts on screen.
+  const [progress, setProgress] = useState<Progress>(() =>
+    createProgress(contentVersion),
+  );
+  const [ready, setReady] = useState(false);
+  const [canPersist, setCanPersist] = useState(true);
+  const [undo, setUndo] = useState<UndoState | null>(null);
+  const [importCandidate, setImportCandidate] =
+    useState<ImportCandidate | null>(null);
+
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveFailedReported = useRef(false);
+
+  useEffect(() => {
+    const result = loadProgress(contentVersion);
+
+    /* eslint-disable react-hooks/set-state-in-effect --
+     * Deliberate one-time hydration from localStorage. It cannot happen during
+     * render without breaking the server/client match, so the first paint is
+     * the empty server state and this promotes it to the saved state once, on
+     * mount. `ready` gates the UI so no percentage is shown before then. */
+    setProgress(result.progress);
+    setCanPersist(result.canPersist);
+    setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+
+    track("tracker_opened");
+    if (result.source === "ok") {
+      track("returning_visitor", {
+        checked: result.progress.checked.length,
+      });
+    }
+    if (!result.canPersist) {
+      track("save_failed", { reason: "unavailable" });
+    }
+  }, [contentVersion]);
+
+  /** Every mutation goes through here, so nothing can change state without saving. */
+  const commit = useCallback(
+    (next: Progress) => {
+      setProgress(next);
+
+      const result = saveProgress(next);
+      if (result.ok) {
+        saveFailedReported.current = false;
+        setCanPersist(true);
+        return;
+      }
+
+      setCanPersist(false);
+      if (!saveFailedReported.current) {
+        saveFailedReported.current = true;
+        track("save_failed", { reason: result.error ?? "unknown" });
+      }
+    },
+    [],
+  );
+
+  useEffect(
+    () => () => {
+      if (undoTimer.current) clearTimeout(undoTimer.current);
+    },
+    [],
+  );
+
+  const armUndo = useCallback((state: UndoState) => {
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    setUndo(state);
+    undoTimer.current = setTimeout(() => setUndo(null), UNDO_WINDOW_MS);
+  }, []);
+
+  const checkedSet = useMemo(
+    () => new Set(progress.checked),
+    [progress.checked],
+  );
+
+  const toggle = useCallback(
+    (id: string, label: string) => {
+      const result = toggleChecked(progress, id);
+      commit(result.progress);
+      armUndo({ id, label, nowChecked: result.nowChecked });
+      track(result.nowChecked ? "item_checked" : "item_unchecked");
+    },
+    [armUndo, commit, progress],
+  );
+
+  const uncheck = useCallback(
+    (id: string) => {
+      commit(setCheckedId(progress, id, false));
+      track("item_unchecked");
+    },
+    [commit, progress],
+  );
+
+  const undoLast = useCallback(() => {
+    if (!undo) return;
+    commit(setCheckedId(progress, undo.id, !undo.nowChecked));
+    setUndo(null);
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+  }, [commit, progress, undo]);
+
+  const setSetting = useCallback(
+    (patch: Partial<ProgressSettings>) => {
+      commit(updateSettings(progress, patch));
+    },
+    [commit, progress],
+  );
+
+  const noteCategory = useCallback(
+    (groupId: string) => {
+      const next = setLastCategory(progress, groupId);
+      if (next !== progress) commit(next);
+    },
+    [commit, progress],
+  );
+
+  const reset = useCallback(() => {
+    const fresh = createProgress(contentVersion);
+    // Keep the user's display preferences; only the checklist is cleared.
+    const next: Progress = { ...fresh, settings: progress.settings };
+    clearProgress();
+    commit(next);
+  }, [commit, contentVersion, progress.settings]);
+
+  const exportNow = useCallback(
+    (version: number) => {
+      const file = buildExport(progress, version);
+      const blob = new Blob([JSON.stringify(file, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = exportFilename();
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+
+      track("progress_exported", { checked: progress.checked.length });
+    },
+    [progress],
+  );
+
+  const readImportFile = useCallback(
+    async (text: string) => {
+      // Loaded on demand so Zod stays out of the critical-path bundle.
+      const { parseImportFile } = await import("@/lib/progress-import");
+
+      const parsed = parseImportFile(text);
+      if (!parsed.ok) return { ok: false as const, message: parsed.message };
+
+      setImportCandidate({
+        data: parsed.data,
+        preview: previewImport(parsed.data, progress),
+      });
+      return { ok: true as const };
+    },
+    [progress],
+  );
+
+  const commitImport = useCallback(
+    (mode: ImportMode) => {
+      if (!importCandidate) return;
+      commit(applyImport(importCandidate.data, progress, mode));
+      setImportCandidate(null);
+      track("progress_imported", { mode });
+    },
+    [commit, importCandidate, progress],
+  );
+
+  const value = useMemo<ProgressContextValue>(
+    () => ({
+      ready,
+      checked: checkedSet,
+      settings: progress.settings,
+      canPersist,
+      checkedCount: checkedSet.size,
+      toggle,
+      isChecked: (id: string) => checkedSet.has(id),
+      uncheck,
+      setSetting,
+      noteCategory,
+      reset,
+      exportNow,
+      readImportFile,
+      importCandidate,
+      cancelImport: () => setImportCandidate(null),
+      commitImport,
+      undo,
+      undoLast,
+      dismissUndo: () => setUndo(null),
+    }),
+    [
+      canPersist,
+      checkedSet,
+      commitImport,
+      exportNow,
+      importCandidate,
+      noteCategory,
+      progress.settings,
+      ready,
+      readImportFile,
+      reset,
+      setSetting,
+      toggle,
+      uncheck,
+      undo,
+      undoLast,
+    ],
+  );
+
+  return (
+    <ProgressContext.Provider value={value}>
+      {children}
+    </ProgressContext.Provider>
+  );
+}

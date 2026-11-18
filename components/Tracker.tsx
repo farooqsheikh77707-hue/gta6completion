@@ -1,0 +1,381 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { Badge } from "@/components/Badge";
+import { ItemRow, RemovedItemRow } from "@/components/ItemRow";
+import { useProgress } from "@/components/ProgressProvider";
+import { track } from "@/lib/analytics";
+import {
+  COMPLETION_LABEL_TEXT,
+  computeCompletion,
+} from "@/lib/completion";
+import type { CompletionGroupInput, GroupCompletion } from "@/lib/completion";
+import type { TrackedGroup } from "@/lib/types";
+
+/**
+ * The checklist itself.
+ *
+ * `allGroups` is a slim, site-wide projection so the overall percentage is the
+ * same number on every page. `displayGroups` is the full content for this page
+ * only, which keeps per-page JS down.
+ */
+export function Tracker({
+  allGroups,
+  displayGroups,
+  lastVerified,
+  emptyMessage = "Being mapped — check back",
+}: {
+  allGroups: CompletionGroupInput[];
+  displayGroups: TrackedGroup[];
+  lastVerified?: string | null;
+  emptyMessage?: string;
+}) {
+  const { checked, ready, settings, noteCategory } = useProgress();
+
+  const overall = useMemo(
+    () => computeCompletion(allGroups, checked),
+    [allGroups, checked],
+  );
+
+  const byId = useMemo(() => {
+    const map = new Map<string, GroupCompletion>();
+    for (const group of overall.groups) map.set(group.groupId, group);
+    return map;
+  }, [overall.groups]);
+
+  const [activeGroupId, setActiveGroupId] = useState<string | null>(
+    displayGroups[0]?.id ?? null,
+  );
+
+  // Keep the section currently on screen reflected in the sticky header.
+  useEffect(() => {
+    if (displayGroups.length <= 1) return;
+
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-group-section]"),
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const onScreen = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+          )[0];
+
+        const id = onScreen?.target.getAttribute("data-group-section");
+        if (id) setActiveGroupId(id);
+      },
+      { rootMargin: "-140px 0px -55% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [displayGroups]);
+
+  // "Continue where you left off" (phase 1) reads this.
+  useEffect(() => {
+    if (ready && activeGroupId) noteCategory(activeGroupId);
+  }, [activeGroupId, noteCategory, ready]);
+
+  // Fire category_completed only on the transition into 100%.
+  const previousPercent = useRef<Record<string, number>>({});
+  useEffect(() => {
+    if (!ready) return;
+
+    for (const group of overall.groups) {
+      const before = previousPercent.current[group.groupId];
+      if (before !== undefined && before < 100 && group.percent === 100) {
+        track("category_completed", { kind: group.kind });
+      }
+      previousPercent.current[group.groupId] = group.percent;
+    }
+  }, [overall.groups, ready]);
+
+  const activeGroup = activeGroupId ? byId.get(activeGroupId) : undefined;
+
+  return (
+    <>
+      <StickyHeader
+        overall={overall}
+        activeGroup={displayGroups.length > 1 ? activeGroup : undefined}
+        ready={ready}
+      />
+
+      <div className="space-y-6">
+        {displayGroups.map((group) => {
+          const result = byId.get(group.id);
+          if (!result) return null;
+
+          const active = group.items.filter(
+            (item) => item.status === "active",
+          );
+          const visible = settings.hideCompleted
+            ? active.filter((item) => !checked.has(item.id))
+            : active;
+          const removedButChecked = group.items.filter(
+            (item) => item.status === "removed" && checked.has(item.id),
+          );
+
+          return (
+            <section
+              key={group.id}
+              id={group.id}
+              data-group-section={group.id}
+              className="scroll-mt-32 overflow-hidden rounded-lg border border-line bg-surface"
+            >
+              <header className="border-b border-line px-3 py-2.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h2 className="text-base font-semibold">{group.name}</h2>
+                  <GroupCounts group={group} result={result} ready={ready} />
+                </div>
+
+                {group.blurb ? (
+                  <p className="mt-1 text-xs text-muted">{group.blurb}</p>
+                ) : null}
+              </header>
+
+              {active.length === 0 ? (
+                <EmptyGroup message={emptyMessage} lastVerified={lastVerified} />
+              ) : visible.length === 0 ? (
+                <p className="px-3 py-6 text-center text-sm text-muted">
+                  Everything here is checked off. Turn off “Hide completed” to
+                  see it again.
+                </p>
+              ) : (
+                <ul>
+                  {visible.map((item) => (
+                    <ItemRow
+                      key={item.id}
+                      item={item}
+                      groupName={group.name}
+                      groupKind={group.kind}
+                    />
+                  ))}
+                </ul>
+              )}
+
+              {removedButChecked.length > 0 ? (
+                <div className="border-t border-line bg-surface-2/40">
+                  <h3 className="px-3 pt-2 text-xs font-semibold text-muted uppercase">
+                    Removed since you checked them
+                  </h3>
+                  <ul className="mt-1">
+                    {removedButChecked.map((item) => (
+                      <RemovedItemRow key={item.id} item={item} />
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/** Overall % and the current category % stay visible while scrolling. */
+function StickyHeader({
+  overall,
+  activeGroup,
+  ready,
+}: {
+  overall: ReturnType<typeof computeCompletion>;
+  activeGroup?: GroupCompletion;
+  ready: boolean;
+}) {
+  const tone =
+    overall.label === "verified-100"
+      ? "accent"
+      : overall.label === "requirements-confirmed"
+        ? "neutral"
+        : "warn";
+
+  return (
+    <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm">
+      <div className="flex items-center gap-3">
+        {/* Fixed width so the number appearing after hydration shifts nothing. */}
+        <span
+          className="w-[4.5rem] shrink-0 text-3xl leading-none font-bold tabular-nums"
+          aria-hidden={!ready}
+        >
+          {ready ? `${overall.percent}%` : "—"}
+        </span>
+
+        <div className="min-w-0 flex-1">
+          <div
+            role="progressbar"
+            aria-label="Overall completion of known items"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={ready ? overall.percent : undefined}
+            className="h-2 overflow-hidden rounded-full bg-surface-2"
+          >
+            <div
+              className="h-full rounded-full bg-accent transition-[width] duration-200"
+              style={{ width: ready ? `${overall.percent}%` : "0%" }}
+            />
+          </div>
+
+          <p className="mt-1 truncate text-xs text-muted">
+            {ready ? (
+              <>
+                {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
+                known required items
+                {overall.optionalEffectiveTotal > 0 ? (
+                  <>
+                    {" · "}Optional: {overall.optionalCompleted} of{" "}
+                    {overall.optionalEffectiveTotal}
+                  </>
+                ) : null}
+              </>
+            ) : (
+              "Reading your saved progress…"
+            )}
+          </p>
+        </div>
+
+        <span className="shrink-0">
+          <Badge
+            tone={tone}
+            title={
+              overall.provisional
+                ? overall.provisionalReasons.slice(0, 6).join("\n")
+                : "Every required total is confirmed and no item is unclear."
+            }
+          >
+            {COMPLETION_LABEL_TEXT[overall.label]}
+          </Badge>
+        </span>
+      </div>
+
+      {activeGroup ? (
+        <p className="mt-1.5 truncate text-xs text-muted">
+          <span className="text-ink/80">{activeGroup.name}</span>
+          {" — "}
+          {ready
+            ? `${activeGroup.requiredCompleted} of ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`
+            : "—"}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function GroupCounts({
+  group,
+  result,
+  ready,
+}: {
+  group: TrackedGroup;
+  result: GroupCompletion;
+  ready: boolean;
+}) {
+  const optional = group.requiredFor100 === false;
+  const completed = optional ? result.optionalCompleted : result.requiredCompleted;
+  const shownTotal =
+    group.total !== null && !group.totalConfirmed
+      ? group.total
+      : optional
+        ? result.optionalEffectiveTotal
+        : result.requiredEffectiveTotal;
+
+  const known = optional ? result.optionalEffectiveTotal : result.requiredKnownCount;
+  const totalIsAClaim = group.total !== null && !group.totalConfirmed;
+
+  return (
+    <div className="text-right text-xs text-muted">
+      <span className="tabular-nums">
+        {optional ? "Optional: " : ""}
+        {ready ? completed : "—"} of {shownTotal}
+        {totalIsAClaim ? " (total unconfirmed)" : ""}
+      </span>
+
+      {totalIsAClaim ? (
+        <span className="block text-[11px] text-muted/80">
+          The percentage counts the {known} mapped so far.
+        </span>
+      ) : null}
+
+      {result.unclearCount > 0 ? (
+        <span className="block text-[11px] text-warn/90">
+          {result.unclearCount} unclear if they count
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+function EmptyGroup({
+  message,
+  lastVerified,
+}: {
+  message: string;
+  lastVerified?: string | null;
+}) {
+  return (
+    <div className="px-3 py-8 text-center">
+      <p className="text-sm text-muted">{message}</p>
+      {lastVerified ? (
+        <p className="mt-1 text-xs text-muted/70">
+          Last updated {lastVerified}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** Spoiler and hide-completed switches, rendered above the checklist. */
+export function TrackerControls() {
+  const { settings, setSetting } = useProgress();
+
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5">
+      <Switch
+        checked={settings.spoilers}
+        onChange={(value) => setSetting({ spoilers: value })}
+        label="Spoiler-free mode"
+        hint="Hides unchecked mission names until you reveal them"
+      />
+      <Switch
+        checked={settings.hideCompleted}
+        onChange={(value) => setSetting({ hideCompleted: value })}
+        label="Hide completed"
+        hint="Show only what you still have left"
+      />
+    </div>
+  );
+}
+
+function Switch({
+  checked,
+  onChange,
+  label,
+  hint,
+}: {
+  checked: boolean;
+  onChange: (value: boolean) => void;
+  label: string;
+  hint: string;
+}) {
+  return (
+    <label className="row-tap flex cursor-pointer items-center gap-2">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(event) => onChange(event.target.checked)}
+        style={{ accentColor: "var(--accent)" }}
+        className="size-4 cursor-pointer"
+      />
+      <span>
+        <span className="block text-sm leading-tight">{label}</span>
+        <span className="block text-[11px] leading-tight text-muted">
+          {hint}
+        </span>
+      </span>
+    </label>
+  );
+}

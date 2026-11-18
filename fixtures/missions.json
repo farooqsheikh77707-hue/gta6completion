@@ -1,0 +1,86 @@
+{
+  "chapters": [
+    {
+      "id": "fx-ch01",
+      "name": "Fixture Chapter 1",
+      "requiredFor100": true,
+      "total": 3,
+      "totalConfirmed": true,
+      "blurb": "Dev fixture only. Exercises a confirmed total with one item still missing, a spoiler item, a missable warning and a removed item.",
+      "items": [
+        {
+          "id": "fx-m001",
+          "status": "active",
+          "name": "Fixture Mission One",
+          "character": "jason",
+          "category": "story",
+          "notes": "Fixture note: this text stands in for an original tip written from play.",
+          "addedIn": 1,
+          "verifiedIn": 1,
+          "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "fixture": true
+        },
+        {
+          "id": "fx-m002",
+          "status": "active",
+          "name": "Fixture Mission Two",
+          "character": "lucia",
+          "category": "story",
+          "spoiler": true,
+          "notes": "Fixture note: spoiler-mode placeholder check.",
+          "prerequisites": ["fx-m001"],
+          "missable": {
+            "lockedAfter": "fx-ch02",
+            "permanent": true,
+            "doBefore": "Fixture instruction: do this before leaving the first chapter.",
+            "alternative": null
+          },
+          "addedIn": 1,
+          "verifiedIn": 1,
+          "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "fixture": true
+        },
+        {
+          "id": "fx-m003",
+          "status": "removed",
+          "name": "Fixture Mission Three (was incorrect)",
+          "category": "story",
+          "notes": "Fixture note: an item that turned out not to exist. Stays in the file as a tombstone.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "fixture": true
+        }
+      ]
+    },
+    {
+      "id": "fx-ch02",
+      "name": "Fixture Chapter 2",
+      "requiredFor100": true,
+      "blurb": "Dev fixture only. Unconfirmed total, plus one item whose requirement is unknown.",
+      "items": [
+        {
+          "id": "fx-m004",
+          "status": "active",
+          "name": "Fixture Mission Four",
+          "category": "story",
+          "requiredFor100": null,
+          "notes": "Fixture note: unclear whether this counts toward 100%.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "fixture": true
+        },
+        {
+          "id": "fx-m005",
+          "status": "active",
+          "name": "Fixture Mission Five",
+          "category": "story",
+          "notes": "Fixture note: a plain required mission in an unconfirmed chapter.",
+          "addedIn": 1,
+          "verifiedIn": 1,
+          "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "fixture": true
+        }
+      ]
+    }
+  ]
+}

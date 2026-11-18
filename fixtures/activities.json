@@ -1,0 +1,62 @@
+{
+  "categories": [
+    {
+      "id": "fx-a-races",
+      "name": "Fixture Races",
+      "requiredFor100": true,
+      "blurb": "Dev fixture only.",
+      "items": [
+        {
+          "id": "fx-a-races-001",
+          "status": "active",
+          "name": "Fixture Race A",
+          "region": "fixture-region",
+          "hint": "Fixture hint: starts near the fixture marina.",
+          "addedIn": 1,
+          "verifiedIn": 1,
+          "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "fixture": true
+        },
+        {
+          "id": "fx-a-races-002",
+          "status": "active",
+          "name": "Fixture Race B",
+          "region": "fixture-region",
+          "hint": "Fixture hint: unlocks after the first fixture race.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "fixture": true
+        }
+      ]
+    },
+    {
+      "id": "fx-a-hobbies",
+      "name": "Fixture Hobbies",
+      "requiredFor100": false,
+      "total": 6,
+      "totalConfirmed": true,
+      "blurb": "Dev fixture only. Optional category with a confirmed total.",
+      "items": [
+        {
+          "id": "fx-a-hobbies-001",
+          "status": "active",
+          "name": "Fixture Hobby A",
+          "hint": "Fixture hint: optional side pursuit.",
+          "addedIn": 1,
+          "verifiedIn": 1,
+          "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "fixture": true
+        },
+        {
+          "id": "fx-a-hobbies-002",
+          "status": "active",
+          "name": "Fixture Hobby B",
+          "hint": "Fixture hint: another optional side pursuit.",
+          "addedIn": 1,
+          "verification": { "status": "unverified", "verifiedAt": null },
+          "fixture": true
+        }
+      ]
+    }
+  ]
+}

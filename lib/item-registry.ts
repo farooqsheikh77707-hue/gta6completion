@@ -1,0 +1,124 @@
+/**
+ * APPEND-ONLY ordered list of every item id ever issued.
+ *
+ * An item's position in this array is its bit index in a share link, so the
+ * rules are absolute:
+ *
+ *   1. Never reuse an id.
+ *   2. Never reorder or remove an entry. A removed item keeps its slot as a
+ *      tombstone (set `status: "removed"` in the content file instead).
+ *   3. New ids are appended to the end, never inserted.
+ *   4. Corrections change an item's fields, never its id.
+ *
+ * `npm run validate` fails the build if a content id is missing here, and
+ * tests/registry.test.ts fails if this array has shrunk or reordered compared
+ * with lib/registry-snapshot.json. Run `npm run registry:snapshot` to accept a
+ * deliberate append.
+ *
+ * Empty at launch: no GTA 6 item is in here until it has been verified in game.
+ */
+export const ITEM_REGISTRY: readonly string[] = Object.freeze([
+  // ids are appended below this line, one per line, newest last
+]);
+
+export type RegistryCheck = {
+  ok: boolean;
+  errors: string[];
+};
+
+export function buildRegistryIndex(
+  registry: readonly string[],
+): ReadonlyMap<string, number> {
+  const index = new Map<string, number>();
+  registry.forEach((id, i) => {
+    if (!index.has(id)) index.set(id, i);
+  });
+  return index;
+}
+
+const defaultIndex = buildRegistryIndex(ITEM_REGISTRY);
+
+/** Bit index of an id in share links, or -1 if the id was never issued. */
+export function registryIndexOf(id: string): number {
+  return defaultIndex.get(id) ?? -1;
+}
+
+export function idAtRegistryIndex(index: number): string | undefined {
+  return ITEM_REGISTRY[index];
+}
+
+/** Content ids that were never appended to the registry. */
+export function findIdsMissingFromRegistry(
+  ids: readonly string[],
+  registry: readonly string[] = ITEM_REGISTRY,
+): string[] {
+  const index = buildRegistryIndex(registry);
+  const missing = new Set<string>();
+  for (const id of ids) {
+    if (!index.has(id)) missing.add(id);
+  }
+  return [...missing];
+}
+
+export function findDuplicateRegistryIds(
+  registry: readonly string[] = ITEM_REGISTRY,
+): string[] {
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const id of registry) {
+    if (seen.has(id)) duplicates.add(id);
+    seen.add(id);
+  }
+  return [...duplicates];
+}
+
+/**
+ * The registry must always be the snapshot plus zero or more appended ids:
+ * same ids, same order, same positions, nothing dropped.
+ */
+export function checkRegistryAgainstSnapshot(
+  registry: readonly string[],
+  snapshot: readonly string[],
+): RegistryCheck {
+  const errors: string[] = [];
+
+  const duplicates = findDuplicateRegistryIds(registry);
+  if (duplicates.length > 0) {
+    errors.push(`registry contains duplicate ids: ${duplicates.join(", ")}`);
+  }
+
+  if (registry.length < snapshot.length) {
+    errors.push(
+      `registry shrank: ${snapshot.length} ids in the snapshot, ${registry.length} now. ` +
+        `Removed items must stay in the registry as tombstones.`,
+    );
+  }
+
+  const shared = Math.min(registry.length, snapshot.length);
+  for (let i = 0; i < shared; i += 1) {
+    if (registry[i] !== snapshot[i]) {
+      errors.push(
+        `registry reordered at index ${i}: snapshot has "${snapshot[i]}", registry has "${registry[i]}". ` +
+          `Share links decode by position, so existing positions can never change.`,
+      );
+    }
+  }
+
+  return { ok: errors.length === 0, errors };
+}
+
+/**
+ * Dev-only: fixture ids are appended after the real registry so that fixture
+ * content is trackable locally without ever polluting the append-only list.
+ */
+export function composeRegistry(
+  base: readonly string[],
+  extra: readonly string[],
+): string[] {
+  const index = buildRegistryIndex(base);
+  const composed = [...base];
+  for (const id of extra) {
+    if (!index.has(id) && !composed.includes(id)) composed.push(id);
+  }
+  return composed;
+}

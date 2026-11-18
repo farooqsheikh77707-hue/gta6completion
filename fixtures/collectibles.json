@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "id": "fx-c-signals",
+      "name": "Fixture Signals",
+      "requiredFor100": true,
+      "total": 50,
+      "totalConfirmed": true,
+      "blurb": "Dev fixture only. Confirmed total of 50 with only a few entered, so it reads \"3 of 50\" without becoming provisional.",
+      "items": [
+        { "id": "fx-c-signals-001", "status": "active", "name": "Signal #1", "region": "fixture-region", "hint": "Fixture hint: on the fixture rooftop.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-signals-002", "status": "active", "name": "Signal #2", "region": "fixture-region", "hint": "Fixture hint: under the fixture bridge.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-signals-003", "status": "active", "name": "Signal #3", "region": "fixture-region", "hint": "Fixture hint: behind the fixture diner.", "addedIn": 1, "verification": { "status": "community-reported", "verifiedAt": null }, "fixture": true }
+      ]
+    },
+    {
+      "id": "fx-c-murals",
+      "name": "Fixture Murals",
+      "requiredFor100": true,
+      "blurb": "Dev fixture only. Eleven confirmed, documented items, so this category passes the indexing threshold while its total stays unconfirmed.",
+      "items": [
+        { "id": "fx-c-murals-001", "status": "active", "name": "Mural #1", "region": "fixture-region", "hint": "Fixture hint: fixture alley, north wall.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-002", "status": "active", "name": "Mural #2", "region": "fixture-region", "hint": "Fixture hint: fixture alley, south wall.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-003", "status": "active", "name": "Mural #3", "region": "fixture-region", "hint": "Fixture hint: beside the fixture laundromat.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-004", "status": "active", "name": "Mural #4", "region": "fixture-region", "hint": "Fixture hint: fixture underpass support.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-005", "status": "active", "name": "Mural #5", "region": "fixture-region", "hint": "Fixture hint: rear of the fixture motel.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-006", "status": "active", "name": "Mural #6", "region": "fixture-region", "hint": "Fixture hint: fixture skate park ramp.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-007", "status": "active", "name": "Mural #7", "region": "fixture-region", "hint": "Fixture hint: fixture bus depot fence.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-008", "status": "active", "name": "Mural #8", "region": "fixture-region", "hint": "Fixture hint: fixture railway siding wall.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-009", "status": "active", "name": "Mural #9", "region": "fixture-region", "hint": "Fixture hint: fixture pier boardwalk.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-010", "status": "active", "name": "Mural #10", "region": "fixture-region", "hint": "Fixture hint: fixture water tower leg.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-murals-011", "status": "active", "name": "Mural #11", "region": "fixture-region", "hint": "Fixture hint: fixture car park stairwell.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true }
+      ]
+    },
+    {
+      "id": "fx-c-caches",
+      "name": "Fixture Caches",
+      "requiredFor100": true,
+      "total": 30,
+      "totalConfirmed": false,
+      "blurb": "Dev fixture only. The community says 30 but nobody has confirmed it, so the count shows the claim while the percentage only counts what is mapped.",
+      "items": [
+        { "id": "fx-c-caches-001", "status": "active", "name": "Cache #1", "region": "fixture-region", "hint": "Fixture hint: in the fixture storm drain.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-caches-002", "status": "active", "name": "Cache #2", "region": "fixture-region", "hint": "Fixture hint: under the fixture jetty.", "addedIn": 1, "verification": { "status": "community-reported", "verifiedAt": null }, "fixture": true }
+      ]
+    },
+    {
+      "id": "fx-c-stunts",
+      "name": "Fixture Stunt Jumps",
+      "requiredFor100": false,
+      "total": 20,
+      "totalConfirmed": true,
+      "blurb": "Dev fixture only. Optional category: counted separately, never folded into the main percentage.",
+      "items": [
+        { "id": "fx-c-stunts-001", "status": "active", "name": "Stunt #1", "region": "fixture-region", "hint": "Fixture hint: off the fixture car park ramp.", "addedIn": 1, "verifiedIn": 1, "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" }, "fixture": true },
+        { "id": "fx-c-stunts-002", "status": "active", "name": "Stunt #2", "region": "fixture-region", "hint": "Fixture hint: over the fixture canal.", "addedIn": 1, "verification": { "status": "unverified", "verifiedAt": null }, "fixture": true }
+      ]
+    },
+    {
+      "id": "fx-c-unmapped",
+      "name": "Fixture Unmapped Category",
+      "requiredFor100": null,
+      "blurb": "Dev fixture only. Nothing confirmed yet: exercises the empty state and a category whose requirement is unknown.",
+      "items": []
+    }
+  ]
+}

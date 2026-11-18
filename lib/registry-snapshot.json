@@ -1,0 +1,4 @@
+{
+  "note": "Committed snapshot of lib/item-registry.ts. tests/registry.test.ts fails if ITEM_REGISTRY shrinks or reorders against this. Regenerate with `npm run registry:snapshot` only after a deliberate append.",
+  "ids": []
+}

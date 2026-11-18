@@ -1,0 +1,133 @@
+import "server-only";
+
+import fs from "node:fs";
+import path from "node:path";
+
+import {
+  ContentValidationError,
+  findFixtureItemIds,
+  parseContentBundle,
+  toSlimGroups,
+} from "./content-core";
+import type { ContentBundle, RawContent } from "./content-core";
+import { composeRegistry, ITEM_REGISTRY } from "./item-registry";
+import type { TrackedGroup } from "./types";
+
+import activitiesJson from "../content/activities.json";
+import changelogJson from "../content/changelog.json";
+import collectiblesJson from "../content/collectibles.json";
+import manifestJson from "../content/manifest.json";
+import missionsJson from "../content/missions.json";
+import sizesJson from "../content/sizes.json";
+
+/**
+ * Server-side content access. Pages import from here; nothing else does.
+ *
+ * Production content is statically imported, so it is bundled and traced.
+ * Dev fixtures are read from disk only, which keeps them out of the production
+ * bundle entirely rather than relying on dead-code elimination.
+ */
+
+const FIXTURES_ENABLED =
+  process.env.NODE_ENV !== "production" && process.env.USE_FIXTURES === "1";
+
+function readFixtureFile(name: string): unknown {
+  const file = path.join(process.cwd(), "fixtures", name);
+  // Strip a UTF-8 BOM, which some Windows editors add on save.
+  return JSON.parse(
+    fs.readFileSync(file, "utf8").replace(/^﻿/, ""),
+  ) as unknown;
+}
+
+function readRawContent(): RawContent {
+  const production: RawContent = {
+    manifest: manifestJson,
+    missions: missionsJson,
+    collectibles: collectiblesJson,
+    activities: activitiesJson,
+    changelog: changelogJson,
+    sizes: sizesJson,
+  };
+
+  if (!FIXTURES_ENABLED) return production;
+
+  return {
+    ...production,
+    missions: readFixtureFile("missions.json"),
+    collectibles: readFixtureFile("collectibles.json"),
+    activities: readFixtureFile("activities.json"),
+  };
+}
+
+let cached: ContentBundle | null = null;
+
+export function getContent(): ContentBundle {
+  // In fixture mode the files are read from disk, so skip the cache and let
+  // edits show up on reload instead of needing a dev-server restart.
+  if (cached && !FIXTURES_ENABLED) return cached;
+
+  const raw = readRawContent();
+
+  // Belt and braces: the prebuild validator already fails on this, but a
+  // fixture item must never be able to reach a production render.
+  if (!FIXTURES_ENABLED) {
+    const fixtures = findFixtureItemIds(raw);
+    if (fixtures.length > 0) {
+      throw new ContentValidationError([
+        `fixture items found in content/: ${fixtures.join(", ")}. ` +
+          `Placeholder data belongs in /fixtures, never in /content.`,
+      ]);
+    }
+  }
+
+  cached = parseContentBundle(raw);
+  return cached;
+}
+
+export function usingFixtures(): boolean {
+  return FIXTURES_ENABLED;
+}
+
+export function getManifest() {
+  return getContent().manifest;
+}
+
+export function getMissionGroups(): TrackedGroup[] {
+  return getContent().missions;
+}
+
+export function getCollectibleGroups(): TrackedGroup[] {
+  return getContent().collectibles;
+}
+
+export function getActivityGroups(): TrackedGroup[] {
+  return getContent().activities;
+}
+
+export function getAllGroups(): TrackedGroup[] {
+  return getContent().allGroups;
+}
+
+export function getChangelog() {
+  return getContent().changelog;
+}
+
+export function getSizes() {
+  return getContent().sizes;
+}
+
+export function getCollectibleGroup(slug: string): TrackedGroup | undefined {
+  return getContent().collectibles.find((group) => group.slug === slug);
+}
+
+/**
+ * The registry used for share-link positions. In fixture mode the fixture ids
+ * are appended after the real ones, so local share links work without ever
+ * writing fixture ids into the append-only list.
+ */
+export function getRegistry(): readonly string[] {
+  if (!FIXTURES_ENABLED) return ITEM_REGISTRY;
+  return composeRegistry(ITEM_REGISTRY, getContent().allItemIds);
+}
+
+export { toSlimGroups };

@@ -1,0 +1,357 @@
+import { z } from "zod";
+
+import { resolveRequiredFor100 } from "./completion";
+import type { CompletionGroupInput } from "./completion";
+import {
+  activitiesFileSchema,
+  changelogFileSchema,
+  collectiblesFileSchema,
+  contentGroupSchema,
+  manifestSchema,
+  missionsFileSchema,
+  sizesFileSchema,
+} from "./schema";
+import type { ContentGroup, SizesFile } from "./schema";
+import { isConfirmed, itemNoun } from "./types";
+import type {
+  ChangelogEntry,
+  GroupKind,
+  Manifest,
+  TrackedGroup,
+  TrackedItem,
+} from "./types";
+
+/**
+ * Platform-free content parsing and normalisation.
+ *
+ * Shared by lib/content.ts (which feeds the pages) and
+ * scripts/validate-content.ts (the build gate), so there is exactly one
+ * definition of what valid content means.
+ */
+
+export type RawContent = {
+  manifest: unknown;
+  missions: unknown;
+  collectibles: unknown;
+  activities: unknown;
+  changelog: unknown;
+  sizes: unknown;
+};
+
+export type ContentBundle = {
+  manifest: Manifest;
+  missions: TrackedGroup[];
+  collectibles: TrackedGroup[];
+  activities: TrackedGroup[];
+  changelog: ChangelogEntry[];
+  sizes: SizesFile;
+  /** Every group on the site, in page order. */
+  allGroups: TrackedGroup[];
+  /** Every id in the content files, active and removed. */
+  allItemIds: string[];
+};
+
+export class ContentValidationError extends Error {
+  constructor(public readonly issues: string[]) {
+    super(`Content validation failed:\n  - ${issues.join("\n  - ")}`);
+    this.name = "ContentValidationError";
+  }
+}
+
+function formatZodIssues(label: string, error: z.ZodError): string[] {
+  return error.issues.map((issue) => {
+    const where = issue.path.length > 0 ? issue.path.join(".") : "(root)";
+    return `${label} → ${where}: ${issue.message}`;
+  });
+}
+
+function parseFile<S extends z.ZodType>(
+  schema: S,
+  data: unknown,
+  label: string,
+  issues: string[],
+): z.output<S> | null {
+  const result = schema.safeParse(data);
+  if (!result.success) {
+    issues.push(...formatZodIssues(label, result.error));
+    return null;
+  }
+  return result.data;
+}
+
+function normaliseGroup(
+  group: ContentGroup,
+  kind: GroupKind,
+  hasOwnPage: boolean,
+): TrackedGroup {
+  let ordinal = 0;
+
+  const items: TrackedItem[] = group.items.map((item) => {
+    // Ordinals number the visible list, so removed items do not consume one.
+    const isActive = item.status === "active";
+    if (isActive) ordinal += 1;
+
+    return {
+      id: item.id,
+      status: item.status,
+      name: item.name,
+      requiredFor100: resolveRequiredFor100(
+        item.requiredFor100,
+        group.requiredFor100,
+      ),
+      spoiler: item.spoiler,
+      region: item.region,
+      hint: item.hint,
+      notes: item.notes,
+      character: item.character,
+      prerequisites: item.prerequisites,
+      missable: item.missable,
+      addedIn: item.addedIn,
+      verifiedIn: item.verifiedIn,
+      verification: item.verification,
+      ordinal: isActive ? ordinal : 0,
+    };
+  });
+
+  return {
+    id: group.id,
+    name: group.name,
+    kind,
+    slug: hasOwnPage ? group.id : null,
+    requiredFor100:
+      group.requiredFor100 === undefined ? null : group.requiredFor100,
+    total: group.total,
+    totalConfirmed: group.totalConfirmed,
+    blurb: group.blurb,
+    items,
+  };
+}
+
+/**
+ * Validate and normalise every content file. Throws ContentValidationError
+ * with every problem at once, so one run surfaces all of them.
+ */
+export function parseContentBundle(raw: RawContent): ContentBundle {
+  const issues: string[] = [];
+
+  const manifest = parseFile(
+    manifestSchema,
+    raw.manifest,
+    "content/manifest.json",
+    issues,
+  );
+  const missionsFile = parseFile(
+    missionsFileSchema,
+    raw.missions,
+    "content/missions.json",
+    issues,
+  );
+  const collectiblesFile = parseFile(
+    collectiblesFileSchema,
+    raw.collectibles,
+    "content/collectibles.json",
+    issues,
+  );
+  const activitiesFile = parseFile(
+    activitiesFileSchema,
+    raw.activities,
+    "content/activities.json",
+    issues,
+  );
+  const changelogFile = parseFile(
+    changelogFileSchema,
+    raw.changelog,
+    "content/changelog.json",
+    issues,
+  );
+  const sizesFile = parseFile(
+    sizesFileSchema,
+    raw.sizes,
+    "content/sizes.json",
+    issues,
+  );
+
+  if (
+    !manifest ||
+    !missionsFile ||
+    !collectiblesFile ||
+    !activitiesFile ||
+    !changelogFile ||
+    !sizesFile
+  ) {
+    throw new ContentValidationError(issues);
+  }
+
+  const missions = missionsFile.chapters.map((chapter) =>
+    normaliseGroup(chapter, "chapter", false),
+  );
+  const collectibles = collectiblesFile.categories.map((category) =>
+    normaliseGroup(category, "collectible", true),
+  );
+  const activities = activitiesFile.categories.map((category) =>
+    normaliseGroup(category, "activity", false),
+  );
+
+  const allGroups = [...missions, ...collectibles, ...activities];
+
+  return {
+    manifest,
+    missions,
+    collectibles,
+    activities,
+    changelog: [...changelogFile.entries].sort(
+      (a, b) => b.contentVersion - a.contentVersion,
+    ),
+    sizes: sizesFile,
+    allGroups,
+    allItemIds: allGroups.flatMap((group) =>
+      group.items.map((item) => item.id),
+    ),
+  };
+}
+
+/** Does the raw content contain any dev fixture item? */
+export function findFixtureItemIds(raw: RawContent): string[] {
+  const found: string[] = [];
+
+  const walk = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      value.forEach(walk);
+      return;
+    }
+    if (typeof value !== "object" || value === null) return;
+
+    const record = value as Record<string, unknown>;
+    if (record.fixture === true) {
+      found.push(typeof record.id === "string" ? record.id : "(unnamed item)");
+    }
+    Object.values(record).forEach(walk);
+  };
+
+  walk([raw.missions, raw.collectibles, raw.activities]);
+  return found;
+}
+
+/**
+ * Cross-file checks that a per-file schema cannot express: duplicate ids,
+ * totals that contradict the item count, version bounds, dangling references.
+ */
+export function collectContentIssues(bundle: ContentBundle): string[] {
+  const issues: string[] = [];
+  const { contentVersion } = bundle.manifest;
+
+  const groupIds = new Set<string>();
+  for (const group of bundle.allGroups) {
+    if (groupIds.has(group.id)) {
+      issues.push(`duplicate group id "${group.id}"`);
+    }
+    groupIds.add(group.id);
+  }
+
+  const seenItemIds = new Set<string>();
+  for (const id of bundle.allItemIds) {
+    if (seenItemIds.has(id)) {
+      issues.push(
+        `duplicate item id "${id}" — ids must be unique across every content file`,
+      );
+    }
+    seenItemIds.add(id);
+  }
+
+  for (const group of bundle.allGroups) {
+    const active = group.items.filter((item) => item.status === "active");
+
+    if (
+      group.totalConfirmed &&
+      group.total !== null &&
+      active.length > group.total
+    ) {
+      issues.push(
+        `group "${group.id}" states a confirmed total of ${group.total} but has ${active.length} active items`,
+      );
+    }
+
+    if (group.totalConfirmed && group.total === null) {
+      issues.push(
+        `group "${group.id}" sets totalConfirmed: true without a total`,
+      );
+    }
+
+    for (const item of group.items) {
+      if (item.addedIn > contentVersion) {
+        issues.push(
+          `item "${item.id}" has addedIn ${item.addedIn}, ahead of contentVersion ${contentVersion}`,
+        );
+      }
+
+      if (item.verifiedIn !== null) {
+        if (item.verifiedIn > contentVersion) {
+          issues.push(
+            `item "${item.id}" has verifiedIn ${item.verifiedIn}, ahead of contentVersion ${contentVersion}`,
+          );
+        }
+        if (!isConfirmed(item.verification.status)) {
+          issues.push(
+            `item "${item.id}" sets verifiedIn but its verification.status is "${item.verification.status}"`,
+          );
+        }
+      }
+
+      if (isConfirmed(item.verification.status) && !item.verification.verifiedAt) {
+        issues.push(
+          `item "${item.id}" is marked "${item.verification.status}" but has no verifiedAt date`,
+        );
+      }
+
+      for (const prerequisite of item.prerequisites) {
+        if (!seenItemIds.has(prerequisite)) {
+          issues.push(
+            `item "${item.id}" lists unknown prerequisite "${prerequisite}"`,
+          );
+        }
+      }
+
+      if (item.missable && !groupIds.has(item.missable.lockedAfter)) {
+        issues.push(
+          `item "${item.id}" is missable after unknown group "${item.missable.lockedAfter}"`,
+        );
+      }
+    }
+  }
+
+  for (const entry of bundle.changelog) {
+    if (entry.contentVersion > contentVersion) {
+      issues.push(
+        `changelog entry ${entry.contentVersion} is ahead of contentVersion ${contentVersion}`,
+      );
+    }
+  }
+
+  return issues;
+}
+
+/**
+ * Minimal projection for the client: enough for the site-wide percentage,
+ * without shipping every hint and note to pages that do not display them.
+ */
+export function toSlimGroups(
+  groups: readonly TrackedGroup[],
+): CompletionGroupInput[] {
+  return groups.map((group) => ({
+    id: group.id,
+    name: group.name,
+    kind: group.kind,
+    slug: group.slug,
+    requiredFor100: group.requiredFor100,
+    total: group.total,
+    totalConfirmed: group.totalConfirmed,
+    items: group.items.map((item) => ({
+      id: item.id,
+      status: item.status,
+      requiredFor100: item.requiredFor100,
+    })),
+  }));
+}
+
+/** Re-exported so callers do not need to reach into lib/schema.ts or types.ts. */
+export { contentGroupSchema, itemNoun };

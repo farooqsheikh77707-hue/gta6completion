@@ -1,0 +1,183 @@
+import { z } from "zod";
+
+import { CURRENT_STORAGE_SCHEMA } from "./types";
+
+/**
+ * Zod schemas for every file we read and every file a user hands us.
+ *
+ * Content schemas are strict: an unexpected key is a typo in hand-edited JSON
+ * and must fail the build rather than silently disappear.
+ * User-supplied import files are lenient, so a newer export still imports.
+ */
+
+const strict = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
+
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "expected a YYYY-MM-DD date");
+
+const isoTimestamp = z
+  .string()
+  .min(1)
+  .refine((v) => !Number.isNaN(Date.parse(v)), "expected an ISO timestamp");
+
+const slug = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]*$/, "expected a lowercase kebab-case id");
+
+/** Item and group ids are permanent; keep them boring and URL-safe. */
+const itemId = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]*$/, "expected a lowercase kebab-case or short id");
+
+export const verificationStatusSchema = z.enum([
+  "confirmed-in-game",
+  "officially-confirmed",
+  "community-reported",
+  "unverified",
+]);
+
+export const itemStatusSchema = z.enum(["active", "removed"]);
+
+export const verificationSchema = strict({
+  status: verificationStatusSchema,
+  verifiedAt: isoDate.nullable(),
+});
+
+export const missableSchema = strict({
+  lockedAfter: z.string().min(1),
+  permanent: z.boolean(),
+  doBefore: z.string().min(1),
+  alternative: z.string().min(1).nullable(),
+});
+
+/**
+ * `requiredFor100` is deliberately `boolean | null | undefined`:
+ *   - absent  -> inherit the group's value
+ *   - null    -> explicitly not known yet
+ *   - boolean -> explicit
+ * So it must never get a Zod `.default()`.
+ */
+const requiredFor100Schema = z.boolean().nullable().optional();
+
+export const contentItemSchema = strict({
+  id: itemId,
+  status: itemStatusSchema,
+  name: z.string().min(1),
+  requiredFor100: requiredFor100Schema,
+  spoiler: z.boolean().optional().default(false),
+  region: z.string().min(1).nullable().optional().default(null),
+  hint: z.string().min(1).nullable().optional().default(null),
+  notes: z.string().min(1).nullable().optional().default(null),
+  character: z.string().min(1).nullable().optional().default(null),
+  category: z.string().min(1).optional(),
+  prerequisites: z.array(itemId).optional().default([]),
+  missable: missableSchema.nullable().optional().default(null),
+  addedIn: z.number().int().positive(),
+  verifiedIn: z.number().int().positive().nullable().optional().default(null),
+  verification: verificationSchema,
+  /** Dev fixtures only. The production build fails if this is ever true. */
+  fixture: z.boolean().optional(),
+});
+
+/** Chapters, collectible categories and activity categories share one shape. */
+const groupShape = {
+  id: slug,
+  name: z.string().min(1),
+  requiredFor100: requiredFor100Schema,
+  total: z.number().int().nonnegative().nullable().optional().default(null),
+  totalConfirmed: z.boolean().optional().default(false),
+  blurb: z.string().min(1).nullable().optional().default(null),
+  items: z.array(contentItemSchema),
+};
+
+export const contentGroupSchema = strict(groupShape);
+
+export const manifestSchema = strict({
+  contentVersion: z.number().int().positive(),
+  updatedAt: isoDate,
+});
+
+export const missionsFileSchema = strict({
+  chapters: z.array(contentGroupSchema),
+});
+
+export const collectiblesFileSchema = strict({
+  categories: z.array(contentGroupSchema),
+});
+
+export const activitiesFileSchema = strict({
+  categories: z.array(contentGroupSchema),
+});
+
+export const changelogFileSchema = strict({
+  entries: z.array(
+    strict({
+      contentVersion: z.number().int().positive(),
+      date: isoDate,
+      summary: z.string().min(1),
+    }),
+  ),
+});
+
+/**
+ * Download size per platform/edition. Every entry must carry its source and
+ * "as of" date; a platform with no verified entry is hidden in the UI rather
+ * than guessed at.
+ */
+export const sizesFileSchema = strict({
+  platforms: z.array(
+    strict({
+      id: slug,
+      name: z.string().min(1),
+      editions: z.array(
+        strict({
+          id: slug,
+          name: z.string().min(1),
+          sizeGb: z.number().positive(),
+          source: z.string().url(),
+          asOf: isoDate,
+        }),
+      ),
+    }),
+  ),
+});
+
+export const progressSettingsSchema = strict({
+  spoilers: z.boolean(),
+  hideCompleted: z.boolean(),
+});
+
+/** Shape of the single localStorage record, after migration. */
+export const progressSchema = strict({
+  storageSchema: z.literal(CURRENT_STORAGE_SCHEMA),
+  lastSeenContentVersion: z.number().int().nonnegative(),
+  lastCategory: z.string().nullable(),
+  checked: z.array(z.string().min(1)),
+  updatedAt: isoTimestamp,
+  settings: progressSettingsSchema,
+});
+
+/**
+ * Export/import file. Lenient on purpose: unknown keys are ignored so a file
+ * written by a later version of the site still imports here.
+ */
+export const progressExportSchema = z.object({
+  storageSchema: z.number().int().positive(),
+  /** Informational only: the ids in `checked` are what actually restores progress. */
+  contentVersion: z.number().int().nonnegative().optional().default(0),
+  checked: z.array(z.string().min(1)),
+  exportedAt: z.string().optional(),
+});
+
+export { CURRENT_STORAGE_SCHEMA };
+
+export type ContentItemInput = z.input<typeof contentItemSchema>;
+export type ContentItem = z.output<typeof contentItemSchema>;
+export type ContentGroup = z.output<typeof contentGroupSchema>;
+export type ManifestFile = z.output<typeof manifestSchema>;
+export type MissionsFile = z.output<typeof missionsFileSchema>;
+export type CollectiblesFile = z.output<typeof collectiblesFileSchema>;
+export type ActivitiesFile = z.output<typeof activitiesFileSchema>;
+export type ChangelogFile = z.output<typeof changelogFileSchema>;
+export type SizesFile = z.output<typeof sizesFileSchema>;

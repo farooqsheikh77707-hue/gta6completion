@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { InfoSections } from "@/components/InfoSections";
+import { JsonLd } from "@/components/JsonLd";
+import { Tracker, TrackerControls } from "@/components/Tracker";
+import {
+  getAllGroups,
+  getChangelog,
+  getCollectibleGroup,
+  getCollectibleGroups,
+  getManifest,
+  toSlimGroups,
+} from "@/lib/content";
+import { groupIsIndexable } from "@/lib/indexable";
+import { buildPageMetadata, formatDate, itemListJsonLd } from "@/lib/seo";
+
+type RouteParams = { category: string };
+
+export function generateStaticParams(): RouteParams[] {
+  return getCollectibleGroups()
+    .filter((group) => group.slug !== null)
+    .map((group) => ({ category: group.slug as string }));
+}
+
+/** Nothing outside generateStaticParams is a real category. */
+export const dynamicParams = false;
+
+function titleFor(name: string): string {
+  return `GTA 6 ${name} Locations & Checklist`;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<RouteParams>;
+}): Promise<Metadata> {
+  const { category } = await params;
+  const group = getCollectibleGroup(category);
+
+  if (!group) {
+    return { title: "Category not found", robots: { index: false } };
+  }
+
+  return buildPageMetadata({
+    title: titleFor(group.name),
+    description:
+      group.blurb ??
+      `Checklist and location hints for every ${group.name} in GTA 6, with how many are confirmed so far.`,
+    path: `/collectibles/${group.slug}`,
+    // Each category earns its own indexing.
+    indexable: groupIsIndexable(group).indexable,
+  });
+}
+
+export default async function CollectibleCategoryPage({
+  params,
+}: {
+  params: Promise<RouteParams>;
+}) {
+  const { category } = await params;
+  const group = getCollectibleGroup(category);
+
+  if (!group) notFound();
+
+  const manifest = getManifest();
+  const related = getCollectibleGroups().filter((other) => other.id !== group.id);
+
+  return (
+    <>
+      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+        GTA 6 {group.name} Locations &amp; Checklist
+      </h1>
+      <p className="mt-2 mb-5 text-sm text-muted">
+        {group.blurb ??
+          `Every ${group.name} we have confirmed, with a location hint for each one.`}
+      </p>
+
+      <TrackerControls />
+
+      <Tracker
+        allGroups={toSlimGroups(getAllGroups())}
+        displayGroups={[group]}
+        lastVerified={formatDate(manifest.updatedAt)}
+      />
+
+      <InfoSections
+        changelog={getChangelog()}
+        relatedCategories={related}
+        updatedAt={manifest.updatedAt}
+      />
+
+      <JsonLd
+        data={itemListJsonLd(
+          titleFor(group.name),
+          `/collectibles/${group.slug}`,
+          [group],
+        )}
+      />
+    </>
+  );
+}
