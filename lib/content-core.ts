@@ -107,6 +107,7 @@ function normaliseGroup(
       notes: item.notes,
       character: item.character,
       prerequisites: item.prerequisites,
+      target: item.target,
       missable: item.missable,
       addedIn: item.addedIn,
       verifiedIn: item.verifiedIn,

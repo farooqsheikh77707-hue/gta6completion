@@ -55,9 +55,28 @@ changelog entry. Re-running the same file is safe: items whose name already
 exists in that group are skipped, not duplicated.
 
 Required columns: `kind` (mission/collectible/activity), `group`, `name`,
-`verification`. Optional: `groupName`, `groupRequired`, `required`, `hint`,
-`notes`, `region`, `character`, `spoiler`. Run `npm run add` with no file for
-the full list.
+`verification`. Optional: `groupName`, `groupRequired`, `required`, `target`,
+`hint`, `notes`, `region`, `character`, `spoiler`. Run `npm run add` with no
+file for the full list.
+
+### Quantity requirements
+
+A requirement counted in units rather than ticked once — "scan 200 vehicles" —
+gets a `target`:
+
+```
+kind	group	name	verification	target
+activity	scans	Scan vehicles	confirmed-in-game	200
+```
+
+The row then shows a counter and how many are left. It counts toward the
+percentage **only at the full target**, the same way a game's own completion
+counter treats it: 199 of 200 is not complete.
+
+`checked` stays the single source of truth for completion and `counts` holds
+the partial progress, so the completion engine and share links never need to
+know quantities exist. Share links carry done/not-done, so a half-finished
+count arrives at the other end as not done.
 
 It never fills anything in for you. `verifiedAt`/`verifiedIn` are set only for
 `confirmed-in-game` and `officially-confirmed` rows, a new group's

@@ -72,6 +72,8 @@ export const contentItemSchema = strict({
   character: z.string().min(1).nullable().optional().default(null),
   category: z.string().min(1).optional(),
   prerequisites: z.array(itemId).optional().default([]),
+  /** Units needed for a quantity requirement; absent means a one-tick item. */
+  target: z.number().int().positive().nullable().optional().default(null),
   missable: missableSchema.nullable().optional().default(null),
   addedIn: z.number().int().positive(),
   verifiedIn: z.number().int().positive().nullable().optional().default(null),
@@ -154,6 +156,7 @@ export const progressSchema = strict({
   lastSeenContentVersion: z.number().int().nonnegative(),
   lastCategory: z.string().nullable(),
   checked: z.array(z.string().min(1)),
+  counts: z.record(z.string().min(1), z.number().int().nonnegative()),
   updatedAt: isoTimestamp,
   settings: progressSettingsSchema,
 });
@@ -167,6 +170,11 @@ export const progressExportSchema = z.object({
   /** Informational only: the ids in `checked` are what actually restores progress. */
   contentVersion: z.number().int().nonnegative().optional().default(0),
   checked: z.array(z.string().min(1)),
+  /** Absent in files written before quantity requirements existed. */
+  counts: z
+    .record(z.string().min(1), z.number().int().nonnegative())
+    .optional()
+    .default({}),
   exportedAt: z.string().optional(),
 });
 

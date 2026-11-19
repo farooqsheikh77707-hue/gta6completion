@@ -67,6 +67,11 @@ export type TrackedItem = {
   notes: string | null;
   character: string | null;
   prerequisites: string[];
+  /**
+   * How many are needed, for a requirement counted in units rather than ticked
+   * once ("scan 200 vehicles"). null means a plain one-tick item.
+   */
+  target: number | null;
   missable: Missable | null;
   addedIn: number;
   verifiedIn: number | null;
@@ -107,8 +112,10 @@ export type ChangelogEntry = {
 /**
  * Shape version of the saved record. Lives here, not in lib/schema.ts, so the
  * client can read it without pulling Zod onto the critical path.
+ *
+ * 1 -> 2 added `counts` for quantity requirements.
  */
-export const CURRENT_STORAGE_SCHEMA = 1 as const;
+export const CURRENT_STORAGE_SCHEMA = 2 as const;
 
 export type ProgressSettings = {
   spoilers: boolean;
@@ -116,10 +123,20 @@ export type ProgressSettings = {
 };
 
 export type Progress = {
-  storageSchema: 1;
+  storageSchema: 2;
   lastSeenContentVersion: number;
   lastCategory: string | null;
+  /**
+   * The authoritative "done" set, including quantity items that have reached
+   * their target. The completion engine reads only this.
+   */
   checked: string[];
+  /**
+   * Partial progress on quantity requirements, e.g. { "c-scans-001": 120 }.
+   * Display and resume only: an entry here never makes an item count as done
+   * on its own, and `checked` is kept in lockstep by lib/progress.ts.
+   */
+  counts: Record<string, number>;
   updatedAt: string;
   settings: ProgressSettings;
 };
@@ -128,5 +145,6 @@ export type ProgressExport = {
   storageSchema: number;
   contentVersion: number;
   checked: string[];
+  counts?: Record<string, number>;
   exportedAt?: string;
 };

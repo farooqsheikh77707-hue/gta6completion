@@ -15,12 +15,14 @@ import {
   applyImport,
   buildExport,
   clearProgress,
+  countFor,
   createProgress,
   exportFilename,
   loadProgress,
   previewImport,
   saveProgress,
   setChecked as setCheckedId,
+  setCount,
   setLastCategory,
   setLastSeenContentVersion,
   toggleChecked,
@@ -36,6 +38,8 @@ export type UndoState = {
   label: string;
   /** What the item became, so the toast can say "Checked" or "Unchecked". */
   nowChecked: boolean;
+  /** Set for quantity requirements, so undo restores the count too. */
+  target: number | null;
 };
 
 export type ImportCandidate = {
@@ -58,9 +62,12 @@ type ProgressContextValue = {
   /** False when saves will not stick; the UI shows a quiet banner. */
   canPersist: boolean;
   checkedCount: number;
-  toggle: (id: string, label: string) => void;
+  toggle: (id: string, label: string, target?: number | null) => void;
   isChecked: (id: string) => boolean;
   uncheck: (id: string) => void;
+  /** Partial progress on a quantity requirement. */
+  countOf: (id: string, target: number | null) => number;
+  setItemCount: (id: string, value: number, target: number) => void;
   setSetting: (patch: Partial<ProgressSettings>) => void;
   noteCategory: (groupId: string) => void;
   reset: () => void;
@@ -187,13 +194,32 @@ export function ProgressProvider({
   );
 
   const toggle = useCallback(
-    (id: string, label: string) => {
-      const result = toggleChecked(progress, id);
+    (id: string, label: string, target: number | null = null) => {
+      const result = toggleChecked(progress, id, target);
       commit(result.progress);
-      armUndo({ id, label, nowChecked: result.nowChecked });
+      armUndo({ id, label, nowChecked: result.nowChecked, target });
       track(result.nowChecked ? "item_checked" : "item_unchecked");
     },
     [armUndo, commit, progress],
+  );
+
+  const countOf = useCallback(
+    (id: string, target: number | null) => countFor(progress, id, target),
+    [progress],
+  );
+
+  const setItemCount = useCallback(
+    (id: string, value: number, target: number) => {
+      const before = countFor(progress, id, target);
+      const next = setCount(progress, id, value, target);
+      commit(next);
+
+      // Only report crossing the finish line, not every increment.
+      const after = countFor(next, id, target);
+      if (before < target && after >= target) track("item_checked");
+      else if (before >= target && after < target) track("item_unchecked");
+    },
+    [commit, progress],
   );
 
   const uncheck = useCallback(
@@ -206,7 +232,7 @@ export function ProgressProvider({
 
   const undoLast = useCallback(() => {
     if (!undo) return;
-    commit(setCheckedId(progress, undo.id, !undo.nowChecked));
+    commit(setCheckedId(progress, undo.id, !undo.nowChecked, undo.target));
     setUndo(null);
     if (undoTimer.current) clearTimeout(undoTimer.current);
   }, [commit, progress, undo]);
@@ -333,6 +359,8 @@ export function ProgressProvider({
       toggle,
       isChecked: (id: string) => checkedSet.has(id),
       uncheck,
+      countOf,
+      setItemCount,
       setSetting,
       noteCategory,
       reset,
@@ -355,8 +383,10 @@ export function ProgressProvider({
       canPersist,
       checkedSet,
       commitImport,
+      countOf,
       createShareLink,
       exportNow,
+      setItemCount,
       importCandidate,
       markContentSeen,
       noteCategory,

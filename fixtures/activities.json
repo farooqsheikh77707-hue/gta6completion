@@ -26,6 +26,17 @@
           "addedIn": 1,
           "verification": { "status": "community-reported", "verifiedAt": null },
           "fixture": true
+        },
+        {
+          "id": "fx-a-races-003",
+          "status": "active",
+          "name": "Fixture Quantity Requirement",
+          "hint": "Dev fixture: a requirement counted in units rather than ticked once.",
+          "target": 200,
+          "addedIn": 1,
+          "verifiedIn": 1,
+          "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "fixture": true
         }
       ]
     },

@@ -57,6 +57,7 @@ const PROGRESS_KEYS = [
   "lastSeenContentVersion",
   "lastCategory",
   "checked",
+  "counts",
   "updatedAt",
   "settings",
 ];
@@ -98,6 +99,18 @@ export function isStoredProgress(value: unknown): value is Progress {
     !value.checked.every((id) => typeof id === "string" && id.length > 0)
   ) {
     return false;
+  }
+
+  if (!isRecord(value.counts)) return false;
+  for (const [id, count] of Object.entries(value.counts)) {
+    if (id.length === 0) return false;
+    if (
+      typeof count !== "number" ||
+      !Number.isInteger(count) ||
+      count < 0
+    ) {
+      return false;
+    }
   }
 
   if (typeof value.updatedAt !== "string" || value.updatedAt.length === 0) {
@@ -147,6 +160,7 @@ export function createProgress(contentVersion: number): Progress {
     lastSeenContentVersion: contentVersion,
     lastCategory: null,
     checked: [],
+    counts: {},
     updatedAt: new Date().toISOString(),
     settings: { ...DEFAULT_SETTINGS },
   };
@@ -162,12 +176,15 @@ export type MigrationStep = {
   migrate: (data: Record<string, unknown>) => Record<string, unknown>;
 };
 
-/**
- * Ordered migration steps up to CURRENT_STORAGE_SCHEMA.
- * Empty on purpose: storageSchema 1 is the first shape there has ever been.
- * Do not build more machinery than this until a second schema exists.
- */
-export const MIGRATIONS: readonly MigrationStep[] = [];
+/** Ordered migration steps up to CURRENT_STORAGE_SCHEMA. */
+export const MIGRATIONS: readonly MigrationStep[] = [
+  {
+    // Quantity requirements. Everything saved before this had no partial
+    // progress, so an empty map is exactly right and nothing is lost.
+    to: 2,
+    migrate: (data) => ({ ...data, storageSchema: 2, counts: {} }),
+  },
+];
 
 /**
  * Runs ordered steps up to the current schema. Exported with an injectable
@@ -319,6 +336,7 @@ function touch(progress: Progress, patch: Partial<Progress>): Progress {
 export function toggleChecked(
   progress: Progress,
   id: string,
+  target: number | null = null,
 ): { progress: Progress; nowChecked: boolean } {
   const checked = new Set(progress.checked);
   const nowChecked = !checked.has(id);
@@ -326,21 +344,74 @@ export function toggleChecked(
   if (nowChecked) checked.add(id);
   else checked.delete(id);
 
+  // Ticking a quantity requirement means "all of them"; clearing it means none.
+  const counts = { ...progress.counts };
+  if (target !== null) {
+    if (nowChecked) counts[id] = target;
+    else delete counts[id];
+  }
+
   return {
-    progress: touch(progress, { checked: [...checked] }),
+    progress: touch(progress, { checked: [...checked], counts }),
     nowChecked,
   };
+}
+
+/**
+ * Record partial progress on a quantity requirement.
+ *
+ * `checked` stays the single source of truth for completion, so reaching the
+ * target adds the id to it and dropping below removes it. The completion
+ * engine never has to know that quantities exist.
+ */
+export function setCount(
+  progress: Progress,
+  id: string,
+  value: number,
+  target: number,
+): Progress {
+  const clamped = Math.max(0, Math.min(Math.floor(value), target));
+
+  const counts = { ...progress.counts };
+  if (clamped === 0) delete counts[id];
+  else counts[id] = clamped;
+
+  const checked = new Set(progress.checked);
+  if (clamped >= target) checked.add(id);
+  else checked.delete(id);
+
+  return touch(progress, { checked: [...checked], counts });
+}
+
+/** Partial progress on an item, defaulting to "all of it" once ticked. */
+export function countFor(
+  progress: Progress,
+  id: string,
+  target: number | null,
+): number {
+  if (target === null) return 0;
+  const stored = progress.counts[id];
+  if (typeof stored === "number") return Math.min(stored, target);
+  return progress.checked.includes(id) ? target : 0;
 }
 
 export function setChecked(
   progress: Progress,
   id: string,
   value: boolean,
+  target: number | null = null,
 ): Progress {
   const checked = new Set(progress.checked);
   if (value) checked.add(id);
   else checked.delete(id);
-  return touch(progress, { checked: [...checked] });
+
+  const counts = { ...progress.counts };
+  if (target !== null) {
+    if (value) counts[id] = target;
+    else delete counts[id];
+  }
+
+  return touch(progress, { checked: [...checked], counts });
 }
 
 export function updateSettings(
@@ -400,6 +471,7 @@ export function buildExport(
     storageSchema: progress.storageSchema,
     contentVersion,
     checked: [...progress.checked],
+    counts: { ...progress.counts },
     exportedAt: new Date().toISOString(),
   };
 }
@@ -471,7 +543,13 @@ export function applyImport(
   const checked =
     mode === "merge" ? mergeChecked(current.checked, incoming) : incoming;
 
+  const incomingCounts = data.counts ?? {};
+  const counts =
+    mode === "merge"
+      ? { ...current.counts, ...incomingCounts }
+      : { ...incomingCounts };
+
   // Note: lastSeenContentVersion is deliberately untouched, so the phase 1
   // "what's new" panel still reports correctly after an import.
-  return touch(current, { checked });
+  return touch(current, { checked, counts });
 }

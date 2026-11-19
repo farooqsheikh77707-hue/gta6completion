@@ -23,6 +23,9 @@
  *   groupName     display name, used only when the group is new
  *   groupRequired true | false | unknown  (only when the group is new)
  *   required      true | false | unknown  (overrides the group for this item)
+ *   target        a positive whole number for a requirement counted in units,
+ *                 e.g. 200 for "scan 200 vehicles". Leave blank for a plain
+ *                 one-tick item.
  *   hint          short location hint, in your own words
  *   notes         short original tip, in your own words
  *   region        region slug
@@ -194,6 +197,14 @@ function main(): void {
     if (row.spoiler && !["true", "false"].includes(row.spoiler)) {
       problems.push(`${at}: spoiler must be true or false`);
     }
+    if (row.target) {
+      const target = Number(row.target);
+      if (!Number.isInteger(target) || target < 1) {
+        problems.push(
+          `${at}: target must be a positive whole number (got "${row.target}")`,
+        );
+      }
+    }
   }
 
   if (problems.length > 0) die("the file has problems", problems);
@@ -282,6 +293,7 @@ function main(): void {
     if (row.region) item.region = row.region;
     if (row.character) item.character = row.character;
     if (row.spoiler === "true") item.spoiler = true;
+    if (row.target) item.target = Number(row.target);
     if (confirmed) item.verifiedIn = nextVersion;
 
     group.items.push(item);

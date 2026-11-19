@@ -121,6 +121,7 @@ export function trackedItem(
     notes: options.notes ?? null,
     character: null,
     prerequisites: [],
+    target: null,
     missable: null,
     addedIn: 1,
     verifiedIn: null,

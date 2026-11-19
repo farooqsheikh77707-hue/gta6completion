@@ -25,7 +25,7 @@ export function ItemRow({
   groupName: string;
   groupKind: GroupKind;
 }) {
-  const { isChecked, toggle, settings } = useProgress();
+  const { isChecked, toggle, settings, countOf, setItemCount } = useProgress();
   const [revealed, setRevealed] = useState(false);
 
   const checked = isChecked(item.id);
@@ -51,7 +51,7 @@ export function ItemRow({
           <input
             type="checkbox"
             checked={checked}
-            onChange={() => toggle(item.id, label)}
+            onChange={() => toggle(item.id, label, item.target)}
             style={{ accentColor: "var(--accent)" }}
             className="size-5 shrink-0 cursor-pointer"
           />
@@ -100,8 +100,93 @@ export function ItemRow({
         ) : null}
       </div>
 
+      {item.target !== null ? (
+        <QuantityRow
+          target={item.target}
+          value={countOf(item.id, item.target)}
+          label={label}
+          onChange={(next) => setItemCount(item.id, next, item.target as number)}
+        />
+      ) : null}
+
       {item.missable ? <MissablePanel missable={item.missable} /> : null}
     </li>
+  );
+}
+
+/**
+ * A requirement counted in units rather than ticked once.
+ *
+ * It only counts toward the percentage at the full target — the same way the
+ * game's own completion counter treats it — but the running total and what is
+ * left are shown, which is the part a player actually wants while grinding.
+ */
+function QuantityRow({
+  target,
+  value,
+  label,
+  onChange,
+}: {
+  target: number;
+  value: number;
+  label: string;
+  onChange: (next: number) => void;
+}) {
+  const remaining = Math.max(0, target - value);
+  const percent = Math.min(100, Math.floor((value / target) * 100));
+
+  return (
+    <div className="flex items-center gap-2 border-t border-line/60 bg-surface-2/40 px-3 py-1.5">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2 text-xs">
+          <span className="tabular-nums text-muted">
+            {value} of {target}
+          </span>
+          <span className="tabular-nums text-muted/80">
+            {remaining === 0 ? "done" : `${remaining} left`}
+          </span>
+        </div>
+        <div className="mt-1 h-1 overflow-hidden rounded-full bg-surface">
+          <div
+            className="h-full rounded-full bg-accent"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-1">
+        <button
+          type="button"
+          onClick={() => onChange(value - 1)}
+          disabled={value <= 0}
+          aria-label={`One fewer for ${label}`}
+          className="row-tap w-9 rounded border border-line text-sm transition-colors hover:bg-surface disabled:opacity-40"
+        >
+          <span aria-hidden="true">−</span>
+        </button>
+
+        <input
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={target}
+          value={value}
+          onChange={(event) => onChange(Number(event.target.value))}
+          aria-label={`Progress for ${label}, out of ${target}`}
+          className="row-tap w-16 rounded border border-line bg-surface px-1 text-center text-[16px] tabular-nums"
+        />
+
+        <button
+          type="button"
+          onClick={() => onChange(value + 1)}
+          disabled={value >= target}
+          aria-label={`One more for ${label}`}
+          className="row-tap w-9 rounded border border-line text-sm transition-colors hover:bg-surface disabled:opacity-40"
+        >
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
+    </div>
   );
 }
 

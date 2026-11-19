@@ -7,6 +7,7 @@ import {
   buildExport,
   canPersistTo,
   clearProgress,
+  countFor,
   createProgress,
   DEFAULT_SETTINGS,
   exportFilename,
@@ -18,6 +19,7 @@ import {
   runMigrations,
   saveProgress,
   setChecked,
+  setCount,
   setLastSeenContentVersion,
   STORAGE_KEY,
   toggleChecked,
@@ -200,6 +202,62 @@ describe("toggling", () => {
     progress = setChecked(progress, "a", true);
 
     expect(progress.checked).toEqual(["a"]);
+  });
+});
+
+describe("the schema 1 -> 2 migration (quantity requirements)", () => {
+  /** Exactly what a browser saved before quantities existed. */
+  const schema1 = {
+    storageSchema: 1,
+    lastSeenContentVersion: 3,
+    lastCategory: "signals",
+    checked: ["a", "b", "unknown-id"],
+    updatedAt: "2026-11-19T10:00:00.000Z",
+    settings: { spoilers: true, hideCompleted: false },
+  };
+
+  it("loads an existing save instead of discarding it", () => {
+    const store = mockStorage({ [STORAGE_KEY]: JSON.stringify(schema1) });
+
+    const loaded = loadProgress(4, store);
+
+    expect(loaded.source).toBe("ok");
+    expect(store.data[BACKUP_KEY]).toBeUndefined();
+  });
+
+  it("keeps every checked id, including ones it does not recognise", () => {
+    const store = mockStorage({ [STORAGE_KEY]: JSON.stringify(schema1) });
+
+    expect(loadProgress(4, store).progress.checked).toEqual([
+      "a",
+      "b",
+      "unknown-id",
+    ]);
+  });
+
+  it("preserves the other fields untouched", () => {
+    const store = mockStorage({ [STORAGE_KEY]: JSON.stringify(schema1) });
+
+    const { progress } = loadProgress(4, store);
+
+    expect(progress.lastSeenContentVersion).toBe(3);
+    expect(progress.lastCategory).toBe("signals");
+    expect(progress.settings).toEqual({ spoilers: true, hideCompleted: false });
+  });
+
+  it("arrives at the current schema with an empty counts map", () => {
+    const store = mockStorage({ [STORAGE_KEY]: JSON.stringify(schema1) });
+
+    const { progress } = loadProgress(4, store);
+
+    expect(progress.storageSchema).toBe(CURRENT_STORAGE_SCHEMA);
+    expect(progress.counts).toEqual({});
+  });
+
+  it("is idempotent: migrating twice changes nothing further", () => {
+    const once = migrateProgress(schema1);
+
+    expect(migrateProgress(once)).toEqual(once);
   });
 });
 
@@ -407,6 +465,76 @@ describe("import", () => {
     const imported = applyImport(parsed.data, createProgress(1), "replace");
 
     expect(imported.checked).toEqual(["a", "b"]);
+  });
+});
+
+describe("quantity requirements", () => {
+  const TARGET = 200;
+
+  it("records partial progress without counting the item as done", () => {
+    const progress = setCount(createProgress(1), "scans", 120, TARGET);
+
+    expect(countFor(progress, "scans", TARGET)).toBe(120);
+    // Binary credit: 120 of 200 is not completion.
+    expect(progress.checked).not.toContain("scans");
+  });
+
+  it("counts the item as done at the target", () => {
+    const progress = setCount(createProgress(1), "scans", TARGET, TARGET);
+
+    expect(progress.checked).toContain("scans");
+  });
+
+  it("un-does it when the count drops back below the target", () => {
+    let progress = setCount(createProgress(1), "scans", TARGET, TARGET);
+    progress = setCount(progress, "scans", 199, TARGET);
+
+    expect(progress.checked).not.toContain("scans");
+    expect(countFor(progress, "scans", TARGET)).toBe(199);
+  });
+
+  it("clamps out-of-range and fractional input", () => {
+    const base = createProgress(1);
+
+    expect(countFor(setCount(base, "s", -5, TARGET), "s", TARGET)).toBe(0);
+    expect(countFor(setCount(base, "s", 9999, TARGET), "s", TARGET)).toBe(
+      TARGET,
+    );
+    expect(countFor(setCount(base, "s", 12.7, TARGET), "s", TARGET)).toBe(12);
+  });
+
+  it("stores nothing for a zero count", () => {
+    const progress = setCount(createProgress(1), "scans", 0, TARGET);
+
+    expect(progress.counts.scans).toBeUndefined();
+  });
+
+  it("ticking the checkbox fills the count, clearing it empties it", () => {
+    const ticked = toggleChecked(createProgress(1), "scans", TARGET);
+    expect(ticked.progress.counts.scans).toBe(TARGET);
+
+    const cleared = toggleChecked(ticked.progress, "scans", TARGET);
+    expect(cleared.progress.counts.scans).toBeUndefined();
+    expect(cleared.progress.checked).not.toContain("scans");
+  });
+
+  it("treats a checked item with no stored count as fully done", () => {
+    // A share link or an older export carries only the checked set.
+    const progress = setChecked(createProgress(1), "scans", true);
+
+    expect(countFor(progress, "scans", TARGET)).toBe(TARGET);
+  });
+
+  it("reports 0 for an item that has no target", () => {
+    expect(countFor(createProgress(1), "plain", null)).toBe(0);
+  });
+
+  it("keeps counts out of the completion engine's way", () => {
+    // The engine only ever reads `checked`, so partial progress cannot leak
+    // into the percentage.
+    const progress = setCount(createProgress(1), "scans", 199, TARGET);
+
+    expect(new Set(progress.checked).has("scans")).toBe(false);
   });
 });
 
