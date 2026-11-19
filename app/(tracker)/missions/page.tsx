@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
-import { InfoSections } from "@/components/InfoSections";
+import {
+  LastVerified,
+  MethodologySummary,
+  RelatedCategories,
+} from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getAllGroups,
-  getChangelog,
   getCollectibleGroups,
   getManifest,
   getMissionGroups,
@@ -52,7 +55,7 @@ export default function MissionsPage() {
         allGroups={toSlimGroups(getAllGroups())}
         displayGroups={missions}
         lastVerified={formatDate(manifest.updatedAt)}
-        emptyMessage="The story list is still being confirmed — check back"
+        emptyMessage="The story list is still being confirmed â€” check back"
       />
 
       {missions.length === 0 ? (
@@ -62,11 +65,9 @@ export default function MissionsPage() {
         </p>
       ) : null}
 
-      <InfoSections
-        changelog={getChangelog()}
-        relatedCategories={getCollectibleGroups()}
-        updatedAt={manifest.updatedAt}
-      />
+      <RelatedCategories categories={getCollectibleGroups()} />
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, missions)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Missions", path: PATH }])} />

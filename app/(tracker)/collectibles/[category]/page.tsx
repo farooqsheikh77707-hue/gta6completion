@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { InfoSections } from "@/components/InfoSections";
+import {
+  LastVerified,
+  MethodologySummary,
+  RelatedCategories,
+} from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getAllGroups,
-  getChangelog,
   getCollectibleGroup,
   getCollectibleGroups,
   getManifest,
@@ -89,11 +92,9 @@ export default async function CollectibleCategoryPage({
         lastVerified={formatDate(manifest.updatedAt)}
       />
 
-      <InfoSections
-        changelog={getChangelog()}
-        relatedCategories={related}
-        updatedAt={manifest.updatedAt}
-      />
+      <RelatedCategories categories={related} />
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
         data={itemListJsonLd(

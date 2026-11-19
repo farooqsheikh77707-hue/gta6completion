@@ -3,7 +3,12 @@ import type { Metadata } from "next";
 import { BackupReminder } from "@/components/BackupReminder";
 import { ContinueCard } from "@/components/ContinueCard";
 import { DataPanel } from "@/components/DataPanel";
-import { InfoSections } from "@/components/InfoSections";
+import {
+  Changelog,
+  LastVerified,
+  MethodologySummary,
+  RelatedCategories,
+} from "@/components/InfoSections";
 import { Overview } from "@/components/Overview";
 import type { OverviewCard } from "@/components/Overview";
 import { WhatsNew } from "@/components/WhatsNew";
@@ -84,11 +89,10 @@ export default function HomePage() {
         <DataPanel contentVersion={manifest.contentVersion} />
       </div>
 
-      <InfoSections
-        changelog={getChangelog()}
-        relatedCategories={collectibles}
-        updatedAt={manifest.updatedAt}
-      />
+      <Changelog entries={getChangelog()} />
+      <RelatedCategories categories={collectibles} />
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={webApplicationJsonLd(DESCRIPTION)} />
     </>

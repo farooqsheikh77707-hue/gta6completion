@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
-import { InfoSections } from "@/components/InfoSections";
+import {
+  LastVerified,
+  MethodologySummary,
+  RelatedCategories,
+} from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getAllGroups,
-  getChangelog,
   getCollectibleGroups,
   getManifest,
   toSlimGroups,
@@ -60,11 +63,9 @@ export default function CollectiblesPage() {
         </p>
       ) : null}
 
-      <InfoSections
-        changelog={getChangelog()}
-        relatedCategories={collectibles}
-        updatedAt={manifest.updatedAt}
-      />
+      <RelatedCategories categories={collectibles} />
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, collectibles)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Collectibles", path: PATH }])} />

@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: Array<{ path: string; indexable: boolean; priority: number }> =
     [
       { path: "/", indexable: true, priority: 1 },
+      // Original explanatory writing, so it does not depend on item counts.
+      { path: "/how-it-works", indexable: true, priority: 0.5 },
       {
         path: "/missions",
         indexable: aggregateIsIndexable(getMissionGroups()).indexable,

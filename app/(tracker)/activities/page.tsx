@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
-import { InfoSections } from "@/components/InfoSections";
+import {
+  LastVerified,
+  MethodologySummary,
+  RelatedCategories,
+} from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getActivityGroups,
   getAllGroups,
-  getChangelog,
   getCollectibleGroups,
   getManifest,
   toSlimGroups,
@@ -60,11 +63,9 @@ export default function ActivitiesPage() {
         </p>
       ) : null}
 
-      <InfoSections
-        changelog={getChangelog()}
-        relatedCategories={getCollectibleGroups()}
-        updatedAt={manifest.updatedAt}
-      />
+      <RelatedCategories categories={getCollectibleGroups()} />
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, activities)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Activities", path: PATH }])} />

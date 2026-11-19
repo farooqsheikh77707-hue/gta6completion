@@ -2,11 +2,19 @@ import Link from "next/link";
 
 import { VERIFICATION_HELP, VERIFICATION_LABEL } from "@/components/Badge";
 import { formatDate } from "@/lib/seo";
-import type { ChangelogEntry, TrackedGroup, VerificationStatus } from "@/lib/types";
+import type {
+  ChangelogEntry,
+  TrackedGroup,
+  VerificationStatus,
+} from "@/lib/types";
 
 /**
- * The short reference sections that sit BELOW the tracker. The tool always
- * comes first so a phone user reaches the checkboxes without scrolling.
+ * Reference sections that sit BELOW the tracker. The tool always comes first,
+ * so a phone user reaches the checkboxes without scrolling.
+ *
+ * The long methodology lives on /how-it-works and is summarised everywhere
+ * else: repeating it in full on every checklist page was duplicate boilerplate
+ * competing with the one thing each page should be unique for.
  */
 
 const STATUS_ORDER: VerificationStatus[] = [
@@ -16,17 +24,30 @@ const STATUS_ORDER: VerificationStatus[] = [
   "unverified",
 ];
 
-export function InfoSections({
-  changelog,
-  relatedCategories = [],
-  updatedAt,
-}: {
-  changelog: readonly ChangelogEntry[];
-  relatedCategories?: readonly TrackedGroup[];
-  updatedAt: string;
-}) {
+/** Two sentences and a link. Used on every checklist page. */
+export function MethodologySummary() {
   return (
-    <div className="mt-10 space-y-8 text-sm leading-relaxed">
+    <section className="mt-10 rounded-lg border border-line bg-surface p-3 text-sm">
+      <p className="text-muted">
+        The percentage counts confirmed required items only. Anything whose
+        requirement or total is still unconfirmed is labelled{" "}
+        <strong>Provisional</strong>, and every item shows where its
+        information came from.
+      </p>
+      <Link
+        href="/how-it-works"
+        className="mt-1.5 inline-block font-medium hover:text-accent"
+      >
+        How completion, spoilers and verification work →
+      </Link>
+    </section>
+  );
+}
+
+/** The full explanation. Only rendered on /how-it-works. */
+export function Methodology() {
+  return (
+    <div className="space-y-8 text-sm leading-relaxed">
       <section>
         <h2 className="text-base font-semibold">
           What counts toward 100% completion
@@ -59,6 +80,11 @@ export function InfoSections({
             If an item turns out not to exist, it stops counting but stays
             visible to anyone who had already checked it.
           </li>
+          <li>
+            Until required items are published, the result stays{" "}
+            <strong>Provisional</strong>. Knowing nothing is not the same as
+            having confirmed that nothing is required.
+          </li>
         </ul>
       </section>
 
@@ -78,11 +104,16 @@ export function InfoSections({
         <p className="mt-2 text-muted">
           Every item carries where its information came from. Anything below
           confirmed shows a tag on the row, so you always know what you are
-          trusting.
+          trusting. Nothing is published here just because another site lists
+          it — published guides already disagree with each other on some
+          counts.
         </p>
         <dl className="mt-2 space-y-1.5">
           {STATUS_ORDER.map((status) => (
-            <div key={status} className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+            <div
+              key={status}
+              className="flex flex-col gap-0.5 sm:flex-row sm:gap-2"
+            >
               <dt className="shrink-0 font-medium sm:w-44">
                 {VERIFICATION_LABEL[status]}
               </dt>
@@ -92,44 +123,74 @@ export function InfoSections({
         </dl>
       </section>
 
-      {changelog.length > 0 ? (
-        <section>
-          <h2 className="text-base font-semibold">Changelog</h2>
-          <ul className="mt-2 space-y-2">
-            {changelog.slice(0, 10).map((entry) => (
-              <li key={entry.contentVersion}>
-                <p className="text-xs text-muted/80">
-                  {formatDate(entry.date)} · content version{" "}
-                  {entry.contentVersion}
-                </p>
-                <p className="text-muted">{entry.summary}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {relatedCategories.length > 0 ? (
-        <section>
-          <h2 className="text-base font-semibold">Related categories</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {relatedCategories.map((group) => (
-              <li key={group.id}>
-                <Link
-                  href={`/collectibles/${group.slug}`}
-                  className="row-tap inline-flex items-center rounded border border-line bg-surface px-3 text-sm transition-colors hover:border-accent/50 hover:text-accent"
-                >
-                  {group.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <p className="text-xs text-muted/70">
-        Last verified {formatDate(updatedAt)}.
-      </p>
+      <section>
+        <h2 className="text-base font-semibold">Where your progress lives</h2>
+        <p className="mt-2 text-muted">
+          In your browser, and nowhere else. There is no account and no server
+          copy, so clearing your browser data clears your progress — export a
+          backup if it matters. A share link carries your checked items inside
+          the link itself; opening someone else&rsquo;s link never changes your
+          own progress.
+        </p>
+      </section>
     </div>
+  );
+}
+
+export function Changelog({
+  entries,
+}: {
+  entries: readonly ChangelogEntry[];
+}) {
+  if (entries.length === 0) return null;
+
+  return (
+    <section className="mt-8 text-sm">
+      <h2 className="text-base font-semibold">Recently updated</h2>
+      <ul className="mt-2 space-y-2">
+        {entries.slice(0, 10).map((entry) => (
+          <li key={entry.contentVersion}>
+            <p className="text-xs text-muted/80">
+              {formatDate(entry.date)} · content version {entry.contentVersion}
+            </p>
+            <p className="text-muted">{entry.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function RelatedCategories({
+  categories,
+}: {
+  categories: readonly TrackedGroup[];
+}) {
+  if (categories.length === 0) return null;
+
+  return (
+    <section className="mt-8 text-sm">
+      <h2 className="text-base font-semibold">Related categories</h2>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {categories.map((group) => (
+          <li key={group.id}>
+            <Link
+              href={`/collectibles/${group.slug}`}
+              className="row-tap inline-flex items-center rounded border border-line bg-surface px-3 transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              {group.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function LastVerified({ updatedAt }: { updatedAt: string }) {
+  return (
+    <p className="mt-8 text-xs text-muted/70">
+      Last verified {formatDate(updatedAt)}.
+    </p>
   );
 }
