@@ -1,0 +1,312 @@
+"use client";
+
+import { useMemo } from "react";
+
+import {
+  Badge,
+  ConflictBadge,
+  CrossCheckedBadge,
+  VerificationBadge,
+} from "@/components/Badge";
+import { useProgress } from "@/components/ProgressProvider";
+import { cx } from "@/lib/cx";
+import {
+  evaluateRequirements,
+  formatRequirementTarget,
+  formatRequirementValue,
+} from "@/lib/requirements";
+import type {
+  Requirement,
+  RequirementGroup,
+  RequirementState,
+} from "@/lib/requirements";
+import { isConfirmed, isCrossChecked } from "@/lib/types";
+import type { VerificationStatus } from "@/lib/types";
+
+/**
+ * The in-game 100% checklist.
+ *
+ * It reports "N of M requirements met" and a bar per requirement, and never a
+ * single blended percentage: how the game weights requirements inside a group
+ * is not known, so inventing one would be a guess dressed up as a number.
+ */
+export function Requirements({
+  groups,
+  requiredMissionIds,
+}: {
+  groups: RequirementGroup[];
+  /** Missions that must all be checked for Story Completion to follow. */
+  requiredMissionIds: string[];
+}) {
+  const { checked, counts } = useProgress();
+
+  const storyComplete = useMemo(
+    () =>
+      requiredMissionIds.length > 0 &&
+      requiredMissionIds.every((id) => checked.has(id)),
+    [checked, requiredMissionIds],
+  );
+
+  const summary = evaluateRequirements(groups, {
+    checked,
+    counts,
+    storyComplete,
+  });
+
+  if (summary.total === 0) {
+    return (
+      <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
+        The 100% requirements aren&rsquo;t published yet. They appear here once
+        each one has been cross-checked against several independent sources.
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm">
+        <div className="flex items-center gap-3">
+          <span className="shrink-0 text-3xl leading-none font-bold tabular-nums">
+            {summary.met}
+            <span className="text-muted">/{summary.total}</span>
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <div
+              role="progressbar"
+              aria-label="Completion requirements met"
+              aria-valuemin={0}
+              aria-valuemax={summary.total}
+              aria-valuenow={summary.met}
+              className="h-2 overflow-hidden rounded-full bg-surface-2"
+            >
+              <div
+                className="h-full rounded-full bg-accent transition-[width] duration-200"
+                style={{
+                  width: `${Math.floor((summary.met / summary.total) * 100)}%`,
+                }}
+              />
+            </div>
+            <p className="mt-1 text-xs text-muted">
+              requirements met. This is not the game&rsquo;s own completion
+              percentage.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        {summary.groups.map((groupState) => (
+          <section
+            key={groupState.group.id}
+            id={groupState.group.id}
+            className="scroll-mt-32 overflow-hidden rounded-lg border border-line bg-surface"
+          >
+            <header className="border-b border-line px-3 py-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h2 className="text-base font-semibold">
+                  {groupState.group.name}
+                </h2>
+                <span className="text-xs tabular-nums text-muted">
+                  {groupState.met} of {groupState.total} met
+                </span>
+              </div>
+
+              {groupState.group.blurb ? (
+                <p className="mt-1 text-xs text-muted">
+                  {groupState.group.blurb}
+                </p>
+              ) : null}
+
+              {groupState.group.weightPercent !== null ? (
+                <p className="mt-1 text-[11px] text-muted/80">
+                  Reported to be {groupState.group.weightPercent}% of in-game
+                  completion
+                  {groupState.group.weightEvidence
+                    ? ` (reported by ${groupState.group.weightEvidence.agreement} source${
+                        groupState.group.weightEvidence.agreement === 1
+                          ? ""
+                          : "s"
+                      })`
+                    : ""}
+                  . Not used to calculate anything here.
+                </p>
+              ) : null}
+            </header>
+
+            <ul>
+              {groupState.requirements.map((state) => (
+                <RequirementRow key={state.requirement.id} state={state} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function RequirementRow({ state }: { state: RequirementState }) {
+  const { requirement, value, met, percent, derived, manuallyOverridden } =
+    state;
+  const { toggle, setRequirementCount } = useProgress();
+
+  const status = requirement.verification.status as VerificationStatus;
+
+  // Counts are the source of truth for amount-based requirements, so ticking
+  // the box fills the amount rather than setting a second, separate flag.
+  const onToggle = () => {
+    if (requirement.type === "boolean" || derived) {
+      toggle(requirement.id, requirement.name);
+      return;
+    }
+    setRequirementCount(requirement.id, met ? 0 : requirement.required);
+  };
+
+  return (
+    <li className="border-b border-line last:border-b-0">
+      <div className="flex items-start gap-3 px-3 py-2.5">
+        <input
+          type="checkbox"
+          checked={met}
+          onChange={onToggle}
+          disabled={derived && met && !manuallyOverridden}
+          style={{ accentColor: "var(--accent)" }}
+          className="row-tap mt-0.5 size-5 shrink-0 cursor-pointer disabled:opacity-60"
+          aria-label={`${requirement.name}: mark as met`}
+        />
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <span
+              className={cx(
+                "text-[15px] leading-snug font-medium",
+                met && "text-muted line-through",
+              )}
+            >
+              {requirement.name}
+            </span>
+
+            <span className="flex flex-wrap items-center gap-1">
+              {isConfirmed(status) ? null : (
+                <VerificationBadge status={status} />
+              )}
+              {!isConfirmed(status) && isCrossChecked(requirement.evidence) ? (
+                <CrossCheckedBadge
+                  agreement={requirement.evidence?.agreement ?? 0}
+                />
+              ) : null}
+              {requirement.evidence &&
+              requirement.evidence.conflicts.length > 0 ? (
+                <ConflictBadge conflicts={requirement.evidence.conflicts} />
+              ) : null}
+              {derived ? (
+                <Badge title="Follows from your mission checklist. Tick it by hand if you finished the story without tracking every mission.">
+                  {manuallyOverridden ? "Set by hand" : "From your missions"}
+                </Badge>
+              ) : null}
+            </span>
+          </div>
+
+          <p className="mt-0.5 text-xs text-muted">
+            Needs {formatRequirementTarget(requirement)}
+            {requirement.totalAvailable === null &&
+            requirement.type !== "boolean"
+              ? " · total available not confirmed"
+              : ""}
+          </p>
+
+          {requirement.unlockNote ? (
+            <p className="mt-1 text-xs text-muted">{requirement.unlockNote}</p>
+          ) : null}
+
+          {requirement.type !== "boolean" && !derived ? (
+            <AmountInput
+              requirement={requirement}
+              value={value}
+              percent={percent}
+              onChange={(next) => setRequirementCount(requirement.id, next)}
+            />
+          ) : null}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function AmountInput({
+  requirement,
+  value,
+  percent,
+  onChange,
+}: {
+  requirement: Requirement;
+  value: number;
+  percent: number;
+  onChange: (next: number) => void;
+}) {
+  const isCurrency = requirement.type === "currency";
+  const step = isCurrency ? 100 : 1;
+
+  return (
+    <div className="mt-2">
+      <div className="flex items-center gap-2">
+        {!isCurrency ? (
+          <button
+            type="button"
+            onClick={() => onChange(value - 1)}
+            disabled={value <= 0}
+            aria-label={`One fewer for ${requirement.name}`}
+            className="row-tap w-9 shrink-0 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
+          >
+            <span aria-hidden="true">−</span>
+          </button>
+        ) : null}
+
+        <label className="flex items-center gap-1">
+          <span className="sr-only">
+            Amount for {requirement.name}, needs {requirement.required}
+          </span>
+          {isCurrency ? (
+            <span aria-hidden="true" className="text-sm text-muted">
+              $
+            </span>
+          ) : null}
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            step={step}
+            value={value}
+            onChange={(event) => onChange(Number(event.target.value))}
+            className="row-tap w-24 rounded border border-line bg-bg px-1.5 text-center text-[16px] tabular-nums"
+          />
+        </label>
+
+        {!isCurrency ? (
+          <button
+            type="button"
+            onClick={() => onChange(value + 1)}
+            disabled={value >= requirement.required}
+            aria-label={`One more for ${requirement.name}`}
+            className="row-tap w-9 shrink-0 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
+          >
+            <span aria-hidden="true">+</span>
+          </button>
+        ) : null}
+
+        <span className="text-xs tabular-nums text-muted">
+          {formatRequirementValue(requirement, value)} of{" "}
+          {formatRequirementValue(requirement, requirement.required)}
+        </span>
+      </div>
+
+      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-surface-2">
+        <div
+          className="h-full rounded-full bg-accent"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,10 @@
+import type { RequirementGroup } from "./requirements";
 import { CROSS_CHECK_AGREEMENT, isConfirmed, isCrossChecked } from "./types";
-import type { TrackedGroup, TrackedItem } from "./types";
+import type {
+  TrackedGroup,
+  TrackedItem,
+  VerificationStatus,
+} from "./types";
 
 /**
  * Whether a page has enough verified, original content to deserve indexing.
@@ -95,6 +100,56 @@ export function evaluateItemSet(
       (totalConfirmed && total !== null
         ? ` and ${active.length} of ${total} entered`
         : " and the total is not confirmed"),
+  };
+}
+
+/**
+ * How many pieces of our own writing a page must carry before it is worth
+ * indexing. Judged per page rather than per item: a mission list earns its
+ * place through chapter intros, character tags and missable warnings, not by
+ * writing a note against all 91 entries.
+ */
+export const MIN_ORIGINAL_NOTES = 5;
+
+/**
+ * The 100% requirements page. Its original content is the per-requirement
+ * unlock notes, which is where our own explanation of each requirement lives.
+ */
+export function requirementsPageIsIndexable(
+  groups: readonly RequirementGroup[],
+): IndexDecision {
+  const active = groups
+    .flatMap((group) => group.requirements)
+    .filter((requirement) => requirement.status === "active");
+
+  const wellEvidenced = active.filter(
+    (requirement) =>
+      isConfirmed(requirement.verification.status as VerificationStatus) ||
+      isCrossChecked(requirement.evidence),
+  );
+
+  const documented = active.filter(
+    (requirement) =>
+      requirement.unlockNote?.trim() || requirement.notes?.trim(),
+  );
+
+  if (
+    wellEvidenced.length >= CONFIRMED_ITEM_THRESHOLD &&
+    documented.length >= MIN_ORIGINAL_NOTES
+  ) {
+    return {
+      indexable: true,
+      reason:
+        `${wellEvidenced.length} requirements confirmed or cross-checked, ` +
+        `${documented.length} with our own notes`,
+    };
+  }
+
+  return {
+    indexable: false,
+    reason:
+      `${wellEvidenced.length} of ${CONFIRMED_ITEM_THRESHOLD} well-evidenced requirements ` +
+      `and ${documented.length} of ${MIN_ORIGINAL_NOTES} with our own notes`,
   };
 }
 

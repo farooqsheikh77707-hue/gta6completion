@@ -60,9 +60,13 @@ export const evidenceSchema = strict({
   conflicts: z.array(z.string().min(1)).optional().default([]),
   /** A trophy requires this mission by name: strong supporting evidence. */
   trophyCorroborated: z.boolean().optional().default(false),
+  /** Some sources redact this entry as a spoiler; others name it. */
+  redactedInSomeSources: z.boolean().optional().default(false),
 });
 
 export const sourcesFileSchema = strict({
+  /** How compiled data is treated. Lives here rather than in the manifest. */
+  evidencePolicy: z.string().min(1).nullable().optional().default(null),
   sources: z.array(
     strict({
       id: z.string().min(1),
@@ -100,6 +104,12 @@ export const contentItemSchema = strict({
   notes: z.string().min(1).nullable().optional().default(null),
   character: z.string().min(1).nullable().optional().default(null),
   category: z.string().min(1).optional(),
+  /** Our own short note, distinct from a location `hint`. */
+  note: z.string().min(1).nullable().optional().default(null),
+  /** Strangers & Freaks: who gives the strand. */
+  giver: z.string().min(1).nullable().optional().default(null),
+  /** The trophy this item contributes to, where one does. */
+  trophy: z.string().min(1).nullable().optional().default(null),
   prerequisites: z.array(itemId).optional().default([]),
   /** Units needed for a quantity requirement; absent means a one-tick item. */
   target: z.number().int().positive().nullable().optional().default(null),
@@ -120,6 +130,22 @@ const groupShape = {
   total: z.number().int().nonnegative().nullable().optional().default(null),
   totalConfirmed: z.boolean().optional().default(false),
   blurb: z.string().min(1).nullable().optional().default(null),
+  /** Our own short note on the group. */
+  note: z.string().min(1).nullable().optional().default(null),
+  /** Which 100% requirement this category is counted through. */
+  trackedVia: itemId.nullable().optional().default(null),
+  /** Sub-counts within a category, e.g. 12 of type A and 8 of type B. */
+  breakdown: z
+    .array(
+      strict({
+        name: z.string().min(1),
+        total: z.number().int().nonnegative().nullable().optional().default(null),
+        note: z.string().min(1).nullable().optional().default(null),
+      }),
+    )
+    .optional()
+    .default([]),
+  evidence: evidenceSchema.nullable().optional().default(null),
   items: z.array(contentItemSchema),
 };
 
@@ -131,14 +157,18 @@ export const manifestSchema = strict({
 });
 
 export const missionsFileSchema = strict({
+  /** Sources say mission order varies, so the list is a suggested order. */
+  orderNote: z.string().min(1).nullable().optional().default(null),
   chapters: z.array(contentGroupSchema),
 });
 
 export const collectiblesFileSchema = strict({
+  note: z.string().min(1).nullable().optional().default(null),
   categories: z.array(contentGroupSchema),
 });
 
 export const activitiesFileSchema = strict({
+  note: z.string().min(1).nullable().optional().default(null),
   categories: z.array(contentGroupSchema),
 });
 
@@ -173,6 +203,64 @@ export const sizesFileSchema = strict({
       ),
     }),
   ),
+});
+
+/* -------------------------------------------------------------------------- */
+/* The in-game 100% requirements                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * How a requirement is satisfied:
+ *   boolean  - done or not
+ *   count    - a number of things, e.g. 10 of 13 gold medals
+ *   currency - an amount in USD
+ */
+export const requirementKindSchema = z.enum(["boolean", "count", "currency"]);
+
+export const requirementSchema = strict({
+  id: itemId,
+  status: itemStatusSchema,
+  name: z.string().min(1),
+  type: requirementKindSchema,
+  /** The amount needed. Not an integer, because currency may not be. */
+  required: z.number().positive(),
+  /**
+   * How many exist in total, where that is known and larger than `required`
+   * (10 of 13 gold medals). null means unbounded or unknown — WAiNK needs 100
+   * scans out of an unknown total.
+   */
+  totalAvailable: z.number().positive().nullable().optional().default(null),
+  /** Our own words on how the requirement unlocks or is satisfied. */
+  unlockNote: z.string().min(1).nullable().optional().default(null),
+  notes: z.string().min(1).nullable().optional().default(null),
+  /**
+   * Satisfied automatically from tracked items rather than entered by hand.
+   * "missions" means every mission with requiredFor100: true is checked.
+   */
+  derivedFrom: z.enum(["missions"]).nullable().optional().default(null),
+  addedIn: z.number().int().positive(),
+  verifiedIn: z.number().int().positive().nullable().optional().default(null),
+  verification: verificationSchema,
+  evidence: evidenceSchema.nullable().optional().default(null),
+  fixture: z.boolean().optional(),
+});
+
+export const requirementGroupSchema = strict({
+  id: slug,
+  name: z.string().min(1),
+  blurb: z.string().min(1).nullable().optional().default(null),
+  /**
+   * The share of in-game completion this group is reported to carry. Shown
+   * only as "reported", never used to compute a blended percentage: how the
+   * game actually weights requirements inside a group is not known.
+   */
+  weightPercent: z.number().nonnegative().nullable().optional().default(null),
+  weightEvidence: evidenceSchema.nullable().optional().default(null),
+  requirements: z.array(requirementSchema),
+});
+
+export const requirementsFileSchema = strict({
+  groups: z.array(requirementGroupSchema),
 });
 
 export const progressSettingsSchema = strict({
@@ -221,3 +309,6 @@ export type ChangelogFile = z.output<typeof changelogFileSchema>;
 export type SizesFile = z.output<typeof sizesFileSchema>;
 export type SourcesFile = z.output<typeof sourcesFileSchema>;
 export type Evidence = z.output<typeof evidenceSchema>;
+export type RequirementsFile = z.output<typeof requirementsFileSchema>;
+export type RequirementRecord = z.output<typeof requirementSchema>;
+export type RequirementGroupRecord = z.output<typeof requirementGroupSchema>;

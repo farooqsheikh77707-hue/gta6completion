@@ -11,9 +11,11 @@ import {
   contentGroupSchema,
   manifestSchema,
   missionsFileSchema,
+  requirementsFileSchema,
   sizesFileSchema,
   sourcesFileSchema,
 } from "./schema";
+import type { RequirementGroup } from "./requirements";
 import type { ContentGroup, SizesFile } from "./schema";
 import { isConfirmed, itemNoun } from "./types";
 import type {
@@ -42,6 +44,7 @@ export type RawContent = {
   sizes: unknown;
   /** Optional so existing deployments without the file still parse. */
   sources?: unknown;
+  requirements?: unknown;
 };
 
 export type ContentBundle = {
@@ -53,6 +56,8 @@ export type ContentBundle = {
   sizes: SizesFile;
   /** Where compiled items say their information came from. */
   sources: SourceRecord[];
+  /** The in-game 100% checklist, tracked separately from items. */
+  requirementGroups: RequirementGroup[];
   /** Every group on the site, in page order. */
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
@@ -187,6 +192,12 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/sources.json",
     issues,
   );
+  const requirementsFile = parseFile(
+    requirementsFileSchema,
+    raw.requirements ?? { groups: [] },
+    "content/requirements.json",
+    issues,
+  );
 
   if (
     !manifest ||
@@ -195,7 +206,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !activitiesFile ||
     !changelogFile ||
     !sizesFile ||
-    !sourcesFile
+    !sourcesFile ||
+    !requirementsFile
   ) {
     throw new ContentValidationError(issues);
   }
@@ -222,6 +234,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     ),
     sizes: sizesFile,
     sources: sourcesFile.sources,
+    requirementGroups: requirementsFile.groups,
     allGroups,
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
@@ -484,6 +497,20 @@ export function collectRecentChanges(
       added: change.added.slice(0, MAX_CHANGES_PER_VERSION),
       verified: change.verified.slice(0, MAX_CHANGES_PER_VERSION),
     }));
+}
+
+/**
+ * Ids of every mission that must be checked for the derived Story Completion
+ * requirement to be satisfied.
+ */
+export function requiredMissionIds(bundle: ContentBundle): string[] {
+  return bundle.missions.flatMap((chapter) =>
+    chapter.items
+      .filter(
+        (item) => item.status === "active" && item.requiredFor100 === true,
+      )
+      .map((item) => item.id),
+  );
 }
 
 /** Re-exported so callers do not need to reach into lib/schema.ts or types.ts. */

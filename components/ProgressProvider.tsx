@@ -68,6 +68,13 @@ type ProgressContextValue = {
   /** Partial progress on a quantity requirement. */
   countOf: (id: string, target: number | null) => number;
   setItemCount: (id: string, value: number, target: number) => void;
+  /** Raw amounts, for the 100% requirements checklist. */
+  counts: Readonly<Record<string, number>>;
+  /**
+   * Set a requirement's amount. Unbounded above, because a requirement's total
+   * available is often unknown and a player may exceed what is required.
+   */
+  setRequirementCount: (id: string, value: number) => void;
   setSetting: (patch: Partial<ProgressSettings>) => void;
   noteCategory: (groupId: string) => void;
   reset: () => void;
@@ -230,6 +237,23 @@ export function ProgressProvider({
     [commit, progress],
   );
 
+  const setRequirementCount = useCallback(
+    (id: string, value: number) => {
+      const amount = Math.max(0, Math.floor(value));
+      const counts = { ...progress.counts };
+
+      if (amount === 0) delete counts[id];
+      else counts[id] = amount;
+
+      commit({
+        ...progress,
+        counts,
+        updatedAt: new Date().toISOString(),
+      });
+    },
+    [commit, progress],
+  );
+
   const undoLast = useCallback(() => {
     if (!undo) return;
     commit(setCheckedId(progress, undo.id, !undo.nowChecked, undo.target));
@@ -361,6 +385,8 @@ export function ProgressProvider({
       uncheck,
       countOf,
       setItemCount,
+      counts: progress.counts,
+      setRequirementCount,
       setSetting,
       noteCategory,
       reset,
@@ -390,7 +416,9 @@ export function ProgressProvider({
       importCandidate,
       markContentSeen,
       noteCategory,
+      progress.counts,
       progress.lastCategory,
+      setRequirementCount,
       progress.lastSeenContentVersion,
       progress.settings,
       ready,

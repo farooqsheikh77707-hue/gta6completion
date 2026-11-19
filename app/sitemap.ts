@@ -5,11 +5,13 @@ import {
   getCollectibleGroups,
   getManifest,
   getMissionGroups,
+  getRequirementGroups,
 } from "@/lib/content";
 import {
   aggregateIsIndexable,
   groupIsIndexable,
   hubIsIndexable,
+  requirementsPageIsIndexable,
 } from "@/lib/indexable";
 import { absoluteUrl, SITE_INDEXING_ENABLED } from "@/lib/site-config";
 
@@ -30,6 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: "/", indexable: true, priority: 1 },
       // Original explanatory writing, so it does not depend on item counts.
       { path: "/how-it-works", indexable: true, priority: 0.5 },
+      {
+        path: "/gta-6-100-percent-completion",
+        indexable: requirementsPageIsIndexable(getRequirementGroups())
+          .indexable,
+        priority: 0.95,
+      },
       {
         path: "/missions",
         indexable: aggregateIsIndexable(getMissionGroups()).indexable,

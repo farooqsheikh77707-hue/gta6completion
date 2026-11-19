@@ -1,0 +1,103 @@
+{
+  "groups": [
+    {
+      "id": "fx-story-and-tasks",
+      "name": "Fixture Story & Tasks",
+      "blurb": "Dev fixture only. Exercises a derived requirement, a plain checkbox and a currency amount.",
+      "weightPercent": 45,
+      "weightEvidence": {
+        "sources": ["fx-src-one"],
+        "agreement": 1
+      },
+      "requirements": [
+        {
+          "id": "r-story",
+          "status": "active",
+          "name": "Fixture Story Completion",
+          "type": "boolean",
+          "required": 1,
+          "derivedFrom": "missions",
+          "unlockNote": "Fixture note: follows from every required mission being checked off.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+            "agreement": 3
+          },
+          "fixture": true
+        },
+        {
+          "id": "r-fx-boolean",
+          "status": "active",
+          "name": "Fixture One-Off Task",
+          "type": "boolean",
+          "required": 1,
+          "unlockNote": "Fixture note: a single task, done or not.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two"],
+            "agreement": 2,
+            "conflicts": ["Fixture conflict: sources disagree on whether this counts."]
+          },
+          "fixture": true
+        },
+        {
+          "id": "r-fx-money",
+          "status": "active",
+          "name": "Fixture Cash Earned",
+          "type": "currency",
+          "required": 250000,
+          "unlockNote": "Fixture note: total cash earned across the save.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two", "fx-src-three", "fx-src-four"],
+            "agreement": 4
+          },
+          "fixture": true
+        }
+      ]
+    },
+    {
+      "id": "fx-exploration",
+      "name": "Fixture Exploration",
+      "blurb": "Dev fixture only. Exercises a bounded count and an unbounded one.",
+      "requirements": [
+        {
+          "id": "r-fx-medals",
+          "status": "active",
+          "name": "Fixture Gold Medals",
+          "type": "count",
+          "required": 10,
+          "totalAvailable": 13,
+          "unlockNote": "Fixture note: only 10 of the 13 are needed.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+            "agreement": 3
+          },
+          "fixture": true
+        },
+        {
+          "id": "r-fx-scans",
+          "status": "active",
+          "name": "Fixture Scans",
+          "type": "count",
+          "required": 100,
+          "totalAvailable": null,
+          "unlockNote": "Fixture note: 100 needed, but nobody has confirmed how many exist.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+            "agreement": 3,
+            "conflicts": ["Fixture conflict: one source lists a smaller total."]
+          },
+          "fixture": true
+        }
+      ]
+    }
+  ]
+}

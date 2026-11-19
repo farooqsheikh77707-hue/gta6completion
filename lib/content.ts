@@ -8,6 +8,7 @@ import {
   ContentValidationError,
   findFixtureItemIds,
   parseContentBundle,
+  requiredMissionIds,
   toSlimGroups,
 } from "./content-core";
 import type { ContentBundle, RawContent } from "./content-core";
@@ -19,6 +20,7 @@ import changelogJson from "../content/changelog.json";
 import collectiblesJson from "../content/collectibles.json";
 import manifestJson from "../content/manifest.json";
 import missionsJson from "../content/missions.json";
+import requirementsJson from "../content/requirements.json";
 import sizesJson from "../content/sizes.json";
 import sourcesJson from "../content/sources.json";
 
@@ -50,6 +52,7 @@ function readRawContent(): RawContent {
     changelog: changelogJson,
     sizes: sizesJson,
     sources: sourcesJson,
+    requirements: requirementsJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -60,6 +63,7 @@ function readRawContent(): RawContent {
     collectibles: readFixtureFile("collectibles.json"),
     activities: readFixtureFile("activities.json"),
     sources: readFixtureFile("sources.json"),
+    requirements: readFixtureFile("requirements.json"),
   };
 }
 
@@ -122,6 +126,15 @@ export function getSizes() {
 
 export function getSources() {
   return getContent().sources;
+}
+
+export function getRequirementGroups() {
+  return getContent().requirementGroups;
+}
+
+/** Mission ids that the derived Story Completion requirement depends on. */
+export function getRequiredMissionIds(): string[] {
+  return requiredMissionIds(getContent());
 }
 
 export function getCollectibleGroup(slug: string): TrackedGroup | undefined {

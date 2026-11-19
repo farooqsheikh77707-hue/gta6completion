@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const NAV = [
   { href: "/", label: "Overview" },
+  { href: "/gta-6-100-percent-completion", label: "100% requirements" },
   { href: "/missions", label: "Missions" },
   { href: "/collectibles", label: "Collectibles" },
   { href: "/activities", label: "Activities" },

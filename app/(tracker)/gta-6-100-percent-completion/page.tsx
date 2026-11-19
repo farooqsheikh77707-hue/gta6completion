@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import {
+  LastVerified,
+  MethodologySummary,
+} from "@/components/InfoSections";
+import { JsonLd } from "@/components/JsonLd";
+import { Requirements } from "@/components/Requirements";
+import {
+  getManifest,
+  getRequiredMissionIds,
+  getRequirementGroups,
+  getSources,
+} from "@/lib/content";
+import { requirementsPageIsIndexable } from "@/lib/indexable";
+import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-config";
+
+const TITLE = "GTA 6 100% Completion Requirements – Full Checklist";
+const DESCRIPTION =
+  "Every requirement for 100% completion in GTA 6, with the exact quantity each one needs, how many exist in total, and a tracker that remembers how far through each one you are.";
+const PATH = "/gta-6-100-percent-completion";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  indexable: requirementsPageIsIndexable(getRequirementGroups()).indexable,
+});
+
+export default function RequirementsPage() {
+  const manifest = getManifest();
+  const groups = getRequirementGroups();
+  const sources = getSources();
+
+  const total = groups.reduce(
+    (acc, group) =>
+      acc + group.requirements.filter((r) => r.status === "active").length,
+    0,
+  );
+
+  return (
+    <>
+      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+        GTA 6 100% completion requirements
+      </h1>
+      <p className="mt-2 mb-5 text-sm text-muted">
+        {total > 0
+          ? `All ${total} requirements for 100% completion, with the quantity each one needs. Tick them off or enter how far through you are — it saves in your browser.`
+          : "The full list of requirements for 100% completion, with the quantity each one needs. Nothing is published until several independent sources agree on it."}
+      </p>
+
+      <Requirements
+        groups={groups}
+        requiredMissionIds={getRequiredMissionIds()}
+      />
+
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">
+          Why there is no single percentage here
+        </h2>
+        <p className="mt-2 text-muted">
+          The game weights these requirements internally, and that weighting
+          has not been confirmed. Showing a blended &ldquo;you are at
+          X%&rdquo; would mean inventing those weights, so this page reports
+          how many requirements you have met and how far through each one you
+          are. Where a group is reported to carry a share of completion, that
+          is shown as reported and used for nothing else.
+        </p>
+      </section>
+
+      {sources.length > 0 ? (
+        <section className="mt-8 text-sm">
+          <h2 className="text-base font-semibold">Sources</h2>
+          <p className="mt-2 text-muted">
+            Requirements here are cross-checked across independent sources and
+            labelled with how many agree. Anything we have since confirmed in
+            game says so on the row.
+          </p>
+          <ul className="mt-2 space-y-1">
+            {sources.map((source) => (
+              <li key={source.id} className="text-muted">
+                <a
+                  href={source.url}
+                  rel="nofollow noopener"
+                  target="_blank"
+                  className="hover:text-accent"
+                >
+                  {source.name}
+                </a>
+                <span className="text-muted/70">
+                  {" "}
+                  · checked {formatDate(source.accessedAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <p className="mt-8 text-sm">
+        <Link href="/missions" className="font-medium hover:text-accent">
+          Track individual story missions →
+        </Link>
+      </p>
+
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
+
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "100% requirements", path: PATH }])}
+      />
+      {total > 0 ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: TITLE,
+            url: absoluteUrl(PATH),
+            numberOfItems: total,
+            itemListElement: groups
+              .flatMap((group) => group.requirements)
+              .filter((requirement) => requirement.status === "active")
+              .map((requirement, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: requirement.name,
+              })),
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
