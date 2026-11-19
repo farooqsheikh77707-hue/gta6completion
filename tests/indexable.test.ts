@@ -7,6 +7,8 @@ import {
   hubIsIndexable,
 } from "../lib/indexable";
 
+import { CROSS_CHECK_AGREEMENT } from "../lib/types";
+
 import { trackedGroup, trackedItem } from "./helpers";
 
 const confirmedDocumented = (count: number, prefix = "i") =>
@@ -88,6 +90,76 @@ describe("the indexing threshold", () => {
     ]);
 
     expect(groupIsIndexable(group).indexable).toBe(false);
+  });
+});
+
+describe("cross-checked compiled data", () => {
+  const crossChecked = (count: number, agreement: number) =>
+    Array.from({ length: count }, (_, n) =>
+      trackedItem(`x${n}`, {
+        verification: "community-reported",
+        agreement,
+      }),
+    );
+
+  it("counts toward the threshold once enough sources agree", () => {
+    const group = trackedGroup("missions", crossChecked(10, 4));
+
+    expect(groupIsIndexable(group).indexable).toBe(true);
+  });
+
+  it("accepts exactly the agreement threshold", () => {
+    const group = trackedGroup(
+      "missions",
+      crossChecked(10, CROSS_CHECK_AGREEMENT),
+    );
+
+    expect(groupIsIndexable(group).indexable).toBe(true);
+  });
+
+  it("rejects items one source short of agreement", () => {
+    const group = trackedGroup(
+      "missions",
+      crossChecked(10, CROSS_CHECK_AGREEMENT - 1),
+    );
+
+    expect(groupIsIndexable(group).indexable).toBe(false);
+  });
+
+  it("rejects community-reported items with no evidence block at all", () => {
+    const group = trackedGroup(
+      "missions",
+      Array.from({ length: 10 }, (_, n) =>
+        trackedItem(`x${n}`, { verification: "community-reported" }),
+      ),
+    );
+
+    expect(groupIsIndexable(group).indexable).toBe(false);
+  });
+
+  it("still requires an original hint or note", () => {
+    const group = trackedGroup(
+      "missions",
+      Array.from({ length: 10 }, (_, n) =>
+        trackedItem(`x${n}`, {
+          verification: "community-reported",
+          agreement: 5,
+          hint: null,
+          notes: null,
+        }),
+      ),
+    );
+
+    expect(groupIsIndexable(group).indexable).toBe(false);
+  });
+
+  it("mixes confirmed and cross-checked items toward one threshold", () => {
+    const group = trackedGroup("missions", [
+      ...Array.from({ length: 5 }, (_, n) => trackedItem(`c${n}`)),
+      ...crossChecked(5, 4),
+    ]);
+
+    expect(groupIsIndexable(group).indexable).toBe(true);
   });
 });
 

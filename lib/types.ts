@@ -33,6 +33,35 @@ export type Verification = {
   verifiedAt: string | null;
 };
 
+/**
+ * Provenance for items compiled from public sources. `agreement` counts
+ * independent sources, which can be fewer than `sources.length`.
+ */
+export type Evidence = {
+  sources: string[];
+  agreement: number;
+  conflicts: string[];
+  trophyCorroborated: boolean;
+};
+
+export type SourceRecord = {
+  id: string;
+  name: string;
+  url: string;
+  accessedAt: string;
+};
+
+/**
+ * How many independent sources must agree before compiled data is treated as
+ * solid enough to index, in the absence of our own in-game check.
+ */
+export const CROSS_CHECK_AGREEMENT = 3;
+
+/** Confirmed by us, or agreed on by enough independent sources. */
+export function isCrossChecked(evidence: Evidence | null): boolean {
+  return (evidence?.agreement ?? 0) >= CROSS_CHECK_AGREEMENT;
+}
+
 export type Missable = {
   lockedAfter: string;
   permanent: boolean;
@@ -76,6 +105,8 @@ export type TrackedItem = {
   addedIn: number;
   verifiedIn: number | null;
   verification: Verification;
+  /** Null for items we confirmed ourselves rather than compiled. */
+  evidence: Evidence | null;
   /** Index of this item in its group, used for the spoiler-safe placeholder. */
   ordinal: number;
 };

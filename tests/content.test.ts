@@ -49,6 +49,7 @@ function rawContent(options: {
     activities: { categories: options.activities ?? [] },
     changelog: { entries: [] },
     sizes: { platforms: [] },
+    sources: { sources: [] },
   };
 }
 
@@ -495,6 +496,137 @@ describe("validation", () => {
     expect(collectContentIssues(bundle).join(" ")).toMatch(
       /missable after unknown group "ch-nope"/,
     );
+  });
+
+  it("flags an item citing a source that is not in sources.json", () => {
+    const bundle = parseContentBundle({
+      ...rawContent({
+        categories: [
+          {
+            id: "c1",
+            name: "C1",
+            items: [
+              contentItem("a", {
+                evidence: { sources: ["ghost-source"], agreement: 1 },
+              }),
+            ],
+          },
+        ],
+      }),
+      sources: { sources: [] },
+    });
+
+    expect(collectContentIssues(bundle).join(" ")).toMatch(
+      /cites unknown source "ghost-source"/,
+    );
+  });
+
+  it("flags agreement higher than the number of sources cited", () => {
+    const bundle = parseContentBundle({
+      ...rawContent({
+        categories: [
+          {
+            id: "c1",
+            name: "C1",
+            items: [
+              contentItem("a", {
+                evidence: { sources: ["s1"], agreement: 4 },
+              }),
+            ],
+          },
+        ],
+      }),
+      sources: {
+        sources: [
+          {
+            id: "s1",
+            name: "A Guide",
+            url: "https://example.com/guide",
+            accessedAt: "2026-11-19",
+          },
+        ],
+      },
+    });
+
+    expect(collectContentIssues(bundle).join(" ")).toMatch(
+      /claims agreement 4 but cites only 1 source/,
+    );
+  });
+
+  it("accepts evidence whose sources all resolve", () => {
+    const bundle = parseContentBundle({
+      ...rawContent({
+        categories: [
+          {
+            id: "c1",
+            name: "C1",
+            items: [
+              contentItem("a", {
+                evidence: {
+                  sources: ["s1", "s2"],
+                  agreement: 2,
+                  conflicts: ["One source says 10, another says 30."],
+                },
+              }),
+            ],
+          },
+        ],
+      }),
+      sources: {
+        sources: [
+          {
+            id: "s1",
+            name: "Guide One",
+            url: "https://example.com/one",
+            accessedAt: "2026-11-19",
+          },
+          {
+            id: "s2",
+            name: "Guide Two",
+            url: "https://example.com/two",
+            accessedAt: "2026-11-19",
+          },
+        ],
+      },
+    });
+
+    expect(collectContentIssues(bundle)).toEqual([]);
+    expect(bundle.collectibles[0].items[0].evidence?.conflicts).toHaveLength(1);
+  });
+
+  it("flags a duplicate source id", () => {
+    const source = {
+      id: "s1",
+      name: "Guide",
+      url: "https://example.com/one",
+      accessedAt: "2026-11-19",
+    };
+    const bundle = parseContentBundle({
+      ...rawContent({}),
+      sources: { sources: [source, { ...source, name: "Again" }] },
+    });
+
+    expect(collectContentIssues(bundle).join(" ")).toMatch(
+      /duplicate source id "s1"/,
+    );
+  });
+
+  it("rejects a source without a usable URL", () => {
+    expect(() =>
+      parseContentBundle({
+        ...rawContent({}),
+        sources: {
+          sources: [
+            {
+              id: "s1",
+              name: "Guide",
+              url: "not-a-url",
+              accessedAt: "2026-11-19",
+            },
+          ],
+        },
+      }),
+    ).toThrow(ContentValidationError);
   });
 
   it("reports every problem at once rather than stopping at the first", () => {

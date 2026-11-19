@@ -20,6 +20,7 @@ import collectiblesJson from "../content/collectibles.json";
 import manifestJson from "../content/manifest.json";
 import missionsJson from "../content/missions.json";
 import sizesJson from "../content/sizes.json";
+import sourcesJson from "../content/sources.json";
 
 /**
  * Server-side content access. Pages import from here; nothing else does.
@@ -48,6 +49,7 @@ function readRawContent(): RawContent {
     activities: activitiesJson,
     changelog: changelogJson,
     sizes: sizesJson,
+    sources: sourcesJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -57,6 +59,7 @@ function readRawContent(): RawContent {
     missions: readFixtureFile("missions.json"),
     collectibles: readFixtureFile("collectibles.json"),
     activities: readFixtureFile("activities.json"),
+    sources: readFixtureFile("sources.json"),
   };
 }
 
@@ -115,6 +118,10 @@ export function getChangelog() {
 
 export function getSizes() {
   return getContent().sizes;
+}
+
+export function getSources() {
+  return getContent().sources;
 }
 
 export function getCollectibleGroup(slug: string): TrackedGroup | undefined {

@@ -67,6 +67,14 @@
           "notes": "Fixture note: unclear whether this counts toward 100%.",
           "addedIn": 1,
           "verification": { "status": "community-reported", "verifiedAt": null },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two", "fx-src-three", "fx-src-four"],
+            "agreement": 4,
+            "conflicts": [
+              "Fixture conflict: one source lists this as a mission, another as a side strand."
+            ],
+            "trophyCorroborated": true
+          },
           "fixture": true
         },
         {
@@ -78,6 +86,11 @@
           "addedIn": 1,
           "verifiedIn": 1,
           "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },
+          "evidence": {
+            "sources": ["fx-src-one", "fx-src-two"],
+            "agreement": 2,
+            "trophyCorroborated": false
+          },
           "fixture": true
         }
       ]

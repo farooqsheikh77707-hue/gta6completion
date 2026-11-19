@@ -1,4 +1,4 @@
-import { isConfirmed } from "./types";
+import { CROSS_CHECK_AGREEMENT, isConfirmed, isCrossChecked } from "./types";
 import type { TrackedGroup, TrackedItem } from "./types";
 
 /**
@@ -21,8 +21,17 @@ function isDocumented(item: TrackedItem): boolean {
   return Boolean(item.hint?.trim() || item.notes?.trim());
 }
 
-function isVerified(item: TrackedItem): boolean {
-  return isConfirmed(item.verification.status);
+/**
+ * Solid enough to index.
+ *
+ * Either we confirmed it ourselves, or enough independent sources agree on it
+ * (see CROSS_CHECK_AGREEMENT). The second path exists because a launch-week
+ * list compiled from several sources that agree is real information, even
+ * before we have played through it — but it is labelled "cross-checked" in the
+ * UI rather than passed off as verified.
+ */
+function isWellEvidenced(item: TrackedItem): boolean {
+  return isConfirmed(item.verification.status) || isCrossChecked(item.evidence);
 }
 
 type TotalInfo = {
@@ -45,12 +54,21 @@ export function evaluateItemSet(
   totals: TotalInfo,
 ): IndexDecision {
   const active = items.filter((item) => item.status === "active");
-  const strong = active.filter((item) => isVerified(item) && isDocumented(item));
+  const strong = active.filter(
+    (item) => isWellEvidenced(item) && isDocumented(item),
+  );
+  const confirmedByUs = strong.filter((item) =>
+    isConfirmed(item.verification.status),
+  ).length;
 
   if (strong.length >= CONFIRMED_ITEM_THRESHOLD) {
+    const crossChecked = strong.length - confirmedByUs;
     return {
       indexable: true,
-      reason: `${strong.length} confirmed, documented items (threshold ${CONFIRMED_ITEM_THRESHOLD})`,
+      reason:
+        `${strong.length} documented items past the threshold of ${CONFIRMED_ITEM_THRESHOLD} ` +
+        `(${confirmedByUs} confirmed in game, ${crossChecked} cross-checked across ` +
+        `${CROSS_CHECK_AGREEMENT}+ sources)`,
     };
   }
 
@@ -60,7 +78,7 @@ export function evaluateItemSet(
     total !== null &&
     total > 0 &&
     active.length >= total &&
-    active.every((item) => isVerified(item) && isDocumented(item));
+    active.every((item) => isWellEvidenced(item) && isDocumented(item));
 
   if (fullyDocumented) {
     return {
@@ -72,7 +90,8 @@ export function evaluateItemSet(
   return {
     indexable: false,
     reason:
-      `only ${strong.length} of ${CONFIRMED_ITEM_THRESHOLD} confirmed, documented items` +
+      `only ${strong.length} of ${CONFIRMED_ITEM_THRESHOLD} documented items that are confirmed ` +
+      `or cross-checked across ${CROSS_CHECK_AGREEMENT}+ sources` +
       (totalConfirmed && total !== null
         ? ` and ${active.length} of ${total} entered`
         : " and the total is not confirmed"),
@@ -126,3 +145,4 @@ export function hubIsIndexable(
 
   return { indexable: false, reason: "no category passes the threshold yet" };
 }
+

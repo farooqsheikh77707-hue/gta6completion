@@ -44,6 +44,35 @@ export const verificationSchema = strict({
   verifiedAt: isoDate.nullable(),
 });
 
+/**
+ * Where an item's information came from, for data compiled from public
+ * sources rather than confirmed in game.
+ *
+ * `agreement` is the number of INDEPENDENT sources listing the item, which is
+ * not always `sources.length` — a trophy that corroborates a mission is
+ * recorded as a source but does not count as independent agreement.
+ */
+export const evidenceSchema = strict({
+  /** Ids from content/sources.json. */
+  sources: z.array(z.string().min(1)).min(1),
+  agreement: z.number().int().nonnegative(),
+  /** Plain-language notes where sources disagree; shown as a tag in the UI. */
+  conflicts: z.array(z.string().min(1)).optional().default([]),
+  /** A trophy requires this mission by name: strong supporting evidence. */
+  trophyCorroborated: z.boolean().optional().default(false),
+});
+
+export const sourcesFileSchema = strict({
+  sources: z.array(
+    strict({
+      id: z.string().min(1),
+      name: z.string().min(1),
+      url: z.string().url(),
+      accessedAt: isoDate,
+    }),
+  ),
+});
+
 export const missableSchema = strict({
   lockedAfter: z.string().min(1),
   permanent: z.boolean(),
@@ -78,6 +107,7 @@ export const contentItemSchema = strict({
   addedIn: z.number().int().positive(),
   verifiedIn: z.number().int().positive().nullable().optional().default(null),
   verification: verificationSchema,
+  evidence: evidenceSchema.nullable().optional().default(null),
   /** Dev fixtures only. The production build fails if this is ever true. */
   fixture: z.boolean().optional(),
 });
@@ -189,3 +219,5 @@ export type CollectiblesFile = z.output<typeof collectiblesFileSchema>;
 export type ActivitiesFile = z.output<typeof activitiesFileSchema>;
 export type ChangelogFile = z.output<typeof changelogFileSchema>;
 export type SizesFile = z.output<typeof sizesFileSchema>;
+export type SourcesFile = z.output<typeof sourcesFileSchema>;
+export type Evidence = z.output<typeof evidenceSchema>;

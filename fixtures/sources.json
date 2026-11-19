@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "id": "fx-src-one",
+      "name": "Fixture Guide One",
+      "url": "https://example.com/fixture-guide-one",
+      "accessedAt": "2026-11-19"
+    },
+    {
+      "id": "fx-src-two",
+      "name": "Fixture Guide Two",
+      "url": "https://example.com/fixture-guide-two",
+      "accessedAt": "2026-11-19"
+    },
+    {
+      "id": "fx-src-three",
+      "name": "Fixture Guide Three",
+      "url": "https://example.com/fixture-guide-three",
+      "accessedAt": "2026-11-19"
+    },
+    {
+      "id": "fx-src-four",
+      "name": "Fixture Guide Four",
+      "url": "https://example.com/fixture-guide-four",
+      "accessedAt": "2026-11-19"
+    }
+  ]
+}

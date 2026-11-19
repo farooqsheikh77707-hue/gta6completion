@@ -83,6 +83,7 @@ export function productionContent(): RawContent {
     activities: readJson("content/activities.json"),
     changelog: readJson("content/changelog.json"),
     sizes: readJson("content/sizes.json"),
+    sources: readJson("content/sources.json"),
   };
 }
 
@@ -93,6 +94,7 @@ export function fixtureContent(): RawContent {
     missions: readJson("fixtures/missions.json"),
     collectibles: readJson("fixtures/collectibles.json"),
     activities: readJson("fixtures/activities.json"),
+    sources: readJson("fixtures/sources.json"),
   };
 }
 
@@ -105,9 +107,13 @@ export function trackedItem(
     hint?: string | null;
     notes?: string | null;
     spoiler?: boolean;
+    /** Number of independent sources that agree; 0 means no evidence block. */
+    agreement?: number;
+    conflicts?: string[];
   } = {},
 ): TrackedItem {
   const verification = options.verification ?? "confirmed-in-game";
+  const agreement = options.agreement ?? 0;
 
   return {
     id,
@@ -129,6 +135,15 @@ export function trackedItem(
       status: verification,
       verifiedAt: verification === "confirmed-in-game" ? "2026-11-19" : null,
     },
+    evidence:
+      agreement > 0
+        ? {
+            sources: Array.from({ length: agreement }, (_, i) => `src-${i}`),
+            agreement,
+            conflicts: options.conflicts ?? [],
+            trophyCorroborated: false,
+          }
+        : null,
     ordinal: 1,
   };
 }

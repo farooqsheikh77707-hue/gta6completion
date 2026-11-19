@@ -65,6 +65,7 @@ function main(): void {
     activities: readJson("activities.json"),
     changelog: readJson("changelog.json"),
     sizes: readJson("sizes.json"),
+    sources: readJson("sources.json"),
   };
 
   // 1. No fake data in production content, ever.

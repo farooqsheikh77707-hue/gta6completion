@@ -2,11 +2,17 @@
 
 import { useState } from "react";
 
-import { Badge, RequirementBadge, VerificationBadge } from "@/components/Badge";
+import {
+  Badge,
+  ConflictBadge,
+  CrossCheckedBadge,
+  RequirementBadge,
+  VerificationBadge,
+} from "@/components/Badge";
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
 import { isSpoilerHidden, spoilerPlaceholder } from "@/lib/item-label";
-import { isConfirmed } from "@/lib/types";
+import { isConfirmed, isCrossChecked } from "@/lib/types";
 import type { GroupKind, TrackedItem } from "@/lib/types";
 
 /**
@@ -85,6 +91,13 @@ export function ItemRow({
             {isConfirmed(item.verification.status) ? null : (
               <VerificationBadge status={item.verification.status} />
             )}
+            {!isConfirmed(item.verification.status) &&
+            isCrossChecked(item.evidence) ? (
+              <CrossCheckedBadge agreement={item.evidence?.agreement ?? 0} />
+            ) : null}
+            {item.evidence && item.evidence.conflicts.length > 0 ? (
+              <ConflictBadge conflicts={item.evidence.conflicts} />
+            ) : null}
           </span>
         </label>
 

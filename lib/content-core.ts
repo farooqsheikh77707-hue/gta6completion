@@ -12,6 +12,7 @@ import {
   manifestSchema,
   missionsFileSchema,
   sizesFileSchema,
+  sourcesFileSchema,
 } from "./schema";
 import type { ContentGroup, SizesFile } from "./schema";
 import { isConfirmed, itemNoun } from "./types";
@@ -19,6 +20,7 @@ import type {
   ChangelogEntry,
   GroupKind,
   Manifest,
+  SourceRecord,
   TrackedGroup,
   TrackedItem,
 } from "./types";
@@ -38,6 +40,8 @@ export type RawContent = {
   activities: unknown;
   changelog: unknown;
   sizes: unknown;
+  /** Optional so existing deployments without the file still parse. */
+  sources?: unknown;
 };
 
 export type ContentBundle = {
@@ -47,6 +51,8 @@ export type ContentBundle = {
   activities: TrackedGroup[];
   changelog: ChangelogEntry[];
   sizes: SizesFile;
+  /** Where compiled items say their information came from. */
+  sources: SourceRecord[];
   /** Every group on the site, in page order. */
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
@@ -112,6 +118,7 @@ function normaliseGroup(
       addedIn: item.addedIn,
       verifiedIn: item.verifiedIn,
       verification: item.verification,
+      evidence: item.evidence,
       ordinal: isActive ? ordinal : 0,
     };
   });
@@ -173,6 +180,13 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/sizes.json",
     issues,
   );
+  // Absent until compiled data lands; an empty registry is valid.
+  const sourcesFile = parseFile(
+    sourcesFileSchema,
+    raw.sources ?? { sources: [] },
+    "content/sources.json",
+    issues,
+  );
 
   if (
     !manifest ||
@@ -180,7 +194,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !collectiblesFile ||
     !activitiesFile ||
     !changelogFile ||
-    !sizesFile
+    !sizesFile ||
+    !sourcesFile
   ) {
     throw new ContentValidationError(issues);
   }
@@ -206,6 +221,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
       (a, b) => b.contentVersion - a.contentVersion,
     ),
     sizes: sizesFile,
+    sources: sourcesFile.sources,
     allGroups,
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
@@ -249,6 +265,16 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
       issues.push(`duplicate group id "${group.id}"`);
     }
     groupIds.add(group.id);
+  }
+
+  const knownSources = new Set(bundle.sources.map((source) => source.id));
+
+  const sourceIds = new Set<string>();
+  for (const source of bundle.sources) {
+    if (sourceIds.has(source.id)) {
+      issues.push(`duplicate source id "${source.id}"`);
+    }
+    sourceIds.add(source.id);
   }
 
   const seenItemIds = new Set<string>();
@@ -310,6 +336,27 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
         if (!seenItemIds.has(prerequisite)) {
           issues.push(
             `item "${item.id}" lists unknown prerequisite "${prerequisite}"`,
+          );
+        }
+      }
+
+      if (item.evidence) {
+        for (const sourceId of item.evidence.sources) {
+          if (!knownSources.has(sourceId)) {
+            issues.push(
+              `item "${item.id}" cites unknown source "${sourceId}" — add it to content/sources.json`,
+            );
+          }
+        }
+        // Independent agreement can never exceed the sources actually cited.
+        if (item.evidence.agreement > item.evidence.sources.length) {
+          issues.push(
+            `item "${item.id}" claims agreement ${item.evidence.agreement} but cites only ${item.evidence.sources.length} source(s)`,
+          );
+        }
+        if (isConfirmed(item.verification.status) && item.evidence.agreement === 0) {
+          issues.push(
+            `item "${item.id}" is marked confirmed but its evidence shows no agreement`,
           );
         }
       }

@@ -85,4 +85,29 @@ export function RequirementBadge({ value }: { value: RequiredFor100 }) {
   );
 }
 
+/**
+ * Compiled from public sources that agree with each other. Shown alongside the
+ * verification tag, so a row can honestly read "Community-reported ·
+ * Cross-checked ×4": not confirmed by us, but four independent sources list it.
+ */
+export function CrossCheckedBadge({ agreement }: { agreement: number }) {
+  return (
+    <Badge
+      tone="accent"
+      title={`Listed by ${agreement} independent sources that agree. Not yet confirmed in game by us.`}
+    >
+      Cross-checked ×{agreement}
+    </Badge>
+  );
+}
+
+/** Sources disagree about this item, so the detail is not settled. */
+export function ConflictBadge({ conflicts }: { conflicts: string[] }) {
+  return (
+    <Badge tone="warn" title={conflicts.join("\n")}>
+      Sources disagree
+    </Badge>
+  );
+}
+
 export { VERIFICATION_LABEL, VERIFICATION_HELP };
