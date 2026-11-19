@@ -11,6 +11,7 @@ import {
   aggregateIsIndexable,
   groupIsIndexable,
   hubIsIndexable,
+  missionsPageIsIndexable,
   requirementsPageIsIndexable,
 } from "@/lib/indexable";
 import { absoluteUrl, SITE_INDEXING_ENABLED } from "@/lib/site-config";
@@ -40,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
       {
         path: "/missions",
-        indexable: aggregateIsIndexable(getMissionGroups()).indexable,
+        indexable: missionsPageIsIndexable(getMissionGroups()).indexable,
         priority: 0.9,
       },
       {

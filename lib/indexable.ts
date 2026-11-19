@@ -153,6 +153,63 @@ export function requirementsPageIsIndexable(
   };
 }
 
+/**
+ * The missions page.
+ *
+ * A 91-mission list does not earn indexing by having a note against every
+ * entry — it earns it through page-level writing of our own. The gate is a
+ * chapter intro for every chapter: until those exist the page stays noindex,
+ * however well-sourced the mission names are. Character tags and missable
+ * warnings add to the page's own content but are not gates, since they only
+ * apply to some missions.
+ */
+export function missionsPageIsIndexable(
+  chapters: readonly TrackedGroup[],
+): IndexDecision {
+  const withItems = chapters.filter((chapter) =>
+    chapter.items.some((item) => item.status === "active"),
+  );
+
+  if (withItems.length === 0) {
+    return { indexable: false, reason: "no missions entered yet" };
+  }
+
+  const activeItems = withItems.flatMap((chapter) =>
+    chapter.items.filter((item) => item.status === "active"),
+  );
+  const wellEvidenced = activeItems.filter(isWellEvidenced);
+
+  const missingIntros = withItems.filter((chapter) => !chapter.blurb?.trim());
+  const characterTags = activeItems.filter((item) => item.character?.trim());
+  const missableWarnings = activeItems.filter((item) => item.missable !== null);
+
+  if (missingIntros.length > 0) {
+    return {
+      indexable: false,
+      reason:
+        `${missingIntros.length} of ${withItems.length} chapters still have no intro ` +
+        `(${missingIntros.map((chapter) => chapter.id).join(", ")})`,
+    };
+  }
+
+  if (wellEvidenced.length < CONFIRMED_ITEM_THRESHOLD) {
+    return {
+      indexable: false,
+      reason:
+        `only ${wellEvidenced.length} of ${CONFIRMED_ITEM_THRESHOLD} missions confirmed ` +
+        `or cross-checked across ${CROSS_CHECK_AGREEMENT}+ sources`,
+    };
+  }
+
+  return {
+    indexable: true,
+    reason:
+      `${wellEvidenced.length} missions confirmed or cross-checked, ` +
+      `${withItems.length} chapter intros, ${characterTags.length} character tags, ` +
+      `${missableWarnings.length} missable warnings`,
+  };
+}
+
 export function groupIsIndexable(group: TrackedGroup): IndexDecision {
   return evaluateItemSet(group.items, {
     total: group.total,

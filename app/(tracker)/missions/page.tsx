@@ -14,7 +14,7 @@ import {
   getMissionGroups,
   toSlimGroups,
 } from "@/lib/content";
-import { aggregateIsIndexable } from "@/lib/indexable";
+import { missionsPageIsIndexable } from "@/lib/indexable";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -31,8 +31,8 @@ export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
-  // Indexable once the story list itself is confirmed and documented.
-  indexable: aggregateIsIndexable(getMissionGroups()).indexable,
+  // Gated on a chapter intro for every chapter, not on per-mission notes.
+  indexable: missionsPageIsIndexable(getMissionGroups()).indexable,
 });
 
 export default function MissionsPage() {

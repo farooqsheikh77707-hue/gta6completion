@@ -5,6 +5,7 @@ import {
   CONFIRMED_ITEM_THRESHOLD,
   groupIsIndexable,
   hubIsIndexable,
+  missionsPageIsIndexable,
 } from "../lib/indexable";
 
 import { CROSS_CHECK_AGREEMENT } from "../lib/types";
@@ -221,6 +222,100 @@ describe("the fully-documented exception for small categories", () => {
     const group = trackedGroup("rare", [], { total: 0, totalConfirmed: true });
 
     expect(groupIsIndexable(group).indexable).toBe(false);
+  });
+});
+
+describe("the missions page", () => {
+  const sourced = (count: number, prefix: string) =>
+    Array.from({ length: count }, (_, n) =>
+      trackedItem(`${prefix}${n}`, {
+        verification: "community-reported",
+        agreement: 4,
+        // Per-mission notes are deliberately absent: this page is judged on
+        // page-level content, not on a note against all 91 entries.
+        hint: null,
+        notes: null,
+      }),
+    );
+
+  const chapter = (
+    id: string,
+    items: ReturnType<typeof sourced>,
+    blurb: string | null,
+  ) => ({ ...trackedGroup(id, items), kind: "chapter" as const, blurb });
+
+  it("qualifies with cross-checked missions and an intro for every chapter", () => {
+    const decision = missionsPageIsIndexable([
+      chapter("ch01", sourced(6, "a"), "Jason and Lucia leave the panhandle."),
+      chapter("ch02", sourced(6, "b"), "The pair set up in Vice City."),
+    ]);
+
+    expect(decision.indexable).toBe(true);
+    expect(decision.reason).toMatch(/12 missions confirmed or cross-checked/);
+  });
+
+  it("stays noindex while any chapter has no intro", () => {
+    const decision = missionsPageIsIndexable([
+      chapter("ch01", sourced(6, "a"), "An intro."),
+      chapter("ch02", sourced(6, "b"), null),
+    ]);
+
+    expect(decision.indexable).toBe(false);
+    expect(decision.reason).toMatch(/ch02/);
+  });
+
+  it("treats a whitespace-only intro as missing", () => {
+    const decision = missionsPageIsIndexable([
+      chapter("ch01", sourced(12, "a"), "   "),
+    ]);
+
+    expect(decision.indexable).toBe(false);
+  });
+
+  it("does not require a note on every mission", () => {
+    // All 12 have no hint and no note, and it still qualifies.
+    const decision = missionsPageIsIndexable([
+      chapter("ch01", sourced(12, "a"), "An intro of our own."),
+    ]);
+
+    expect(decision.indexable).toBe(true);
+  });
+
+  it("still needs enough well-evidenced missions", () => {
+    const decision = missionsPageIsIndexable([
+      chapter("ch01", sourced(9, "a"), "An intro of our own."),
+    ]);
+
+    expect(decision.indexable).toBe(false);
+    expect(decision.reason).toMatch(/only 9 of 10/);
+  });
+
+  it("does not count thinly-sourced missions toward the threshold", () => {
+    const thin = Array.from({ length: 12 }, (_, n) =>
+      trackedItem(`t${n}`, {
+        verification: "community-reported",
+        agreement: 2,
+        hint: null,
+        notes: null,
+      }),
+    );
+
+    expect(
+      missionsPageIsIndexable([chapter("ch01", thin, "An intro.")]).indexable,
+    ).toBe(false);
+  });
+
+  it("ignores chapters that have no active missions yet", () => {
+    const decision = missionsPageIsIndexable([
+      chapter("ch01", sourced(12, "a"), "An intro of our own."),
+      chapter("ch99", [], null),
+    ]);
+
+    expect(decision.indexable).toBe(true);
+  });
+
+  it("stays noindex with nothing entered", () => {
+    expect(missionsPageIsIndexable([]).indexable).toBe(false);
   });
 });
 
