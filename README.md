@@ -75,6 +75,34 @@ an item's **position** in `ITEM_REGISTRY`. So:
   registry as a tombstone, stops counting, and still shows to anyone who had
   already checked it
 
+## Share links
+
+A share link carries the whole checked set in the URL — nothing is uploaded and
+nothing is stored server-side. The checked set becomes a bitset over
+`ITEM_REGISTRY` order, deflated and base64url-encoded:
+
+```
+/share?v=1&p=<payload>
+```
+
+Because bit *i* means "the item at registry position *i*", **the registry must
+stay append-only**. Appending ids keeps old links working; reordering or
+removing one silently changes what every existing link means.
+
+- Links are capped at 2,000 characters. Past that the UI offers the export file
+  instead. In practice a scattered save of ~9,000 items still fits.
+- `/share` is read-only, always `noindex`, and lives outside `app/(tracker)/`,
+  so the progress provider is never mounted there and it cannot read or write
+  the visitor's own progress.
+- `generateMetadata` writes the real `og:title` and `og:image` into the HTML,
+  because Discord, Reddit and X do not run JavaScript.
+- `/api/og` renders the preview card with `ImageResponse` from `next/og`.
+- A link that cannot be fully trusted shows "This link is damaged" rather than a
+  plausible but wrong percentage.
+
+`tsx scripts/make-share-link.ts [count]` prints a payload built from the dev
+fixtures, which is handy for checking `/share` and `/api/og` without a browser.
+
 ## Going live in search
 
 The whole site is `noindex` until `SITE_INDEXING=on` is set in the Vercel
@@ -90,7 +118,11 @@ sitemap, but are never blocked in `robots.txt` — a blocked page is one whose
 ## Layout
 
 ```
-app/          routes; every page here is statically generated
+app/
+  (tracker)/    the checklist routes; a route group, so URLs are unchanged.
+                Its layout owns the progress provider.
+  share/        read-only view of a shared link; dynamic, no provider
+  api/og/       preview image for a share link
 components/   UI; the client components are the tracker, provider and panels
 lib/
   schema.ts         Zod schemas for content, progress and export files
@@ -100,11 +132,16 @@ lib/
   completion.ts     the completion engine
   progress.ts       localStorage load/save/migrate/export
   progress-import.ts  Zod import validation, loaded on demand
+  share.ts          share-link encode/decode, loaded on demand
   indexable.ts      the indexing threshold
 content/      published data
 fixtures/     dev-only placeholder data, never shipped
 tests/        unit tests
 ```
+
+Both heavy dependencies are kept off the critical path and loaded only when
+actually used: Zod when someone imports a backup file (30.6 KB gzip), and pako
+when someone builds a share link (8.1 KB gzip).
 
 ## Unofficial
 
