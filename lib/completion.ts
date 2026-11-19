@@ -190,6 +190,16 @@ export function computeCompletion(
   );
 
   const provisionalReasons = groupResults.flatMap((g) => g.provisionalReasons);
+
+  // Knowing nothing is not the same as having confirmed that nothing is
+  // required. With no required items anywhere, the result can only ever be
+  // provisional — otherwise an empty site would claim "Requirements confirmed".
+  if (requiredEffectiveTotal === 0) {
+    provisionalReasons.unshift(
+      "No required items are published yet, so nothing has been confirmed.",
+    );
+  }
+
   const provisional = provisionalReasons.length > 0;
 
   const complete =

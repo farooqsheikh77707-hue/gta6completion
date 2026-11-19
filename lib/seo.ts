@@ -64,6 +64,51 @@ export function formatDate(isoDate: string): string {
 }
 
 /**
+ * The tracker itself: a free, browser-based tool with no account. Only claimed
+ * on the home page, and only states things that are actually true of it.
+ */
+export function webApplicationJsonLd(
+  description: string,
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: `${siteConfig.brand} — GTA 6 100% Completion Tracker`,
+    url: absoluteUrl("/"),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    description,
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+}
+
+/** Breadcrumbs for anything below the home page. */
+export function breadcrumbJsonLd(
+  trail: ReadonlyArray<{ name: string; path: string }>,
+): Record<string, unknown> | null {
+  if (trail.length === 0) return null;
+
+  const crumbs = [{ name: "Home", path: "/" }, ...trail];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
+  };
+}
+
+/**
  * ItemList structured data for a checklist page.
  *
  * Spoiler items are left out on purpose: the visible page hides their names,

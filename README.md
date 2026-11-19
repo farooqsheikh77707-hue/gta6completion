@@ -39,16 +39,41 @@ Fixtures are read from disk, so editing `/fixtures/*.json` shows up on reload.
 
 ## Adding content
 
-1. Add items to `content/missions.json`, `content/collectibles.json` or
-   `content/activities.json`. Only publish what you have actually verified —
-   set `verification.status` honestly, because anything below confirmed shows
-   a tag to the reader.
-2. Append every new id to `ITEM_REGISTRY` in `lib/item-registry.ts`, at the
-   end. Then run `npm run registry:snapshot`.
-3. Bump `contentVersion` in `content/manifest.json`, set `updatedAt`, and add
-   a `content/changelog.json` entry. New items' `addedIn` refers to that
-   version.
-4. Run `npm run validate`, then deploy.
+The fast path is a tab-separated file, one line per item — which is what you
+can realistically type while playing:
+
+```bash
+npm run add -- drafts/day1.tsv --dry-run    # preview
+npm run add -- drafts/day1.tsv --summary "Chapter 1 confirmed in game"
+npm run registry:snapshot
+npm run validate
+```
+
+`npm run add` creates any new groups, assigns permanent ids, appends them to
+the registry in order, bumps `contentVersion`, sets `updatedAt` and writes a
+changelog entry. Re-running the same file is safe: items whose name already
+exists in that group are skipped, not duplicated.
+
+Required columns: `kind` (mission/collectible/activity), `group`, `name`,
+`verification`. Optional: `groupName`, `groupRequired`, `required`, `hint`,
+`notes`, `region`, `character`, `spoiler`. Run `npm run add` with no file for
+the full list.
+
+It never fills anything in for you. `verifiedAt`/`verifiedIn` are set only for
+`confirmed-in-game` and `officially-confirmed` rows, a new group's
+`requiredFor100` is `null` (unknown) unless you say otherwise, and `total` /
+`totalConfirmed` stay unset until you know them.
+
+To do it by hand instead: edit the JSON, append each new id to the **end** of
+`ITEM_REGISTRY`, run `npm run registry:snapshot`, bump the manifest, add a
+changelog entry, then `npm run validate`.
+
+### What to publish
+
+Only publish what you have actually verified, and set `verification.status`
+honestly — anything below confirmed shows a tag to the reader, which is the
+whole trust proposition. Never copy another site's list: facts like a mission
+name are fine, their write-ups are not.
 
 ### The rules that the build enforces
 

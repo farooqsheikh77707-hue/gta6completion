@@ -19,7 +19,6 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
     cancelImport,
     commitImport,
     reset,
-    ready,
   } = useProgress();
 
   const fileInput = useRef<HTMLInputElement>(null);
@@ -74,9 +73,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
       </p>
 
       <p className="mt-3 text-sm">
-        <span className="font-semibold tabular-nums">
-          {ready ? checkedCount : "—"}
-        </span>{" "}
+        <span className="font-semibold tabular-nums">{checkedCount}</span>{" "}
         <span className="text-muted">items checked</span>
       </p>
 

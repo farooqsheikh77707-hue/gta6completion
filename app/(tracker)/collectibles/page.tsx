@@ -11,7 +11,12 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { hubIsIndexable } from "@/lib/indexable";
-import { buildPageMetadata, formatDate, itemListJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  formatDate,
+  itemListJsonLd,
+} from "@/lib/seo";
 
 const TITLE = "GTA 6 Collectibles Checklist & Tracker";
 const DESCRIPTION =
@@ -62,6 +67,7 @@ export default function CollectiblesPage() {
       />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, collectibles)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Collectibles", path: PATH }])} />
     </>
   );
 }

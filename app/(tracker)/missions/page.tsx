@@ -12,7 +12,12 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { aggregateIsIndexable } from "@/lib/indexable";
-import { buildPageMetadata, formatDate, itemListJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  formatDate,
+  itemListJsonLd,
+} from "@/lib/seo";
 
 const TITLE = "GTA 6 Mission List & Progress Tracker";
 const DESCRIPTION =
@@ -64,6 +69,7 @@ export default function MissionsPage() {
       />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, missions)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Missions", path: PATH }])} />
     </>
   );
 }

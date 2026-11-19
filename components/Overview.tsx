@@ -29,7 +29,7 @@ export function Overview({
   allGroups: CompletionGroupInput[];
   cards: OverviewCard[];
 }) {
-  const { checked, ready } = useProgress();
+  const { checked } = useProgress();
 
   const overall = computeCompletion(allGroups, checked);
 
@@ -37,8 +37,10 @@ export function Overview({
     <>
       <section className="rounded-lg border border-line bg-surface p-4">
         <div className="flex items-center gap-4">
+          {/* Real totals, not gated on storage: a crawler and a first-time
+              visitor both see the true "0% of N" rather than a placeholder. */}
           <span className="w-24 shrink-0 text-5xl leading-none font-bold tabular-nums">
-            {ready ? `${overall.percent}%` : "—"}
+            {overall.percent}%
           </span>
 
           <div className="min-w-0 flex-1">
@@ -47,19 +49,18 @@ export function Overview({
               aria-label="Overall completion of known items"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={ready ? overall.percent : undefined}
+              aria-valuenow={overall.percent}
               className="h-2.5 overflow-hidden rounded-full bg-surface-2"
             >
               <div
                 className="h-full rounded-full bg-accent transition-[width] duration-200"
-                style={{ width: ready ? `${overall.percent}%` : "0%" }}
+                style={{ width: `${overall.percent}%` }}
               />
             </div>
 
             <p className="mt-2 text-sm text-muted">
-              {ready
-                ? `${overall.requiredCompleted} of ${overall.requiredEffectiveTotal} known required items`
-                : "Reading your saved progress…"}
+              {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
+              known required items
             </p>
 
             <div className="mt-2">
@@ -93,7 +94,7 @@ export function Overview({
 
         {overall.optionalEffectiveTotal > 0 ? (
           <p className="mt-3 text-sm text-muted">
-            Optional: {ready ? overall.optionalCompleted : "—"} of{" "}
+            Optional: {overall.optionalCompleted} of{" "}
             {overall.optionalEffectiveTotal}{" "}
             <span className="text-muted/70">
               — never added to the main percentage
@@ -120,23 +121,21 @@ export function Overview({
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold">{card.title}</span>
                   <span className="text-sm tabular-nums text-muted">
-                    {ready ? `${result.percent}%` : "—"}
+                    {result.percent}%
                   </span>
                 </div>
 
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
                   <div
                     className="h-full rounded-full bg-accent"
-                    style={{ width: ready ? `${result.percent}%` : "0%" }}
+                    style={{ width: `${result.percent}%` }}
                   />
                 </div>
 
                 <p className="mt-2 text-xs text-muted">
                   {result.requiredEffectiveTotal === 0
                     ? "Nothing confirmed yet — being mapped"
-                    : ready
-                      ? `${remaining} left of ${result.requiredEffectiveTotal}`
-                      : `${result.requiredEffectiveTotal} required items`}
+                    : `${remaining} left of ${result.requiredEffectiveTotal}`}
                 </p>
 
                 {card.note ? (

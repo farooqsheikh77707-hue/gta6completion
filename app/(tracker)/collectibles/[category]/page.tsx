@@ -13,7 +13,12 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { groupIsIndexable } from "@/lib/indexable";
-import { buildPageMetadata, formatDate, itemListJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  formatDate,
+  itemListJsonLd,
+} from "@/lib/seo";
 
 type RouteParams = { category: string };
 
@@ -96,6 +101,12 @@ export default async function CollectibleCategoryPage({
           `/collectibles/${group.slug}`,
           [group],
         )}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Collectibles", path: "/collectibles" },
+          { name: group.name, path: `/collectibles/${group.slug}` },
+        ])}
       />
     </>
   );

@@ -119,7 +119,6 @@ export function Tracker({
       <StickyHeader
         overall={overall}
         activeGroup={displayGroups.length > 1 ? activeGroup : undefined}
-        ready={ready}
         filter={filter}
         onFilterChange={changeFilter}
         search={search}
@@ -169,7 +168,7 @@ export function Tracker({
               <header className="border-b border-line px-3 py-2.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h2 className="text-base font-semibold">{group.name}</h2>
-                  <GroupCounts group={group} result={result} ready={ready} />
+                  <GroupCounts group={group} result={result} />
                 </div>
 
                 {group.blurb ? (
@@ -224,7 +223,6 @@ export function Tracker({
 function StickyHeader({
   overall,
   activeGroup,
-  ready,
   filter,
   onFilterChange,
   search,
@@ -232,7 +230,6 @@ function StickyHeader({
 }: {
   overall: ReturnType<typeof computeCompletion>;
   activeGroup?: GroupCompletion;
-  ready: boolean;
   filter: ItemFilter;
   onFilterChange: (next: ItemFilter) => void;
   search: string;
@@ -248,12 +245,14 @@ function StickyHeader({
   return (
     <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm">
       <div className="flex items-center gap-3">
-        {/* Fixed width so the number appearing after hydration shifts nothing. */}
-        <span
-          className="w-[4.5rem] shrink-0 text-3xl leading-none font-bold tabular-nums"
-          aria-hidden={!ready}
-        >
-          {ready ? `${overall.percent}%` : "—"}
+        {/*
+          Rendered from real totals, not gated on storage. The server and the
+          first client render both see an empty checked set, so they agree on
+          "0% of N" — which is the true state for a new visitor, and is what a
+          crawler reads instead of a placeholder dash.
+        */}
+        <span className="w-[4.5rem] shrink-0 text-3xl leading-none font-bold tabular-nums">
+          {overall.percent}%
         </span>
 
         <div className="min-w-0 flex-1">
@@ -262,30 +261,24 @@ function StickyHeader({
             aria-label="Overall completion of known items"
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={ready ? overall.percent : undefined}
+            aria-valuenow={overall.percent}
             className="h-2 overflow-hidden rounded-full bg-surface-2"
           >
             <div
               className="h-full rounded-full bg-accent transition-[width] duration-200"
-              style={{ width: ready ? `${overall.percent}%` : "0%" }}
+              style={{ width: `${overall.percent}%` }}
             />
           </div>
 
           <p className="mt-1 truncate text-xs text-muted">
-            {ready ? (
+            {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
+            known required items
+            {overall.optionalEffectiveTotal > 0 ? (
               <>
-                {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-                known required items
-                {overall.optionalEffectiveTotal > 0 ? (
-                  <>
-                    {" · "}Optional: {overall.optionalCompleted} of{" "}
-                    {overall.optionalEffectiveTotal}
-                  </>
-                ) : null}
+                {" · "}Optional: {overall.optionalCompleted} of{" "}
+                {overall.optionalEffectiveTotal}
               </>
-            ) : (
-              "Reading your saved progress…"
-            )}
+            ) : null}
           </p>
         </div>
 
@@ -307,9 +300,7 @@ function StickyHeader({
         <p className="mt-1.5 truncate text-xs text-muted">
           <span className="text-ink/80">{activeGroup.name}</span>
           {" — "}
-          {ready
-            ? `${activeGroup.requiredCompleted} of ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`
-            : "—"}
+          {`${activeGroup.requiredCompleted} of ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`}
         </p>
       ) : null}
 
@@ -348,11 +339,9 @@ function StickyHeader({
 function GroupCounts({
   group,
   result,
-  ready,
 }: {
   group: TrackedGroup;
   result: GroupCompletion;
-  ready: boolean;
 }) {
   const optional = group.requiredFor100 === false;
   const completed = optional ? result.optionalCompleted : result.requiredCompleted;
@@ -370,7 +359,7 @@ function GroupCounts({
     <div className="text-right text-xs text-muted">
       <span className="tabular-nums">
         {optional ? "Optional: " : ""}
-        {ready ? completed : "—"} of {shownTotal}
+        {completed} of {shownTotal}
         {totalIsAClaim ? " (total unconfirmed)" : ""}
       </span>
 

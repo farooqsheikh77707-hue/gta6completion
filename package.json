@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "add": "tsx scripts/add-content.ts",
     "registry:snapshot": "tsx scripts/update-registry-snapshot.ts"
   },
   "dependencies": {

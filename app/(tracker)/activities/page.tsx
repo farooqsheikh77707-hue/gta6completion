@@ -12,7 +12,12 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { aggregateIsIndexable } from "@/lib/indexable";
-import { buildPageMetadata, formatDate, itemListJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  formatDate,
+  itemListJsonLd,
+} from "@/lib/seo";
 
 const TITLE = "GTA 6 Side Missions & Activities Checklist";
 const DESCRIPTION =
@@ -62,6 +67,7 @@ export default function ActivitiesPage() {
       />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, activities)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Activities", path: PATH }])} />
     </>
   );
 }

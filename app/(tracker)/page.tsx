@@ -17,7 +17,8 @@ import {
   getRecentChanges,
   toSlimGroups,
 } from "@/lib/content";
-import { buildPageMetadata, homeTitle } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { buildPageMetadata, homeTitle, webApplicationJsonLd } from "@/lib/seo";
 
 const DESCRIPTION =
   "Free, no-signup GTA 6 completion tracker. Tick off missions, collectibles and side activities, see your 100% progress update instantly, and keep it all in your browser.";
@@ -88,6 +89,8 @@ export default function HomePage() {
         relatedCategories={collectibles}
         updatedAt={manifest.updatedAt}
       />
+
+      <JsonLd data={webApplicationJsonLd(DESCRIPTION)} />
     </>
   );
 }

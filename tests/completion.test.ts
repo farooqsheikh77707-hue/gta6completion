@@ -290,6 +290,31 @@ describe("overall completion", () => {
     expect(overall.label).toBe("provisional");
   });
 
+  it("never claims 'Requirements confirmed' with no content at all", () => {
+    // The launch-day state: nothing published yet. Knowing nothing is not the
+    // same as having confirmed that nothing is required.
+    const overall = computeCompletion([], checkedSet());
+
+    expect(overall.requiredEffectiveTotal).toBe(0);
+    expect(overall.percent).toBe(0);
+    expect(overall.label).toBe("provisional");
+    expect(overall.provisionalReasons.join(" ")).toMatch(
+      /no required items are published/i,
+    );
+  });
+
+  it("stays provisional when every published category is optional", () => {
+    const optionalOnly = group("stunts", [item("o1"), item("o2")], {
+      requiredFor100: false,
+      total: 2,
+      totalConfirmed: true,
+    });
+
+    expect(computeCompletion([optionalOnly], checkedSet("o1")).label).toBe(
+      "provisional",
+    );
+  });
+
   it("ignores checked ids that belong to no known item", () => {
     const g = group("g", [item("a")], { total: 1, totalConfirmed: true });
 
