@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
 import { Footer, Nav } from "@/components/Chrome";
-import { StorageBanner, UndoToast } from "@/components/Notices";
-import { ProgressProvider } from "@/components/ProgressProvider";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { getManifest } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -54,17 +52,15 @@ export default function RootLayout({
       </head>
 
       <body className="flex min-h-dvh flex-col">
-        <ProgressProvider contentVersion={manifest.contentVersion}>
-          <StorageBanner />
-          <Nav />
+        <Nav />
 
-          <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-10">
-            {children}
-          </main>
+        {/* The progress provider lives in app/(tracker)/layout.tsx, not here,
+            so /share never reaches a visitor's saved progress. */}
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-10">
+          {children}
+        </main>
 
-          <Footer updatedAt={manifest.updatedAt} />
-          <UndoToast />
-        </ProgressProvider>
+        <Footer updatedAt={manifest.updatedAt} />
       </body>
     </html>
   );

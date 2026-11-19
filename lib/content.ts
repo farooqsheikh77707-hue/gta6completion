@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import {
+  collectRecentChanges,
   ContentValidationError,
   findFixtureItemIds,
   parseContentBundle,
@@ -131,3 +132,8 @@ export function getRegistry(): readonly string[] {
 }
 
 export { toSlimGroups };
+
+/** Bounded change log for the "what's new since your last visit" panel. */
+export function getRecentChanges() {
+  return collectRecentChanges(getContent());
+}

@@ -22,6 +22,7 @@ import {
   saveProgress,
   setChecked as setCheckedId,
   setLastCategory,
+  setLastSeenContentVersion,
   toggleChecked,
   updateSettings,
 } from "@/lib/progress";
@@ -41,6 +42,13 @@ export type ImportCandidate = {
   data: ProgressExport;
   preview: ImportPreview;
 };
+
+export type ShareLinkState =
+  | { status: "idle" }
+  | { status: "building" }
+  | { status: "ready"; url: string; omittedCount: number }
+  | { status: "too-large"; chars: number }
+  | { status: "nothing-to-share" };
 
 type ProgressContextValue = {
   /** False until storage has been read, so the server and client first paint match. */
@@ -66,6 +74,13 @@ type ProgressContextValue = {
   undo: UndoState | null;
   undoLast: () => void;
   dismissUndo: () => void;
+  /** Newly added / newly verified item counts since the last visit. */
+  lastSeenContentVersion: number;
+  markContentSeen: () => void;
+  lastCategory: string | null;
+  shareLink: ShareLinkState;
+  createShareLink: () => Promise<void>;
+  resetShareLink: () => void;
 };
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -80,9 +95,15 @@ export function useProgress(): ProgressContextValue {
 
 export function ProgressProvider({
   contentVersion,
+  registry,
   children,
 }: {
   contentVersion: number;
+  /**
+   * Append-only id order, passed from the server so share links encode against
+   * exactly the registry this deploy serves (including fixtures in dev).
+   */
+  registry: string[];
   children: React.ReactNode;
 }) {
   // First render must not touch storage: the server renders the same empty
@@ -95,6 +116,9 @@ export function ProgressProvider({
   const [undo, setUndo] = useState<UndoState | null>(null);
   const [importCandidate, setImportCandidate] =
     useState<ImportCandidate | null>(null);
+  const [shareLink, setShareLink] = useState<ShareLinkState>({
+    status: "idle",
+  });
 
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveFailedReported = useRef(false);
@@ -258,6 +282,47 @@ export function ProgressProvider({
     [commit, importCandidate, progress],
   );
 
+  const markContentSeen = useCallback(() => {
+    const next = setLastSeenContentVersion(progress, contentVersion);
+    if (next !== progress) commit(next);
+  }, [commit, contentVersion, progress]);
+
+  const createShareLink = useCallback(async () => {
+    if (progress.checked.length === 0) {
+      setShareLink({ status: "nothing-to-share" });
+      return;
+    }
+
+    setShareLink({ status: "building" });
+
+    // pako is loaded on demand, so it never lands in the bundle that every
+    // checklist page downloads.
+    const { buildSharePath, encodeSharePayload } = await import("@/lib/share");
+
+    const encoded = encodeSharePayload(progress.checked, registry);
+    if (!encoded.ok) {
+      setShareLink({ status: "too-large", chars: encoded.chars });
+      track("share_created", { outcome: "too-large" });
+      return;
+    }
+
+    if (encoded.encodedCount === 0) {
+      setShareLink({ status: "nothing-to-share" });
+      return;
+    }
+
+    setShareLink({
+      status: "ready",
+      url: `${window.location.origin}${buildSharePath(encoded.payload)}`,
+      omittedCount: encoded.omittedCount,
+    });
+    track("share_created", {
+      outcome: "ok",
+      items: encoded.encodedCount,
+      chars: encoded.payload.length,
+    });
+  }, [progress.checked, registry]);
+
   const value = useMemo<ProgressContextValue>(
     () => ({
       ready,
@@ -279,19 +344,30 @@ export function ProgressProvider({
       undo,
       undoLast,
       dismissUndo: () => setUndo(null),
+      lastSeenContentVersion: progress.lastSeenContentVersion,
+      markContentSeen,
+      lastCategory: progress.lastCategory,
+      shareLink,
+      createShareLink,
+      resetShareLink: () => setShareLink({ status: "idle" }),
     }),
     [
       canPersist,
       checkedSet,
       commitImport,
+      createShareLink,
       exportNow,
       importCandidate,
+      markContentSeen,
       noteCategory,
+      progress.lastCategory,
+      progress.lastSeenContentVersion,
       progress.settings,
       ready,
       readImportFile,
       reset,
       setSetting,
+      shareLink,
       toggle,
       uncheck,
       undo,

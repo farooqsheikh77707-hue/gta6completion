@@ -1,0 +1,13 @@
+import type { GroupKind } from "./types";
+
+/** Where a group's items are listed. Collectible categories get their own page. */
+export function groupHref(kind: GroupKind, slug: string | null): string {
+  switch (kind) {
+    case "chapter":
+      return "/missions";
+    case "activity":
+      return "/activities";
+    default:
+      return slug ? `/collectibles/${slug}` : "/collectibles";
+  }
+}

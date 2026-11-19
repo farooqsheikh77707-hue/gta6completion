@@ -350,12 +350,42 @@ export function updateSettings(
   return touch(progress, { settings: { ...progress.settings, ...patch } });
 }
 
+/**
+ * Records that the user has seen everything up to this content version, so the
+ * "what's new" panel only reports changes since their last visit. It never
+ * moves backwards.
+ */
+export function setLastSeenContentVersion(
+  progress: Progress,
+  version: number,
+): Progress {
+  if (progress.lastSeenContentVersion >= version) return progress;
+  return touch(progress, { lastSeenContentVersion: version });
+}
+
 export function setLastCategory(
   progress: Progress,
   groupId: string | null,
 ): Progress {
   if (progress.lastCategory === groupId) return progress;
   return touch(progress, { lastCategory: groupId });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Backup reminder                                                            */
+/* -------------------------------------------------------------------------- */
+
+/** Where the dismissal is remembered, deliberately outside the Progress record. */
+export const BACKUP_REMINDER_KEY = "gta6-backup-reminder";
+
+/**
+ * The reminder threshold a given count has reached: 25 first, then every 50
+ * (75, 125, 175, ...). Returns null below the first threshold.
+ */
+export function backupThreshold(checkedCount: number): number | null {
+  if (checkedCount < 25) return null;
+  if (checkedCount < 75) return 25;
+  return 75 + Math.floor((checkedCount - 75) / 50) * 50;
 }
 
 /* -------------------------------------------------------------------------- */

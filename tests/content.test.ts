@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import { computeCompletion, computeGroupCompletion } from "../lib/completion";
 import {
   collectContentIssues,
+  collectRecentChanges,
   ContentValidationError,
   findFixtureItemIds,
+  MAX_CHANGES_PER_VERSION,
   parseContentBundle,
   toSlimGroups,
 } from "../lib/content-core";
@@ -510,6 +512,148 @@ describe("validation", () => {
       expect(error).toBeInstanceOf(ContentValidationError);
       expect((error as ContentValidationError).issues.length).toBeGreaterThan(1);
     }
+  });
+});
+
+/* -------------------------------------------------------------------------- */
+/* "What's new since your last visit"                                         */
+/* -------------------------------------------------------------------------- */
+
+describe("collectRecentChanges", () => {
+  const bundle = () =>
+    parseContentBundle(
+      rawContent({
+        contentVersion: 5,
+        categories: [
+          {
+            id: "c1",
+            name: "Signals",
+            requiredFor100: true,
+            items: [
+              contentItem("old", { addedIn: 1 }),
+              contentItem("added-in-4", { addedIn: 4 }),
+              contentItem("added-in-5", { addedIn: 5 }),
+              // Added earlier, confirmed later: that is "newly confirmed".
+              contentItem("confirmed-in-5", {
+                addedIn: 2,
+                verifiedIn: 5,
+                verification: {
+                  status: "confirmed-in-game",
+                  verifiedAt: "2026-11-21",
+                },
+              }),
+              // Added and confirmed in the same version: added only.
+              contentItem("both-in-3", {
+                addedIn: 3,
+                verifiedIn: 3,
+                verification: {
+                  status: "confirmed-in-game",
+                  verifiedAt: "2026-11-20",
+                },
+              }),
+              contentItem("gone", { addedIn: 5, status: "removed" }),
+            ],
+          },
+        ],
+      }),
+    );
+
+  const flatten = (changes: ReturnType<typeof collectRecentChanges>) => ({
+    added: changes.flatMap((c) => c.added.map((i) => i.id)),
+    verified: changes.flatMap((c) => c.verified.map((i) => i.id)),
+  });
+
+  it("groups changes by the version that introduced them, newest first", () => {
+    const changes = collectRecentChanges(bundle());
+
+    expect(changes.map((c) => c.contentVersion)).toEqual([5, 4, 3, 2, 1]);
+  });
+
+  it("splits newly added from newly confirmed", () => {
+    const { added, verified } = flatten(collectRecentChanges(bundle()));
+
+    expect(added).toContain("added-in-5");
+    expect(added).toContain("added-in-4");
+    expect(verified).toEqual(["confirmed-in-5"]);
+  });
+
+  it("does not report an item as newly confirmed in the version it arrived", () => {
+    const { verified } = flatten(collectRecentChanges(bundle()));
+
+    expect(verified).not.toContain("both-in-3");
+  });
+
+  it("leaves removed items out entirely", () => {
+    const { added, verified } = flatten(collectRecentChanges(bundle()));
+
+    expect(added).not.toContain("gone");
+    expect(verified).not.toContain("gone");
+  });
+
+  it("bounds how far back it looks", () => {
+    const changes = collectRecentChanges(bundle(), 2);
+
+    // contentVersion 5 with a window of 2 means versions 4 and 5 only.
+    expect(changes.map((c) => c.contentVersion)).toEqual([5, 4]);
+  });
+
+  it("carries a spoiler-safe placeholder alongside the real name", () => {
+    const withSpoiler = parseContentBundle(
+      rawContent({
+        contentVersion: 2,
+        chapters: [
+          {
+            id: "ch1",
+            name: "Chapter 1",
+            requiredFor100: true,
+            items: [
+              contentItem("s1", { addedIn: 2, spoiler: true, name: "Big Twist" }),
+            ],
+          },
+        ],
+      }),
+    );
+
+    const [brief] = collectRecentChanges(withSpoiler)[0].added;
+
+    expect(brief.spoiler).toBe(true);
+    expect(brief.name).toBe("Big Twist");
+    expect(brief.placeholder).toBe("Chapter 1 · Mission 1");
+    expect(brief.href).toBe("/missions");
+  });
+
+  it("links a collectible item to its own category page", () => {
+    const [brief] = collectRecentChanges(bundle())[0].added;
+
+    expect(brief.href).toBe("/collectibles/c1");
+  });
+
+  it("caps how many items one version can list", () => {
+    const many = parseContentBundle(
+      rawContent({
+        contentVersion: 1,
+        categories: [
+          {
+            id: "c1",
+            name: "Many",
+            requiredFor100: true,
+            items: Array.from({ length: MAX_CHANGES_PER_VERSION + 10 }, (_, i) =>
+              contentItem(`i${i}`, { addedIn: 1 }),
+            ),
+          },
+        ],
+      }),
+    );
+
+    expect(collectRecentChanges(many)[0].added).toHaveLength(
+      MAX_CHANGES_PER_VERSION,
+    );
+  });
+
+  it("reports nothing for empty content", () => {
+    expect(collectRecentChanges(parseContentBundle(productionContent()))).toEqual(
+      [],
+    );
   });
 });
 

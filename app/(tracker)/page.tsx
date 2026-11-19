@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
+import { BackupReminder } from "@/components/BackupReminder";
+import { ContinueCard } from "@/components/ContinueCard";
 import { DataPanel } from "@/components/DataPanel";
 import { InfoSections } from "@/components/InfoSections";
 import { Overview } from "@/components/Overview";
 import type { OverviewCard } from "@/components/Overview";
+import { WhatsNew } from "@/components/WhatsNew";
 import {
   getActivityGroups,
   getAllGroups,
@@ -11,6 +14,7 @@ import {
   getCollectibleGroups,
   getManifest,
   getMissionGroups,
+  getRecentChanges,
   toSlimGroups,
 } from "@/lib/content";
 import { buildPageMetadata, homeTitle } from "@/lib/seo";
@@ -65,6 +69,13 @@ export default function HomePage() {
         Tick things off as you play and your 100% progress updates instantly.
         No account, spoiler-free by default, and saved in this browser.
       </p>
+
+      <WhatsNew
+        changes={getRecentChanges()}
+        contentVersion={manifest.contentVersion}
+      />
+      <ContinueCard allGroups={allGroups} />
+      <BackupReminder contentVersion={manifest.contentVersion} />
 
       <Overview allGroups={allGroups} cards={cards} />
 

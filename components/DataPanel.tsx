@@ -65,7 +65,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
   }
 
   return (
-    <section className="rounded-lg border border-line bg-surface p-4">
+    <section id="your-progress" className="rounded-lg border border-line bg-surface p-4">
       <h2 className="text-base font-semibold">Your progress</h2>
       <p className="mt-1 text-sm text-muted">
         Everything is saved in this browser only — no account, no sign-in.
@@ -81,6 +81,8 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">
+        <ShareButton />
+
         <button
           type="button"
           onClick={() => exportNow(contentVersion)}
@@ -123,6 +125,8 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
           {error}
         </p>
       ) : null}
+
+      <ShareResult contentVersion={contentVersion} />
 
       {importCandidate ? (
         <div className="mt-3 rounded border border-accent/40 bg-accent/5 p-3">
@@ -173,5 +177,113 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
         </div>
       ) : null}
     </section>
+  );
+}
+
+function ShareButton() {
+  const { shareLink, createShareLink, ready, checkedCount } = useProgress();
+
+  return (
+    <button
+      type="button"
+      onClick={() => void createShareLink()}
+      disabled={!ready || shareLink.status === "building"}
+      className="row-tap rounded border border-accent/50 bg-accent/10 px-3 text-sm font-medium text-accent transition-colors hover:bg-accent/20 disabled:opacity-50"
+    >
+      {shareLink.status === "building"
+        ? "Building a link…"
+        : ready && checkedCount > 0
+          ? `Share my progress (${checkedCount})`
+          : "Share my progress"}
+    </button>
+  );
+}
+
+/**
+ * The resulting link. Nothing is uploaded: the whole checked set is encoded
+ * into the URL itself, so the link works with no account and no server record.
+ */
+function ShareResult({ contentVersion }: { contentVersion: number }) {
+  const { shareLink, resetShareLink, exportNow } = useProgress();
+  const [copied, setCopied] = useState(false);
+
+  async function copy(url: string) {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard access can be refused; the input is selectable as a fallback.
+      setCopied(false);
+    }
+  }
+
+  if (shareLink.status === "idle" || shareLink.status === "building") {
+    return null;
+  }
+
+  if (shareLink.status === "nothing-to-share") {
+    return (
+      <p className="mt-3 rounded border border-line bg-surface-2 px-3 py-2 text-sm text-muted">
+        Check something off first, then you&rsquo;ll have progress worth
+        sharing.
+      </p>
+    );
+  }
+
+  if (shareLink.status === "too-large") {
+    return (
+      <div className="mt-3 rounded border border-warn/40 bg-warn/10 p-3 text-sm">
+        <p className="text-warn">
+          You have more progress than fits in a link ({shareLink.chars}
+          &nbsp;characters).
+        </p>
+        <button
+          type="button"
+          onClick={() => exportNow(contentVersion)}
+          className="row-tap mt-2 rounded border border-line px-3 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+        >
+          Export a backup file instead
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-3 rounded border border-accent/40 bg-accent/5 p-3">
+      <h3 className="text-sm font-semibold">Your share link</h3>
+
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input
+          readOnly
+          value={shareLink.url}
+          onFocus={(event) => event.currentTarget.select()}
+          aria-label="Your share link"
+          className="row-tap min-w-0 flex-1 rounded border border-line bg-bg px-2 text-xs"
+        />
+        <button
+          type="button"
+          onClick={() => void copy(shareLink.url)}
+          className="row-tap shrink-0 rounded bg-accent px-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+        <button
+          type="button"
+          onClick={resetShareLink}
+          className="row-tap shrink-0 rounded border border-line px-3 text-sm text-muted transition-colors hover:text-ink"
+        >
+          Done
+        </button>
+      </div>
+
+      <p className="mt-2 text-xs text-muted">
+        Anyone opening this sees a read-only copy of your progress. Their own
+        progress is never touched.
+        {shareLink.omittedCount > 0
+          ? ` ${shareLink.omittedCount} checked item${shareLink.omittedCount === 1 ? "" : "s"} couldn't be included, because they aren't published on this site.`
+          : ""}
+      </p>
+    </div>
   );
 }

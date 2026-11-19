@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { itemLabel } from "@/lib/item-label";
+
 import { Badge } from "@/components/Badge";
 import { ItemRow, RemovedItemRow } from "@/components/ItemRow";
 import { useProgress } from "@/components/ProgressProvider";
@@ -20,6 +22,8 @@ import type { TrackedGroup } from "@/lib/types";
  * same number on every page. `displayGroups` is the full content for this page
  * only, which keeps per-page JS down.
  */
+export type ItemFilter = "all" | "remaining" | "completed";
+
 export function Tracker({
   allGroups,
   displayGroups,
@@ -31,7 +35,21 @@ export function Tracker({
   lastVerified?: string | null;
   emptyMessage?: string;
 }) {
-  const { checked, ready, settings, noteCategory } = useProgress();
+  const { checked, ready, settings, setSetting, noteCategory } = useProgress();
+
+  // "Remaining only" is the persisted hideCompleted preference; "completed" is
+  // a transient view, so it is not written to storage.
+  const [filter, setFilter] = useState<ItemFilter>(
+    settings.hideCompleted ? "remaining" : "all",
+  );
+  const [search, setSearch] = useState("");
+
+  function changeFilter(next: ItemFilter) {
+    setFilter(next);
+    setSetting({ hideCompleted: next === "remaining" });
+  }
+
+  const query = search.trim().toLowerCase();
 
   const overall = useMemo(
     () => computeCompletion(allGroups, checked),
@@ -102,6 +120,10 @@ export function Tracker({
         overall={overall}
         activeGroup={displayGroups.length > 1 ? activeGroup : undefined}
         ready={ready}
+        filter={filter}
+        onFilterChange={changeFilter}
+        search={search}
+        onSearchChange={setSearch}
       />
 
       <div className="space-y-6">
@@ -112,9 +134,27 @@ export function Tracker({
           const active = group.items.filter(
             (item) => item.status === "active",
           );
-          const visible = settings.hideCompleted
-            ? active.filter((item) => !checked.has(item.id))
-            : active;
+
+          const visible = active.filter((item) => {
+            const isChecked = checked.has(item.id);
+
+            if (filter === "remaining" && isChecked) return false;
+            if (filter === "completed" && !isChecked) return false;
+
+            if (query === "") return true;
+            // Match the name as it is currently shown, so searching can never
+            // surface a name that spoiler mode is hiding.
+            return itemLabel(
+              item,
+              group.name,
+              group.kind,
+              settings.spoilers,
+              isChecked,
+            )
+              .toLowerCase()
+              .includes(query);
+          });
+
           const removedButChecked = group.items.filter(
             (item) => item.status === "removed" && checked.has(item.id),
           );
@@ -141,8 +181,11 @@ export function Tracker({
                 <EmptyGroup message={emptyMessage} lastVerified={lastVerified} />
               ) : visible.length === 0 ? (
                 <p className="px-3 py-6 text-center text-sm text-muted">
-                  Everything here is checked off. Turn off “Hide completed” to
-                  see it again.
+                  {query !== ""
+                    ? "Nothing here matches your search."
+                    : filter === "remaining"
+                      ? "Everything here is checked off."
+                      : "Nothing here is checked off yet."}
                 </p>
               ) : (
                 <ul>
@@ -182,10 +225,18 @@ function StickyHeader({
   overall,
   activeGroup,
   ready,
+  filter,
+  onFilterChange,
+  search,
+  onSearchChange,
 }: {
   overall: ReturnType<typeof computeCompletion>;
   activeGroup?: GroupCompletion;
   ready: boolean;
+  filter: ItemFilter;
+  onFilterChange: (next: ItemFilter) => void;
+  search: string;
+  onSearchChange: (next: string) => void;
 }) {
   const tone =
     overall.label === "verified-100"
@@ -261,6 +312,35 @@ function StickyHeader({
             : "—"}
         </p>
       ) : null}
+
+      <div className="mt-2 flex gap-2">
+        <label className="min-w-0 flex-1">
+          <span className="sr-only">Search by name</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder="Search by name"
+            /* 16px keeps iOS Safari from zooming in on focus. */
+            className="row-tap w-full rounded border border-line bg-surface px-2.5 text-[16px]"
+          />
+        </label>
+
+        <label className="shrink-0">
+          <span className="sr-only">Filter items</span>
+          <select
+            value={filter}
+            onChange={(event) =>
+              onFilterChange(event.target.value as ItemFilter)
+            }
+            className="row-tap rounded border border-line bg-surface px-2 text-sm"
+          >
+            <option value="all">Show all</option>
+            <option value="remaining">Remaining only</option>
+            <option value="completed">Completed only</option>
+          </select>
+        </label>
+      </div>
     </div>
   );
 }
@@ -328,7 +408,10 @@ function EmptyGroup({
   );
 }
 
-/** Spoiler and hide-completed switches, rendered above the checklist. */
+/**
+ * Spoiler mode, rendered above the checklist. Filtering and search live in the
+ * sticky header, where they stay reachable while scrolling a long list.
+ */
 export function TrackerControls() {
   const { settings, setSetting } = useProgress();
 
@@ -339,12 +422,6 @@ export function TrackerControls() {
         onChange={(value) => setSetting({ spoilers: value })}
         label="Spoiler-free mode"
         hint="Hides unchecked mission names until you reveal them"
-      />
-      <Switch
-        checked={settings.hideCompleted}
-        onChange={(value) => setSetting({ hideCompleted: value })}
-        label="Hide completed"
-        hint="Show only what you still have left"
       />
     </div>
   );

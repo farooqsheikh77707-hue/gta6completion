@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { resolveRequiredFor100 } from "./completion";
 import type { CompletionGroupInput } from "./completion";
+import { spoilerPlaceholder } from "./item-label";
+import { groupHref } from "./routes";
 import {
   activitiesFileSchema,
   changelogFileSchema,
@@ -351,6 +353,89 @@ export function toSlimGroups(
       requiredFor100: item.requiredFor100,
     })),
   }));
+}
+
+/* -------------------------------------------------------------------------- */
+/* "What's new since your last visit"                                         */
+/* -------------------------------------------------------------------------- */
+
+/** Just enough of an item to list it, with its spoiler-safe name alongside. */
+export type ItemBrief = {
+  id: string;
+  name: string;
+  placeholder: string;
+  spoiler: boolean;
+  groupName: string;
+  href: string;
+};
+
+export type VersionChanges = {
+  contentVersion: number;
+  added: ItemBrief[];
+  verified: ItemBrief[];
+};
+
+/** Items beyond this per version collapse into an "and N more" line. */
+export const MAX_CHANGES_PER_VERSION = 25;
+
+/**
+ * Changes grouped by the content version that introduced them, newest first.
+ *
+ * Bounded to the most recent `maxVersions` so the payload cannot grow without
+ * limit; the client then keeps only the versions after the one it last saw.
+ */
+export function collectRecentChanges(
+  bundle: ContentBundle,
+  maxVersions = 10,
+): VersionChanges[] {
+  const floor = bundle.manifest.contentVersion - maxVersions + 1;
+  const byVersion = new Map<number, VersionChanges>();
+
+  const entry = (version: number): VersionChanges => {
+    const existing = byVersion.get(version);
+    if (existing) return existing;
+    const created: VersionChanges = {
+      contentVersion: version,
+      added: [],
+      verified: [],
+    };
+    byVersion.set(version, created);
+    return created;
+  };
+
+  for (const group of bundle.allGroups) {
+    for (const item of group.items) {
+      if (item.status !== "active") continue;
+
+      const brief: ItemBrief = {
+        id: item.id,
+        name: item.name,
+        placeholder: spoilerPlaceholder(group.name, group.kind, item.ordinal),
+        spoiler: item.spoiler,
+        groupName: group.name,
+        href: groupHref(group.kind, group.slug),
+      };
+
+      if (item.addedIn >= floor) entry(item.addedIn).added.push(brief);
+
+      // Only count verification as news if it happened after the item landed.
+      if (
+        item.verifiedIn !== null &&
+        item.verifiedIn >= floor &&
+        item.verifiedIn > item.addedIn
+      ) {
+        entry(item.verifiedIn).verified.push(brief);
+      }
+    }
+  }
+
+  return [...byVersion.values()]
+    .sort((a, b) => b.contentVersion - a.contentVersion)
+    .map((change) => ({
+      ...change,
+      added: change.added.slice(0, MAX_CHANGES_PER_VERSION),
+      verified: change.verified.slice(0, MAX_CHANGES_PER_VERSION),
+    }));
 }
 
 /** Re-exported so callers do not need to reach into lib/schema.ts or types.ts. */

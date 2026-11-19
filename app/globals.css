@@ -61,7 +61,7 @@
 html {
   background: var(--bg);
   /* Keep the sticky header from covering in-page anchor targets. */
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 11rem;
 }
 
 body {

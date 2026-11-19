@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Badge, RequirementBadge, VerificationBadge } from "@/components/Badge";
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
-import { isConfirmed, itemNoun } from "@/lib/types";
+import { isSpoilerHidden, spoilerPlaceholder } from "@/lib/item-label";
+import { isConfirmed } from "@/lib/types";
 import type { GroupKind, TrackedItem } from "@/lib/types";
 
 /**
@@ -28,9 +29,10 @@ export function ItemRow({
   const [revealed, setRevealed] = useState(false);
 
   const checked = isChecked(item.id);
-  const hidden = item.spoiler && settings.spoilers && !checked && !revealed;
+  const hidden =
+    !revealed && isSpoilerHidden(item.spoiler, settings.spoilers, checked);
 
-  const placeholder = `${groupName} · ${itemNoun(groupKind)} ${item.ordinal}`;
+  const placeholder = spoilerPlaceholder(groupName, groupKind, item.ordinal);
   const label = hidden ? placeholder : item.name;
 
   const secondary = [item.hint, item.notes].filter(Boolean).join(" — ");

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   applyImport,
   BACKUP_KEY,
+  backupThreshold,
   buildExport,
   canPersistTo,
   clearProgress,
@@ -17,6 +18,7 @@ import {
   runMigrations,
   saveProgress,
   setChecked,
+  setLastSeenContentVersion,
   STORAGE_KEY,
   toggleChecked,
   updateSettings,
@@ -405,6 +407,54 @@ describe("import", () => {
     const imported = applyImport(parsed.data, createProgress(1), "replace");
 
     expect(imported.checked).toEqual(["a", "b"]);
+  });
+});
+
+describe("backup reminder thresholds", () => {
+  it("stays quiet below 25", () => {
+    expect(backupThreshold(0)).toBeNull();
+    expect(backupThreshold(24)).toBeNull();
+  });
+
+  it("fires first at 25, then every 50", () => {
+    expect(backupThreshold(25)).toBe(25);
+    expect(backupThreshold(74)).toBe(25);
+    expect(backupThreshold(75)).toBe(75);
+    expect(backupThreshold(124)).toBe(75);
+    expect(backupThreshold(125)).toBe(125);
+    expect(backupThreshold(174)).toBe(125);
+    expect(backupThreshold(175)).toBe(175);
+  });
+
+  it("never goes backwards as the count grows", () => {
+    let previous = 0;
+    for (let count = 0; count < 400; count += 1) {
+      const threshold = backupThreshold(count) ?? 0;
+      expect(threshold).toBeGreaterThanOrEqual(previous);
+      previous = threshold;
+    }
+  });
+});
+
+describe("setLastSeenContentVersion", () => {
+  it("moves forward and refreshes the timestamp", () => {
+    const progress = { ...createProgress(1), lastSeenContentVersion: 1 };
+
+    expect(setLastSeenContentVersion(progress, 3).lastSeenContentVersion).toBe(
+      3,
+    );
+  });
+
+  it("never moves backwards, and returns the same object", () => {
+    const progress = { ...createProgress(5), lastSeenContentVersion: 5 };
+
+    expect(setLastSeenContentVersion(progress, 2)).toBe(progress);
+  });
+
+  it("is a no-op at the same version", () => {
+    const progress = createProgress(4);
+
+    expect(setLastSeenContentVersion(progress, 4)).toBe(progress);
   });
 });
 
