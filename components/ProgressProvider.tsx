@@ -12,15 +12,20 @@ import {
 
 import { track } from "@/lib/analytics";
 import {
+  backupBeforeReplace,
+  detectIndexedDb,
+  detectLocalStorage,
+  loadFromStores,
+  saveToStore,
+} from "@/lib/progress-store";
+import type { KeyValueStore } from "@/lib/progress-store";
+import {
   applyImport,
   buildExport,
-  clearProgress,
   countFor,
   createProgress,
   exportFilename,
-  loadProgress,
   previewImport,
-  saveProgress,
   setChecked as setCheckedId,
   setCount,
   setLastCategory,
@@ -136,48 +141,63 @@ export function ProgressProvider({
 
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveFailedReported = useRef(false);
+  /** The active backend: IndexedDB where available, localStorage otherwise. */
+  const storeRef = useRef<KeyValueStore | null>(null);
+  /** Kept separately so a Replace backup always lands somewhere durable. */
+  const fallbackRef = useRef<KeyValueStore | null>(null);
 
   useEffect(() => {
-    const result = loadProgress(contentVersion);
+    let cancelled = false;
 
-    /* eslint-disable react-hooks/set-state-in-effect --
-     * Deliberate one-time hydration from localStorage. It cannot happen during
-     * render without breaking the server/client match, so the first paint is
-     * the empty server state and this promotes it to the saved state once, on
-     * mount. `ready` gates the UI so no percentage is shown before then. */
-    setProgress(result.progress);
-    setCanPersist(result.canPersist);
-    setReady(true);
-    /* eslint-enable react-hooks/set-state-in-effect */
+    void (async () => {
+      const [primary, fallback] = [
+        await detectIndexedDb(),
+        detectLocalStorage(),
+      ];
+      storeRef.current = primary ?? fallback;
+      fallbackRef.current = fallback;
 
-    track("tracker_opened");
-    if (result.source === "ok") {
-      track("returning_visitor", {
-        checked: result.progress.checked.length,
-      });
-    }
-    if (!result.canPersist) {
-      track("save_failed", { reason: "unavailable" });
-    }
+      const result = await loadFromStores(contentVersion, primary, fallback);
+      if (cancelled) return;
+
+      setProgress(result.progress);
+      setCanPersist(result.canPersist);
+      setReady(true);
+
+      track("tracker_opened", { backend: result.backend });
+      if (result.progress.checked.length > 0) {
+        track("returning_visitor", {
+          checked: result.progress.checked.length,
+        });
+      }
+      if (result.migrated) track("progress_imported", { mode: "migrated" });
+      if (!result.canPersist) track("save_failed", { reason: "unavailable" });
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [contentVersion]);
 
   /** Every mutation goes through here, so nothing can change state without saving. */
   const commit = useCallback(
     (next: Progress) => {
+      // The UI updates immediately; the write settles behind it.
       setProgress(next);
 
-      const result = saveProgress(next);
-      if (result.ok) {
-        saveFailedReported.current = false;
-        setCanPersist(true);
-        return;
-      }
+      void saveToStore(storeRef.current, next).then((result) => {
+        if (result.ok) {
+          saveFailedReported.current = false;
+          setCanPersist(true);
+          return;
+        }
 
-      setCanPersist(false);
-      if (!saveFailedReported.current) {
-        saveFailedReported.current = true;
-        track("save_failed", { reason: result.error ?? "unknown" });
-      }
+        setCanPersist(false);
+        if (!saveFailedReported.current) {
+          saveFailedReported.current = true;
+          track("save_failed", { reason: result.error ?? "unknown" });
+        }
+      });
     },
     [],
   );
@@ -280,9 +300,16 @@ export function ProgressProvider({
     const fresh = createProgress(contentVersion);
     // Keep the user's display preferences; only the checklist is cleared.
     const next: Progress = { ...fresh, settings: progress.settings };
-    clearProgress();
-    commit(next);
-  }, [commit, contentVersion, progress.settings]);
+
+    void (async () => {
+      // A reset is destructive too, so it gets the same safety net.
+      await backupBeforeReplace(
+        storeRef.current ?? fallbackRef.current,
+        progress,
+      );
+      commit(next);
+    })();
+  }, [commit, contentVersion, progress]);
 
   const exportNow = useCallback(
     (version: number) => {
@@ -325,9 +352,20 @@ export function ProgressProvider({
   const commitImport = useCallback(
     (mode: ImportMode) => {
       if (!importCandidate) return;
-      commit(applyImport(importCandidate.data, progress, mode));
-      setImportCandidate(null);
-      track("progress_imported", { mode });
+
+      void (async () => {
+        // Replace is the one action that can destroy progress, so the state it
+        // overwrites is copied aside first, automatically.
+        if (mode === "replace") {
+          await backupBeforeReplace(
+            storeRef.current ?? fallbackRef.current,
+            progress,
+          );
+        }
+        commit(applyImport(importCandidate.data, progress, mode));
+        setImportCandidate(null);
+        track("progress_imported", { mode });
+      })();
     },
     [commit, importCandidate, progress],
   );
