@@ -52,6 +52,7 @@ export type RawContent = {
   requirements?: unknown;
   trophies?: unknown;
   regions?: unknown;
+  catalogue?: unknown;
 };
 
 export type ContentBundle = {
@@ -59,6 +60,8 @@ export type ContentBundle = {
   missions: TrackedGroup[];
   collectibles: TrackedGroup[];
   activities: TrackedGroup[];
+  /** Discovery domains: vehicles, animals, weapons and the like. */
+  catalogue: TrackedGroup[];
   changelog: ChangelogEntry[];
   sizes: SizesFile;
   /** Where compiled items say their information came from. */
@@ -199,6 +202,12 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/activities.json",
     issues,
   );
+  const catalogueFile = parseFile(
+    collectiblesFileSchema,
+    raw.catalogue ?? { categories: [] },
+    "content/catalogue.json",
+    issues,
+  );
   const changelogFile = parseFile(
     changelogFileSchema,
     raw.changelog,
@@ -246,6 +255,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !missionsFile ||
     !collectiblesFile ||
     !activitiesFile ||
+    !catalogueFile ||
     !changelogFile ||
     !sizesFile ||
     !sourcesFile ||
@@ -265,14 +275,18 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
   const activities = activitiesFile.categories.map((category) =>
     normaliseGroup(category, "activity", false),
   );
+  const catalogue = catalogueFile.categories.map((category) =>
+    normaliseGroup(category, "catalogue", true),
+  );
 
-  const allGroups = [...missions, ...collectibles, ...activities];
+  const allGroups = [...missions, ...collectibles, ...activities, ...catalogue];
 
   return {
     manifest,
     missions,
     collectibles,
     activities,
+    catalogue,
     changelog: [...changelogFile.entries].sort(
       (a, b) => b.contentVersion - a.contentVersion,
     ),
@@ -312,7 +326,8 @@ export function findFixtureItemIds(raw: RawContent): string[] {
     Object.values(record).forEach(walk);
   };
 
-  walk([raw.missions, raw.collectibles, raw.activities]);
+  // Every file that can carry items, or the gate stops covering new domains.
+  walk([raw.missions, raw.collectibles, raw.activities, raw.catalogue]);
   return found;
 }
 

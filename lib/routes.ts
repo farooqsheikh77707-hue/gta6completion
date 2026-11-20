@@ -7,6 +7,8 @@ export function groupHref(kind: GroupKind, slug: string | null): string {
       return "/missions";
     case "activity":
       return "/activities";
+    case "catalogue":
+      return slug ? `/catalogue/${slug}` : "/catalogue";
     default:
       return slug ? `/collectibles/${slug}` : "/collectibles";
   }

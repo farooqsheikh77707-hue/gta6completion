@@ -81,6 +81,7 @@ export function productionContent(): RawContent {
     missions: readJson("content/missions.json"),
     collectibles: readJson("content/collectibles.json"),
     activities: readJson("content/activities.json"),
+    catalogue: readJson("content/catalogue.json"),
     changelog: readJson("content/changelog.json"),
     sizes: readJson("content/sizes.json"),
     sources: readJson("content/sources.json"),
@@ -97,6 +98,7 @@ export function fixtureContent(): RawContent {
     missions: readJson("fixtures/missions.json"),
     collectibles: readJson("fixtures/collectibles.json"),
     activities: readJson("fixtures/activities.json"),
+    catalogue: readJson("fixtures/catalogue.json"),
     sources: readJson("fixtures/sources.json"),
     requirements: readJson("fixtures/requirements.json"),
   };

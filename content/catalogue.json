@@ -1,0 +1,97 @@
+{
+  "note": "Discovery domains — the things you find rather than complete. Headline totals are cross-checked across three 100% checklists; the detailed breakdowns come from a single progress-database guide and are labelled as such. No individual vehicle, animal or weapon is listed: no source publishes a verified per-item list, so each domain links to the requirement that tracks its count.",
+  "categories": [
+    {
+      "id": "vehicles",
+      "name": "Vehicles",
+      "requiredFor100": true,
+      "total": 277,
+      "totalConfirmed": false,
+      "trackedVia": "r-base-vehicles-scanned",
+      "blurb": "Two hundred of the 277 base models must be scanned. Standout vehicles are a separate, larger set that is reported not to count toward that requirement, which is why the two totals differ so sharply.",
+      "breakdown": [
+        { "name": "Base models (count toward 100%)", "total": 277 },
+        { "name": "Standout vehicles (do not count)", "total": 280, "note": "Single-sourced." },
+        { "name": "Cars", "total": 157, "note": "Single-sourced." },
+        { "name": "Service vehicles", "total": 47, "note": "Single-sourced." },
+        { "name": "Bikes", "total": 29, "note": "Single-sourced." },
+        { "name": "Watercraft", "total": 28, "note": "Single-sourced." },
+        { "name": "Aircraft", "total": 16, "note": "Single-sourced." }
+      ],
+      "evidence": {
+        "sources": ["powerpyx", "endgametools", "game-checklists"],
+        "agreement": 3,
+        "conflicts": [
+          "The 277 base-model figure is agreed by three checklists. The 557 overall total and every sub-count below it come from one progress-database guide only, and are not corroborated.",
+          "One guide's introduction gives 557 vehicles where its own checklist gives 277 base models."
+        ]
+      },
+      "items": []
+    },
+    {
+      "id": "animals",
+      "name": "Animals",
+      "requiredFor100": true,
+      "total": 255,
+      "totalConfirmed": false,
+      "trackedVia": "r-animals-studied",
+      "blurb": "A hundred of the 255 must be studied, the widest margin of any requirement in the game. The species split below is reported by a single guide.",
+      "breakdown": [
+        { "name": "Hunts", "total": 61, "note": "Single-sourced." },
+        { "name": "Birds", "total": 60, "note": "Single-sourced." },
+        { "name": "Fish", "total": 35, "note": "Single-sourced." },
+        { "name": "Cats & dogs", "total": 34, "note": "Single-sourced." },
+        { "name": "Other", "total": 23, "note": "Single-sourced." },
+        { "name": "Mammals", "total": 18, "note": "Single-sourced." },
+        { "name": "Aquatic", "total": 18, "note": "Single-sourced." },
+        { "name": "Reptiles", "total": 6, "note": "Single-sourced." }
+      ],
+      "evidence": {
+        "sources": ["powerpyx", "endgametools", "game-checklists"],
+        "agreement": 3,
+        "conflicts": [
+          "The 255 total is agreed by three checklists. The species split comes from one progress-database guide only.",
+          "A separate report of \"over 160\" animals was not reproduced by any checklist we read."
+        ]
+      },
+      "items": []
+    },
+    {
+      "id": "weapons",
+      "name": "Weapons",
+      "requiredFor100": true,
+      "total": 66,
+      "totalConfirmed": false,
+      "trackedVia": "r-standard-weapons",
+      "blurb": "Fifty of the 66 standard weapons are enough. Variants of a base weapon are a much larger set and are reported not to count as separate finds.",
+      "breakdown": [
+        { "name": "Guns", "total": 53, "note": "Single-sourced." },
+        { "name": "Melee", "total": 9, "note": "Single-sourced." },
+        { "name": "Explosives", "total": 4, "note": "Single-sourced." },
+        { "name": "Variants (do not count)", "total": 130, "note": "Single-sourced." }
+      ],
+      "evidence": {
+        "sources": ["powerpyx", "endgametools", "game-checklists"],
+        "agreement": 3,
+        "conflicts": [
+          "The 66 standard-weapon total is agreed by three checklists, and 53 + 9 + 4 matches it. The 130 variants come from one progress-database guide only."
+        ]
+      },
+      "items": []
+    },
+    {
+      "id": "equipment",
+      "name": "Equipment",
+      "requiredFor100": false,
+      "total": 12,
+      "totalConfirmed": false,
+      "blurb": "Twelve pieces of equipment are listed in the progress database. No 100% checklist we read mentions them, so they are tracked here as optional.",
+      "evidence": {
+        "sources": ["powerpyx"],
+        "agreement": 1,
+        "conflicts": ["Only one guide lists this domain, and no 100% checklist includes it."]
+      },
+      "items": []
+    }
+  ]
+}

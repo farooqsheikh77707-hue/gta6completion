@@ -155,9 +155,22 @@ own (`lib/indexable.ts`): 10+ active items that are confirmed **and** carry an
 original hint or note, or a small category that is fully documented. A confirmed
 total on its own is never enough.
 
+The catalogue domains — vehicles, animals, weapons — are judged differently,
+because they have no per-item work to judge: no source publishes a verified
+list of all 277 vehicles, so we publish none. They qualify on a headline total
+that three independent sources agree on, our own account of how many the 100%
+requirement needs, and a breakdown of at least three parts. A domain whose
+total is single-sourced never qualifies.
+
 Pages that do not qualify get a `noindex` meta tag and are left out of the
 sitemap, but are never blocked in `robots.txt` — a blocked page is one whose
 `noindex` Google cannot read.
+
+`/sitemap.xml` lists everything indexable. The same URLs are also split by
+entity type at `/sitemaps/<type>.xml`, which is what makes Search Console's
+coverage report readable per section; `robots.txt` advertises all of them, and
+the overlap is allowed by the sitemap protocol. Both are generated from one
+table in `lib/sitemap-entries.ts`, so they cannot drift apart.
 
 ## Layout
 
@@ -167,6 +180,7 @@ app/
                 Its layout owns the progress provider.
   share/        read-only view of a shared link; dynamic, no provider
   api/og/       preview image for a share link
+  sitemaps/     one XML sitemap per entity type
 components/   UI; the client components are the tracker, provider and panels
 lib/
   schema.ts         Zod schemas for content, progress and export files
@@ -178,6 +192,7 @@ lib/
   progress-import.ts  Zod import validation, loaded on demand
   share.ts          share-link encode/decode, loaded on demand
   indexable.ts      the indexing threshold
+  sitemap-entries.ts  the URL table behind both sitemap forms
 content/      published data
 fixtures/     dev-only placeholder data, never shipped
 tests/        unit tests

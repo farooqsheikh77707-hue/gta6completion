@@ -1,0 +1,95 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  indexableEntries,
+  sectionById,
+  SITEMAP_SECTIONS,
+} from "@/lib/sitemap-entries";
+
+/**
+ * The per-type sitemaps and the complete one are generated from the same
+ * table, so the thing worth testing is that the split stays faithful: no page
+ * is listed twice, none is lost between sections, and nothing that failed its
+ * indexing gate slips in.
+ */
+
+describe("the sitemap sections", () => {
+  it("have unique, file-safe ids and a label each", () => {
+    const ids = SITEMAP_SECTIONS.map((section) => section.id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+
+    for (const section of SITEMAP_SECTIONS) {
+      expect(section.id).toMatch(/^[a-z0-9-]+$/);
+      expect(section.label.trim()).toBeTruthy();
+      expect(sectionById(section.id)).toBe(section);
+    }
+  });
+
+  it("are the only sections resolvable by id", () => {
+    expect(sectionById("catalogue")).toBeDefined();
+    expect(sectionById("nope")).toBeUndefined();
+    expect(sectionById("")).toBeUndefined();
+  });
+
+  it("list no page twice, in a section or across them", () => {
+    const paths = SITEMAP_SECTIONS.flatMap((section) =>
+      section.entries().map((entry) => entry.path),
+    );
+
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it("add up to the complete sitemap", () => {
+    const fromSections = SITEMAP_SECTIONS.flatMap((section) =>
+      indexableEntries(section).map((entry) => entry.path),
+    ).sort();
+
+    const complete = indexableEntries()
+      .map((entry) => entry.path)
+      .sort();
+
+    expect(fromSections).toEqual(complete);
+  });
+
+  it("list only pages that passed their indexing gate", () => {
+    for (const entry of indexableEntries()) {
+      expect(entry.indexable).toBe(true);
+    }
+  });
+
+  it("give every listed page a root-relative path and a sane priority", () => {
+    for (const section of SITEMAP_SECTIONS) {
+      for (const entry of section.entries()) {
+        expect(entry.path.startsWith("/")).toBe(true);
+        expect(entry.path).not.toContain("undefined");
+        expect(entry.path).not.toContain("null");
+        expect(entry.priority).toBeGreaterThan(0);
+        expect(entry.priority).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("cover every section of the site that has its own pages", () => {
+    const ids = SITEMAP_SECTIONS.map((section) => section.id);
+
+    expect(ids).toEqual([
+      "core",
+      "requirements",
+      "missions",
+      "collectibles",
+      "catalogue",
+      "activities",
+      "trophies",
+    ]);
+  });
+
+  it("always keep the home page and how-it-works listed", () => {
+    const core = indexableEntries(sectionById("core")).map(
+      (entry) => entry.path,
+    );
+
+    expect(core).toContain("/");
+    expect(core).toContain("/how-it-works");
+  });
+});

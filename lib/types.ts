@@ -72,7 +72,12 @@ export type Missable = {
   alternative: string | null;
 };
 
-export type GroupKind = "chapter" | "collectible" | "activity";
+export type GroupKind =
+  | "chapter"
+  | "collectible"
+  | "activity"
+  /** Discovery domains: things you find rather than complete. */
+  | "catalogue";
 
 /** Noun used in spoiler-safe placeholders, e.g. "Chapter 1 · Mission 4". */
 export function itemNoun(kind: GroupKind): string {

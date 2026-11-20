@@ -17,6 +17,7 @@ import { composeRegistry, ITEM_REGISTRY } from "./item-registry";
 import type { TrackedGroup } from "./types";
 
 import activitiesJson from "../content/activities.json";
+import catalogueJson from "../content/catalogue.json";
 import changelogJson from "../content/changelog.json";
 import collectiblesJson from "../content/collectibles.json";
 import manifestJson from "../content/manifest.json";
@@ -58,6 +59,7 @@ function readRawContent(): RawContent {
     requirements: requirementsJson,
     trophies: trophiesJson,
     regions: regionsJson,
+    catalogue: catalogueJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -67,6 +69,7 @@ function readRawContent(): RawContent {
     missions: readFixtureFile("missions.json"),
     collectibles: readFixtureFile("collectibles.json"),
     activities: readFixtureFile("activities.json"),
+    catalogue: readFixtureFile("catalogue.json"),
     sources: readFixtureFile("sources.json"),
     requirements: readFixtureFile("requirements.json"),
   };
@@ -143,6 +146,14 @@ export function getTrophies() {
 
 export function getRegions() {
   return getContent().regions;
+}
+
+export function getCatalogueGroups(): TrackedGroup[] {
+  return getContent().catalogue;
+}
+
+export function getCatalogueGroup(slug: string): TrackedGroup | undefined {
+  return getContent().catalogue.find((group) => group.slug === slug);
 }
 
 /** Markers the public may see; the visibility rule is applied server-side. */

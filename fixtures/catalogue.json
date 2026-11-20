@@ -1,0 +1,51 @@
+{
+  "categories": [
+    {
+      "id": "fx-c-vehicles",
+      "name": "Fixture Vehicles",
+      "requiredFor100": true,
+      "blurb": "Dev fixture only. A catalogue domain with a headline total and a breakdown, but no tickable items — the shape the real catalogue uses before locations exist.",
+      "total": 42,
+      "totalConfirmed": false,
+      "trackedVia": "r-fx-scans",
+      "evidence": {
+        "sources": ["fx-src-a", "fx-src-b", "fx-src-c"],
+        "agreement": 3,
+        "conflicts": [],
+        "trophyCorroborated": false
+      },
+      "breakdown": [
+        { "name": "Fixture cars", "total": 30 },
+        { "name": "Fixture boats", "total": 12 },
+        { "name": "Fixture aircraft", "total": null, "note": "Not counted by any source." }
+      ],
+      "items": []
+    },
+    {
+      "id": "fx-c-curios",
+      "name": "Fixture Curios",
+      "requiredFor100": false,
+      "blurb": "Dev fixture only. Optional domain, single-sourced, with one tickable item so the tracker path is exercised too.",
+      "total": null,
+      "totalConfirmed": false,
+      "evidence": {
+        "sources": ["fx-src-a"],
+        "agreement": 1,
+        "conflicts": ["One source says 8, another says 9."],
+        "trophyCorroborated": false
+      },
+      "breakdown": [],
+      "items": [
+        {
+          "id": "fx-c-curios-001",
+          "status": "active",
+          "name": "Fixture Curio A",
+          "hint": "Fixture hint: behind the fixture diner.",
+          "addedIn": 1,
+          "verification": { "status": "community-reported", "verifiedAt": null },
+          "fixture": true
+        }
+      ]
+    }
+  ]
+}

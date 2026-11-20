@@ -1,0 +1,148 @@
+import {
+  getActivityGroups,
+  getCatalogueGroups,
+  getCollectibleGroups,
+  getMissionGroups,
+  getRequirementGroups,
+  getTrophies,
+} from "@/lib/content";
+import {
+  aggregateIsIndexable,
+  catalogueGroupIsIndexable,
+  groupIsIndexable,
+  hubIsIndexable,
+  missionsPageIsIndexable,
+  requirementsPageIsIndexable,
+  trophiesPageIsIndexable,
+} from "@/lib/indexable";
+
+/**
+ * Every URL this site would like indexed, grouped by entity type.
+ *
+ * One source of truth for /sitemap.xml and for the per-type sitemaps. A page
+ * appears only once it passes its own indexing threshold; pages that have not
+ * earned indexing carry a `noindex` tag instead and are never crawl-blocked.
+ */
+
+export type SitemapEntry = {
+  path: string;
+  indexable: boolean;
+  priority: number;
+};
+
+export type SitemapSection = {
+  /** Also the filename: /sitemaps/<id>.xml */
+  id: string;
+  /** Human label, used in the report at /how-it-works and in tests. */
+  label: string;
+  entries: () => SitemapEntry[];
+};
+
+export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
+  {
+    id: "core",
+    label: "Core pages",
+    entries: () => [
+      { path: "/", indexable: true, priority: 1 },
+      // Original explanatory writing, so it does not depend on item counts.
+      { path: "/how-it-works", indexable: true, priority: 0.5 },
+    ],
+  },
+  {
+    id: "requirements",
+    label: "100% requirements",
+    entries: () => [
+      {
+        path: "/gta-6-100-percent-completion",
+        indexable: requirementsPageIsIndexable(getRequirementGroups())
+          .indexable,
+        priority: 0.95,
+      },
+    ],
+  },
+  {
+    id: "missions",
+    label: "Missions",
+    entries: () => [
+      {
+        path: "/missions",
+        indexable: missionsPageIsIndexable(getMissionGroups()).indexable,
+        priority: 0.9,
+      },
+    ],
+  },
+  {
+    id: "collectibles",
+    label: "Collectibles",
+    entries: () => {
+      const groups = getCollectibleGroups();
+      return [
+        {
+          path: "/collectibles",
+          indexable: hubIsIndexable(groups).indexable,
+          priority: 0.9,
+        },
+        ...groups.map((group) => ({
+          path: `/collectibles/${group.slug}`,
+          indexable: groupIsIndexable(group).indexable,
+          priority: 0.7,
+        })),
+      ];
+    },
+  },
+  {
+    id: "catalogue",
+    label: "Vehicles, animals & weapons",
+    entries: () => {
+      const groups = getCatalogueGroups();
+      return [
+        {
+          path: "/catalogue",
+          indexable: hubIsIndexable(groups, catalogueGroupIsIndexable)
+            .indexable,
+          priority: 0.8,
+        },
+        ...groups.map((group) => ({
+          path: `/catalogue/${group.slug}`,
+          indexable: catalogueGroupIsIndexable(group).indexable,
+          priority: 0.7,
+        })),
+      ];
+    },
+  },
+  {
+    id: "activities",
+    label: "Activities",
+    entries: () => [
+      {
+        path: "/activities",
+        indexable: aggregateIsIndexable(getActivityGroups()).indexable,
+        priority: 0.8,
+      },
+    ],
+  },
+  {
+    id: "trophies",
+    label: "Trophies",
+    entries: () => [
+      {
+        path: "/trophies",
+        indexable: trophiesPageIsIndexable(getTrophies()).indexable,
+        priority: 0.8,
+      },
+    ],
+  },
+] as const;
+
+export function sectionById(id: string): SitemapSection | undefined {
+  return SITEMAP_SECTIONS.find((section) => section.id === id);
+}
+
+/** The indexable entries of one section, or of every section. */
+export function indexableEntries(section?: SitemapSection): SitemapEntry[] {
+  const sections = section ? [section] : SITEMAP_SECTIONS;
+
+  return sections
+    .flatMap((each) => each.entries())
+    .filter((entry) => entry.indexable);
+}

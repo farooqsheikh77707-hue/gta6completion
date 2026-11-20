@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import {
+  CategoryBreakdown,
+  CategoryEvidence,
+  CategoryTracking,
+} from "@/components/CategoryDetail";
 import {
   LastVerified,
   MethodologySummary,
@@ -17,7 +21,6 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { groupIsIndexable } from "@/lib/indexable";
-import { isCrossChecked } from "@/lib/types";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -94,71 +97,9 @@ export default async function CollectibleCategoryPage({
         lastVerified={formatDate(manifest.updatedAt)}
       />
 
-      {group.evidence ? (
-        <section className="mt-8 text-sm">
-          <h2 className="text-base font-semibold">Where these numbers come from</h2>
-          <p className="mt-2 text-muted">
-            {isCrossChecked(group.evidence)
-              ? `Cross-checked across ${group.evidence.agreement} independent sources that agree. Not confirmed in game by us.`
-              : `Reported by ${group.evidence.agreement} source${group.evidence.agreement === 1 ? "" : "s"}. Not corroborated, and not confirmed in game by us.`}
-          </p>
-          {group.evidence.conflicts.length > 0 ? (
-            <ul className="mt-2 space-y-1 rounded border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn">
-              {group.evidence.conflicts.map((conflict) => (
-                <li key={conflict}>{conflict}</li>
-              ))}
-            </ul>
-          ) : null}
-        </section>
-      ) : null}
-
-      {group.breakdown.length > 0 ? (
-        <section className="mt-8 text-sm">
-          <h2 className="text-base font-semibold">What the total is made of</h2>
-          <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
-            {group.breakdown.map((part) => (
-              <li
-                key={part.name}
-                className="flex items-baseline justify-between gap-3 px-3 py-2"
-              >
-                <span>{part.name}</span>
-                <span className="shrink-0 tabular-nums text-muted">
-                  {part.total ?? "not counted"}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {group.breakdown.some((part) => part.note) ? (
-            <ul className="mt-2 space-y-1 text-xs text-muted">
-              {group.breakdown
-                .filter((part) => part.note)
-                .map((part) => (
-                  <li key={`${part.name}-note`}>
-                    {part.name}: {part.note}
-                  </li>
-                ))}
-            </ul>
-          ) : null}
-        </section>
-      ) : null}
-
-      {group.trackedVia ? (
-        <section className="mt-8 text-sm">
-          <h2 className="text-base font-semibold">How to track this</h2>
-          <p className="mt-2 text-muted">
-            Individual locations are not published yet — nobody has a verified
-            full set, and we will not invent them. In the meantime this
-            category is counted through its 100% requirement, where you can
-            record how many you have found.
-          </p>
-          <Link
-            href="/gta-6-100-percent-completion"
-            className="mt-1.5 inline-block font-medium hover:text-accent"
-          >
-            Track it on the 100% requirements page →
-          </Link>
-        </section>
-      ) : null}
+      <CategoryBreakdown group={group} />
+      <CategoryEvidence group={group} />
+      <CategoryTracking group={group} />
 
       <RelatedCategories categories={related} />
       <MethodologySummary />

@@ -263,6 +263,56 @@ export function groupIsIndexable(group: TrackedGroup): IndexDecision {
   });
 }
 
+/** How many breakdown parts count as real work on a total's composition. */
+export const MIN_BREAKDOWN_PARTS = 3;
+
+/**
+ * A catalogue domain page — vehicles, animals, weapons.
+ *
+ * These have no per-item work to judge, and that is on purpose: no source
+ * publishes a verified list of all 277 vehicles, so we publish none either.
+ * What the page does carry is a corroborated headline total, our own account
+ * of how many the 100% requirement actually needs, and a breakdown of what
+ * the total is made of. That is what a reader comes for, so that is what the
+ * gate measures. A domain that does have items is judged the normal way, and
+ * one with a single-sourced total never qualifies on counts alone.
+ */
+export function catalogueGroupIsIndexable(group: TrackedGroup): IndexDecision {
+  const byItems = groupIsIndexable(group);
+  if (byItems.indexable) return byItems;
+
+  if (!isCrossChecked(group.evidence)) {
+    return {
+      indexable: false,
+      reason:
+        `headline total is reported by ${group.evidence?.agreement ?? 0} source(s), ` +
+        `short of the ${CROSS_CHECK_AGREEMENT} that agree`,
+    };
+  }
+
+  if (group.total === null) {
+    return { indexable: false, reason: "no headline total" };
+  }
+
+  if (!group.blurb?.trim()) {
+    return { indexable: false, reason: "no explanation of our own" };
+  }
+
+  if (group.breakdown.length < MIN_BREAKDOWN_PARTS) {
+    return {
+      indexable: false,
+      reason: `${group.breakdown.length} of ${MIN_BREAKDOWN_PARTS} breakdown parts`,
+    };
+  }
+
+  return {
+    indexable: true,
+    reason:
+      `total of ${group.total} cross-checked across ${group.evidence?.agreement} sources, ` +
+      `broken into ${group.breakdown.length} parts`,
+  };
+}
+
 /**
  * For single pages that cover several groups (/missions, /activities): judge
  * the union of their items. The combined total only counts as confirmed when
@@ -288,11 +338,15 @@ export function aggregateIsIndexable(
   });
 }
 
-/** The hub page qualifies as soon as one of its categories does. */
+/**
+ * The hub page qualifies as soon as one of its categories does. `judge` lets
+ * a hub apply its own section's gate — the catalogue's is not item-based.
+ */
 export function hubIsIndexable(
   groups: readonly TrackedGroup[],
+  judge: (group: TrackedGroup) => IndexDecision = groupIsIndexable,
 ): IndexDecision {
-  const qualifying = groups.filter((group) => groupIsIndexable(group).indexable);
+  const qualifying = groups.filter((group) => judge(group).indexable);
 
   if (qualifying.length > 0) {
     return {
