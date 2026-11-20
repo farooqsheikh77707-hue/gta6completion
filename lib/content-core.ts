@@ -126,8 +126,13 @@ function normaliseGroup(
       spoiler: item.spoiler,
       region: item.region,
       hint: item.hint,
-      notes: item.notes,
+      // The dataset uses `note` where earlier content used `notes`. They mean
+      // the same thing — our own words about the item — so they collapse into
+      // one field here rather than two near-identical ones downstream.
+      notes: item.notes ?? item.note,
       character: item.character,
+      giver: item.giver,
+      trophy: item.trophy,
       prerequisites: item.prerequisites,
       target: item.target,
       missable: item.missable,

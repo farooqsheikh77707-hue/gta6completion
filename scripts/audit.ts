@@ -234,14 +234,20 @@ const missingUrl = bundle.sources.filter((s) => !s.url);
 check("every source has a URL", missingUrl.length === 0);
 const missingAccessed = bundle.sources.filter((s) => !s.accessedAt);
 check("every source has an access date", missingAccessed.length === 0);
-const missingPublished = bundle.sources.filter(
-  (s) => !(s as { publishedAt?: string }).publishedAt,
-);
+// A null publication date is a legitimate recorded fact: some pages state no
+// date at all. What would be wrong is inferring one from when we read it.
+const undated = bundle.sources.filter((s) => s.publishedAt === null);
 check(
-  "every source has a publication date",
-  missingPublished.length === 0,
-  missingPublished.map((s) => s.id).join(", "),
+  "every source records a publication date or an explicit absence",
+  bundle.sources.every((s) => "publishedAt" in s),
 );
+if (undated.length > 0) {
+  console.log(
+    `  note: ${undated.length} source(s) state no date of their own: ${undated
+      .map((s) => s.id)
+      .join(", ")}`,
+  );
+}
 
 const withConflicts = requirements.filter((r) => (r.evidence?.conflicts ?? []).length > 0);
 console.log(`  note: ${withConflicts.length} requirement(s) carry a recorded conflict: ${withConflicts.map((r) => r.id).join(", ")}`);

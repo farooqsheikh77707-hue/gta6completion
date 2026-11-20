@@ -42,7 +42,9 @@ export function ItemRow({
   const label = hidden ? placeholder : item.name;
 
   const secondary = [item.hint, item.notes].filter(Boolean).join(" — ");
-  const meta = [item.character, item.region].filter(Boolean).join(" · ");
+  const meta = [item.character, item.giver, item.region]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <li className="border-b border-line last:border-b-0">

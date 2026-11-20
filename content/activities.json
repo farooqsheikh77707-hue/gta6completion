@@ -1,3 +1,172 @@
 {
-  "categories": []
+  "note": "Strangers & Freaks strands are listed individually and can be ticked off. The activity categories below them are counted through their 100% requirements, because nobody has published verified locations for 397 stunts or 100 basketball hoops and we will not invent them.",
+  "categories": [
+    {
+      "id": "strangers-and-freaks",
+      "name": "Strangers & Freaks",
+      "requiredFor100": false,
+      "total": 16,
+      "totalConfirmed": false,
+      "blurb": "Side-mission strands given by characters around Leonida. None is required for 100% completion, but eight of them unlock a trophy — and only four are confirmed to be among those eight. Several givers have a trophy of their own instead.",
+      "evidence": {
+        "sources": ["powerpyx", "gtabase", "outputlag"],
+        "agreement": 3,
+        "conflicts": [
+          "The trophy needs eight strands, but all three guides together only identify four that definitely count: Kirk, Kyle, Yago and Pilot Pete. One guide states plainly that the other four are not confirmed. The game does not show which strands count, so the only reliable method is to watch the trophy counter after finishing a strand.",
+          "Sources disagree on how many strands exist and how many missions each contains. The total of 16 is our count across all three lists, not a figure any one of them states."
+        ]
+      },
+      "items": [
+        { "id": "a-sf-kirk", "status": "active", "name": "Kirk", "requiredFor100": false, "note": "Skunk ape hunting around the wetlands. All three guides agree this counts toward the trophy. Some of it is night-only.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3 } },
+        { "id": "a-sf-kyle", "status": "active", "name": "Kyle McKittrick", "requiredFor100": false, "note": "Farm and crop-duster jobs. All three guides agree this counts toward the trophy.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3 } },
+        { "id": "a-sf-yago", "status": "active", "name": "Yago", "character": "jason", "requiredFor100": false, "note": "Street racing. Counts toward the trophy by all three guides, and contains the one side mission every source agrees can be lost.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "missable": { "lockedAfter": "ch03", "permanent": true, "doBefore": "Take Yago's timed race as soon as it appears rather than driving off to do something else.", "alternative": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["Only the timed race inside this strand is missable, not the strand itself. Guides also differ on whether the strand has three missions or four."] } },
+        { "id": "a-sf-pilot-pete", "status": "active", "name": "Pilot Pete", "character": "jason", "requiredFor100": false, "note": "Delivery flights out of the airfields. All three guides agree this counts toward the trophy.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3 } },
+        { "id": "a-sf-billy", "status": "active", "name": "Billy", "requiredFor100": false, "note": "Dirt bike jobs. All three guides agree this does not count toward the Strangers & Freaks trophy; its final mission carries a trophy of its own.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["Guides give this strand five missions or seven."] } },
+        { "id": "a-sf-andy", "status": "active", "name": "Andy", "character": "lucia", "requiredFor100": false, "note": "The Cellerica strand. Does not count toward the Strangers & Freaks trophy, but its final mission has a trophy of its own.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3 } },
+        { "id": "a-sf-tyrone", "status": "active", "name": "Tyrone", "character": "jason", "requiredFor100": false, "note": "Shutting down labs. Does not count toward the Strangers & Freaks trophy, but its final mission has a trophy of its own.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3 } },
+        { "id": "a-sf-bret-vogel", "status": "active", "name": "Bret Vogel", "character": "jason", "requiredFor100": false, "note": "Hunting. Whether it counts toward the Strangers & Freaks trophy is not stated anywhere, but it has a trophy of its own for hunting a unique animal.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["No guide says whether this strand counts toward the Strangers & Freaks trophy."] } },
+        { "id": "a-sf-randy", "status": "active", "name": "Randy", "requiredFor100": false, "note": "A wish list of cars to find. Whether it counts toward the Strangers & Freaks trophy is not stated, but it has a trophy of its own.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["No guide says whether this strand counts toward the Strangers & Freaks trophy."] } },
+        { "id": "a-sf-yasmani", "status": "active", "name": "Yasmani", "requiredFor100": false, "note": "Robbery jobs — jewellery, ATMs and payday loans. All three guides agree it does not count toward the trophy.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["Guides give this strand three missions or four."] } },
+        { "id": "a-sf-moses", "status": "active", "name": "Moses", "requiredFor100": false, "note": "Stealing vehicles to order. Does not count toward the trophy.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["Guides give this strand one mission or two."] } },
+        { "id": "a-sf-eddie-acosta", "status": "active", "name": "Eddie Acosta", "requiredFor100": false, "note": "A party invite. A single job, and all three guides agree it does not count toward the trophy.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3 } },
+        { "id": "a-sf-dunk", "status": "active", "name": "Dunk", "requiredFor100": false, "note": "Robbery tips. A single job; no guide says whether it counts toward the trophy.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "gtabase", "outputlag"], "agreement": 3, "conflicts": ["No guide says whether this strand counts toward the Strangers & Freaks trophy."] } },
+        { "id": "a-sf-shirley", "status": "active", "name": "Shirley", "requiredFor100": false, "note": "Two errands for Jason's neighbour in Key Lento. The only strand that is gone for good if you move past it, and it counts toward nothing.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "missable": { "lockedAfter": "ch01", "permanent": true, "doBefore": "Run both of Shirley's errands before you start Tourist Trap. They are not needed for 100% or for any trophy, so skip them freely if you would rather push on.", "alternative": null }, "evidence": { "sources": ["powerpyx", "outputlag"], "agreement": 2, "conflicts": ["Two guides state these are Chapter 1 only; one of them hedges with \"may be\". A third guide lists Shirley only in passing and gives her no strand."] } },
+        { "id": "a-sf-kenton", "status": "active", "name": "Kenton Rees", "requiredFor100": false, "note": "Treasure dives. One guide gives him a strand with a trophy of its own; another names him only in passing, and the third does not list him at all.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx", "outputlag"], "agreement": 2, "conflicts": ["Only two guides mention Kenton as a strand giver, and neither gives his mission list."] } },
+        { "id": "a-sf-cal", "status": "active", "name": "Cal", "requiredFor100": false, "note": "A fishing challenge. Only one guide lists it as a strand, though a trophy for beating Cal at fishing does exist.", "addedIn": 6, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["powerpyx"], "agreement": 1, "conflicts": ["Only one guide lists Cal as a strand giver."] } }
+      ]
+    },
+    {
+      "id": "unique-races",
+      "name": "Unique Races",
+      "requiredFor100": true,
+      "total": 40,
+      "totalConfirmed": false,
+      "trackedVia": "r-unique-races",
+      "blurb": "Forty races exist and thirty must be won, not merely entered.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "race-challenges",
+      "name": "Race Challenges",
+      "requiredFor100": true,
+      "total": 13,
+      "totalConfirmed": false,
+      "trackedVia": "r-race-gold-medals",
+      "blurb": "Thirteen challenges, of which ten need a gold medal. An earlier review of this site claimed a figure of thirty here; every source we read says ten of thirteen.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "shooting-ranges",
+      "name": "Shooting Ranges",
+      "requiredFor100": true,
+      "total": 42,
+      "totalConfirmed": false,
+      "trackedVia": "r-shooting-range-golds",
+      "blurb": "Forty-two gold medals across fourteen range locations, and all forty-two are required.",
+      "breakdown": [{ "name": "Range locations", "total": 14 }, { "name": "Gold medals", "total": 42 }],
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "drone-races",
+      "name": "Top Fun Drone Races",
+      "requiredFor100": true,
+      "total": 42,
+      "totalConfirmed": false,
+      "trackedVia": "r-drone-time-trials",
+      "blurb": "Forty-two time trials across fourteen locations, all of them required.",
+      "breakdown": [{ "name": "Race locations", "total": 14 }, { "name": "Time trials", "total": 42 }],
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "stunts",
+      "name": "Stunts",
+      "requiredFor100": true,
+      "total": 397,
+      "totalConfirmed": false,
+      "trackedVia": "r-stunts",
+      "blurb": "The largest single count in the game. Three hundred of the three hundred and ninety-seven are enough, and they can be mixed freely across the four kinds.",
+      "breakdown": [
+        { "name": "Under the Bridges", "total": 202 },
+        { "name": "Stunt Jumps", "total": 130 },
+        { "name": "Knife Flights", "total": 40 },
+        { "name": "Base Jumps", "total": 25 }
+      ],
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "challenges",
+      "name": "Challenges",
+      "requiredFor100": true,
+      "total": 80,
+      "totalConfirmed": false,
+      "trackedVia": "r-challenges",
+      "blurb": "Seventy of the eighty are enough. A separate trophy asks for fifty.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "basketball-hoops",
+      "name": "Basketball Hoops",
+      "requiredFor100": true,
+      "total": 100,
+      "totalConfirmed": false,
+      "trackedVia": "r-basketball-hoops",
+      "blurb": "Ninety of the hundred are enough.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "pool-opponents",
+      "name": "Pool Opponents",
+      "requiredFor100": true,
+      "total": 7,
+      "totalConfirmed": false,
+      "trackedVia": "r-pool-opponents",
+      "blurb": "Beat five of the seven. One source reports that one opponent is unavailable for part of the story, which is why the requirement leaves slack.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "mini-golf",
+      "name": "Mini Golf",
+      "requiredFor100": true,
+      "total": 3,
+      "totalConfirmed": false,
+      "trackedVia": "r-mini-golf",
+      "blurb": "Two of the three courses are enough.",
+      "evidence": {
+        "sources": ["powerpyx", "endgametools", "game-checklists"],
+        "agreement": 3,
+        "conflicts": ["The 100% checklists all say two of three mini golf locations. One guide's progress database separately lists five golf courses, which may be counting a different thing."]
+      },
+      "items": []
+    },
+    {
+      "id": "video-games",
+      "name": "Video Games",
+      "requiredFor100": true,
+      "total": 4,
+      "totalConfirmed": false,
+      "trackedVia": "r-video-games",
+      "blurb": "All four must be played. A separate trophy asks only for one.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "unique-playlists",
+      "name": "Unique Playlists",
+      "requiredFor100": true,
+      "total": 2,
+      "totalConfirmed": false,
+      "trackedVia": "r-playlists",
+      "blurb": "Both are required. The smallest requirement on the whole list.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    }
+  ]
 }

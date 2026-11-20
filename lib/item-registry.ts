@@ -217,6 +217,24 @@ export const ITEM_REGISTRY: readonly string[] = Object.freeze([
   "m-the-end-of-the-road",
   "m-honest-abe",
   "m-unfinished-business",
+
+  // contentVersion 6 - Strangers & Freaks strands.
+  "a-sf-kirk",
+  "a-sf-kyle",
+  "a-sf-yago",
+  "a-sf-pilot-pete",
+  "a-sf-billy",
+  "a-sf-andy",
+  "a-sf-tyrone",
+  "a-sf-bret-vogel",
+  "a-sf-randy",
+  "a-sf-yasmani",
+  "a-sf-moses",
+  "a-sf-eddie-acosta",
+  "a-sf-dunk",
+  "a-sf-shirley",
+  "a-sf-kenton",
+  "a-sf-cal",
 ]);
 
 export type RegistryCheck = {

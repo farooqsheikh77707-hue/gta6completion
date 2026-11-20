@@ -129,6 +129,8 @@ export function trackedItem(
     hint: options.hint === undefined ? "A hint of our own." : options.hint,
     notes: options.notes ?? null,
     character: null,
+    giver: null,
+    trophy: null,
     prerequisites: [],
     target: null,
     missable: null,

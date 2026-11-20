@@ -98,6 +98,10 @@ export type TrackedItem = {
   hint: string | null;
   notes: string | null;
   character: string | null;
+  /** Who hands out a side-mission strand. */
+  giver: string | null;
+  /** A trophy this item contributes to, where one does. */
+  trophy: string | null;
   prerequisites: string[];
   /**
    * How many are needed, for a requirement counted in units rather than ticked
