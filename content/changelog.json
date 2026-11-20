@@ -19,6 +19,11 @@
       "contentVersion": 4,
       "date": "2026-11-20",
       "summary": "Story missions are published: five chapters, each with an intro, and 91 core missions that two or three independent lists agree on. A further ten entries that only one list treats as missions are included but tagged \"unclear if it counts\", so they are shown without affecting the percentage. Mission order is a suggested order, since sources report it varies between playthroughs. The three missions that published guides redact as spoilers, and the whole of the final chapter, stay hidden until you check them off or turn spoiler-free mode off."
+    },
+    {
+      "contentVersion": 5,
+      "date": "2026-11-20",
+      "summary": "Nine collectible categories are published with their totals and what those totals are made of — the eighteen card sets and their card counts, the four things that add up to seventy-nine styles, and so on. Individual locations are deliberately not published: nobody has a verified full set yet. Until they are, each category links to the 100% requirement where you can record how many you have found, and none of them inflate the catalogue percentage with items you cannot tick."
     }
   ]
 }

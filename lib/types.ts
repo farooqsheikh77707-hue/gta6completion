@@ -129,6 +129,12 @@ export type TrackedGroup = {
   total: number | null;
   totalConfirmed: boolean;
   blurb: string | null;
+  /** Where the category's own totals came from. */
+  evidence: Evidence | null;
+  /** The 100% requirement this category is counted through, if any. */
+  trackedVia: string | null;
+  /** Sub-counts inside the category, where a source breaks them out. */
+  breakdown: { name: string; total: number | null; note: string | null }[];
   items: TrackedItem[];
 };
 

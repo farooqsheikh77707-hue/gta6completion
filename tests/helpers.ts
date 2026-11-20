@@ -170,6 +170,9 @@ export function trackedGroup(
     total: options.total ?? null,
     totalConfirmed: options.totalConfirmed ?? false,
     blurb: null,
+    evidence: null,
+    trackedVia: null,
+    breakdown: [],
     items,
   };
 }

@@ -149,6 +149,9 @@ function normaliseGroup(
     total: group.total,
     totalConfirmed: group.totalConfirmed,
     blurb: group.blurb,
+    evidence: group.evidence,
+    trackedVia: group.trackedVia,
+    breakdown: group.breakdown,
     items,
   };
 }
@@ -325,6 +328,21 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
       );
     }
     seenItemIds.add(id);
+  }
+
+  // A category that says it is counted through a requirement must point at one
+  // that exists, or the link silently goes nowhere.
+  const requirementIds = new Set(
+    bundle.requirementGroups.flatMap((group) =>
+      group.requirements.map((requirement) => requirement.id),
+    ),
+  );
+  for (const group of bundle.allGroups) {
+    if (group.trackedVia && !requirementIds.has(group.trackedVia)) {
+      issues.push(
+        `group "${group.id}" is tracked via unknown requirement "${group.trackedVia}"`,
+      );
+    }
   }
 
   for (const group of bundle.allGroups) {

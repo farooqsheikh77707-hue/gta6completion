@@ -360,12 +360,14 @@ function GroupCounts({
       <span className="tabular-nums">
         {optional ? "Optional: " : ""}
         {completed} of {shownTotal}
-        {totalIsAClaim ? " (total unconfirmed)" : ""}
+        {totalIsAClaim ? " (not all mapped yet)" : ""}
       </span>
 
       {totalIsAClaim ? (
         <span className="block text-[11px] text-muted/80">
-          The percentage counts the {known} mapped so far.
+          {known === 0
+            ? "The total is sourced, but none are listed here yet, so none count toward the percentage."
+            : `The percentage counts the ${known} mapped so far.`}
         </span>
       ) : null}
 

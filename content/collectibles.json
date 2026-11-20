@@ -1,3 +1,165 @@
 {
-  "categories": []
+  "note": "Category totals and sub-counts, cross-checked against the published 100% checklists and the in-game progress database as guides describe it. Individual locations are not published: nobody has a verified full set of coordinates yet, and we will not invent them. Until they are, each category is tracked through its 100% requirement, where you can record how many you have found.",
+  "categories": [
+    {
+      "id": "collectible-card-sets",
+      "name": "Collectible Card Sets",
+      "requiredFor100": true,
+      "total": 18,
+      "totalConfirmed": false,
+      "trackedVia": "r-card-sets",
+      "blurb": "Eighteen sets totalling 480 individual cards. Completion counts whole sets, not cards, and you only need fifteen of the eighteen. Cards can be sold at pawn shops, so picking up duplicates is not wasted.",
+      "breakdown": [
+        { "name": "Vice City Flamingos", "total": 24 },
+        { "name": "Vice City Narcos", "total": 24 },
+        { "name": "Vice City Manatees", "total": 24 },
+        { "name": "Vice City Club De Fútbol", "total": 30 },
+        { "name": "Liberty City Swingers", "total": 24 },
+        { "name": "Liberty City Penetrators", "total": 24 },
+        { "name": "Liberty City Wrath", "total": 24 },
+        { "name": "Los Santos Corkers", "total": 24 },
+        { "name": "Los Santos Panic", "total": 24 },
+        { "name": "Los Santos Pounders", "total": 24 },
+        { "name": "Backyard Wrestling", "total": 12 },
+        { "name": "America's Next Top Hooker", "total": 24 },
+        { "name": "Delights Dancers", "total": 18 },
+        { "name": "Jack of Hearts Dancers", "total": 36 },
+        { "name": "Nine1Nine Dancers", "total": 36 },
+        { "name": "The Legends of Ratface", "total": 36 },
+        { "name": "Right Wing: America's Hero", "total": 36 },
+        { "name": "Ed Comics Universe", "total": 36 }
+      ],
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "waink-locations",
+      "name": "WAiNK Locations",
+      "requiredFor100": true,
+      "total": null,
+      "totalConfirmed": false,
+      "trackedVia": "r-waink-scans",
+      "blurb": "Scanned with the in-game WAiNK app. You need 100, but how many exist is genuinely unknown: the progress database splits them into five types and one of those five carries no count at all, so no total can be stated honestly.",
+      "breakdown": [
+        { "name": "Waink Landmarks", "total": 31 },
+        { "name": "Waink Curiosities", "total": 35 },
+        { "name": "Waink Sculptures", "total": 23 },
+        { "name": "No Flusher Tags", "total": 23 },
+        { "name": "Fifth type", "total": null, "note": "Listed in the progress database with no count given." }
+      ],
+      "evidence": {
+        "sources": ["powerpyx", "endgametools", "game-checklists"],
+        "agreement": 3,
+        "conflicts": ["No source states an overall WAiNK total. The four counted types add up to 112, but a fifth type is listed without a count, so the real total is higher than 112 by an unknown amount."]
+      },
+      "items": []
+    },
+    {
+      "id": "cocaine-flamingos",
+      "name": "Cocaine Flamingos",
+      "requiredFor100": true,
+      "total": 125,
+      "totalConfirmed": false,
+      "trackedVia": "r-cocaine-flamingos",
+      "blurb": "A hundred of the hundred and twenty-five are enough, so twenty-five can be left standing. One guide reports they are easier to spot after dark.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "underwater-discoveries",
+      "name": "Underwater Discoveries",
+      "requiredFor100": true,
+      "total": 33,
+      "totalConfirmed": false,
+      "trackedVia": "r-underwater-discoveries",
+      "blurb": "All thirty-three are required, with no margin. One of the few categories where every single one counts.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "magazines-books-comics",
+      "name": "Magazines, Books & Comics",
+      "requiredFor100": true,
+      "total": 34,
+      "totalConfirmed": false,
+      "trackedVia": "r-magazines",
+      "blurb": "Thirty of the thirty-four are enough. The category is two things counted together, and one guide reports that some of them sit inside buildings you pass through during the story.",
+      "breakdown": [
+        { "name": "Magazines, books and comics", "total": 27 },
+        { "name": "Book swaps", "total": 7 }
+      ],
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "meditation-spots",
+      "name": "Meditation Spots",
+      "requiredFor100": true,
+      "total": 18,
+      "totalConfirmed": false,
+      "trackedVia": "r-meditation-spots",
+      "blurb": "Fifteen of the eighteen are enough. One source raises a possible early-chapter spot that may become unavailable, but states plainly that nobody has confirmed it matters.",
+      "evidence": {
+        "sources": ["powerpyx", "endgametools", "game-checklists"],
+        "agreement": 3,
+        "conflicts": ["One source suggests a Chapter 1 meditation spot may be lost once the chapter ends, and ties it to a trophy. It states that this is unconfirmed, and the other sources do not mention it."]
+      },
+      "items": []
+    },
+    {
+      "id": "styles",
+      "name": "Styles",
+      "requiredFor100": true,
+      "total": 79,
+      "totalConfirmed": false,
+      "trackedVia": "r-styles",
+      "blurb": "Seventy of the seventy-nine are enough. Styles are not one kind of thing: the count folds together looks taken from magazines, tattoo designs and watches.",
+      "breakdown": [
+        { "name": "Jason's magazine styles", "total": 13 },
+        { "name": "Lucia's magazine styles", "total": 15 },
+        { "name": "Magazine tattoos", "total": 17 },
+        { "name": "Luxury watches", "total": 34 }
+      ],
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "kenton-sets",
+      "name": "Kenton Sets",
+      "requiredFor100": true,
+      "total": 7,
+      "totalConfirmed": false,
+      "trackedVia": "r-kenton-sets",
+      "blurb": "Five of the seven sets are enough. The smallest required collectible category in the game.",
+      "evidence": { "sources": ["powerpyx", "endgametools", "game-checklists"], "agreement": 3 },
+      "items": []
+    },
+    {
+      "id": "ahol-street-art",
+      "name": "Ahol Street Art",
+      "requiredFor100": false,
+      "total": 112,
+      "totalConfirmed": false,
+      "blurb": "Also listed as Geographies of Trash. A hundred and twelve pieces spread across eleven kinds of discarded object. It does not appear in any 100% checklist we read, so it is tracked here as optional rather than counted toward completion.",
+      "breakdown": [
+        { "name": "Containers", "total": 15 },
+        { "name": "Cones", "total": 13 },
+        { "name": "Pallets", "total": 13 },
+        { "name": "Buckets", "total": 11 },
+        { "name": "Mattresses", "total": 10 },
+        { "name": "Wheels", "total": 9 },
+        { "name": "Fridges", "total": 9 },
+        { "name": "Chairs", "total": 9 },
+        { "name": "Tires", "total": 8 },
+        { "name": "TVs", "total": 8 },
+        { "name": "Armchairs", "total": 7 }
+      ],
+      "evidence": {
+        "sources": ["powerpyx"],
+        "agreement": 1,
+        "conflicts": ["Only one source lists this category. Its total is not corroborated, and no 100% checklist we read includes it."]
+      },
+      "items": []
+    }
+  ]
 }
