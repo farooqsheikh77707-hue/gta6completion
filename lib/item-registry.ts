@@ -19,6 +19,44 @@
  */
 export const ITEM_REGISTRY: readonly string[] = Object.freeze([
   // ids are appended below this line, one per line, newest last
+
+  // contentVersion 2 — the 35 official 100% requirements, compiled from three
+  // independent published checklists that agree on every quantity.
+  "r-story",
+  "r-optional-tasks",
+  "r-gang-operations",
+  "r-bank-jobs",
+  "r-payday-loan-jobs",
+  "r-smash-n-grabs",
+  "r-stick-ups",
+  "r-narcotics-fenced",
+  "r-jewelry-fenced",
+  "r-marked-bills-fenced",
+  "r-vaults",
+  "r-vehicles-fenced",
+  "r-kenton-sets",
+  "r-card-sets",
+  "r-waink-scans",
+  "r-underwater-discoveries",
+  "r-magazines",
+  "r-meditation-spots",
+  "r-cocaine-flamingos",
+  "r-playlists",
+  "r-styles",
+  "r-unique-races",
+  "r-race-gold-medals",
+  "r-shooting-range-golds",
+  "r-video-games",
+  "r-pool-opponents",
+  "r-mini-golf",
+  "r-basketball-hoops",
+  "r-drone-time-trials",
+  "r-stunts",
+  "r-challenges",
+  "r-brets-target-decks",
+  "r-base-vehicles-scanned",
+  "r-standard-weapons",
+  "r-animals-studied",
 ]);
 
 export type RegistryCheck = {

@@ -364,7 +364,43 @@ describe("validation", () => {
     );
 
     expect(collectContentIssues(bundle).join(" ")).toMatch(
-      /duplicate item id "dup"/,
+      /duplicate id "dup"/,
+    );
+  });
+
+  it("flags a requirement id that collides with an item id", () => {
+    // Requirements and items share one id space: both are tracked and both
+    // take a position in the share-link registry.
+    const bundle = parseContentBundle({
+      ...rawContent({
+        categories: [{ id: "c1", name: "C1", items: [contentItem("clash")] }],
+      }),
+      requirements: {
+        groups: [
+          {
+            id: "g1",
+            name: "G1",
+            requirements: [
+              {
+                id: "clash",
+                status: "active",
+                name: "Clashing requirement",
+                type: "boolean",
+                required: 1,
+                addedIn: 1,
+                verification: {
+                  status: "community-reported",
+                  verifiedAt: null,
+                },
+              },
+            ],
+          },
+        ],
+      },
+    });
+
+    expect(collectContentIssues(bundle).join(" ")).toMatch(
+      /duplicate id "clash"/,
     );
   });
 

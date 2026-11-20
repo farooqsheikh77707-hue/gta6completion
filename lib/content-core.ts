@@ -62,6 +62,12 @@ export type ContentBundle = {
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
   allItemIds: string[];
+  /**
+   * Requirement ids. Tracked the same way items are — they go into `checked`
+   * and `counts` and are encoded into share links — so they need registry
+   * entries too.
+   */
+  allRequirementIds: string[];
 };
 
 export class ContentValidationError extends Error {
@@ -239,6 +245,9 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
     ),
+    allRequirementIds: requirementsFile.groups.flatMap((group) =>
+      group.requirements.map((requirement) => requirement.id),
+    ),
   };
 }
 
@@ -290,11 +299,13 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
     sourceIds.add(source.id);
   }
 
+  // Requirements share the id space with items: both are tracked, and both
+  // occupy a position in the share-link registry.
   const seenItemIds = new Set<string>();
-  for (const id of bundle.allItemIds) {
+  for (const id of [...bundle.allItemIds, ...bundle.allRequirementIds]) {
     if (seenItemIds.has(id)) {
       issues.push(
-        `duplicate item id "${id}" — ids must be unique across every content file`,
+        `duplicate id "${id}" — item and requirement ids must be unique across every content file`,
       );
     }
     seenItemIds.add(id);

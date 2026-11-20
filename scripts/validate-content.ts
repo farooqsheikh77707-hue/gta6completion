@@ -93,7 +93,10 @@ function main(): void {
   issues.push(...collectContentIssues(bundle));
 
   // 4. Registry membership.
-  const missing = findIdsMissingFromRegistry(bundle.allItemIds, ITEM_REGISTRY);
+  const missing = findIdsMissingFromRegistry(
+    [...bundle.allItemIds, ...bundle.allRequirementIds],
+    ITEM_REGISTRY,
+  );
   if (missing.length > 0) {
     issues.push(
       `these content ids are not in lib/item-registry.ts: ${missing.join(", ")}`,
@@ -137,9 +140,18 @@ function main(): void {
   );
   const appended = ITEM_REGISTRY.length - snapshotIds.length;
 
+  const activeRequirements = bundle.requirementGroups.reduce(
+    (acc, group) =>
+      acc +
+      group.requirements.filter((requirement) => requirement.status === "active")
+        .length,
+    0,
+  );
+
   console.log(
     `✓ Content valid — contentVersion ${bundle.manifest.contentVersion}, ` +
       `${bundle.allGroups.length} groups, ${activeItems} active items, ` +
+      `${activeRequirements} requirements, ${bundle.sources.length} sources, ` +
       `${ITEM_REGISTRY.length} registry ids` +
       (appended > 0 ? ` (${appended} appended since the snapshot)` : ""),
   );

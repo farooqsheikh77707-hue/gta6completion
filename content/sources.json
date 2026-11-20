@@ -1,3 +1,23 @@
 {
-  "sources": []
+  "evidencePolicy": "Nothing here is confirmed in game by us yet. Every item is compiled from independent published checklists and labelled with how many of them agree. An item is only shown as cross-checked when three or more independent sources state the same figure. Where sources disagree, the disagreement is recorded on the item rather than quietly resolved. Facts such as a requirement's name and quantity are facts; all notes and explanations on this site are written in our own words.",
+  "sources": [
+    {
+      "id": "powerpyx",
+      "name": "PowerPyx — GTA 6 100% Completion Checklist & Guide",
+      "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+      "accessedAt": "2026-11-20"
+    },
+    {
+      "id": "endgametools",
+      "name": "Endgame Tools — GTA 6 100% checklist",
+      "url": "https://endgametools.com/en/gta-6/checklist",
+      "accessedAt": "2026-11-20"
+    },
+    {
+      "id": "game-checklists",
+      "name": "Game Checklists — GTA 6 Checklist & 100% Completion Guide",
+      "url": "https://game-checklists.com/gta6/",
+      "accessedAt": "2026-11-20"
+    }
+  ]
 }

@@ -1,0 +1,16 @@
+Put the dataset files in THIS folder, then tell Claude.
+
+Expected (9 files):
+  manifest.json
+  missions.json
+  requirements.json
+  collectibles.json
+  activities.json
+  trophies.json
+  sources.json
+  item-registry.json
+  README.md
+
+Nothing here is read by the app or the build. These are import inputs only:
+Claude reads them, matches the schemas to them, and writes the importer.
+You can delete this note once the real files are in.

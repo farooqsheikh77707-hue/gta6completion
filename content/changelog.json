@@ -4,6 +4,11 @@
       "contentVersion": 1,
       "date": "2026-11-19",
       "summary": "Tracker is live. No items are published yet: every mission, collectible and activity appears here only once it has been confirmed in game, so the lists fill up over the first few days."
+    },
+    {
+      "contentVersion": 2,
+      "date": "2026-11-20",
+      "summary": "The 35 official 100% completion requirements are published, with the exact quantity each one needs. Compiled from three independent checklists that agree on every figure, so each one is marked cross-checked rather than confirmed — none of it has been verified in game by us yet. Where the sources contradict themselves, the disagreement is shown on the requirement."
     }
   ]
 }
