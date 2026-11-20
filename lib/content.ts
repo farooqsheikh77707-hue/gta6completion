@@ -23,6 +23,7 @@ import missionsJson from "../content/missions.json";
 import requirementsJson from "../content/requirements.json";
 import sizesJson from "../content/sizes.json";
 import sourcesJson from "../content/sources.json";
+import trophiesJson from "../content/trophies.json";
 
 /**
  * Server-side content access. Pages import from here; nothing else does.
@@ -53,6 +54,7 @@ function readRawContent(): RawContent {
     sizes: sizesJson,
     sources: sourcesJson,
     requirements: requirementsJson,
+    trophies: trophiesJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -130,6 +132,10 @@ export function getSources() {
 
 export function getRequirementGroups() {
   return getContent().requirementGroups;
+}
+
+export function getTrophies() {
+  return getContent().trophies;
 }
 
 /** Mission ids that the derived Story Completion requirement depends on. */

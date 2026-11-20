@@ -6,6 +6,7 @@ import {
   getManifest,
   getMissionGroups,
   getRequirementGroups,
+  getTrophies,
 } from "@/lib/content";
 import {
   aggregateIsIndexable,
@@ -13,6 +14,7 @@ import {
   hubIsIndexable,
   missionsPageIsIndexable,
   requirementsPageIsIndexable,
+  trophiesPageIsIndexable,
 } from "@/lib/indexable";
 import { absoluteUrl, SITE_INDEXING_ENABLED } from "@/lib/site-config";
 
@@ -38,6 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         indexable: requirementsPageIsIndexable(getRequirementGroups())
           .indexable,
         priority: 0.95,
+      },
+      {
+        path: "/trophies",
+        indexable: trophiesPageIsIndexable(getTrophies()).indexable,
+        priority: 0.8,
       },
       {
         path: "/missions",

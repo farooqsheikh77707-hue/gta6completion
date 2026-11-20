@@ -21,6 +21,27 @@
       "url": "https://game-checklists.com/gta6/",
       "accessedAt": "2026-11-20",
       "publishedAt": "2026-11-19"
+    },
+    {
+      "id": "press-start",
+      "name": "Press Start — Full Trophy/Achievement List for Grand Theft Auto 6",
+      "url": "https://press-start.com.au/news/2026/11/18/gta-6-trophy-list/",
+      "accessedAt": "2026-11-20",
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "id": "insider-gaming",
+      "name": "Insider Gaming — Complete GTA 6 Trophy List",
+      "url": "https://insider-gaming.com/complete-gta-6-trophy-list-how-to-get-all-trophies-achievements/",
+      "accessedAt": "2026-11-20",
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "id": "timesaver",
+      "name": "Timesaver — GTA 6 Trophy List",
+      "url": "https://timesaver.gg/blog/gta-6-trophy-list",
+      "accessedAt": "2026-11-20",
+      "publishedAt": "2026-11-19"
     }
   ]
 }

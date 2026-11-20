@@ -269,6 +269,44 @@ export const requirementsFileSchema = strict({
   groups: z.array(requirementGroupSchema),
 });
 
+/* -------------------------------------------------------------------------- */
+/* Trophies and achievements                                                  */
+/* -------------------------------------------------------------------------- */
+
+export const trophyTierSchema = z.enum([
+  "platinum",
+  "gold",
+  "silver",
+  "bronze",
+]);
+
+export const trophySchema = strict({
+  id: itemId,
+  status: itemStatusSchema,
+  name: z.string().min(1),
+  tier: trophyTierSchema,
+  /**
+   * Hidden on the trophy list in game. These are almost all story beats, so
+   * the UI treats hidden as spoiler-sensitive.
+   */
+  hidden: z.boolean().optional().default(false),
+  /**
+   * How it unlocks, in our own words. Null where no source states a
+   * requirement — several hidden trophies only show flavour text.
+   */
+  requirement: z.string().min(1).nullable().optional().default(null),
+  addedIn: z.number().int().positive(),
+  verifiedIn: z.number().int().positive().nullable().optional().default(null),
+  verification: verificationSchema,
+  evidence: evidenceSchema.nullable().optional().default(null),
+  fixture: z.boolean().optional(),
+});
+
+export const trophiesFileSchema = strict({
+  note: z.string().min(1).nullable().optional().default(null),
+  trophies: z.array(trophySchema),
+});
+
 export const progressSettingsSchema = strict({
   spoilers: z.boolean(),
   hideCompleted: z.boolean(),
@@ -318,3 +356,5 @@ export type Evidence = z.output<typeof evidenceSchema>;
 export type RequirementsFile = z.output<typeof requirementsFileSchema>;
 export type RequirementRecord = z.output<typeof requirementSchema>;
 export type RequirementGroupRecord = z.output<typeof requirementGroupSchema>;
+export type TrophiesFile = z.output<typeof trophiesFileSchema>;
+export type TrophyRecord = z.output<typeof trophySchema>;

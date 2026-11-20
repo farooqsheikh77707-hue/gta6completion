@@ -67,6 +67,7 @@ function main(): void {
     sizes: readJson("sizes.json"),
     sources: readJson("sources.json"),
     requirements: readJson("requirements.json"),
+    trophies: readJson("trophies.json"),
   };
 
   // 1. No fake data in production content, ever.
@@ -151,7 +152,9 @@ function main(): void {
   console.log(
     `✓ Content valid — contentVersion ${bundle.manifest.contentVersion}, ` +
       `${bundle.allGroups.length} groups, ${activeItems} active items, ` +
-      `${activeRequirements} requirements, ${bundle.sources.length} sources, ` +
+      `${activeRequirements} requirements, ` +
+      `${bundle.trophies.filter((t) => t.status === "active").length} trophies, ` +
+      `${bundle.sources.length} sources, ` +
       `${ITEM_REGISTRY.length} registry ids` +
       (appended > 0 ? ` (${appended} appended since the snapshot)` : ""),
   );

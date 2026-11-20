@@ -14,8 +14,10 @@ import {
   requirementsFileSchema,
   sizesFileSchema,
   sourcesFileSchema,
+  trophiesFileSchema,
 } from "./schema";
 import type { RequirementGroup } from "./requirements";
+import type { Trophy } from "./trophies";
 import type { ContentGroup, SizesFile } from "./schema";
 import { isConfirmed, itemNoun } from "./types";
 import type {
@@ -45,6 +47,7 @@ export type RawContent = {
   /** Optional so existing deployments without the file still parse. */
   sources?: unknown;
   requirements?: unknown;
+  trophies?: unknown;
 };
 
 export type ContentBundle = {
@@ -58,6 +61,8 @@ export type ContentBundle = {
   sources: SourceRecord[];
   /** The in-game 100% checklist, tracked separately from items. */
   requirementGroups: RequirementGroup[];
+  /** The third completion system, out of 55. */
+  trophies: Trophy[];
   /** Every group on the site, in page order. */
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
@@ -204,6 +209,12 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/requirements.json",
     issues,
   );
+  const trophiesFile = parseFile(
+    trophiesFileSchema,
+    raw.trophies ?? { trophies: [] },
+    "content/trophies.json",
+    issues,
+  );
 
   if (
     !manifest ||
@@ -213,7 +224,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !changelogFile ||
     !sizesFile ||
     !sourcesFile ||
-    !requirementsFile
+    !requirementsFile ||
+    !trophiesFile
   ) {
     throw new ContentValidationError(issues);
   }
@@ -241,13 +253,17 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     sizes: sizesFile,
     sources: sourcesFile.sources,
     requirementGroups: requirementsFile.groups,
+    trophies: trophiesFile.trophies,
     allGroups,
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
     ),
-    allRequirementIds: requirementsFile.groups.flatMap((group) =>
-      group.requirements.map((requirement) => requirement.id),
-    ),
+    allRequirementIds: [
+      ...requirementsFile.groups.flatMap((group) =>
+        group.requirements.map((requirement) => requirement.id),
+      ),
+      ...trophiesFile.trophies.map((trophy) => trophy.id),
+    ],
   };
 }
 

@@ -84,6 +84,8 @@ export function productionContent(): RawContent {
     changelog: readJson("content/changelog.json"),
     sizes: readJson("content/sizes.json"),
     sources: readJson("content/sources.json"),
+    requirements: readJson("content/requirements.json"),
+    trophies: readJson("content/trophies.json"),
   };
 }
 

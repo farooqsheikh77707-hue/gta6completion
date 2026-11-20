@@ -1,6 +1,7 @@
 import type { RequirementGroup } from "./requirements";
 import { CROSS_CHECK_AGREEMENT, isConfirmed, isCrossChecked } from "./types";
 import type {
+  Evidence,
   TrackedGroup,
   TrackedItem,
   VerificationStatus,
@@ -207,6 +208,51 @@ export function missionsPageIsIndexable(
       `${wellEvidenced.length} missions confirmed or cross-checked, ` +
       `${withItems.length} chapter intros, ${characterTags.length} character tags, ` +
       `${missableWarnings.length} missable warnings`,
+  };
+}
+
+/** Trophies need a larger corroborated set than a normal list page. */
+export const TROPHY_THRESHOLD = 20;
+
+/**
+ * The trophies page. Its original content is the unlock condition written
+ * against each trophy, so the gate is a large corroborated set plus our own
+ * wording on most of them.
+ */
+export function trophiesPageIsIndexable(
+  trophies: readonly {
+    status: string;
+    requirement: string | null;
+    verification: { status: string };
+    evidence: Evidence | null;
+  }[],
+): IndexDecision {
+  const active = trophies.filter((trophy) => trophy.status === "active");
+
+  const wellEvidenced = active.filter(
+    (trophy) =>
+      isConfirmed(trophy.verification.status as VerificationStatus) ||
+      isCrossChecked(trophy.evidence),
+  );
+  const documented = active.filter((trophy) => trophy.requirement?.trim());
+
+  if (
+    wellEvidenced.length >= TROPHY_THRESHOLD &&
+    documented.length >= MIN_ORIGINAL_NOTES
+  ) {
+    return {
+      indexable: true,
+      reason:
+        `${wellEvidenced.length} trophies confirmed or cross-checked, ` +
+        `${documented.length} with an unlock condition in our own words`,
+    };
+  }
+
+  return {
+    indexable: false,
+    reason:
+      `${wellEvidenced.length} of ${TROPHY_THRESHOLD} well-evidenced trophies ` +
+      `and ${documented.length} of ${MIN_ORIGINAL_NOTES} documented`,
   };
 }
 
