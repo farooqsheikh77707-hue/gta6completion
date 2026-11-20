@@ -90,8 +90,11 @@ export default function RequirementsPage() {
                   {source.name}
                 </a>
                 <span className="text-muted/70">
-                  {" "}
-                  · checked {formatDate(source.accessedAt)}
+                  {source.publishedAt
+                    ? ` · dated ${formatDate(source.publishedAt)}`
+                    : ""}
+                  {" · checked "}
+                  {formatDate(source.accessedAt)}
                 </span>
               </li>
             ))}

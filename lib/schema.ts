@@ -72,7 +72,13 @@ export const sourcesFileSchema = strict({
       id: z.string().min(1),
       name: z.string().min(1),
       url: z.string().url(),
+      /** When we read it. */
       accessedAt: isoDate,
+      /**
+       * The date the page states for itself (published or last updated).
+       * Null where the page shows none — never inferred from when we read it.
+       */
+      publishedAt: isoDate.nullable().optional().default(null),
     }),
   ),
 });

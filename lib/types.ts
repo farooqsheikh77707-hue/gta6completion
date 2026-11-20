@@ -48,7 +48,10 @@ export type SourceRecord = {
   id: string;
   name: string;
   url: string;
+  /** When we read it. */
   accessedAt: string;
+  /** The date the page states for itself, or null where it states none. */
+  publishedAt: string | null;
 };
 
 /**
