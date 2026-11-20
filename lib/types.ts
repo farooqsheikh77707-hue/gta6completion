@@ -102,6 +102,16 @@ export type TrackedItem = {
   giver: string | null;
   /** A trophy this item contributes to, where one does. */
   trophy: string | null;
+  /** Atlas positions, empty until someone has a verified one. */
+  locations: {
+    x: number;
+    y: number;
+    accuracy: "exact" | "high" | "approximate" | "unknown" | "disputed";
+    radius: number | null;
+    regionId: string | null;
+    sourceId: string | null;
+    note: string | null;
+  }[];
   prerequisites: string[];
   /**
    * How many are needed, for a requirement counted in units rather than ticked

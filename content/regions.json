@@ -1,0 +1,116 @@
+{
+  "coordinateSystem": "atlas_map_v1",
+  "schematic": true,
+  "note": "THESE SHAPES ARE NOT A MAP OF LEONIDA. They are abstract outlines of our own, drawn only so the atlas has a frame to hang markers on until original base artwork exists. Nothing here is traced from Rockstar's map or from any fan map, and no shape, size or position describes real in-game geography. The region NAMES are facts taken from published guides; the shapes are not. Replacing the base layer will mean a new coordinate system version so that stored positions never shift under existing markers.",
+  "regions": [
+    {
+      "id": "leonida-keys",
+      "name": "Leonida Keys",
+      "shape": [
+        { "x": 0.08, "y": 0.78 },
+        { "x": 0.3, "y": 0.86 },
+        { "x": 0.46, "y": 0.92 },
+        { "x": 0.3, "y": 0.95 },
+        { "x": 0.1, "y": 0.88 }
+      ],
+      "blurb": "Where the story opens.",
+      "evidence": { "sources": ["space4games", "games-gg"], "agreement": 2 }
+    },
+    {
+      "id": "key-lento",
+      "name": "Key Lento",
+      "shape": [
+        { "x": 0.12, "y": 0.8 },
+        { "x": 0.22, "y": 0.83 },
+        { "x": 0.2, "y": 0.89 },
+        { "x": 0.11, "y": 0.86 }
+      ],
+      "blurb": "An island in the Keys.",
+      "evidence": { "sources": ["space4games", "powerpyx"], "agreement": 2 }
+    },
+    {
+      "id": "port-gellhorn",
+      "name": "Port Gellhorn",
+      "shape": [
+        { "x": 0.14, "y": 0.34 },
+        { "x": 0.34, "y": 0.3 },
+        { "x": 0.38, "y": 0.44 },
+        { "x": 0.18, "y": 0.48 }
+      ],
+      "blurb": "Where Chapter 2 is set.",
+      "evidence": { "sources": ["space4games", "games-gg", "technerdiness"], "agreement": 3 }
+    },
+    {
+      "id": "vice-city",
+      "name": "Vice City",
+      "shape": [
+        { "x": 0.52, "y": 0.44 },
+        { "x": 0.82, "y": 0.4 },
+        { "x": 0.88, "y": 0.64 },
+        { "x": 0.58, "y": 0.7 }
+      ],
+      "blurb": "The city itself, and where most of the story happens.",
+      "evidence": { "sources": ["space4games", "games-gg", "technerdiness"], "agreement": 3 }
+    },
+    {
+      "id": "ocean-beach",
+      "name": "Ocean Beach",
+      "shape": [
+        { "x": 0.74, "y": 0.52 },
+        { "x": 0.86, "y": 0.5 },
+        { "x": 0.88, "y": 0.62 },
+        { "x": 0.76, "y": 0.63 }
+      ],
+      "blurb": "A district of Vice City.",
+      "evidence": { "sources": ["games-gg", "thebiglead"], "agreement": 2 }
+    },
+    {
+      "id": "capri",
+      "name": "Capri",
+      "shape": [
+        { "x": 0.42, "y": 0.2 },
+        { "x": 0.6, "y": 0.16 },
+        { "x": 0.64, "y": 0.3 },
+        { "x": 0.46, "y": 0.34 }
+      ],
+      "blurb": null,
+      "evidence": { "sources": ["thebiglead"], "agreement": 1 }
+    },
+    {
+      "id": "hamlet",
+      "name": "Hamlet",
+      "shape": [
+        { "x": 0.2, "y": 0.1 },
+        { "x": 0.36, "y": 0.08 },
+        { "x": 0.38, "y": 0.2 },
+        { "x": 0.22, "y": 0.22 }
+      ],
+      "blurb": null,
+      "evidence": { "sources": ["thebiglead"], "agreement": 1 }
+    },
+    {
+      "id": "watson-bay",
+      "name": "Watson Bay",
+      "shape": [
+        { "x": 0.66, "y": 0.1 },
+        { "x": 0.84, "y": 0.12 },
+        { "x": 0.86, "y": 0.26 },
+        { "x": 0.68, "y": 0.24 }
+      ],
+      "blurb": null,
+      "evidence": { "sources": ["thebiglead"], "agreement": 1 }
+    },
+    {
+      "id": "belville",
+      "name": "Belville",
+      "shape": [
+        { "x": 0.44, "y": 0.6 },
+        { "x": 0.56, "y": 0.58 },
+        { "x": 0.58, "y": 0.72 },
+        { "x": 0.46, "y": 0.74 }
+      ],
+      "blurb": null,
+      "evidence": { "sources": ["thebiglead"], "agreement": 1 }
+    }
+  ]
+}

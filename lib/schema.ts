@@ -39,6 +39,17 @@ export const verificationStatusSchema = z.enum([
 
 export const itemStatusSchema = z.enum(["active", "removed"]);
 
+/** Atlas coordinates run 0–1 across the base layer. Never geographic. */
+const atlasCoordinate = z.number().min(0).max(1);
+
+export const locationAccuracySchema = z.enum([
+  "exact",
+  "high",
+  "approximate",
+  "unknown",
+  "disputed",
+]);
+
 export const verificationSchema = strict({
   status: verificationStatusSchema,
   verifiedAt: isoDate.nullable(),
@@ -110,6 +121,24 @@ export const contentItemSchema = strict({
   notes: z.string().min(1).nullable().optional().default(null),
   character: z.string().min(1).nullable().optional().default(null),
   category: z.string().min(1).optional(),
+  /**
+   * Where this item is, in atlas coordinates. Absent until someone has a
+   * verified position — a marker in the wrong place is worse than no marker.
+   */
+  locations: z
+    .array(
+      strict({
+        x: atlasCoordinate,
+        y: atlasCoordinate,
+        accuracy: locationAccuracySchema,
+        radius: z.number().positive().max(1).nullable().optional().default(null),
+        regionId: slug.nullable().optional().default(null),
+        sourceId: z.string().min(1).nullable().optional().default(null),
+        note: z.string().min(1).nullable().optional().default(null),
+      }),
+    )
+    .optional()
+    .default([]),
   /** Our own short note, distinct from a location `hint`. */
   note: z.string().min(1).nullable().optional().default(null),
   /** Strangers & Freaks: who gives the strand. */
@@ -305,6 +334,33 @@ export const trophySchema = strict({
 export const trophiesFileSchema = strict({
   note: z.string().min(1).nullable().optional().default(null),
   trophies: z.array(trophySchema),
+});
+
+/* -------------------------------------------------------------------------- */
+/* Map                                                                        */
+/* -------------------------------------------------------------------------- */
+
+/** A point in atlas space, never geographic. */
+export const atlasPointSchema = strict({
+  x: atlasCoordinate,
+  y: atlasCoordinate,
+});
+
+export const regionsFileSchema = strict({
+  /** The transform these shapes were authored against. */
+  coordinateSystem: z.literal("atlas_map_v1"),
+  /** Says in the data itself that these shapes are not real geography. */
+  schematic: z.literal(true),
+  note: z.string().min(1).nullable().optional().default(null),
+  regions: z.array(
+    strict({
+      id: slug,
+      name: z.string().min(1),
+      shape: z.array(atlasPointSchema).min(3),
+      blurb: z.string().min(1).nullable().optional().default(null),
+      evidence: evidenceSchema.nullable().optional().default(null),
+    }),
+  ),
 });
 
 export const progressSettingsSchema = strict({

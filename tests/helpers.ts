@@ -86,6 +86,7 @@ export function productionContent(): RawContent {
     sources: readJson("content/sources.json"),
     requirements: readJson("content/requirements.json"),
     trophies: readJson("content/trophies.json"),
+    regions: readJson("content/regions.json"),
   };
 }
 
@@ -131,6 +132,7 @@ export function trackedItem(
     character: null,
     giver: null,
     trophy: null,
+    locations: [],
     prerequisites: [],
     target: null,
     missable: null,

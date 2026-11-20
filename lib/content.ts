@@ -8,6 +8,7 @@ import {
   ContentValidationError,
   findFixtureItemIds,
   parseContentBundle,
+  publicMapMarkers,
   requiredMissionIds,
   toSlimGroups,
 } from "./content-core";
@@ -19,6 +20,7 @@ import activitiesJson from "../content/activities.json";
 import changelogJson from "../content/changelog.json";
 import collectiblesJson from "../content/collectibles.json";
 import manifestJson from "../content/manifest.json";
+import regionsJson from "../content/regions.json";
 import missionsJson from "../content/missions.json";
 import requirementsJson from "../content/requirements.json";
 import sizesJson from "../content/sizes.json";
@@ -55,6 +57,7 @@ function readRawContent(): RawContent {
     sources: sourcesJson,
     requirements: requirementsJson,
     trophies: trophiesJson,
+    regions: regionsJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -136,6 +139,15 @@ export function getRequirementGroups() {
 
 export function getTrophies() {
   return getContent().trophies;
+}
+
+export function getRegions() {
+  return getContent().regions;
+}
+
+/** Markers the public may see; the visibility rule is applied server-side. */
+export function getPublicMarkers() {
+  return publicMapMarkers(getContent());
 }
 
 /** Mission ids that the derived Story Completion requirement depends on. */

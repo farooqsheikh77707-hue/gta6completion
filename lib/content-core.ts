@@ -11,12 +11,15 @@ import {
   contentGroupSchema,
   manifestSchema,
   missionsFileSchema,
+  regionsFileSchema,
   requirementsFileSchema,
   sizesFileSchema,
   sourcesFileSchema,
   trophiesFileSchema,
 } from "./schema";
 import type { RequirementGroup } from "./requirements";
+import type { MapMarker, MapRegion } from "./map";
+import { isPubliclyVisible } from "./map";
 import type { Trophy } from "./trophies";
 import type { ContentGroup, SizesFile } from "./schema";
 import { isConfirmed, itemNoun } from "./types";
@@ -48,6 +51,7 @@ export type RawContent = {
   sources?: unknown;
   requirements?: unknown;
   trophies?: unknown;
+  regions?: unknown;
 };
 
 export type ContentBundle = {
@@ -63,6 +67,8 @@ export type ContentBundle = {
   requirementGroups: RequirementGroup[];
   /** The third completion system, out of 55. */
   trophies: Trophy[];
+  /** Schematic region outlines for the atlas. Not real geography. */
+  regions: MapRegion[];
   /** Every group on the site, in page order. */
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
@@ -133,6 +139,7 @@ function normaliseGroup(
       character: item.character,
       giver: item.giver,
       trophy: item.trophy,
+      locations: item.locations,
       prerequisites: item.prerequisites,
       target: item.target,
       missable: item.missable,
@@ -223,6 +230,16 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/trophies.json",
     issues,
   );
+  const regionsFile = parseFile(
+    regionsFileSchema,
+    raw.regions ?? {
+      coordinateSystem: "atlas_map_v1",
+      schematic: true,
+      regions: [],
+    },
+    "content/regions.json",
+    issues,
+  );
 
   if (
     !manifest ||
@@ -233,7 +250,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !sizesFile ||
     !sourcesFile ||
     !requirementsFile ||
-    !trophiesFile
+    !trophiesFile ||
+    !regionsFile
   ) {
     throw new ContentValidationError(issues);
   }
@@ -262,6 +280,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     sources: sourcesFile.sources,
     requirementGroups: requirementsFile.groups,
     trophies: trophiesFile.trophies,
+    regions: regionsFile.regions,
     allGroups,
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
@@ -561,6 +580,41 @@ export function requiredMissionIds(bundle: ContentBundle): string[] {
       )
       .map((item) => item.id),
   );
+}
+
+/**
+ * Every marker the public may see, built from item locations.
+ *
+ * The visibility rule is applied HERE, on the server, so a marker that must
+ * not be shown never reaches the client at all — not hidden by CSS, not
+ * filtered in a component, simply absent.
+ */
+export function publicMapMarkers(bundle: ContentBundle): MapMarker[] {
+  const markers: MapMarker[] = [];
+
+  for (const group of bundle.allGroups) {
+    for (const item of group.items) {
+      if (item.status !== "active") continue;
+
+      for (const location of item.locations) {
+        if (!isPubliclyVisible(location.accuracy)) continue;
+
+        markers.push({
+          entityId: item.id,
+          name: item.name,
+          categoryId: group.id,
+          point: { x: location.x, y: location.y },
+          accuracy: location.accuracy,
+          radius: location.radius ?? undefined,
+          sourceId: location.sourceId,
+          spoiler: item.spoiler,
+          evidence: item.evidence,
+        });
+      }
+    }
+  }
+
+  return markers;
 }
 
 /** Re-exported so callers do not need to reach into lib/schema.ts or types.ts. */
