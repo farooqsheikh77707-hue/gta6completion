@@ -818,10 +818,19 @@ describe("collectRecentChanges", () => {
     );
   });
 
-  it("reports nothing for empty content", () => {
-    expect(collectRecentChanges(parseContentBundle(productionContent()))).toEqual(
+  it("reports nothing when no content is published", () => {
+    expect(collectRecentChanges(parseContentBundle(rawContent({})))).toEqual(
       [],
     );
+  });
+
+  it("reports the published missions as added in their content version", () => {
+    const changes = collectRecentChanges(
+      parseContentBundle(productionContent()),
+    );
+
+    expect(changes.length).toBeGreaterThan(0);
+    expect(changes[0].added.length).toBeGreaterThan(0);
   });
 });
 
