@@ -138,6 +138,7 @@ export function trackedItem(
     prerequisites: [],
     target: null,
     missable: null,
+    walkthrough: null,
     addedIn: 1,
     verifiedIn: null,
     verification: {

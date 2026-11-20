@@ -10,6 +10,7 @@ import {
   VerificationBadge,
 } from "@/components/Badge";
 import { useProgress } from "@/components/ProgressProvider";
+import { Walkthrough } from "@/components/Walkthrough";
 import { cx } from "@/lib/cx";
 import { isSpoilerHidden, spoilerPlaceholder } from "@/lib/item-label";
 import { isConfirmed, isCrossChecked } from "@/lib/types";
@@ -125,6 +126,12 @@ export function ItemRow({
       ) : null}
 
       {item.missable ? <MissablePanel missable={item.missable} /> : null}
+
+      {/* Only ever shown for a mission whose steps are published, and never
+          while its own name is still hidden. */}
+      {item.walkthrough && !hidden ? (
+        <Walkthrough walkthrough={item.walkthrough} itemName={label} />
+      ) : null}
     </li>
   );
 }

@@ -6,6 +6,7 @@ import {
   RelatedCategories,
 } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
+import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getAllGroups,
@@ -66,6 +67,13 @@ export default function MissionsPage() {
       ) : null}
 
       <RelatedCategories categories={getCollectibleGroups()} />
+      <SubmitEvidence
+        entityId="missions"
+        entityName="the mission list"
+        path={PATH}
+        contentVersion={manifest.contentVersion}
+      />
+
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 

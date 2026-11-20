@@ -8,6 +8,7 @@ import {
 } from "@/components/CategoryDetail";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
+import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getAllGroups,
@@ -86,6 +87,13 @@ export default async function CatalogueCategoryPage({
       <CategoryBreakdown group={group} />
       <CategoryEvidence group={group} />
       <CategoryTracking group={group} />
+
+      <SubmitEvidence
+        entityId={group.id}
+        entityName={group.name}
+        path={`/catalogue/${group.slug}`}
+        contentVersion={manifest.contentVersion}
+      />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />

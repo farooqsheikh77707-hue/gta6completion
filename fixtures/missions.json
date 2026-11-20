@@ -15,6 +15,31 @@
           "character": "jason",
           "category": "story",
           "notes": "Fixture note: this text stands in for an original tip written from play.",
+          "walkthrough": {
+            "steps": [
+              { "text": "Fixture step: a safe opening step anyone can read." },
+              {
+                "text": "Fixture step: an optional detour that does not fail the mission.",
+                "optional": true
+              },
+              {
+                "text": "Fixture step: a spoiler step, covered on its own until revealed.",
+                "spoiler": true
+              },
+              {
+                "text": "Fixture step: a branch the player picks between.",
+                "choice": "Fixture choice: take the boat or the bridge."
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": ["fx-m002"],
+            "rewards": ["Fixture reward: a vehicle you keep."],
+            "evidence": {
+              "sources": ["fx-src-a", "fx-src-b", "fx-src-c"],
+              "agreement": 3,
+              "conflicts": []
+            }
+          },
           "addedIn": 1,
           "verifiedIn": 1,
           "verification": { "status": "confirmed-in-game", "verifiedAt": "2026-11-19" },

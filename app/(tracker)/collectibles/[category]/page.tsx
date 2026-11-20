@@ -12,6 +12,7 @@ import {
   RelatedCategories,
 } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
+import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { Tracker, TrackerControls } from "@/components/Tracker";
 import {
   getAllGroups,
@@ -100,6 +101,13 @@ export default async function CollectibleCategoryPage({
       <CategoryBreakdown group={group} />
       <CategoryEvidence group={group} />
       <CategoryTracking group={group} />
+
+      <SubmitEvidence
+        entityId={group.id}
+        entityName={group.name}
+        path={`/collectibles/${group.slug}`}
+        contentVersion={manifest.contentVersion}
+      />
 
       <RelatedCategories categories={related} />
       <MethodologySummary />

@@ -13,6 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "add": "tsx scripts/add-content.ts",
+    "editorial": "tsx scripts/editorial.ts",
+    "audit": "tsx scripts/audit.ts",
     "registry:snapshot": "tsx scripts/update-registry-snapshot.ts"
   },
   "dependencies": {

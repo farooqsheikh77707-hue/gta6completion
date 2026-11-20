@@ -7,6 +7,7 @@ import {
 } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { Requirements } from "@/components/Requirements";
+import { SubmitEvidence } from "@/components/SubmitEvidence";
 import {
   getManifest,
   getRequiredMissionIds,
@@ -107,6 +108,13 @@ export default function RequirementsPage() {
           Track individual story missions →
         </Link>
       </p>
+
+      <SubmitEvidence
+        entityId="requirements"
+        entityName="the 100% requirements"
+        path={PATH}
+        contentVersion={manifest.contentVersion}
+      />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />

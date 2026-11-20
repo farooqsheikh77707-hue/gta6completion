@@ -65,6 +65,26 @@ export function isCrossChecked(evidence: Evidence | null): boolean {
   return (evidence?.agreement ?? 0) >= CROSS_CHECK_AGREEMENT;
 }
 
+/**
+ * One walkthrough step. `spoiler` is per step: "drive to the marina" is safe
+ * to read where the step after it is not.
+ */
+export type WalkthroughStep = {
+  text: string;
+  spoiler: boolean;
+  optional: boolean;
+  choice: string | null;
+  sourceId: string | null;
+};
+
+export type Walkthrough = {
+  steps: WalkthroughStep[];
+  unlockedBy: string[];
+  unlocks: string[];
+  rewards: string[];
+  evidence: Evidence | null;
+};
+
 export type Missable = {
   lockedAfter: string;
   permanent: boolean;
@@ -124,6 +144,8 @@ export type TrackedItem = {
    */
   target: number | null;
   missable: Missable | null;
+  /** Null until we have played it or sources agree on the steps. */
+  walkthrough: Walkthrough | null;
   addedIn: number;
   verifiedIn: number | null;
   verification: Verification;

@@ -102,6 +102,41 @@ export const missableSchema = strict({
 });
 
 /**
+ * One step of a walkthrough, in our own words.
+ *
+ * `spoiler` is per step rather than per mission, because the first step of a
+ * mission is usually safe to read ("drive to the marina") while a later one
+ * gives the story away. A step marked spoiler stays covered even when the
+ * mission's own name is visible.
+ */
+export const walkthroughStepSchema = strict({
+  /** Our own description. Never copied from a guide. */
+  text: z.string().min(1),
+  spoiler: z.boolean().optional().default(false),
+  /** A step you can skip without failing the mission. */
+  optional: z.boolean().optional().default(false),
+  /** A branch the player chooses between, where a mission has one. */
+  choice: z.string().min(1).nullable().optional().default(null),
+  sourceId: z.string().min(1).nullable().optional().default(null),
+});
+
+/**
+ * A structured walkthrough. Absent until we have genuinely played the mission
+ * or more than one source agrees on the steps — an invented walkthrough is
+ * worse than none, because it reads exactly like a real one.
+ */
+export const walkthroughSchema = strict({
+  steps: z.array(walkthroughStepSchema).min(1),
+  /** What must be done first. Item ids, so they can be linked and checked. */
+  unlockedBy: z.array(itemId).optional().default([]),
+  /** What this unlocks in turn. */
+  unlocks: z.array(itemId).optional().default([]),
+  /** Named rewards, in our own words. */
+  rewards: z.array(z.string().min(1)).optional().default([]),
+  evidence: evidenceSchema.nullable().optional().default(null),
+});
+
+/**
  * `requiredFor100` is deliberately `boolean | null | undefined`:
  *   - absent  -> inherit the group's value
  *   - null    -> explicitly not known yet
@@ -149,6 +184,7 @@ export const contentItemSchema = strict({
   /** Units needed for a quantity requirement; absent means a one-tick item. */
   target: z.number().int().positive().nullable().optional().default(null),
   missable: missableSchema.nullable().optional().default(null),
+  walkthrough: walkthroughSchema.nullable().optional().default(null),
   addedIn: z.number().int().positive(),
   verifiedIn: z.number().int().positive().nullable().optional().default(null),
   verification: verificationSchema,

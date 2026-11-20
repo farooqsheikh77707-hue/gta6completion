@@ -146,6 +146,7 @@ function normaliseGroup(
       prerequisites: item.prerequisites,
       target: item.target,
       missable: item.missable,
+      walkthrough: item.walkthrough,
       addedIn: item.addedIn,
       verifiedIn: item.verifiedIn,
       verification: item.verification,

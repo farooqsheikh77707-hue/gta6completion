@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
+import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackerControls } from "@/components/Tracker";
 import { Trophies } from "@/components/Trophies";
@@ -110,6 +111,13 @@ export default function TrophiesPage() {
           Track the 35 official 100% requirements →
         </Link>
       </p>
+
+      <SubmitEvidence
+        entityId="trophies"
+        entityName="the trophy list"
+        path={PATH}
+        contentVersion={manifest.contentVersion}
+      />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
