@@ -18,7 +18,13 @@ export type AnalyticsEvent =
   | "share_created"
   | "share_viewed"
   | "returning_visitor"
-  | "save_failed";
+  | "save_failed"
+  /**
+   * Carries the number of results only. The query itself is the user's own
+   * text and is never sent — `sanitise` would pass a string through, so this
+   * is a rule about the call site, not something the type can enforce.
+   */
+  | "search_performed";
 
 export type EventProps = Record<string, string | number | boolean>;
 

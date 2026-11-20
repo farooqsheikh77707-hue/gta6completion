@@ -68,6 +68,12 @@ function main(): void {
     sources: readJson("sources.json"),
     requirements: readJson("requirements.json"),
     trophies: readJson("trophies.json"),
+    // Every content file belongs here. A file left out is a file the build
+    // gate does not check: it parses with an empty default instead, so a
+    // broken schema or a dangling reference inside it reaches production
+    // unnoticed. This list and lib/content.ts must stay in step.
+    regions: readJson("regions.json"),
+    catalogue: readJson("catalogue.json"),
   };
 
   // 1. No fake data in production content, ever.

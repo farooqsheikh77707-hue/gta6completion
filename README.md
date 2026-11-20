@@ -193,6 +193,8 @@ lib/
   share.ts          share-link encode/decode, loaded on demand
   indexable.ts      the indexing threshold
   sitemap-entries.ts  the URL table behind both sitemap forms
+  search-core.ts    ranking, trigram fuzzy matching, filters (no platform)
+  search-index.ts   builds the search index from the content bundle
 content/      published data
 fixtures/     dev-only placeholder data, never shipped
 tests/        unit tests
@@ -201,6 +203,32 @@ tests/        unit tests
 Both heavy dependencies are kept off the critical path and loaded only when
 actually used: Zod when someone imports a backup file (30.6 KB gzip), and pako
 when someone builds a share link (8.1 KB gzip).
+
+## Search
+
+`/search` covers everything published: items, the categories that hold them,
+the 35 official requirements and all 55 trophies. The index is built at build
+time into `/search-index.json` (10 KB gzipped) and fetched on the first
+keystroke, so no other page pays for it and there is no request per keystroke.
+
+The specification calls for Postgres full-text search with `pg_trgm`. There is
+no database wired up yet, so `lib/search-core.ts` implements the same behaviour
+locally and deliberately mirrors the SQL side: the same `unaccent` + `lower`
+normalisation, the same `pg_trgm` word padding, the same Jaccard similarity and
+the same 0.3 threshold. `supabase/migrations/0002_search.sql` holds the
+Postgres equivalent, unapplied. `tests/search.test.ts` pins the behaviour both
+have to agree on, including `show_trgm` output.
+
+One rule outranks relevance: **search never surfaces a name spoiler mode is
+hiding**. A hidden entity is matched on its placeholder alone, so it is
+findable as "Chapter 5 · Mission 3" but not by its title, its alternative
+names or our notes about it — a hint can give away as much as a title. Spoiler
+state is per device, so the database could not apply this rule even if it
+existed; the caller always does.
+
+Vehicle class and animal group are specified filters that render as soon as
+per-item data fills them. The machinery is in place and tested; no values are
+invented to populate it meanwhile.
 
 ## Unofficial
 

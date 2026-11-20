@@ -1,3 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { describe, expect, it } from "vitest";
 
 import { computeCompletion, computeGroupCompletion } from "../lib/completion";
@@ -14,6 +18,8 @@ import type { RawContent } from "../lib/content-core";
 import { loadProgress, saveProgress, setChecked, createProgress } from "../lib/progress";
 
 import { fixtureContent, mockStorage, productionContent } from "./helpers";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 /* -------------------------------------------------------------------------- */
 /* Builders for synthetic content                                             */
@@ -66,6 +72,24 @@ describe("the content files in the repo", () => {
 
   it("contain no fixture items", () => {
     expect(findFixtureItemIds(productionContent())).toEqual([]);
+  });
+
+  /**
+   * A content file that nothing loads is a file the build gate cannot check:
+   * it parses with an empty default, so a broken schema or a dangling
+   * reference inside it reaches production unnoticed. This caught
+   * catalogue.json and regions.json being missing from the validator.
+   */
+  it("are every one of them actually loaded", () => {
+    const onDisk = fs
+      .readdirSync(path.join(ROOT, "content"))
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => name.replace(/\.json$/, ""))
+      .sort();
+
+    const loaded = Object.keys(productionContent()).sort();
+
+    expect(loaded).toEqual(onDisk);
   });
 });
 
