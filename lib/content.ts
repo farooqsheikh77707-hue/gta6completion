@@ -10,6 +10,7 @@ import {
   parseContentBundle,
   publicMapMarkers,
   requiredMissionIds,
+  toPublicGroups,
   toSlimGroups,
 } from "./content-core";
 import type { ContentBundle, RawContent } from "./content-core";
@@ -108,20 +109,27 @@ export function getManifest() {
   return getContent().manifest;
 }
 
+/**
+ * The group accessors below all return public-safe groups: locations the map
+ * would never show are stripped here rather than at each call site, because a
+ * group handed to a client component is serialised into the page's HTML. The
+ * unfiltered bundle stays available through `getContent()` for tooling.
+ */
+
 export function getMissionGroups(): TrackedGroup[] {
-  return getContent().missions;
+  return toPublicGroups(getContent().missions);
 }
 
 export function getCollectibleGroups(): TrackedGroup[] {
-  return getContent().collectibles;
+  return toPublicGroups(getContent().collectibles);
 }
 
 export function getActivityGroups(): TrackedGroup[] {
-  return getContent().activities;
+  return toPublicGroups(getContent().activities);
 }
 
 export function getAllGroups(): TrackedGroup[] {
-  return getContent().allGroups;
+  return toPublicGroups(getContent().allGroups);
 }
 
 export function getChangelog() {
@@ -149,11 +157,11 @@ export function getRegions() {
 }
 
 export function getCatalogueGroups(): TrackedGroup[] {
-  return getContent().catalogue;
+  return toPublicGroups(getContent().catalogue);
 }
 
 export function getCatalogueGroup(slug: string): TrackedGroup | undefined {
-  return getContent().catalogue.find((group) => group.slug === slug);
+  return getCatalogueGroups().find((group) => group.slug === slug);
 }
 
 /** Markers the public may see; the visibility rule is applied server-side. */
@@ -167,7 +175,7 @@ export function getRequiredMissionIds(): string[] {
 }
 
 export function getCollectibleGroup(slug: string): TrackedGroup | undefined {
-  return getContent().collectibles.find((group) => group.slug === slug);
+  return getCollectibleGroups().find((group) => group.slug === slug);
 }
 
 /**

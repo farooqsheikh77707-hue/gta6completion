@@ -605,6 +605,37 @@ export function requiredMissionIds(bundle: ContentBundle): string[] {
  * not be shown never reaches the client at all — not hidden by CSS, not
  * filtered in a component, simply absent.
  */
+/**
+ * A group with everything the public must not see removed.
+ *
+ * Right now that is locations whose accuracy is `unknown` or `disputed`. The
+ * bundle keeps them so the editorial tooling can see the truth, but they must
+ * not cross into a page's HTML payload or an API response — a group handed to
+ * a client component is serialised into the page, so "the UI does not render
+ * it" is not the same as "the browser never receives it".
+ *
+ * Apply this at every server-to-client boundary. `publicMapMarkers` keeps its
+ * own filter as well, deliberately: two independent guards on the one rule
+ * that cannot be allowed to fail.
+ */
+export function toPublicGroups(
+  groups: readonly TrackedGroup[],
+): TrackedGroup[] {
+  return groups.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.locations.length === 0
+        ? item
+        : {
+            ...item,
+            locations: item.locations.filter((location) =>
+              isPubliclyVisible(location.accuracy),
+            ),
+          },
+    ),
+  }));
+}
+
 export function publicMapMarkers(bundle: ContentBundle): MapMarker[] {
   const markers: MapMarker[] = [];
 
