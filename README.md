@@ -238,6 +238,7 @@ npm test              # 428 unit tests
 npm run typecheck
 npm run lint
 npm run editorial     # what needs work, and what is blocking indexing
+npm run data-quality  # regenerates docs/data-quality-report.md (--check to fail)
 npm run audit         # 24 release checks
 
 SITE_INDEXING=on npm run build

@@ -17,6 +17,7 @@
     "audit": "tsx scripts/audit.ts",
     "probe:api": "tsx scripts/probe-api.ts",
     "audit:html": "tsx scripts/audit-html.ts",
+    "data-quality": "tsx scripts/data-quality.ts",
     "registry:snapshot": "tsx scripts/update-registry-snapshot.ts"
   },
   "dependencies": {
