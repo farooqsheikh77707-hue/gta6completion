@@ -235,9 +235,10 @@ export default async function RequirementPage({
             ) : (
               <span className="text-muted">
                 Not documented yet. The full 100% checklist is reported to
-                appear under Progress → Stats only after the story is
-                finished — progress during the story still counts — which is
-                why tracking it here is useful before then.
+                appear under Progress → Stats → 100% Completion, and only
+                after the story is finished — progress during the story still
+                counts toward it — which is why tracking it here is useful
+                before then.
               </span>
             )}
           </Fact>
