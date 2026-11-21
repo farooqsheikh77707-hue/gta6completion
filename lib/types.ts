@@ -320,21 +320,36 @@ export type ChangelogEntry = {
  * client can read it without pulling Zod onto the critical path.
  *
  * 1 -> 2 added `counts` for quantity requirements.
+ * 2 -> 3 moved progress inside playthroughs.
  */
-export const CURRENT_STORAGE_SCHEMA = 2 as const;
+export const CURRENT_STORAGE_SCHEMA = 3 as const;
 
 export type ProgressSettings = {
   spoilers: boolean;
   hideCompleted: boolean;
 };
 
-export type Progress = {
-  storageSchema: 2;
-  lastSeenContentVersion: number;
-  lastCategory: string | null;
+/**
+ * One independent run through the game.
+ *
+ * Progress belongs to a playthrough rather than to the browser, because a
+ * second playthrough is a different set of answers to the same questions, not
+ * more progress on the first. Playthroughs are never merged into each other.
+ *
+ * The data model lands before the UI deliberately: retrofitting it later would
+ * mean a second migration of every player's saved progress.
+ */
+export type Playthrough = {
+  /** Permanent once created. Share links never carry it — it is local. */
+  id: string;
+  name: string;
+  createdAt: string;
+  /** Archived playthroughs are kept and still counted, just out of the way. */
+  archived: boolean;
   /**
-   * The authoritative "done" set, including quantity items that have reached
-   * their target. The completion engine reads only this.
+   * The authoritative "done" set for this playthrough, including quantity
+   * items that have reached their target. The completion engine reads only
+   * this.
    */
   checked: string[];
   /**
@@ -343,7 +358,17 @@ export type Progress = {
    * on its own, and `checked` is kept in lockstep by lib/progress.ts.
    */
   counts: Record<string, number>;
+  lastCategory: string | null;
+};
+
+export type Progress = {
+  storageSchema: 3;
+  lastSeenContentVersion: number;
+  activePlaythroughId: string;
+  /** Always at least one. The first is created by `createProgress`. */
+  playthroughs: Playthrough[];
   updatedAt: string;
+  /** Display preferences are the person's, not the playthrough's. */
   settings: ProgressSettings;
 };
 
@@ -353,4 +378,10 @@ export type ProgressExport = {
   checked: string[];
   counts?: Record<string, number>;
   exportedAt?: string;
+  /**
+   * Which playthrough this came from. Both optional, so a file exported
+   * before schema 3 still imports.
+   */
+  playthroughId?: string;
+  playthroughName?: string;
 };

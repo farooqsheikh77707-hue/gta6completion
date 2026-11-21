@@ -15,7 +15,13 @@ import {
   toSlimGroups,
 } from "../lib/content-core";
 import type { RawContent } from "../lib/content-core";
-import { loadProgress, saveProgress, setChecked, createProgress } from "../lib/progress";
+import {
+  activePlaythrough,
+  createProgress,
+  loadProgress,
+  saveProgress,
+  setChecked,
+} from "../lib/progress";
 
 import { fixtureContent, mockStorage, productionContent } from "./helpers";
 
@@ -272,13 +278,13 @@ describe("a content update never changes whether an existing id is checked", () 
     let progress = createProgress(1);
     for (const id of checkedIds) progress = setChecked(progress, id, true);
     saveProgress(progress, store);
-    const before = [...loadProgress(1, store).progress.checked];
+    const before = [...activePlaythrough(loadProgress(1, store).progress).checked];
 
     // A content update is a redeploy: it reads content, never progress.
     parseContentBundle(version1);
     parseContentBundle(version2);
 
-    const after = loadProgress(2, store).progress.checked;
+    const after = activePlaythrough(loadProgress(2, store).progress).checked;
 
     expect(after).toEqual(before);
     expect(after).toEqual(checkedIds);
@@ -286,7 +292,7 @@ describe("a content update never changes whether an existing id is checked", () 
 
   it("keeps every id's checked state identical before and after", () => {
     const store = storeWithProgress();
-    const checked = new Set(loadProgress(1, store).progress.checked);
+    const checked = new Set(activePlaythrough(loadProgress(1, store).progress).checked);
 
     const v1 = parseContentBundle(version1);
     const v2 = parseContentBundle(version2);
@@ -340,7 +346,7 @@ describe("a content update never changes whether an existing id is checked", () 
   it("preserves ids that belong to no item in either version", () => {
     const store = storeWithProgress();
 
-    expect(loadProgress(2, store).progress.checked).toContain(
+    expect(activePlaythrough(loadProgress(2, store).progress).checked).toContain(
       "id-from-the-future",
     );
   });

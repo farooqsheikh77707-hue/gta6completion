@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { createProgress, setChecked, STORAGE_KEY, BACKUP_KEY } from "../lib/progress";
+import {
+  activePlaythrough,
+  BACKUP_KEY,
+  createProgress,
+  setChecked,
+  STORAGE_KEY,
+} from "../lib/progress";
+import type { Progress } from "../lib/types";
 import {
   backupBeforeReplace,
   CURRENT_KEY,
@@ -49,7 +56,7 @@ describe("migrating localStorage into IndexedDB", () => {
 
     expect(result.migrated).toBe(true);
     expect(result.backend).toBe("indexeddb");
-    expect(result.progress.checked).toEqual(["a", "b"]);
+    expect(activePlaythrough(result.progress).checked).toEqual(["a", "b"]);
   });
 
   it("copies the record into IndexedDB so later loads read from there", async () => {
@@ -59,7 +66,11 @@ describe("migrating localStorage into IndexedDB", () => {
     await loadFromStores(6, idb, ls);
 
     expect(idb.data[CURRENT_KEY]).toBeDefined();
-    expect(JSON.parse(idb.data[CURRENT_KEY]).checked).toEqual(["a"]);
+    // The copy is a full progress record, so the ids sit inside the active
+    // playthrough rather than at the top level.
+    expect(
+      activePlaythrough(JSON.parse(idb.data[CURRENT_KEY]) as Progress).checked,
+    ).toEqual(["a"]);
   });
 
   it("LEAVES the localStorage copy in place, so nothing can be lost", async () => {
@@ -80,7 +91,7 @@ describe("migrating localStorage into IndexedDB", () => {
     const second = await loadFromStores(6, idb, ls);
 
     expect(second.migrated).toBe(false);
-    expect(second.progress.checked).toEqual(["a"]);
+    expect(activePlaythrough(second.progress).checked).toEqual(["a"]);
   });
 
   it("prefers IndexedDB when both hold a record", async () => {
@@ -89,7 +100,7 @@ describe("migrating localStorage into IndexedDB", () => {
 
     const result = await loadFromStores(6, idb, ls);
 
-    expect(result.progress.checked).toEqual(["newer"]);
+    expect(activePlaythrough(result.progress).checked).toEqual(["newer"]);
     expect(result.migrated).toBe(false);
   });
 
@@ -99,7 +110,7 @@ describe("migrating localStorage into IndexedDB", () => {
 
     const result = await loadFromStores(6, idb, ls);
 
-    expect(result.progress.checked).toContain("id-from-the-future");
+    expect(activePlaythrough(result.progress).checked).toContain("id-from-the-future");
   });
 
   it("still migrates a record written under an older storage schema", async () => {
@@ -117,9 +128,12 @@ describe("migrating localStorage into IndexedDB", () => {
     const result = await loadFromStores(6, idb, ls);
 
     expect(result.migrated).toBe(true);
-    expect(result.progress.checked).toEqual(["a", "b"]);
-    expect(result.progress.storageSchema).toBe(2);
-    expect(result.progress.counts).toEqual({});
+    // Through both steps: 1 -> 2 added counts, 2 -> 3 moved progress into a
+    // playthrough. The ids survive both.
+    expect(result.progress.storageSchema).toBe(3);
+    expect(activePlaythrough(result.progress).checked).toEqual(["a", "b"]);
+    expect(activePlaythrough(result.progress).counts).toEqual({});
+    expect(result.progress.playthroughs).toHaveLength(1);
   });
 });
 
@@ -130,7 +144,7 @@ describe("falling back when IndexedDB is unavailable", () => {
     const result = await loadFromStores(6, null, ls);
 
     expect(result.backend).toBe("localstorage");
-    expect(result.progress.checked).toEqual(["a"]);
+    expect(activePlaythrough(result.progress).checked).toEqual(["a"]);
     expect(result.migrated).toBe(false);
   });
 
@@ -139,7 +153,7 @@ describe("falling back when IndexedDB is unavailable", () => {
 
     expect(result.backend).toBe("none");
     expect(result.canPersist).toBe(false);
-    expect(result.progress.checked).toEqual([]);
+    expect(activePlaythrough(result.progress).checked).toEqual([]);
   });
 
   it("does not crash when the store throws on read", async () => {
@@ -147,7 +161,7 @@ describe("falling back when IndexedDB is unavailable", () => {
 
     const result = await loadFromStores(6, idb, null);
 
-    expect(result.progress.checked).toEqual([]);
+    expect(activePlaythrough(result.progress).checked).toEqual([]);
   });
 
   it("reports a failed write rather than throwing", async () => {
@@ -167,7 +181,7 @@ describe("unreadable data is kept, never discarded", () => {
 
     expect(result.recovered).toBe(true);
     expect(idb.data[BACKUP_KEY]).toBe("{ not json");
-    expect(result.progress.checked).toEqual([]);
+    expect(activePlaythrough(result.progress).checked).toEqual([]);
   });
 
   it("backs up a corrupt legacy record rather than migrating it", async () => {
@@ -197,7 +211,10 @@ describe("the automatic backup before a destructive action", () => {
 
     await backupBeforeReplace(store, progress);
 
-    expect((await readReplaceBackup(store))?.checked).toEqual(["a"]);
+    const restored = await readReplaceBackup(store);
+
+    expect(restored).not.toBeNull();
+    expect(activePlaythrough(restored as Progress).checked).toEqual(["a"]);
   });
 
   it("does not sit in the same slot as the live record", async () => {

@@ -477,15 +477,42 @@ export const progressSettingsSchema = strict({
 });
 
 /** Shape of the single localStorage record, after migration. */
+export const playthroughSchema = strict({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  createdAt: isoTimestamp,
+  archived: z.boolean(),
+  checked: z.array(z.string().min(1)),
+  counts: z.record(z.string().min(1), z.number().int().nonnegative()),
+  lastCategory: z.string().nullable(),
+});
+
+/**
+ * Must stay in lockstep with `isStoredProgress` in lib/progress.ts, which is
+ * the hand-written version that reads saved progress without pulling Zod onto
+ * the critical path. tests/progress.test.ts asserts the two accept and reject
+ * exactly the same inputs.
+ */
 export const progressSchema = strict({
   storageSchema: z.literal(CURRENT_STORAGE_SCHEMA),
   lastSeenContentVersion: z.number().int().nonnegative(),
-  lastCategory: z.string().nullable(),
-  checked: z.array(z.string().min(1)),
-  counts: z.record(z.string().min(1), z.number().int().nonnegative()),
+  activePlaythroughId: z.string().min(1),
+  /** At least one: the rest of the app reads the active one unconditionally. */
+  playthroughs: z.array(playthroughSchema).min(1),
   updatedAt: isoTimestamp,
   settings: progressSettingsSchema,
-});
+})
+  .refine(
+    (value) =>
+      new Set(value.playthroughs.map((entry) => entry.id)).size ===
+      value.playthroughs.length,
+    { message: "playthrough ids must be unique" },
+  )
+  .refine(
+    (value) =>
+      value.playthroughs.some((entry) => entry.id === value.activePlaythroughId),
+    { message: "activePlaythroughId must name a playthrough that exists" },
+  );
 
 /**
  * Export/import file. Lenient on purpose: unknown keys are ignored so a file
@@ -502,6 +529,12 @@ export const progressExportSchema = z.object({
     .optional()
     .default({}),
   exportedAt: z.string().optional(),
+  /**
+   * Which playthrough the file came from. Both optional, so a file exported
+   * before playthroughs existed still imports.
+   */
+  playthroughId: z.string().min(1).optional(),
+  playthroughName: z.string().min(1).optional(),
 });
 
 export { CURRENT_STORAGE_SCHEMA };

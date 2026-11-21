@@ -20,6 +20,7 @@ import {
 } from "@/lib/progress-store";
 import type { KeyValueStore } from "@/lib/progress-store";
 import {
+  activePlaythrough,
   applyImport,
   buildExport,
   countFor,
@@ -30,11 +31,17 @@ import {
   setCount,
   setLastCategory,
   setLastSeenContentVersion,
+  setRequirementAmount,
   toggleChecked,
   updateSettings,
 } from "@/lib/progress";
 import type { ImportMode, ImportPreview } from "@/lib/progress";
-import type { Progress, ProgressExport, ProgressSettings } from "@/lib/types";
+import type {
+  Playthrough,
+  Progress,
+  ProgressExport,
+  ProgressSettings,
+} from "@/lib/types";
 
 const UNDO_WINDOW_MS = 5000;
 
@@ -97,6 +104,9 @@ type ProgressContextValue = {
   lastSeenContentVersion: number;
   markContentSeen: () => void;
   lastCategory: string | null;
+  /** Every playthrough, including archived ones. Always at least one. */
+  playthroughs: Playthrough[];
+  activePlaythroughId: string;
   shareLink: ShareLinkState;
   createShareLink: () => Promise<void>;
   resetShareLink: () => void;
@@ -165,10 +175,9 @@ export function ProgressProvider({
       setReady(true);
 
       track("tracker_opened", { backend: result.backend });
-      if (result.progress.checked.length > 0) {
-        track("returning_visitor", {
-          checked: result.progress.checked.length,
-        });
+      const restored = activePlaythrough(result.progress).checked.length;
+      if (restored > 0) {
+        track("returning_visitor", { checked: restored });
       }
       if (result.migrated) track("progress_imported", { mode: "migrated" });
       if (!result.canPersist) track("save_failed", { reason: "unavailable" });
@@ -215,9 +224,16 @@ export function ProgressProvider({
     undoTimer.current = setTimeout(() => setUndo(null), UNDO_WINDOW_MS);
   }, []);
 
-  const checkedSet = useMemo(
-    () => new Set(progress.checked),
-    [progress.checked],
+  /**
+   * Everything below reads the active playthrough. Progress belongs to a
+   * playthrough, not to the browser, so there is no "current progress"
+   * independent of which run you are in.
+   */
+  const active = useMemo(() => activePlaythrough(progress), [progress]);
+
+  const checkedSet = useMemo<ReadonlySet<string>>(
+    () => new Set(active.checked),
+    [active.checked],
   );
 
   const toggle = useCallback(
@@ -259,17 +275,7 @@ export function ProgressProvider({
 
   const setRequirementCount = useCallback(
     (id: string, value: number) => {
-      const amount = Math.max(0, Math.floor(value));
-      const counts = { ...progress.counts };
-
-      if (amount === 0) delete counts[id];
-      else counts[id] = amount;
-
-      commit({
-        ...progress,
-        counts,
-        updatedAt: new Date().toISOString(),
-      });
+      commit(setRequirementAmount(progress, id, value));
     },
     [commit, progress],
   );
@@ -327,7 +333,9 @@ export function ProgressProvider({
       anchor.remove();
       URL.revokeObjectURL(url);
 
-      track("progress_exported", { checked: progress.checked.length });
+      track("progress_exported", {
+        checked: activePlaythrough(progress).checked.length,
+      });
     },
     [progress],
   );
@@ -376,7 +384,7 @@ export function ProgressProvider({
   }, [commit, contentVersion, progress]);
 
   const createShareLink = useCallback(async () => {
-    if (progress.checked.length === 0) {
+    if (active.checked.length === 0) {
       setShareLink({ status: "nothing-to-share" });
       return;
     }
@@ -387,7 +395,9 @@ export function ProgressProvider({
     // checklist page downloads.
     const { buildSharePath, encodeSharePayload } = await import("@/lib/share");
 
-    const encoded = encodeSharePayload(progress.checked, registry);
+    // A share link carries one playthrough's progress, never a blend of
+    // several. The playthrough id itself is local and is not transmitted.
+    const encoded = encodeSharePayload(active.checked, registry);
     if (!encoded.ok) {
       setShareLink({ status: "too-large", chars: encoded.chars });
       track("share_created", { outcome: "too-large" });
@@ -409,7 +419,7 @@ export function ProgressProvider({
       items: encoded.encodedCount,
       chars: encoded.payload.length,
     });
-  }, [progress.checked, registry]);
+  }, [active.checked, registry]);
 
   const value = useMemo<ProgressContextValue>(
     () => ({
@@ -423,7 +433,7 @@ export function ProgressProvider({
       uncheck,
       countOf,
       setItemCount,
-      counts: progress.counts,
+      counts: active.counts,
       setRequirementCount,
       setSetting,
       noteCategory,
@@ -438,7 +448,9 @@ export function ProgressProvider({
       dismissUndo: () => setUndo(null),
       lastSeenContentVersion: progress.lastSeenContentVersion,
       markContentSeen,
-      lastCategory: progress.lastCategory,
+      lastCategory: active.lastCategory,
+      playthroughs: progress.playthroughs,
+      activePlaythroughId: active.id,
       shareLink,
       createShareLink,
       resetShareLink: () => setShareLink({ status: "idle" }),
@@ -454,8 +466,8 @@ export function ProgressProvider({
       importCandidate,
       markContentSeen,
       noteCategory,
-      progress.counts,
-      progress.lastCategory,
+      active,
+      progress.playthroughs,
       setRequirementCount,
       progress.lastSeenContentVersion,
       progress.settings,

@@ -16,6 +16,7 @@ import {
   mergeChecked,
   migrateProgress,
   previewImport,
+  activePlaythrough,
   runMigrations,
   saveProgress,
   setChecked,
@@ -29,7 +30,19 @@ import type { MigrationStep } from "../lib/progress";
 import { parseImportFile } from "../lib/progress-import";
 import { CURRENT_STORAGE_SCHEMA, progressSchema } from "../lib/schema";
 
+import type { Progress } from "../lib/types";
+
 import { mockStorage } from "./helpers";
+
+/** Sets the active playthrough's checked ids, for fixtures that need a set. */
+function withChecked(base: Progress, checked: string[]): Progress {
+  return {
+    ...base,
+    playthroughs: base.playthroughs.map((entry, index) =>
+      index === 0 ? { ...entry, checked } : entry,
+    ),
+  };
+}
 
 describe("defaults", () => {
   it("starts with spoiler-free mode on", () => {
@@ -45,11 +58,30 @@ describe("defaults", () => {
 describe("isStoredProgress agrees with the Zod progress schema", () => {
   const valid = createProgress(3);
 
+  /** Patch the one playthrough a fresh record has. */
+  function withActive(patch: Record<string, unknown>): unknown {
+    return {
+      ...valid,
+      playthroughs: [{ ...valid.playthroughs[0], ...patch }],
+    };
+  }
+
   const cases: Array<[string, unknown]> = [
     ["a freshly created record", valid],
-    ["a record with checked ids", { ...valid, checked: ["a", "b"] }],
-    ["a record with a last category", { ...valid, lastCategory: "signals" }],
+    ["a record with checked ids", withActive({ checked: ["a", "b"] })],
+    ["a record with a last category", withActive({ lastCategory: "signals" })],
+    ["an archived playthrough", withActive({ archived: true })],
     ["lastSeenContentVersion of 0", { ...valid, lastSeenContentVersion: 0 }],
+    [
+      "two playthroughs",
+      {
+        ...valid,
+        playthroughs: [
+          valid.playthroughs[0],
+          { ...valid.playthroughs[0], id: "playthrough-2", name: "Second" },
+        ],
+      },
+    ],
 
     ["null", null],
     ["a string", "nope"],
@@ -58,13 +90,39 @@ describe("isStoredProgress agrees with the Zod progress schema", () => {
     ["a wrong storage schema", { ...valid, storageSchema: 2 }],
     ["a missing storage schema", omit(valid, "storageSchema")],
     ["a missing settings object", omit(valid, "settings")],
-    ["a missing checked array", omit(valid, "checked")],
-    ["checked as a string", { ...valid, checked: "a,b" }],
-    ["a non-string id in checked", { ...valid, checked: ["a", 7] }],
-    ["an empty-string id in checked", { ...valid, checked: [""] }],
+    ["a missing playthroughs array", omit(valid, "playthroughs")],
+    ["a missing active playthrough id", omit(valid, "activePlaythroughId")],
+
+    // Playthrough invariants. The app reads the active playthrough without
+    // null-checking, so none of these may ever be storable.
+    ["no playthroughs at all", { ...valid, playthroughs: [] }],
+    ["playthroughs as a string", { ...valid, playthroughs: "one" }],
+    [
+      "an active id naming nothing",
+      { ...valid, activePlaythroughId: "does-not-exist" },
+    ],
+    [
+      "duplicate playthrough ids",
+      {
+        ...valid,
+        playthroughs: [valid.playthroughs[0], valid.playthroughs[0]],
+      },
+    ],
+    ["a playthrough with no name", withActive({ name: "" })],
+    ["a playthrough with no id", withActive({ id: "" })],
+    ["a non-boolean archived flag", withActive({ archived: "yes" })],
+    ["an unparseable createdAt", withActive({ createdAt: "not a date" })],
+    ["an unknown playthrough key", withActive({ surprise: 1 })],
+
+    ["checked as a string", withActive({ checked: "a,b" })],
+    ["a non-string id in checked", withActive({ checked: ["a", 7] })],
+    ["an empty-string id in checked", withActive({ checked: [""] })],
+    ["a negative count", withActive({ counts: { a: -1 } })],
+    ["a non-integer count", withActive({ counts: { a: 1.5 } })],
+    ["a numeric lastCategory", withActive({ lastCategory: 3 })],
+
     ["a non-integer content version", { ...valid, lastSeenContentVersion: 1.5 }],
     ["a negative content version", { ...valid, lastSeenContentVersion: -1 }],
-    ["a numeric lastCategory", { ...valid, lastCategory: 3 }],
     ["an unparseable updatedAt", { ...valid, updatedAt: "not a date" }],
     ["an empty updatedAt", { ...valid, updatedAt: "" }],
     ["a non-boolean setting", {
@@ -99,7 +157,7 @@ describe("load and save", () => {
 
     const loaded = loadProgress(1, store);
     expect(loaded.source).toBe("ok");
-    expect(loaded.progress.checked).toEqual(["a"]);
+    expect(activePlaythrough(loaded.progress).checked).toEqual(["a"]);
     expect(loaded.canPersist).toBe(true);
   });
 
@@ -107,7 +165,7 @@ describe("load and save", () => {
     const loaded = loadProgress(3, mockStorage());
 
     expect(loaded.source).toBe("fresh");
-    expect(loaded.progress.checked).toEqual([]);
+    expect(activePlaythrough(loaded.progress).checked).toEqual([]);
   });
 
   it("does not crash and cannot persist when storage is missing", () => {
@@ -115,7 +173,7 @@ describe("load and save", () => {
 
     expect(loaded.source).toBe("unavailable");
     expect(loaded.canPersist).toBe(false);
-    expect(loaded.progress.checked).toEqual([]);
+    expect(activePlaythrough(loaded.progress).checked).toEqual([]);
   });
 
   it("reports a failed save instead of throwing when writes are rejected", () => {
@@ -135,7 +193,7 @@ describe("load and save", () => {
 
     expect(loaded.source).toBe("recovered");
     expect(store.data[BACKUP_KEY]).toBe("{ this is not json");
-    expect(loaded.progress.checked).toEqual([]);
+    expect(activePlaythrough(loaded.progress).checked).toEqual([]);
   });
 
   it("backs up a record that parses but does not match the schema", () => {
@@ -171,7 +229,7 @@ describe("unknown id preservation", () => {
     saveProgress(progress, store);
     const loaded = loadProgress(1, store);
 
-    expect(loaded.progress.checked).toContain("id-from-a-later-version");
+    expect(activePlaythrough(loaded.progress).checked).toContain("id-from-a-later-version");
   });
 
   it("never prunes ids when settings change", () => {
@@ -180,7 +238,7 @@ describe("unknown id preservation", () => {
       { spoilers: false },
     );
 
-    expect(progress.checked).toEqual(["ghost-id"]);
+    expect(activePlaythrough(progress).checked).toEqual(["ghost-id"]);
     expect(progress.settings.spoilers).toBe(false);
   });
 });
@@ -189,11 +247,11 @@ describe("toggling", () => {
   it("adds then removes an id and reports the new state", () => {
     const first = toggleChecked(createProgress(1), "a");
     expect(first.nowChecked).toBe(true);
-    expect(first.progress.checked).toEqual(["a"]);
+    expect(activePlaythrough(first.progress).checked).toEqual(["a"]);
 
     const second = toggleChecked(first.progress, "a");
     expect(second.nowChecked).toBe(false);
-    expect(second.progress.checked).toEqual([]);
+    expect(activePlaythrough(second.progress).checked).toEqual([]);
   });
 
   it("never stores a duplicate id", () => {
@@ -201,7 +259,7 @@ describe("toggling", () => {
     progress = setChecked(progress, "a", true);
     progress = setChecked(progress, "a", true);
 
-    expect(progress.checked).toEqual(["a"]);
+    expect(activePlaythrough(progress).checked).toEqual(["a"]);
   });
 });
 
@@ -228,7 +286,7 @@ describe("the schema 1 -> 2 migration (quantity requirements)", () => {
   it("keeps every checked id, including ones it does not recognise", () => {
     const store = mockStorage({ [STORAGE_KEY]: JSON.stringify(schema1) });
 
-    expect(loadProgress(4, store).progress.checked).toEqual([
+    expect(activePlaythrough(loadProgress(4, store).progress).checked).toEqual([
       "a",
       "b",
       "unknown-id",
@@ -241,7 +299,7 @@ describe("the schema 1 -> 2 migration (quantity requirements)", () => {
     const { progress } = loadProgress(4, store);
 
     expect(progress.lastSeenContentVersion).toBe(3);
-    expect(progress.lastCategory).toBe("signals");
+    expect(activePlaythrough(progress).lastCategory).toBe("signals");
     expect(progress.settings).toEqual({ spoilers: true, hideCompleted: false });
   });
 
@@ -251,7 +309,7 @@ describe("the schema 1 -> 2 migration (quantity requirements)", () => {
     const { progress } = loadProgress(4, store);
 
     expect(progress.storageSchema).toBe(CURRENT_STORAGE_SCHEMA);
-    expect(progress.counts).toEqual({});
+    expect(activePlaythrough(progress).counts).toEqual({});
   });
 
   it("is idempotent: migrating twice changes nothing further", () => {
@@ -365,7 +423,7 @@ describe("import", () => {
     if (!parsed.ok) return;
 
     const restored = applyImport(parsed.data, createProgress(1), "replace");
-    expect(restored.checked.sort()).toEqual(["a", "b"]);
+    expect(activePlaythrough(restored).checked.sort()).toEqual(["a", "b"]);
   });
 
   it("rejects a file that is not JSON, with a readable message", () => {
@@ -413,7 +471,7 @@ describe("import", () => {
 
     const merged = applyImport(parsed.data, current, "merge");
 
-    expect(merged.checked).toEqual(["a", "b", "c"]);
+    expect(activePlaythrough(merged).checked).toEqual(["a", "b", "c"]);
   });
 
   it("replaces, dropping ids that are not in the file", () => {
@@ -427,14 +485,14 @@ describe("import", () => {
 
     const replaced = applyImport(parsed.data, current, "replace");
 
-    expect(replaced.checked).toEqual(["c"]);
+    expect(activePlaythrough(replaced).checked).toEqual(["c"]);
   });
 
   it("previews the before and after counts that the confirmation shows", () => {
-    const current = {
-      ...createProgress(1),
-      checked: Array.from({ length: 70 }, (_, i) => `id-${i}`),
-    };
+    const current = withChecked(
+      createProgress(1),
+      Array.from({ length: 70 }, (_, i) => `id-${i}`),
+    );
     const parsed = parseImportFile(
       makeFile(Array.from({ length: 40 }, (_, i) => `id-${i}`)),
     );
@@ -464,7 +522,7 @@ describe("import", () => {
 
     const imported = applyImport(parsed.data, createProgress(1), "replace");
 
-    expect(imported.checked).toEqual(["a", "b"]);
+    expect(activePlaythrough(imported).checked).toEqual(["a", "b"]);
   });
 });
 
@@ -476,20 +534,20 @@ describe("quantity requirements", () => {
 
     expect(countFor(progress, "scans", TARGET)).toBe(120);
     // Binary credit: 120 of 200 is not completion.
-    expect(progress.checked).not.toContain("scans");
+    expect(activePlaythrough(progress).checked).not.toContain("scans");
   });
 
   it("counts the item as done at the target", () => {
     const progress = setCount(createProgress(1), "scans", TARGET, TARGET);
 
-    expect(progress.checked).toContain("scans");
+    expect(activePlaythrough(progress).checked).toContain("scans");
   });
 
   it("un-does it when the count drops back below the target", () => {
     let progress = setCount(createProgress(1), "scans", TARGET, TARGET);
     progress = setCount(progress, "scans", 199, TARGET);
 
-    expect(progress.checked).not.toContain("scans");
+    expect(activePlaythrough(progress).checked).not.toContain("scans");
     expect(countFor(progress, "scans", TARGET)).toBe(199);
   });
 
@@ -506,16 +564,16 @@ describe("quantity requirements", () => {
   it("stores nothing for a zero count", () => {
     const progress = setCount(createProgress(1), "scans", 0, TARGET);
 
-    expect(progress.counts.scans).toBeUndefined();
+    expect(activePlaythrough(progress).counts.scans).toBeUndefined();
   });
 
   it("ticking the checkbox fills the count, clearing it empties it", () => {
     const ticked = toggleChecked(createProgress(1), "scans", TARGET);
-    expect(ticked.progress.counts.scans).toBe(TARGET);
+    expect(activePlaythrough(ticked.progress).counts.scans).toBe(TARGET);
 
     const cleared = toggleChecked(ticked.progress, "scans", TARGET);
-    expect(cleared.progress.counts.scans).toBeUndefined();
-    expect(cleared.progress.checked).not.toContain("scans");
+    expect(activePlaythrough(cleared.progress).counts.scans).toBeUndefined();
+    expect(activePlaythrough(cleared.progress).checked).not.toContain("scans");
   });
 
   it("treats a checked item with no stored count as fully done", () => {
@@ -534,7 +592,7 @@ describe("quantity requirements", () => {
     // into the percentage.
     const progress = setCount(createProgress(1), "scans", 199, TARGET);
 
-    expect(new Set(progress.checked).has("scans")).toBe(false);
+    expect(new Set(activePlaythrough(progress).checked).has("scans")).toBe(false);
   });
 });
 

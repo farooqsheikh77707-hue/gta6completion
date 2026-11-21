@@ -1,5 +1,10 @@
 import { CURRENT_STORAGE_SCHEMA } from "./types";
-import type { Progress, ProgressExport, ProgressSettings } from "./types";
+import type {
+  Playthrough,
+  Progress,
+  ProgressExport,
+  ProgressSettings,
+} from "./types";
 
 /**
  * Progress lives in one localStorage key as a set of checked ids.
@@ -55,11 +60,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 const PROGRESS_KEYS = [
   "storageSchema",
   "lastSeenContentVersion",
-  "lastCategory",
-  "checked",
-  "counts",
+  "activePlaythroughId",
+  "playthroughs",
   "updatedAt",
   "settings",
+];
+
+const PLAYTHROUGH_KEYS = [
+  "id",
+  "name",
+  "createdAt",
+  "archived",
+  "checked",
+  "counts",
+  "lastCategory",
 ];
 
 const SETTINGS_KEYS = ["spoilers", "hideCompleted"];
@@ -76,6 +90,39 @@ function hasOnlyKeys(value: Record<string, unknown>, allowed: string[]): boolean
  * lockstep, which tests/progress.test.ts enforces by asserting that this guard
  * and `progressSchema` accept and reject exactly the same inputs.
  */
+function isStoredPlaythrough(value: unknown): value is Playthrough {
+  if (!isRecord(value)) return false;
+  if (!hasOnlyKeys(value, PLAYTHROUGH_KEYS)) return false;
+
+  if (typeof value.id !== "string" || value.id.length === 0) return false;
+  if (typeof value.name !== "string" || value.name.length === 0) return false;
+  if (typeof value.archived !== "boolean") return false;
+
+  if (typeof value.createdAt !== "string" || value.createdAt.length === 0) {
+    return false;
+  }
+  if (Number.isNaN(Date.parse(value.createdAt))) return false;
+
+  if (value.lastCategory !== null && typeof value.lastCategory !== "string") {
+    return false;
+  }
+
+  if (!Array.isArray(value.checked)) return false;
+  if (!value.checked.every((id) => typeof id === "string" && id.length > 0)) {
+    return false;
+  }
+
+  if (!isRecord(value.counts)) return false;
+  for (const [id, count] of Object.entries(value.counts)) {
+    if (id.length === 0) return false;
+    if (typeof count !== "number" || !Number.isInteger(count) || count < 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 export function isStoredProgress(value: unknown): value is Progress {
   if (!isRecord(value)) return false;
   if (!hasOnlyKeys(value, PROGRESS_KEYS)) return false;
@@ -90,33 +137,28 @@ export function isStoredProgress(value: unknown): value is Progress {
     return false;
   }
 
-  if (value.lastCategory !== null && typeof value.lastCategory !== "string") {
-    return false;
-  }
-
-  if (!Array.isArray(value.checked)) return false;
-  if (
-    !value.checked.every((id) => typeof id === "string" && id.length > 0)
-  ) {
-    return false;
-  }
-
-  if (!isRecord(value.counts)) return false;
-  for (const [id, count] of Object.entries(value.counts)) {
-    if (id.length === 0) return false;
-    if (
-      typeof count !== "number" ||
-      !Number.isInteger(count) ||
-      count < 0
-    ) {
-      return false;
-    }
-  }
-
   if (typeof value.updatedAt !== "string" || value.updatedAt.length === 0) {
     return false;
   }
   if (Number.isNaN(Date.parse(value.updatedAt))) return false;
+
+  // At least one playthrough, always: the rest of the app reads the active
+  // one without null-checking, so an empty list must never be storable.
+  if (!Array.isArray(value.playthroughs) || value.playthroughs.length === 0) {
+    return false;
+  }
+  if (!value.playthroughs.every(isStoredPlaythrough)) return false;
+
+  const ids = (value.playthroughs as Playthrough[]).map((entry) => entry.id);
+  if (new Set(ids).size !== ids.length) return false;
+
+  // The active id must name one that exists, or progress would read as empty.
+  if (
+    typeof value.activePlaythroughId !== "string" ||
+    !ids.includes(value.activePlaythroughId)
+  ) {
+    return false;
+  }
 
   const settings = value.settings;
   if (!isRecord(settings)) return false;
@@ -154,15 +196,183 @@ export function canPersistTo(storage?: StorageLike | null): boolean {
   }
 }
 
+/**
+ * The id every pre-playthrough record migrates into.
+ *
+ * A fixed, readable value rather than a generated one, so a migrated record
+ * is recognisable when someone inspects their own storage, and so the
+ * migration is deterministic and therefore testable.
+ */
+export const DEFAULT_PLAYTHROUGH_ID = "playthrough-1";
+export const DEFAULT_PLAYTHROUGH_NAME = "First playthrough";
+
+export function createPlaythroughRecord(
+  id: string,
+  name: string,
+  createdAt: string = new Date().toISOString(),
+): Playthrough {
+  return {
+    id,
+    name,
+    createdAt,
+    archived: false,
+    checked: [],
+    counts: {},
+    lastCategory: null,
+  };
+}
+
 export function createProgress(contentVersion: number): Progress {
   return {
     storageSchema: CURRENT_STORAGE_SCHEMA,
     lastSeenContentVersion: contentVersion,
-    lastCategory: null,
-    checked: [],
-    counts: {},
+    activePlaythroughId: DEFAULT_PLAYTHROUGH_ID,
+    playthroughs: [
+      createPlaythroughRecord(
+        DEFAULT_PLAYTHROUGH_ID,
+        DEFAULT_PLAYTHROUGH_NAME,
+      ),
+    ],
     updatedAt: new Date().toISOString(),
     settings: { ...DEFAULT_SETTINGS },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Playthroughs                                                               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The playthrough everything else reads.
+ *
+ * Falls back to the first rather than throwing: `isStoredProgress` already
+ * guarantees the active id names a real one, and a stored record that somehow
+ * disagrees should degrade to showing a playthrough rather than a crash.
+ */
+export function activePlaythrough(progress: Progress): Playthrough {
+  return (
+    progress.playthroughs.find(
+      (entry) => entry.id === progress.activePlaythroughId,
+    ) ?? progress.playthroughs[0]
+  );
+}
+
+/** Replaces fields on the active playthrough and stamps `updatedAt`. */
+function updateActive(
+  progress: Progress,
+  patch: Partial<Omit<Playthrough, "id">>,
+): Progress {
+  const activeId = activePlaythrough(progress).id;
+
+  return {
+    ...progress,
+    playthroughs: progress.playthroughs.map((entry) =>
+      entry.id === activeId ? { ...entry, ...patch } : entry,
+    ),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/** A readable, collision-free id. Playthrough ids are local and never shared. */
+function nextPlaythroughId(progress: Progress): string {
+  const taken = new Set(progress.playthroughs.map((entry) => entry.id));
+
+  for (let n = progress.playthroughs.length + 1; ; n += 1) {
+    const candidate = `playthrough-${n}`;
+    if (!taken.has(candidate)) return candidate;
+  }
+}
+
+export function createPlaythrough(
+  progress: Progress,
+  name?: string,
+): { progress: Progress; id: string } {
+  const id = nextPlaythroughId(progress);
+  const label =
+    name?.trim() || `Playthrough ${progress.playthroughs.length + 1}`;
+
+  return {
+    progress: {
+      ...progress,
+      playthroughs: [
+        ...progress.playthroughs,
+        createPlaythroughRecord(id, label),
+      ],
+      // A new playthrough is the one you want to be in.
+      activePlaythroughId: id,
+      updatedAt: new Date().toISOString(),
+    },
+    id,
+  };
+}
+
+export function switchPlaythrough(progress: Progress, id: string): Progress {
+  if (!progress.playthroughs.some((entry) => entry.id === id)) return progress;
+  if (progress.activePlaythroughId === id) return progress;
+
+  return {
+    ...progress,
+    activePlaythroughId: id,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function renamePlaythrough(
+  progress: Progress,
+  id: string,
+  name: string,
+): Progress {
+  const trimmed = name.trim();
+  if (trimmed === "") return progress;
+
+  return {
+    ...progress,
+    playthroughs: progress.playthroughs.map((entry) =>
+      entry.id === id ? { ...entry, name: trimmed } : entry,
+    ),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * Archives a playthrough. Never deletes it, and never archives the last one
+ * standing: progress is the thing this app exists to not lose.
+ */
+export function archivePlaythrough(
+  progress: Progress,
+  id: string,
+  archived = true,
+): Progress {
+  const live = progress.playthroughs.filter((entry) => !entry.archived);
+  if (archived && live.length <= 1) return progress;
+
+  const next = {
+    ...progress,
+    playthroughs: progress.playthroughs.map((entry) =>
+      entry.id === id ? { ...entry, archived } : entry,
+    ),
+    updatedAt: new Date().toISOString(),
+  };
+
+  // Never leave the active playthrough archived.
+  if (archived && next.activePlaythroughId === id) {
+    const fallback = next.playthroughs.find((entry) => !entry.archived);
+    if (fallback) next.activePlaythroughId = fallback.id;
+  }
+
+  return next;
+}
+
+/** Clears one playthrough's progress, keeping it and its name. */
+export function resetPlaythrough(progress: Progress, id: string): Progress {
+  return {
+    ...progress,
+    playthroughs: progress.playthroughs.map((entry) =>
+      entry.id === id
+        ? { ...entry, checked: [], counts: {}, lastCategory: null }
+        : entry,
+    ),
+    updatedAt: new Date().toISOString(),
   };
 }
 
@@ -183,6 +393,40 @@ export const MIGRATIONS: readonly MigrationStep[] = [
     // progress, so an empty map is exactly right and nothing is lost.
     to: 2,
     migrate: (data) => ({ ...data, storageSchema: 2, counts: {} }),
+  },
+  {
+    // Playthroughs. Everything that was saved was one run through the game,
+    // so it becomes the first playthrough with its progress intact — the
+    // same checked ids, the same counts, the same place they left off.
+    to: 3,
+    migrate: (data) => {
+      const createdAt =
+        typeof data.updatedAt === "string" && !Number.isNaN(Date.parse(data.updatedAt))
+          ? data.updatedAt
+          : new Date().toISOString();
+
+      const playthrough: Playthrough = {
+        id: DEFAULT_PLAYTHROUGH_ID,
+        name: DEFAULT_PLAYTHROUGH_NAME,
+        createdAt,
+        archived: false,
+        checked: Array.isArray(data.checked) ? (data.checked as string[]) : [],
+        counts: isRecord(data.counts)
+          ? (data.counts as Record<string, number>)
+          : {},
+        lastCategory:
+          typeof data.lastCategory === "string" ? data.lastCategory : null,
+      };
+
+      return {
+        storageSchema: 3,
+        lastSeenContentVersion: data.lastSeenContentVersion,
+        activePlaythroughId: DEFAULT_PLAYTHROUGH_ID,
+        playthroughs: [playthrough],
+        updatedAt: data.updatedAt,
+        settings: data.settings,
+      };
+    },
   },
 ];
 
@@ -333,26 +577,33 @@ function touch(progress: Progress, patch: Partial<Progress>): Progress {
   return { ...progress, ...patch, updatedAt: new Date().toISOString() };
 }
 
+/**
+ * Every mutation below acts on the ACTIVE playthrough only. Signatures are
+ * unchanged from before playthroughs existed, so call sites did not have to
+ * learn about them — and no operation can reach across into another
+ * playthrough's progress, which is the rule that matters.
+ */
 export function toggleChecked(
   progress: Progress,
   id: string,
   target: number | null = null,
 ): { progress: Progress; nowChecked: boolean } {
-  const checked = new Set(progress.checked);
+  const active = activePlaythrough(progress);
+  const checked = new Set(active.checked);
   const nowChecked = !checked.has(id);
 
   if (nowChecked) checked.add(id);
   else checked.delete(id);
 
   // Ticking a quantity requirement means "all of them"; clearing it means none.
-  const counts = { ...progress.counts };
+  const counts = { ...active.counts };
   if (target !== null) {
     if (nowChecked) counts[id] = target;
     else delete counts[id];
   }
 
   return {
-    progress: touch(progress, { checked: [...checked], counts }),
+    progress: updateActive(progress, { checked: [...checked], counts }),
     nowChecked,
   };
 }
@@ -370,17 +621,18 @@ export function setCount(
   value: number,
   target: number,
 ): Progress {
+  const active = activePlaythrough(progress);
   const clamped = Math.max(0, Math.min(Math.floor(value), target));
 
-  const counts = { ...progress.counts };
+  const counts = { ...active.counts };
   if (clamped === 0) delete counts[id];
   else counts[id] = clamped;
 
-  const checked = new Set(progress.checked);
+  const checked = new Set(active.checked);
   if (clamped >= target) checked.add(id);
   else checked.delete(id);
 
-  return touch(progress, { checked: [...checked], counts });
+  return updateActive(progress, { checked: [...checked], counts });
 }
 
 /** Partial progress on an item, defaulting to "all of it" once ticked. */
@@ -390,9 +642,11 @@ export function countFor(
   target: number | null,
 ): number {
   if (target === null) return 0;
-  const stored = progress.counts[id];
+
+  const active = activePlaythrough(progress);
+  const stored = active.counts[id];
   if (typeof stored === "number") return Math.min(stored, target);
-  return progress.checked.includes(id) ? target : 0;
+  return active.checked.includes(id) ? target : 0;
 }
 
 export function setChecked(
@@ -401,24 +655,48 @@ export function setChecked(
   value: boolean,
   target: number | null = null,
 ): Progress {
-  const checked = new Set(progress.checked);
+  const active = activePlaythrough(progress);
+  const checked = new Set(active.checked);
   if (value) checked.add(id);
   else checked.delete(id);
 
-  const counts = { ...progress.counts };
+  const counts = { ...active.counts };
   if (target !== null) {
     if (value) counts[id] = target;
     else delete counts[id];
   }
 
-  return touch(progress, { checked: [...checked], counts });
+  return updateActive(progress, { checked: [...checked], counts });
 }
 
 export function updateSettings(
   progress: Progress,
   patch: Partial<ProgressSettings>,
 ): Progress {
+  // Settings are the person's, not the playthrough's, so they stay at the top.
   return touch(progress, { settings: { ...progress.settings, ...patch } });
+}
+
+/**
+ * A requirement's entered amount.
+ *
+ * Unbounded above, unlike `setCount`: a requirement's total available is
+ * often unknown and a player can exceed what is required, so clamping would
+ * throw away a real number they entered.
+ */
+export function setRequirementAmount(
+  progress: Progress,
+  id: string,
+  value: number,
+): Progress {
+  const active = activePlaythrough(progress);
+  const amount = Math.max(0, Math.floor(value));
+
+  const counts = { ...active.counts };
+  if (amount === 0) delete counts[id];
+  else counts[id] = amount;
+
+  return updateActive(progress, { counts });
 }
 
 /**
@@ -438,8 +716,9 @@ export function setLastCategory(
   progress: Progress,
   groupId: string | null,
 ): Progress {
-  if (progress.lastCategory === groupId) return progress;
-  return touch(progress, { lastCategory: groupId });
+  // Per playthrough: where you left off in one run says nothing about another.
+  if (activePlaythrough(progress).lastCategory === groupId) return progress;
+  return updateActive(progress, { lastCategory: groupId });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -463,16 +742,28 @@ export function backupThreshold(checkedCount: number): number | null {
 /* Export and import                                                          */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Exports the ACTIVE playthrough.
+ *
+ * `checked` and `counts` stay at the top level rather than nested, so a file
+ * written now still imports into any build that predates playthroughs, and so
+ * a file written before them still imports here. The playthrough fields are
+ * additive.
+ */
 export function buildExport(
   progress: Progress,
   contentVersion: number,
 ): ProgressExport {
+  const active = activePlaythrough(progress);
+
   return {
     storageSchema: progress.storageSchema,
     contentVersion,
-    checked: [...progress.checked],
-    counts: { ...progress.counts },
+    checked: [...active.checked],
+    counts: { ...active.counts },
     exportedAt: new Date().toISOString(),
+    playthroughId: active.id,
+    playthroughName: active.name,
   };
 }
 
@@ -515,41 +806,65 @@ export type ImportPreview = {
   replacedCount: number;
   /** Ids that would be lost by replacing. */
   lostByReplace: number;
+  /** The playthrough the file was exported from, where the file says. */
+  playthroughName: string | null;
+  /** The playthrough it would land in. */
+  intoPlaythroughName: string;
+  /** True when the file came from a different playthrough than the active one. */
+  fromAnotherPlaythrough: boolean;
 };
 
 export function previewImport(
   data: ProgressExport,
   current: Progress,
 ): ImportPreview {
+  const active = activePlaythrough(current);
   const incoming = [...new Set(data.checked)];
-  const currentSet = new Set(current.checked);
+  const currentSet = new Set(active.checked);
   const incomingSet = new Set(incoming);
 
   return {
     currentCount: currentSet.size,
     incomingCount: incoming.length,
-    mergedCount: mergeChecked(current.checked, incoming).length,
+    mergedCount: mergeChecked(active.checked, incoming).length,
     replacedCount: incoming.length,
     lostByReplace: [...currentSet].filter((id) => !incomingSet.has(id)).length,
+    playthroughName: data.playthroughName ?? null,
+    intoPlaythroughName: active.name,
+    /**
+     * A file from a different playthrough is worth warning about: merging it
+     * would mix two runs, which is the one thing playthroughs exist to stop.
+     */
+     fromAnotherPlaythrough:
+      data.playthroughId !== undefined && data.playthroughId !== active.id,
   };
 }
 
+/**
+ * Imports into the ACTIVE playthrough only.
+ *
+ * Never across playthroughs: merging two runs would silently produce progress
+ * that belongs to neither. If the file came from a different playthrough the
+ * preview says so, and it is the person's call whether to import it here or
+ * switch first.
+ */
 export function applyImport(
   data: ProgressExport,
   current: Progress,
   mode: ImportMode,
 ): Progress {
+  const active = activePlaythrough(current);
   const incoming = [...new Set(data.checked)];
   const checked =
-    mode === "merge" ? mergeChecked(current.checked, incoming) : incoming;
+    mode === "merge" ? mergeChecked(active.checked, incoming) : incoming;
 
   const incomingCounts = data.counts ?? {};
   const counts =
     mode === "merge"
-      ? { ...current.counts, ...incomingCounts }
+      ? { ...active.counts, ...incomingCounts }
       : { ...incomingCounts };
 
-  // Note: lastSeenContentVersion is deliberately untouched, so the phase 1
+  // Note: lastSeenContentVersion is deliberately untouched, so the
   // "what's new" panel still reports correctly after an import.
-  return touch(current, { checked, counts });
+  return updateActive(current, { checked, counts });
 }
