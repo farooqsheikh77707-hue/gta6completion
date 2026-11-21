@@ -1,4 +1,4 @@
--- Completion Atlas: search.
+﻿-- Completion Atlas: search.
 --
 -- Postgres full-text search plus pg_trgm for partial names and misspellings,
 -- with alternative names indexed, as specified in M6.
@@ -8,9 +8,9 @@
 --
 -- The site currently searches a static index built from /content by
 -- lib/search-index.ts, using the engine in lib/search-core.ts. That engine
--- deliberately mirrors what is below — the same unaccent + lower
+-- deliberately mirrors what is below â€” the same unaccent + lower
 -- normalisation, the same pg_trgm word padding and Jaccard similarity, the
--- same 0.3 threshold, the same field weights — so moving search onto this
+-- same 0.3 threshold, the same field weights â€” so moving search onto this
 -- function should not change what people see. The tests in tests/search.test.ts
 -- pin the behaviour both sides have to agree on.
 
@@ -18,18 +18,46 @@
 -- Full-text document
 -- ---------------------------------------------------------------------------
 
--- unaccent() is not immutable by default, which a generated column requires.
--- A dedicated immutable wrapper over a fixed dictionary is the standard way
--- round it, and is safe because the dictionary is pinned here.
+-- A generated column and an index expression both require IMMUTABLE
+-- functions. Two of the things this file needs are only STABLE, verified on
+-- the real server (Postgres 17.12) rather than assumed:
+--
+--   unaccent(regdictionary, text)  provolatile = s
+--   array_to_string(anyarray, text) provolatile = s
+--
+-- Everything else in the expressions below is already immutable: setweight,
+-- tsvector_concat, and to_tsvector(regconfig, text) â€” note the two-argument
+-- form, since the single-argument to_tsvector(text) is stable because it
+-- reads default_text_search_config.
+--
+-- So both get a thin immutable wrapper. Asserting immutability is honest in
+-- both cases: the dictionary is pinned by full qualification, and joining a
+-- text[] with a separator is deterministic. array_to_string is marked stable
+-- only because an arbitrary element type could have a non-immutable output
+-- function, which does not apply to text.
+--
+-- Neither wrapper carries a `set search_path` clause. They do not need one:
+-- neither is SECURITY DEFINER, so each runs with the caller's own privileges
+-- and a hijacked search_path grants nothing, and the only object either
+-- resolves is passed fully qualified. `is_editor()` in 0001 is a different
+-- case and keeps its clause.
 create or replace function immutable_unaccent(text)
   returns text
   language sql
   immutable
   parallel safe
   strict
-  set search_path = public, pg_catalog
 as $$
   select public.unaccent('public.unaccent'::regdictionary, $1);
+$$;
+
+create or replace function immutable_array_to_string(text[], text)
+  returns text
+  language sql
+  immutable
+  parallel safe
+as $$
+  select pg_catalog.array_to_string($1, $2);
 $$;
 
 -- Weights, highest first: A the name, B alternative names, C our own prose.
@@ -42,7 +70,7 @@ alter table entities
     || setweight(
          to_tsvector(
            'english',
-           immutable_unaccent(coalesce(array_to_string(alternative_names, ' '), ''))
+           immutable_unaccent(coalesce(immutable_array_to_string(alternative_names, ' '), ''))
          ),
          'B'
        )
@@ -58,7 +86,7 @@ create index entities_search_document_idx
 create index entities_search_text_trgm_idx
   on entities using gin (
     (immutable_unaccent(
-      lower(name || ' ' || coalesce(array_to_string(alternative_names, ' '), ''))
+      lower(name || ' ' || coalesce(immutable_array_to_string(alternative_names, ' '), ''))
     )) gin_trgm_ops
   );
 
@@ -80,8 +108,8 @@ create index completion_requirements_search_idx
 -- Filters are passed as arrays; an empty or null array means "no filter on
 -- this facet", matching SearchFilters in lib/search-core.ts.
 --
--- Spoilers are NOT filtered here. Spoiler state is per user and per device —
--- it lives in the browser, not in the database — so the caller applies it,
+-- Spoilers are NOT filtered here. Spoiler state is per user and per device â€”
+-- it lives in the browser, not in the database â€” so the caller applies it,
 -- exactly as the static engine does. Rows carry spoiler_level so the caller
 -- can; the entity's real name must not be shown while it is hidden.
 create or replace function search_entities(
@@ -125,7 +153,7 @@ as $$
     ts_rank_cd(e.search_document, q.ts)                as rank,
     similarity(
       immutable_unaccent(
-        lower(e.name || ' ' || coalesce(array_to_string(e.alternative_names, ' '), ''))
+        lower(e.name || ' ' || coalesce(immutable_array_to_string(e.alternative_names, ' '), ''))
       ),
       q.fuzzy
     )                                                  as similarity
@@ -144,7 +172,7 @@ as $$
       or e.search_document @@ q.ts
       or similarity(
            immutable_unaccent(
-             lower(e.name || ' ' || coalesce(array_to_string(e.alternative_names, ' '), ''))
+             lower(e.name || ' ' || coalesce(immutable_array_to_string(e.alternative_names, ' '), ''))
            ),
            q.fuzzy
          ) >= 0.3
