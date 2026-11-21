@@ -1,4 +1,4 @@
-import type { Evidence } from "./types";
+import type { Evidence, Missable } from "./types";
 
 /**
  * Trophies and achievements — the third completion system.
@@ -19,6 +19,11 @@ export type Trophy = {
   hidden: boolean;
   /** How it unlocks, in our own words, or null where no source states one. */
   requirement: string | null;
+  /**
+   * Whether it can be locked out of a playthrough. Null means no source
+   * raises it, which means unexamined rather than safe.
+   */
+  missable: Missable | null;
   addedIn: number;
   verifiedIn: number | null;
   verification: { status: string; verifiedAt: string | null };

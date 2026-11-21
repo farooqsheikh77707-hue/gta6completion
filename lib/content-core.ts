@@ -494,6 +494,38 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
     }
   }
 
+  // Trophy missability gets the same checks as an item's. A warning that
+  // points at a chapter which does not exist tells a player to act before a
+  // deadline they cannot find.
+  for (const trophy of bundle.trophies) {
+    if (trophy.status !== "active" || !trophy.missable) continue;
+
+    if (!groupIds.has(trophy.missable.lockedAfter)) {
+      issues.push(
+        `trophy "${trophy.id}" is missable after unknown group "${trophy.missable.lockedAfter}"`,
+      );
+    }
+
+    // Spec 10.2: never assert permanent loss without support. A claim with
+    // no evidence of its own and nothing in dispute is an unsourced warning.
+    if (
+      trophy.missable.permanent === true &&
+      trophy.missable.evidence === null
+    ) {
+      issues.push(
+        `trophy "${trophy.id}" claims permanent missability with no evidence of its own`,
+      );
+    }
+
+    for (const sourceId of trophy.missable.evidence?.sources ?? []) {
+      if (!knownSources.has(sourceId)) {
+        issues.push(
+          `trophy "${trophy.id}" missable claim cites unknown source "${sourceId}"`,
+        );
+      }
+    }
+  }
+
   for (const entry of bundle.changelog) {
     if (entry.contentVersion > contentVersion) {
       issues.push(

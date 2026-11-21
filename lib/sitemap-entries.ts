@@ -2,6 +2,7 @@ import {
   getActivityGroups,
   getCatalogueGroups,
   getCollectibleGroups,
+  getMissables,
   getMissionGroups,
   getRequirementGroups,
   getTrophies,
@@ -16,6 +17,7 @@ import {
   requirementsPageIsIndexable,
   trophiesPageIsIndexable,
 } from "@/lib/indexable";
+import { missablesPageIsIndexable } from "@/lib/missables";
 import { requirementSlug } from "@/lib/requirements";
 
 /**
@@ -89,6 +91,11 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
         path: "/missions",
         indexable: missionsPageIsIndexable(getMissionGroups()).indexable,
         priority: 0.9,
+      },
+      {
+        path: "/missables",
+        indexable: missablesPageIsIndexable(getMissables()).indexable,
+        priority: 0.85,
       },
     ],
   },

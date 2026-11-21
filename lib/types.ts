@@ -210,11 +210,23 @@ export type Walkthrough = {
   evidence: Evidence | null;
 };
 
+/**
+ * A missability claim.
+ *
+ * `permanent: null` means sources disagree or nobody has established it.
+ * Saying something is permanently lost when it might not be is the costliest
+ * error here — a player will restart a playthrough over it — so the uncertain
+ * case is representable rather than rounded up to `true`.
+ */
 export type Missable = {
   lockedAfter: string;
-  permanent: boolean;
+  permanent: boolean | null;
   doBefore: string;
   alternative: string | null;
+  /** What is in dispute. Required whenever `permanent` is null. */
+  dispute: string | null;
+  /** Provenance for the missability claim itself, not for the entity. */
+  evidence: Evidence | null;
 };
 
 export type GroupKind =

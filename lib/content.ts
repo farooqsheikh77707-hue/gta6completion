@@ -14,6 +14,7 @@ import {
   toSlimGroups,
 } from "./content-core";
 import type { ContentBundle, RawContent } from "./content-core";
+import { collectMissables } from "./missables";
 import { composeRegistry, ITEM_REGISTRY } from "./item-registry";
 import type { TrackedGroup } from "./types";
 
@@ -71,6 +72,7 @@ function readRawContent(): RawContent {
     collectibles: readFixtureFile("collectibles.json"),
     activities: readFixtureFile("activities.json"),
     catalogue: readFixtureFile("catalogue.json"),
+    trophies: readFixtureFile("trophies.json"),
     sources: readFixtureFile("sources.json"),
     requirements: readFixtureFile("requirements.json"),
   };
@@ -162,6 +164,16 @@ export function getCatalogueGroups(): TrackedGroup[] {
 
 export function getCatalogueGroup(slug: string): TrackedGroup | undefined {
   return getCatalogueGroups().find((group) => group.slug === slug);
+}
+
+/**
+ * Every published missable claim, across items and trophies.
+ *
+ * Built from the bundle rather than stored, so a claim cannot exist on this
+ * page without existing on the entity it belongs to.
+ */
+export function getMissables() {
+  return collectMissables(getContent());
 }
 
 /** Markers the public may see; the visibility rule is applied server-side. */

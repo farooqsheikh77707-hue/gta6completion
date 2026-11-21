@@ -166,12 +166,34 @@ export const sourcesFileSchema = strict({
   ),
 });
 
+/**
+ * A missability claim.
+ *
+ * `permanent` is three-valued, and that is the important part: `null` means
+ * sources disagree or nobody has established it. Telling a player something
+ * is permanently lost when it might not be is the costliest kind of error
+ * this site can make — they will restart a playthrough over it — so the
+ * uncertain case has to be representable rather than rounded to `true`.
+ *
+ * Every claim carries its own evidence, separately from the entity's, because
+ * "this trophy exists" and "this trophy can be missed" are different claims
+ * with different support.
+ */
 export const missableSchema = strict({
   lockedAfter: z.string().min(1),
-  permanent: z.boolean(),
+  permanent: z.boolean().nullable(),
   doBefore: z.string().min(1),
   alternative: z.string().min(1).nullable(),
-});
+  /** Why it is in doubt, in our own words. Required when permanent is null. */
+  dispute: z.string().min(1).nullable().optional().default(null),
+  evidence: evidenceSchema.nullable().optional().default(null),
+}).refine(
+  (value) => value.permanent !== null || value.dispute !== null,
+  {
+    message:
+      "a missable claim with permanent: null must say what is in dispute",
+  },
+);
 
 /**
  * One step of a walkthrough, in our own words.
@@ -439,6 +461,11 @@ export const trophySchema = strict({
    * requirement — several hidden trophies only show flavour text.
    */
   requirement: z.string().min(1).nullable().optional().default(null),
+  /**
+   * Whether this trophy can be locked out of a playthrough. Absent means no
+   * source raises it, which is not the same as "safe" — it means unexamined.
+   */
+  missable: missableSchema.nullable().optional().default(null),
   addedIn: z.number().int().positive(),
   verifiedIn: z.number().int().positive().nullable().optional().default(null),
   verification: verificationSchema,

@@ -99,6 +99,7 @@ export function fixtureContent(): RawContent {
     collectibles: readJson("fixtures/collectibles.json"),
     activities: readJson("fixtures/activities.json"),
     catalogue: readJson("fixtures/catalogue.json"),
+    trophies: readJson("fixtures/trophies.json"),
     sources: readJson("fixtures/sources.json"),
     requirements: readJson("fixtures/requirements.json"),
   };

@@ -36,6 +36,7 @@ export {
   getCollectibleGroup,
   getCollectibleGroups,
   getManifest,
+  getMissables,
   getMissionGroups,
   getPublicMarkers,
   getRegions,

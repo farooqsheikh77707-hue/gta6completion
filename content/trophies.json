@@ -17,7 +17,37 @@
     { "id": "t-top-fun", "status": "active", "name": "Top Fun", "tier": "bronze", "requirement": "Win a drone race at every location.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3 } },
     { "id": "t-baited-my-tackle", "status": "active", "name": "Baited My Tackle", "tier": "bronze", "requirement": "Beat Cal at a fishing challenge.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3 } },
     { "id": "t-stick-fiddler", "status": "active", "name": "Stick Fiddler", "tier": "bronze", "requirement": "Finish an arcade game.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3 } },
-    { "id": "t-positive-mental-attitude", "status": "active", "name": "Positive Mental Attitude", "tier": "bronze", "requirement": "Meditate at every spot in Leonida.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3, "conflicts": ["One source warns this may need a Chapter 1 meditation that becomes unavailable later, but states plainly that nobody has confirmed the trophy requires it. The other two mention no missable element. Treat it as unconfirmed."] } },
+    {
+      "id": "t-positive-mental-attitude",
+      "status": "active",
+      "name": "Positive Mental Attitude",
+      "tier": "bronze",
+      "requirement": "Meditate at every spot in Leonida.",
+      "missable": {
+        "lockedAfter": "ch01",
+        "permanent": null,
+        "doBefore": "Accept the balcony meditation at Jason's house when it is offered during Chapter 1.",
+        "alternative": null,
+        "dispute": "Two guides directly contradict each other. One, updated 20 November 2026, lists this trophy as permanently missable because the balcony meditation spot at Jason's house is only available during Chapter 1. The other says the trophy unlocks without it, citing a 21 November update — but its only stated source for that is a single Reddit post, not official patch notes. Nobody has shown either case from gameplay. Doing the Chapter 1 meditation is safe under both readings and costs nothing, which is why that is the advice here.",
+        "evidence": {
+          "sources": ["gmtreks-missables", "game-checklists-missables"],
+          "agreement": 1,
+          "conflicts": [
+            "gmtreks-missables calls the trophy permanently missable; game-checklists-missables says it is not missable after a 21 November update. Both pages state 20 November 2026 as their own last update.",
+            "The claim that a patch removed the risk rests on one Reddit post. No official patch notes have been read."
+          ]
+        }
+      },
+      "addedIn": 3,
+      "verification": { "status": "community-reported", "verifiedAt": null },
+      "evidence": {
+        "sources": ["press-start", "insider-gaming", "timesaver"],
+        "agreement": 3,
+        "conflicts": [
+          "Whether this trophy can be missed is disputed between guides. See the missable warning on this trophy, and /missables."
+        ]
+      }
+    },
     { "id": "t-one-last-thing", "status": "active", "name": "One Last Thing", "tier": "bronze", "requirement": "Complete fifty challenges.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3 } },
     { "id": "t-hot-together", "status": "active", "name": "Hot Together", "tier": "bronze", "requirement": "Shake a four-star wanted level alongside your partner and escape.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3 } },
     { "id": "t-retail-therapy", "status": "active", "name": "Retail Therapy", "tier": "bronze", "requirement": "Rob three shops back to back with your partner.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3, "conflicts": ["Sources differ on the wanted-level condition: one says keep it, another says avoid it."] } },

@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { LastVerified, MethodologySummary } from "@/components/InfoSections";
+import { JsonLd } from "@/components/JsonLd";
+import { MissableList } from "@/components/MissableList";
+import { SubmitEvidence } from "@/components/SubmitEvidence";
+import { TrackerControls } from "@/components/Tracker";
+import { getMissables, getManifest } from "@/lib/content";
+import {
+  missablesPageIsIndexable,
+  summariseMissables,
+} from "@/lib/missables";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+
+const TITLE = "GTA 6 Missable Content — What You Can Lose";
+const DESCRIPTION =
+  "GTA 6 missions cannot be replayed, so some content is lost for that save. Every missable claim here is labelled with how well established it is.";
+const PATH = "/missables";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  indexable: missablesPageIsIndexable(getMissables()).indexable,
+});
+
+export default function MissablesPage() {
+  const manifest = getManifest();
+  const claims = getMissables();
+  const summary = summariseMissables(claims);
+
+  return (
+    <>
+      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+        What you can miss
+      </h1>
+      <p className="mt-2 text-sm text-muted">
+        GTA 6 does not let you replay missions, so anything tied to a mission
+        or a chapter can be lost for that save. That is why this page exists —
+        and also why it is short.
+      </p>
+
+      <p className="mt-2 mb-5 text-sm text-muted">
+        A missable warning gets acted on. Someone will replay twenty hours, or
+        restart entirely, because of one. So nothing is listed here unless a
+        source supports it, and where sources disagree the page says so instead
+        of picking the scarier answer.
+      </p>
+
+      {summary.total > 0 ? (
+        <dl className="mb-5 grid grid-cols-3 gap-2 text-center">
+          <Stat label="Permanent" value={summary.permanent} tone="danger" />
+          <Stat label="Disputed" value={summary.disputed} tone="warn" />
+          <Stat label="Recoverable" value={summary.recoverable} tone="muted" />
+        </dl>
+      ) : null}
+
+      <TrackerControls />
+
+      <MissableList claims={claims} />
+
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">
+          What is not on this list, and why
+        </h2>
+        <p className="mt-2 text-muted">
+          One guide publishes a much longer list — individual magazines in
+          Chapter 1 houses, a motel safehouse, two early collectible cards,
+          several optional jobs. We read it on 21 November 2026. It is a single
+          source, and it marks some of its own entries as claimed online and
+          unverified.
+        </p>
+        <p className="mt-2 text-muted">
+          We have not published those as warnings. A single-sourced claim that
+          something is permanently lost is not enough to send someone back
+          through a chapter, and our own rule is three agreeing publications
+          before a figure is treated as solid. They are recorded as leads to
+          re-check, not as facts.
+        </p>
+        <p className="mt-2 text-muted">
+          Two things are well established and worth stating plainly anyway:{" "}
+          <strong className="text-ink">missions cannot be replayed</strong>, so
+          the final mission is a point of no return for anything you have left
+          undone; and <strong className="text-ink">timed side missions</strong>{" "}
+          can expire while you do something else.
+        </p>
+      </section>
+
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">
+          Nothing on the 100% checklist is reported missable
+        </h2>
+        <p className="mt-2 text-muted">
+          Worth knowing if official completion is what you are chasing: none of
+          the{" "}
+          <Link
+            href="/gta-6-100-percent-completion"
+            className="font-medium hover:text-accent"
+          >
+            35 requirements
+          </Link>{" "}
+          is reported to be lockable. Most ask for a share rather than all of
+          something, which leaves room to skip the awkward ones. The disputed
+          warning on this page is about a <em>trophy</em>, which is a separate
+          system.
+        </p>
+      </section>
+
+      <SubmitEvidence
+        entityId="missables"
+        entityName="the missables list"
+        path={PATH}
+        contentVersion={manifest.contentVersion}
+      />
+
+      <MethodologySummary />
+      <LastVerified updatedAt={manifest.updatedAt} />
+
+      <JsonLd data={breadcrumbJsonLd([{ name: "Missables", path: PATH }])} />
+    </>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: number;
+  tone: "danger" | "warn" | "muted";
+}) {
+  return (
+    <div className="rounded-lg border border-line bg-surface px-2 py-2.5">
+      <dt className="text-[11px] text-muted/70 uppercase">{label}</dt>
+      <dd
+        className={
+          tone === "danger"
+            ? "text-xl font-bold text-danger tabular-nums"
+            : tone === "warn"
+              ? "text-xl font-bold text-warn tabular-nums"
+              : "text-xl font-bold tabular-nums"
+        }
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}

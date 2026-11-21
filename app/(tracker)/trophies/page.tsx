@@ -112,6 +112,23 @@ export default function TrophiesPage() {
         </Link>
       </p>
 
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">Can a trophy be missed?</h2>
+        <p className="mt-2 text-muted">
+          One is disputed. Two guides directly contradict each other about
+          whether a Chapter 1 meditation is required for{" "}
+          <strong className="text-ink">Positive Mental Attitude</strong>, and
+          neither has shown it from gameplay. Doing that meditation is safe
+          under both readings, so that is the advice.
+        </p>
+        <Link
+          href="/missables"
+          className="mt-1.5 inline-block font-medium hover:text-accent"
+        >
+          The full missables list →
+        </Link>
+      </section>
+
       <SubmitEvidence
         entityId="trophies"
         entityName="the trophy list"

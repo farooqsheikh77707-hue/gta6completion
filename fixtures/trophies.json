@@ -1,0 +1,97 @@
+{
+  "note": "Dev fixture only. Exercises every trophy state the UI has to render: each tier, a hidden one, one with no stated requirement, a settled missable claim and a disputed one.",
+  "trophies": [
+    {
+      "id": "fx-t-platinum",
+      "status": "active",
+      "name": "Fixture Platinum",
+      "tier": "platinum",
+      "requirement": "Fixture: earn every other fixture trophy.",
+      "addedIn": 1,
+      "verification": { "status": "community-reported", "verifiedAt": null },
+      "evidence": {
+        "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+        "agreement": 3
+      },
+      "fixture": true
+    },
+    {
+      "id": "fx-t-gold-hundred",
+      "status": "active",
+      "name": "Fixture Gold",
+      "tier": "gold",
+      "requirement": "Fixture: reach fixture 100% completion.",
+      "addedIn": 1,
+      "verification": { "status": "community-reported", "verifiedAt": null },
+      "evidence": {
+        "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+        "agreement": 3
+      },
+      "fixture": true
+    },
+    {
+      "id": "fx-t-silver-missable",
+      "status": "active",
+      "name": "Fixture Silver, settled missable",
+      "tier": "silver",
+      "requirement": "Fixture: finish the timed fixture strand.",
+      "missable": {
+        "lockedAfter": "fx-ch02",
+        "permanent": true,
+        "doBefore": "Fixture instruction: finish the timed strand before the second fixture chapter.",
+        "alternative": null,
+        "evidence": {
+          "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+          "agreement": 3
+        }
+      },
+      "addedIn": 1,
+      "verification": { "status": "community-reported", "verifiedAt": null },
+      "evidence": {
+        "sources": ["fx-src-one", "fx-src-two", "fx-src-three"],
+        "agreement": 3
+      },
+      "fixture": true
+    },
+    {
+      "id": "fx-t-bronze-disputed",
+      "status": "active",
+      "name": "Fixture Bronze, disputed missable",
+      "tier": "bronze",
+      "requirement": "Fixture: do the fixture thing in every fixture place.",
+      "missable": {
+        "lockedAfter": "fx-ch01",
+        "permanent": null,
+        "doBefore": "Fixture instruction: do the fixture activity during the first chapter, which is safe either way.",
+        "alternative": null,
+        "dispute": "Fixture dispute: one fixture guide calls this permanently missable, another says a patch removed the risk. Neither has shown it from play, so the safe option is published instead of a verdict.",
+        "evidence": {
+          "sources": ["fx-src-one", "fx-src-two"],
+          "agreement": 1,
+          "conflicts": [
+            "Fixture conflict: the two fixture guides contradict each other on whether this can be missed."
+          ]
+        }
+      },
+      "addedIn": 1,
+      "verification": { "status": "community-reported", "verifiedAt": null },
+      "evidence": {
+        "sources": ["fx-src-one", "fx-src-two"],
+        "agreement": 2
+      },
+      "fixture": true
+    },
+    {
+      "id": "fx-t-hidden-unknown",
+      "status": "active",
+      "name": "Fixture Hidden",
+      "tier": "bronze",
+      "hidden": true,
+      "requirement": null,
+      "addedIn": 1,
+      "verification": { "status": "unverified", "verifiedAt": null },
+      "evidence": null,
+      "fixture": true
+    }
+  ]
+}

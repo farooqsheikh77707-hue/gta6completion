@@ -10,6 +10,7 @@ const NAV = [
   { href: "/gta-6-100-percent-completion", label: "100% requirements" },
   { href: "/stuck-at-99", label: "Stuck at 99%?" },
   { href: "/missions", label: "Missions" },
+  { href: "/missables", label: "Missables" },
   { href: "/collectibles", label: "Collectibles" },
   { href: "/catalogue", label: "Catalogue" },
   { href: "/activities", label: "Activities" },

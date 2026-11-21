@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import {
   LastVerified,
@@ -67,6 +68,21 @@ export default function MissionsPage() {
       ) : null}
 
       <RelatedCategories categories={getCollectibleGroups()} />
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">Missions cannot be replayed</h2>
+        <p className="mt-2 text-muted">
+          There is no mission replay in GTA 6, so anything tied to a mission or
+          a chapter is gone for that save once you move past it. The final
+          mission is a point of no return for whatever you have left undone.
+        </p>
+        <Link
+          href="/missables"
+          className="mt-1.5 inline-block font-medium hover:text-accent"
+        >
+          What you can miss, and how well established each warning is →
+        </Link>
+      </section>
+
       <SubmitEvidence
         entityId="missions"
         entityName="the mission list"
