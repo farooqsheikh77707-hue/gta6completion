@@ -73,6 +73,11 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           indexable: hubIndexable,
           priority: 0.9,
         },
+        {
+          path: "/what-next",
+          indexable: hubIndexable,
+          priority: 0.85,
+        },
         // Original explanatory writing, so it does not depend on counts.
         { path: "/true-completion", indexable: true, priority: 0.8 },
         ...groups

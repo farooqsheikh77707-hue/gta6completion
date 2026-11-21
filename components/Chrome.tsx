@@ -8,6 +8,7 @@ const NAV = [
   { href: "/", label: "Overview" },
   { href: "/search", label: "Search" },
   { href: "/gta-6-100-percent-completion", label: "100% requirements" },
+  { href: "/what-next", label: "What next?" },
   { href: "/stuck-at-99", label: "Stuck at 99%?" },
   { href: "/missions", label: "Missions" },
   { href: "/missables", label: "Missables" },
