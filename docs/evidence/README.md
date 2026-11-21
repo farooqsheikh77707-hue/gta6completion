@@ -27,14 +27,44 @@ judgement call in our favour.
 
 ## Where to look
 
+All tested on 21 November 2026. Re-test before assuming any of this changed.
+
 | Source | Status |
 | --- | --- |
-| Reddit | **Blocked.** Reddit does not allow our crawler |
+| Reddit | **Blocked.** Does not allow our crawler |
 | Imgur | **Blocked.** Same |
+| PSNProfiles | **403 Forbidden** to automated fetches |
+| TrueAchievements / TrueTrophies | **403 Forbidden** |
+| Steam community | **Not applicable.** GTA 6 has no PC release, so there is no GTA 6 Steam app. The nearest app id is GTA V Enhanced |
+| YouTube | Returns an empty shell to automated clients. And frames may not be extracted, so video can only ever yield text |
 | X | Requires a login for most content |
-| Steam and PlayStation community posts | Available, worth checking |
-| Guide pages that embed real in-game captures | Available; the capture counts, the guide's own graphics do not |
-| Rockstar, PSN, Xbox | Available, and the only route to `officially-confirmed` |
+| Guide pages | **Fetchable**, but the ones checked carried only banners, logos and article thumbnails — no in-game captures |
+| Rockstar, PSN, Xbox | The only route to `officially-confirmed` |
+
+### Why this is hard, and will stay hard
+
+**GTA 6 launched on PS5 and Xbox Series only.** There is no PC version, so
+there is no Steam screenshot gallery and no local screenshot folder anyone can
+upload from. Console captures reach the web through the PS App, Xbox app or a
+share-to-social flow — which lands them on Reddit, Imgur or X, all three of
+which are closed to us.
+
+So the shortage is not a search problem. The places console screenshots end up
+are exactly the places that refuse automated access, and the task's own rules
+forbid the workarounds: no logging in, no bypassing blocks, no extracting
+frames from video.
+
+**What this means in practice:** autonomous runs will keep returning nothing
+until either a PC version ships or the access situation changes. The workflow
+that does work is a person handing over a link or a file — see below.
+
+### The route that works
+
+Someone pastes a link to a post, or saves a screenshot to a folder. Image
+bytes can then be read directly and the value read off the frame, which is
+the standard this task actually requires. A capture the maintainer took in
+their own game is stronger still: that is `confirmed-in-game`, not
+`gameplay-verified`.
 
 Never log in, bypass a paywall or a block, or use private Discords. If a site
 blocks us, skip it — that is the rule, not a problem to work around.
