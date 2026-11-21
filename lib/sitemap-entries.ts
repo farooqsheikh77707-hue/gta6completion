@@ -50,6 +50,9 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
       { path: "/", indexable: true, priority: 1 },
       // Original explanatory writing, so it does not depend on item counts.
       { path: "/how-it-works", indexable: true, priority: 0.5 },
+      // A working tool plus original setup writing, so it does not depend on
+      // item counts. /overlay itself is the stream graphic and stays out.
+      { path: "/overlay-setup", indexable: true, priority: 0.6 },
     ],
   },
   {

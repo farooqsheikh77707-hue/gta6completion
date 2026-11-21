@@ -6,6 +6,7 @@ import { itemLabel } from "@/lib/item-label";
 
 import { Badge } from "@/components/Badge";
 import { ItemRow, RemovedItemRow } from "@/components/ItemRow";
+import { PlaythroughSwitcher } from "@/components/PlaythroughSwitcher";
 import { useProgress } from "@/components/ProgressProvider";
 import { track } from "@/lib/analytics";
 import {
@@ -407,13 +408,17 @@ export function TrackerControls() {
   const { settings, setSetting } = useProgress();
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5">
-      <Switch
-        checked={settings.spoilers}
-        onChange={(value) => setSetting({ spoilers: value })}
-        label="Spoiler-free mode"
-        hint="Hides unchecked mission names until you reveal them"
-      />
+    <div className="mb-4 space-y-2">
+      <PlaythroughSwitcher />
+
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5">
+        <Switch
+          checked={settings.spoilers}
+          onChange={(value) => setSetting({ spoilers: value })}
+          label="Spoiler-free mode"
+          hint="Hides unchecked mission names until you reveal them"
+        />
+      </div>
     </div>
   );
 }

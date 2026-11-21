@@ -22,11 +22,16 @@ import type { KeyValueStore } from "@/lib/progress-store";
 import {
   activePlaythrough,
   applyImport,
+  archivePlaythrough as archivePlaythroughIn,
   buildExport,
   countFor,
+  createPlaythrough as createPlaythroughIn,
   createProgress,
   exportFilename,
   previewImport,
+  renamePlaythrough as renamePlaythroughTo,
+  resetPlaythrough as resetPlaythroughIn,
+  switchPlaythrough as switchPlaythroughTo,
   setChecked as setCheckedId,
   setCount,
   setLastCategory,
@@ -107,6 +112,14 @@ type ProgressContextValue = {
   /** Every playthrough, including archived ones. Always at least one. */
   playthroughs: Playthrough[];
   activePlaythroughId: string;
+  /** Returns the new playthrough's id, so the caller can focus it. */
+  addPlaythrough: (name?: string) => string;
+  switchTo: (id: string) => void;
+  rename: (id: string, name: string) => void;
+  /** Archive never deletes, and never archives the last live playthrough. */
+  setArchived: (id: string, archived: boolean) => void;
+  /** Clears one playthrough's progress, keeping it and its name. */
+  resetOne: (id: string) => void;
   shareLink: ShareLinkState;
   createShareLink: () => Promise<void>;
   resetShareLink: () => void;
@@ -378,6 +391,58 @@ export function ProgressProvider({
     [commit, importCandidate, progress],
   );
 
+  /**
+   * Playthrough actions. All of them go through `commit`, so a switch or a
+   * rename is saved the same way a tick is — nothing here is in-memory only.
+   */
+  const addPlaythrough = useCallback(
+    (name?: string) => {
+      const created = createPlaythroughIn(progress, name);
+      commit(created.progress);
+      track("playthrough_created", { total: created.progress.playthroughs.length });
+      return created.id;
+    },
+    [commit, progress],
+  );
+
+  const switchTo = useCallback(
+    (id: string) => {
+      const next = switchPlaythroughTo(progress, id);
+      if (next !== progress) commit(next);
+    },
+    [commit, progress],
+  );
+
+  const rename = useCallback(
+    (id: string, name: string) => {
+      const next = renamePlaythroughTo(progress, id, name);
+      if (next !== progress) commit(next);
+    },
+    [commit, progress],
+  );
+
+  const setArchived = useCallback(
+    (id: string, archived: boolean) => {
+      const next = archivePlaythroughIn(progress, id, archived);
+      if (next !== progress) commit(next);
+    },
+    [commit, progress],
+  );
+
+  const resetOne = useCallback(
+    (id: string) => {
+      // Destructive, so it gets the same safety net as Reset and Replace.
+      void (async () => {
+        await backupBeforeReplace(
+          storeRef.current ?? fallbackRef.current,
+          progress,
+        );
+        commit(resetPlaythroughIn(progress, id));
+      })();
+    },
+    [commit, progress],
+  );
+
   const markContentSeen = useCallback(() => {
     const next = setLastSeenContentVersion(progress, contentVersion);
     if (next !== progress) commit(next);
@@ -451,6 +516,11 @@ export function ProgressProvider({
       lastCategory: active.lastCategory,
       playthroughs: progress.playthroughs,
       activePlaythroughId: active.id,
+      addPlaythrough,
+      switchTo,
+      rename,
+      setArchived,
+      resetOne,
       shareLink,
       createShareLink,
       resetShareLink: () => setShareLink({ status: "idle" }),
@@ -468,6 +538,11 @@ export function ProgressProvider({
       noteCategory,
       active,
       progress.playthroughs,
+      addPlaythrough,
+      switchTo,
+      rename,
+      setArchived,
+      resetOne,
       setRequirementCount,
       progress.lastSeenContentVersion,
       progress.settings,

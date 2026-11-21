@@ -1,7 +1,14 @@
 import { ImageResponse } from "next/og";
 
 import { COMPLETION_LABEL_TEXT, computeCompletion } from "@/lib/completion";
-import { getAllGroups, getRegistry, toSlimGroups } from "@/lib/content";
+import {
+  getAllGroups,
+  getRegistry,
+  getRequirementGroups,
+  toSlimGroups,
+} from "@/lib/content";
+import { findRequirement, requirementSpare } from "@/lib/requirements";
+import type { Requirement } from "@/lib/requirements";
 import { decodeSharePayload } from "@/lib/share";
 import { parseVersion } from "@/lib/share-params";
 import { siteConfig } from "@/lib/site-config";
@@ -35,6 +42,32 @@ const CACHE_HEADERS = {
 export async function GET(request: Request) {
   try {
     const params = new URL(request.url).searchParams;
+
+    /**
+     * A per-requirement card: `?r=<slug>` and optionally `&n=<count>`.
+     *
+     * Checked before the share payload and keyed on a parameter old links
+     * never carried, so every existing `?v=1&p=…` link renders exactly the
+     * card it did before.
+     */
+    const slug = params.get("r");
+    if (slug !== null) {
+      const found = findRequirement(getRequirementGroups(), slug);
+
+      if (found) {
+        const count = parseCount(params.get("n"), found.requirement.required);
+
+        return new ImageResponse(
+          <RequirementCard requirement={found.requirement} value={count} />,
+          { ...SIZE, headers: CACHE_HEADERS },
+        );
+      }
+
+      return new ImageResponse(<FallbackCard />, {
+        ...SIZE,
+        headers: CACHE_HEADERS,
+      });
+    }
 
     const decoded = decodeSharePayload(
       params.get("p"),
@@ -200,6 +233,124 @@ function ProgressCard({
           >
             {label}
           </div>
+        </div>
+      </div>
+
+      <Disclaimer />
+    </Shell>
+  );
+}
+
+/**
+ * A count from an untrusted query string. Clamped to the requirement, and a
+ * missing or junk value falls back to the full amount — the card then reads
+ * as "what this requirement needs" rather than claiming someone's progress.
+ */
+function parseCount(raw: string | null, required: number): number {
+  if (raw === null || !/^\d+$/.test(raw.trim())) return required;
+  return Math.min(Number(raw), required);
+}
+
+function RequirementCard({
+  requirement,
+  value,
+}: {
+  requirement: Requirement;
+  value: number;
+}) {
+  const format = (amount: number) =>
+    requirement.type === "currency"
+      ? `$${amount.toLocaleString("en-US")}`
+      : String(amount);
+
+  const percent = Math.min(
+    100,
+    Math.floor((value / requirement.required) * 100),
+  );
+  const met = value >= requirement.required;
+  const spare = requirementSpare(requirement);
+
+  return (
+    <Shell>
+      <Brand />
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 40,
+            color: COLORS.muted,
+          }}
+        >
+          {requirement.name}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            marginTop: 12,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              fontSize: 140,
+              fontWeight: 700,
+              color: COLORS.ink,
+              lineHeight: 1,
+            }}
+          >
+            {format(value)}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 48,
+              color: COLORS.muted,
+              marginLeft: 20,
+            }}
+          >
+            of {format(requirement.required)}
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            width: "100%",
+            height: 22,
+            backgroundColor: COLORS.surface,
+            borderRadius: 11,
+            marginTop: 30,
+            border: `2px solid ${COLORS.line}`,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              width: `${Math.max(percent, 1)}%`,
+              height: "100%",
+              backgroundColor: met ? COLORS.accent : COLORS.warn,
+              borderRadius: 11,
+            }}
+          />
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            marginTop: 26,
+            fontSize: 30,
+            color: COLORS.muted,
+          }}
+        >
+          {met
+            ? "Requirement met"
+            : `${format(requirement.required - value)} to go` +
+              (spare !== null && spare > 0
+                ? ` · ${format(spare)} spare in the game`
+                : "")}
         </div>
       </div>
 

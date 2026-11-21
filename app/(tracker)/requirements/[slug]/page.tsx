@@ -21,6 +21,7 @@ import {
 } from "@/lib/requirements";
 import type { Requirement } from "@/lib/requirements";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-config";
 import {
   independenceSummary,
   isCrossChecked,
@@ -106,12 +107,23 @@ export async function generateMetadata({
 
   const { requirement } = found;
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: titleFor(requirement),
     description: descriptionFor(requirement),
     path: `/requirements/${slug}`,
     indexable: requirementPageIsIndexable(requirement),
   });
+
+  // A card showing what this requirement needs, rather than the generic site
+  // image. No count is passed: the page is public, so the card must not imply
+  // anyone's progress.
+  const card = absoluteUrl(`/api/og?r=${encodeURIComponent(slug)}`);
+
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [{ url: card }] },
+    twitter: { card: "summary_large_image", images: [card] },
+  };
 }
 
 export default async function RequirementPage({

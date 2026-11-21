@@ -24,7 +24,12 @@ export type AnalyticsEvent =
    * text and is never sent — `sanitise` would pass a string through, so this
    * is a rule about the call site, not something the type can enforce.
    */
-  | "search_performed";
+  | "search_performed"
+  /** Carries the number of playthroughs, never their names. */
+  | "playthrough_created"
+  | "playthrough_switched"
+  /** The streamer overlay was loaded. Carries the theme only. */
+  | "overlay_opened";
 
 export type EventProps = Record<string, string | number | boolean>;
 
