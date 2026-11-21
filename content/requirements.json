@@ -14,9 +14,16 @@
           "derivedFrom": "missions",
           "unlockNote": "Finish the main story. Anything you completed along the way still counts toward the rest of this list.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -29,9 +36,16 @@
           "totalAvailable": null,
           "unlockNote": "Optional tasks come from side jobs across the map. Only the first 100 are needed, and no source we read states how many exist in total.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -44,9 +58,16 @@
           "totalAvailable": 39,
           "unlockNote": "All 39 are required, so none can be skipped.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -57,11 +78,19 @@
           "type": "count",
           "required": 22,
           "totalAvailable": 22,
+          "menuPath": "Map → Robberies (money bag icon) → Bank Jobs",
           "unlockNote": "All 22 must be finished in full, not merely started.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -72,11 +101,19 @@
           "type": "count",
           "required": 7,
           "totalAvailable": 7,
+          "menuPath": "Map → Robberies (money bag icon) → Payday Loans",
           "unlockNote": "All 7 are required.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -89,9 +126,16 @@
           "totalAvailable": 35,
           "unlockNote": "34 of the 35 are enough, so one can be left undone.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -102,11 +146,19 @@
           "type": "count",
           "required": 50,
           "totalAvailable": 91,
+          "menuPath": "Map → Robberies (money bag icon) → Stick Ups",
           "unlockNote": "Only 50 of the 91 are needed, so there is plenty of slack here.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -118,9 +170,16 @@
           "required": 100000,
           "unlockNote": "Measured by the value you fence, not by the number of jobs you run.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -132,9 +191,16 @@
           "required": 100000,
           "unlockNote": "Measured by the value you fence, not by the number of jobs you run.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -146,9 +212,16 @@
           "required": 250000,
           "unlockNote": "The largest of the four fencing targets.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -161,9 +234,16 @@
           "totalAvailable": 8,
           "unlockNote": "All 8 are required. One source notes these sit inside the bank jobs.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -175,9 +255,16 @@
           "required": 200000,
           "unlockNote": "Measured by the value you fence, not by the number of vehicles.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         }
@@ -195,11 +282,19 @@
           "type": "count",
           "required": 5,
           "totalAvailable": 7,
+          "menuPath": "Progress → Characters → Kenton Rees, or Progress → Collections → Kenton's Treasures",
           "unlockNote": "5 of the 7 sets are enough.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -213,9 +308,16 @@
           "menuPath": "Progress → Collections → Collectible Cards",
           "unlockNote": "15 of the 18 sets are enough. Note this counts whole sets, not individual cards.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3,
             "conflicts": [
               "The menu path is reported by one guide only. The same guide notes that Progress → Stats counts card sets out of 15 while Progress → Collections indexes 18, which is consistent with 15 being the requirement and 18 the total, but neither screen has been confirmed from a screenshot."
@@ -229,11 +331,19 @@
           "type": "count",
           "required": 100,
           "totalAvailable": null,
+          "menuPath": "Progress → Collections → WAiNK Locations",
           "unlockNote": "Scanned with the in-game WAiNK app. None of the checklists we read states how many locations exist in total, so only the 100 needed is confirmed.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -244,11 +354,19 @@
           "type": "count",
           "required": 33,
           "totalAvailable": 33,
+          "menuPath": "Progress → Collections → Exploration → Underwater Discoveries",
           "unlockNote": "All 33 are required.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -259,11 +377,19 @@
           "type": "count",
           "required": 30,
           "totalAvailable": 34,
+          "menuPath": "Progress → Collections → Exploration → Magazines, Books & Comics",
           "unlockNote": "30 of the 34 are enough. One source reports that some of these can be missed during the story.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -274,11 +400,19 @@
           "type": "count",
           "required": 15,
           "totalAvailable": 18,
+          "menuPath": "Progress → Collections → Exploration → Meditations",
           "unlockNote": "15 of the 18 are enough.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -292,9 +426,17 @@
           "menuPath": "Progress → Collections → Exploration → Cocaine Flamingos",
           "unlockNote": "100 of the 125 are enough. The counter only appears in the menu once you have found your first one, so an empty Collections page does not mean you are looking in the wrong place.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists", "powerpyx-flamingos"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists",
+              "powerpyx-flamingos"
+            ],
             "agreement": 3,
             "claims": [
               {
@@ -317,11 +459,19 @@
           "type": "count",
           "required": 2,
           "totalAvailable": 2,
+          "menuPath": "Progress → Collections → Exploration → Unique Playlists",
           "unlockNote": "Both are required.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -332,11 +482,19 @@
           "type": "count",
           "required": 70,
           "totalAvailable": 79,
+          "menuPath": "Progress → Collections → Discovered Styles",
           "unlockNote": "70 of the 79 are enough.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -347,11 +505,19 @@
           "type": "count",
           "required": 30,
           "totalAvailable": 40,
+          "menuPath": "Progress → Activities → Racing, hovering each race group",
           "unlockNote": "Winning 30 of the 40 is enough. Winning is required, not merely entering.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -362,11 +528,19 @@
           "type": "count",
           "required": 10,
           "totalAvailable": 13,
+          "menuPath": "Progress → Activities → Race Challenges",
           "unlockNote": "Gold on 10 of the 13 is enough. All three checklists we read give 10 of 13.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -377,11 +551,19 @@
           "type": "count",
           "required": 42,
           "totalAvailable": 42,
+          "menuPath": "Progress → Activities → Shooting Ranges",
           "unlockNote": "Gold on all 42 is required, with no margin.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -392,11 +574,19 @@
           "type": "count",
           "required": 4,
           "totalAvailable": 4,
+          "menuPath": "Progress → Activities → Games",
           "unlockNote": "All 4 are required.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -407,11 +597,19 @@
           "type": "count",
           "required": 5,
           "totalAvailable": 7,
+          "menuPath": "Progress → Activities → Sports → Pool",
           "unlockNote": "Beating 5 of the 7 is enough. One source reports that one opponent is unavailable for part of the story.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -422,11 +620,19 @@
           "type": "count",
           "required": 2,
           "totalAvailable": 3,
+          "menuPath": "Progress → Activities → Sports, hovering each of the three courses",
           "unlockNote": "2 of the 3 courses are enough.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -437,11 +643,19 @@
           "type": "count",
           "required": 90,
           "totalAvailable": 100,
+          "menuPath": "Progress → Activities → Basketball",
           "unlockNote": "90 of the 100 are enough.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -452,11 +666,19 @@
           "type": "count",
           "required": 42,
           "totalAvailable": 42,
+          "menuPath": "Progress → Activities → Top Fun Drones",
           "unlockNote": "All 42 are required, with no margin.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -467,11 +689,19 @@
           "type": "count",
           "required": 300,
           "totalAvailable": 397,
+          "menuPath": "Progress → Activities → Stunts, pressing R3 on a category for progress by region",
           "unlockNote": "300 of the 397 are enough. The total spans several kinds of stunt rather than one list, so they can be mixed freely.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -482,11 +712,19 @@
           "type": "count",
           "required": 70,
           "totalAvailable": 80,
+          "menuPath": "Progress → Challenges",
           "unlockNote": "70 of the 80 are enough.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -497,11 +735,19 @@
           "type": "count",
           "required": 15,
           "totalAvailable": 15,
+          "menuPath": "Progress → Contacts → Bret Vogel",
           "unlockNote": "All 15 are required.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         }
@@ -519,11 +765,19 @@
           "type": "count",
           "required": 200,
           "totalAvailable": 277,
+          "menuPath": "Progress → Vehicles",
           "unlockNote": "Scanning 200 of the 277 base models is enough. Standout vehicles are reported not to count toward this, so scanning the same vehicle twice gains nothing.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3,
             "conflicts": [
               "One guide's introduction gives 557 vehicles while its own checklist gives 277 base models. All three checklists we read use 277 for this requirement."
@@ -537,11 +791,19 @@
           "type": "count",
           "required": 50,
           "totalAvailable": 66,
+          "menuPath": "Progress → Weapons",
           "unlockNote": "50 of the 66 standard weapons are enough. Variants of a base weapon are reported not to count as separate finds.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         },
@@ -552,11 +814,19 @@
           "type": "count",
           "required": 100,
           "totalAvailable": 255,
+          "menuPath": "Progress → Animals",
           "unlockNote": "Studying 100 of the 255 is enough, which is the widest margin on the whole list.",
           "addedIn": 2,
-          "verification": { "status": "community-reported", "verifiedAt": null },
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
+            "sources": [
+              "powerpyx",
+              "endgametools",
+              "game-checklists"
+            ],
             "agreement": 3
           }
         }

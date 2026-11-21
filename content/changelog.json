@@ -34,6 +34,11 @@
       "contentVersion": 7,
       "date": "2026-11-21",
       "summary": "Vehicles, animals and weapons now have their own pages, with the headline total three checklists agree on and a breakdown of what that total is made of. The gap between what exists and what 100% needs is the point of these pages: 200 of 277 vehicles, 100 of 255 animals, 50 of 66 weapons. The sub-counts under each headline come from a single progress-database guide and are labelled as such on every line. No individual vehicle, animal or weapon is listed, because no source publishes a verified list, so nothing here can be ticked and none of it moves the catalogue percentage. Equipment is included as an optional domain and stays out of search results, since only one guide mentions it at all."
+    },
+    {
+      "contentVersion": 8,
+      "date": "2026-11-22",
+      "summary": "Twenty-six of the thirty-five requirements now tell you exactly which in-game menu shows your count — Progress → Collections → Exploration → Cocaine Flamingos, Progress → Activities → Top Fun Drones, and so on — instead of leaving you to hunt for it. Twenty-four of those come from one guide's text and say so on the page; the two we had already are now confirmed by a second source. Also corrected: the full 100% checklist appears once the story is finished, not once the credits roll, and progress made during the story still counts toward it."
     }
   ]
 }

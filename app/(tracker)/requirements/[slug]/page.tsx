@@ -223,11 +223,20 @@ export default async function RequirementPage({
 
           <Fact label="Where to read your count">
             {requirement.menuPath ? (
-              <span>{requirement.menuPath}</span>
+              <span>
+                {requirement.menuPath}
+                {(requirement.evidence?.claims?.length ?? 0) === 0 ? (
+                  <span className="mt-1 block text-xs text-muted">
+                    Reported by a guide, not yet confirmed from a screenshot
+                    here.
+                  </span>
+                ) : null}
+              </span>
             ) : (
               <span className="text-muted">
                 Not documented yet. The full 100% checklist is reported to
-                appear under Progress → Stats only after the credits, which is
+                appear under Progress → Stats only after the story is
+                finished — progress during the story still counts — which is
                 why tracking it here is useful before then.
               </span>
             )}

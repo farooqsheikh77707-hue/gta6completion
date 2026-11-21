@@ -258,14 +258,44 @@ describe("in-game menu paths", () => {
     }
   });
 
-  it("say where the uncertainty lies, one way or another", () => {
-    for (const entry of all.filter((e) => e.menuPath !== null)) {
-      const conflicts = entry.evidence?.conflicts.length ?? 0;
-      const claims = entry.evidence?.claims?.length ?? 0;
+  // Most paths come from one guide's text. That is worth publishing — it is
+  // the practical detail people want next to the game — but only while the
+  // page says so, which it does by showing "reported by a guide" whenever no
+  // claim links footage. So the rule here is not "flag the uncertainty"
+  // (the page does that unprompted) but "do not publish a malformed or
+  // invented path".
+  it("start at a menu the game actually has", () => {
+    // A path rooted somewhere unknown is far more likely a typo than a
+    // discovery. Adding a root here should be a deliberate act.
+    const roots = new Set(["Progress", "Map", "Phone", "Pause"]);
 
-      // Either a recorded conflict (single-sourced, flagged) or a claim
-      // linking footage we read. A bare path with neither is an assertion.
-      expect(conflicts + claims).toBeGreaterThan(0);
+    for (const entry of all.filter((e) => e.menuPath !== null)) {
+      const root = (entry.menuPath as string).split("→")[0]?.trim();
+
+      expect(roots, `${entry.id} roots at "${root}"`).toContain(root);
+    }
+  });
+
+  it("have no empty or whitespace segments", () => {
+    for (const entry of all.filter((e) => e.menuPath !== null)) {
+      const segments = (entry.menuPath as string).split("→");
+
+      for (const segment of segments) {
+        expect(segment.trim().length, `${entry.id}: "${entry.menuPath}"`)
+          .toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("only count as footage-verified where a claim links the footage", () => {
+    // Guards the inverse of the page's caveat: a requirement may not be
+    // marked gameplay-verified on the strength of a path nobody has seen.
+    for (const entry of all) {
+      if (entry.verification.status !== "gameplay-verified") continue;
+      expect(
+        entry.evidence?.claims?.length ?? 0,
+        `${entry.id} claims gameplay verification with no footage claim`,
+      ).toBeGreaterThan(0);
     }
   });
 
