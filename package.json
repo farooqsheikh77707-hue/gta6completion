@@ -20,6 +20,7 @@
     "data-quality": "tsx scripts/data-quality.ts",
     "migrate": "tsx scripts/migrate.ts",
     "sql": "tsx scripts/sql.ts",
+    "import:dataset": "tsx scripts/import-dataset.ts",
     "registry:snapshot": "tsx scripts/update-registry-snapshot.ts"
   },
   "dependencies": {
