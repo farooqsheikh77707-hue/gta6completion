@@ -21,7 +21,7 @@ export function CategoryEvidence({ group }: { group: TrackedGroup }) {
       <h2 className="text-base font-semibold">Where these numbers come from</h2>
       <p className="mt-2 text-muted">
         {isCrossChecked(group.evidence)
-          ? `Cross-checked across ${agreement} independent sources that agree. Not confirmed in game by us.`
+          ? `Cross-checked against ${agreement} publications that agree; independent origin not established. Not confirmed in game by us.`
           : `Reported by ${agreement} source${agreement === 1 ? "" : "s"}. Not corroborated, and not confirmed in game by us.`}
       </p>
       {conflicts.length > 0 ? (

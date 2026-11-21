@@ -158,7 +158,7 @@ total on its own is never enough.
 The catalogue domains — vehicles, animals, weapons — are judged differently,
 because they have no per-item work to judge: no source publishes a verified
 list of all 277 vehicles, so we publish none. They qualify on a headline total
-that three independent sources agree on, our own account of how many the 100%
+that three published sources agree on, our own account of how many the 100%
 requirement needs, and a breakdown of at least three parts. A domain whose
 total is single-sourced never qualifies.
 

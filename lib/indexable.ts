@@ -30,7 +30,7 @@ function isDocumented(item: TrackedItem): boolean {
 /**
  * Solid enough to index.
  *
- * Either we confirmed it ourselves, or enough independent sources agree on it
+ * Either we confirmed it ourselves, or enough published sources agree on it
  * (see CROSS_CHECK_AGREEMENT). The second path exists because a launch-week
  * list compiled from several sources that agree is real information, even
  * before we have played through it — but it is labelled "cross-checked" in the

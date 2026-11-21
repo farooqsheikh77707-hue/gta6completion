@@ -1,5 +1,5 @@
 {
-  "evidencePolicy": "Nothing here is confirmed in game by us yet. Every item is compiled from independent published checklists and labelled with how many of them agree. An item is only shown as cross-checked when three or more independent sources state the same figure. Where sources disagree, the disagreement is recorded on the item rather than quietly resolved. Facts such as a requirement's name and quantity are facts; all notes and explanations on this site are written in our own words.",
+  "evidencePolicy": "Nothing here is confirmed in game by us yet. Every item is compiled from published checklists and labelled with how many of them state the same figure. An item is shown as cross-checked when three or more publications agree. That is not the same as three independent investigations: several of these are launch-week checklists that may well restate one another, and we have no way to tell from outside, so every source is recorded as 'independent origin not established' unless we have positive reason to say otherwise. Where sources disagree, the disagreement is recorded on the item rather than quietly resolved. Facts such as a requirement's name and quantity are facts; all notes and explanations on this site are written in our own words.",
   "sources": [
     {
       "id": "powerpyx",

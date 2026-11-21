@@ -149,6 +149,19 @@ export const sourcesFileSchema = strict({
        * Null where the page shows none — never inferred from when we read it.
        */
       publishedAt: isoDate.nullable().optional().default(null),
+      /**
+       * Whether this is its own investigation. Defaults to
+       * `not-established`, because that is the truth for a source we have
+       * only read: several launch-week checklists plausibly restate one
+       * another and there is no way to tell from outside.
+       */
+      independentOrigin: z
+        .enum(["established", "not-established", "reproduces-another"])
+        .optional()
+        .default("not-established"),
+      /** Source ids this one appears to restate, where that is visible. */
+      reproduces: z.array(z.string().min(1)).optional().default([]),
+      independenceNote: z.string().min(1).nullable().optional().default(null),
     }),
   ),
 });

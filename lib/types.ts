@@ -90,8 +90,12 @@ export type Verification = {
 };
 
 /**
- * Provenance for items compiled from public sources. `agreement` counts
- * independent sources, which can be fewer than `sources.length`.
+ * Provenance for items compiled from public sources.
+ *
+ * `agreement` counts PUBLICATIONS that state the same figure. It is not a
+ * count of independent investigations — see `SourceIndependence`. It can be
+ * fewer than `sources.length`, because a source can support one field of an
+ * item without supporting the one being counted.
  */
 export type Evidence = {
   sources: string[];
@@ -105,6 +109,22 @@ export type Evidence = {
   claims?: EvidenceClaim[];
 };
 
+/**
+ * Whether a source is its own investigation.
+ *
+ * Three websites agreeing is not three independent investigations — several
+ * launch-week checklists plausibly reproduce one another, and we have no way
+ * to tell from the outside. So the default is `not-established`, and the UI
+ * says so rather than implying independence we never checked.
+ */
+export type SourceIndependence =
+  /** We have positive reason to treat this as its own investigation. */
+  | "established"
+  /** The honest default: we do not know. */
+  | "not-established"
+  /** It appears to restate another source. See `reproduces`. */
+  | "reproduces-another";
+
 export type SourceRecord = {
   id: string;
   name: string;
@@ -113,15 +133,59 @@ export type SourceRecord = {
   accessedAt: string;
   /** The date the page states for itself, or null where it states none. */
   publishedAt: string | null;
+  independentOrigin: SourceIndependence;
+  /** Source ids this one appears to restate, where that is visible. */
+  reproduces: string[];
+  /** Why the independence call was made, in our own words. */
+  independenceNote: string | null;
 };
 
 /**
- * How many independent sources must agree before compiled data is treated as
- * solid enough to index, in the absence of our own in-game check.
+ * How to describe `agreement` without overclaiming.
+ *
+ * `agreement` counts publications that state the same figure, which is a real
+ * signal. It is not a count of independent confirmations, and this is the
+ * wording that keeps those two things apart.
+ */
+export function independenceSummary(
+  agreement: number,
+  sources: readonly SourceRecord[],
+): string {
+  const noun = agreement === 1 ? "publication" : "publications";
+
+  if (sources.length === 0) {
+    return `Cross-checked against ${agreement} ${noun}; independent origin not established.`;
+  }
+
+  const established = sources.filter(
+    (source) => source.independentOrigin === "established",
+  ).length;
+  const reproducing = sources.filter(
+    (source) => source.independentOrigin === "reproduces-another",
+  ).length;
+
+  if (reproducing > 0) {
+    return (
+      `Cross-checked against ${agreement} ${noun}, but ${reproducing} ` +
+      `appear${reproducing === 1 ? "s" : ""} to restate another, so they are not independent.`
+    );
+  }
+
+  if (established === sources.length && established > 0) {
+    return `Confirmed independently by ${established} ${established === 1 ? "publication" : "publications"}.`;
+  }
+
+  return `Cross-checked against ${agreement} ${noun}; independent origin not established.`;
+}
+
+/**
+ * How many publications must agree before compiled data is treated as solid
+ * enough to index, in the absence of our own in-game check. Agreement between
+ * publications, not independent confirmation — see `independenceSummary`.
  */
 export const CROSS_CHECK_AGREEMENT = 3;
 
-/** Confirmed by us, or agreed on by enough independent sources. */
+/** Confirmed by us, or agreed on by enough published sources. */
 export function isCrossChecked(evidence: Evidence | null): boolean {
   return (evidence?.agreement ?? 0) >= CROSS_CHECK_AGREEMENT;
 }

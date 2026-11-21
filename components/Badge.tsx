@@ -105,15 +105,19 @@ export function RequirementBadge({ value }: { value: RequiredFor100 }) {
 }
 
 /**
- * Compiled from public sources that agree with each other. Shown alongside the
- * verification tag, so a row can honestly read "Community-reported ·
- * Cross-checked ×4": not confirmed by us, but four independent sources list it.
+ * Compiled from public sources that agree with each other.
+ *
+ * Deliberately says "publications", not "independent sources". Three sites
+ * agreeing is not three independent investigations — several launch-week
+ * checklists plausibly restate one another, and we cannot tell from outside.
+ * Claiming independence we never established would be the same overclaim the
+ * verification labels exist to avoid.
  */
 export function CrossCheckedBadge({ agreement }: { agreement: number }) {
   return (
     <Badge
       tone="accent"
-      title={`Listed by ${agreement} independent sources that agree. Not yet confirmed in game by us.`}
+      title={`Stated by ${agreement} published ${agreement === 1 ? "source" : "sources"} that agree. Independent origin not established, and not confirmed in game by us.`}
     >
       Cross-checked ×{agreement}
     </Badge>

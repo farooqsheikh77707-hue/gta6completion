@@ -61,7 +61,7 @@ export function Requirements({
     return (
       <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
         The 100% requirements aren&rsquo;t published yet. They appear here once
-        each one has been cross-checked against several independent sources.
+        each one has been cross-checked against several published sources.
       </p>
     );
   }

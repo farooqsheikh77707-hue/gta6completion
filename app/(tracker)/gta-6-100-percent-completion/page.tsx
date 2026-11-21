@@ -49,7 +49,7 @@ export default function RequirementsPage() {
       <p className="mt-2 mb-5 text-sm text-muted">
         {total > 0
           ? `All ${total} requirements for 100% completion, with the quantity each one needs. Tick them off or enter how far through you are — it saves in your browser.`
-          : "The full list of requirements for 100% completion, with the quantity each one needs. Nothing is published until several independent sources agree on it."}
+          : "The full list of requirements for 100% completion, with the quantity each one needs. Nothing is published until several published sources agree on it."}
       </p>
 
       <Requirements
@@ -75,9 +75,12 @@ export default function RequirementsPage() {
         <section className="mt-8 text-sm">
           <h2 className="text-base font-semibold">Sources</h2>
           <p className="mt-2 text-muted">
-            Requirements here are cross-checked across independent sources and
-            labelled with how many agree. Anything we have since confirmed in
-            game says so on the row.
+            Requirements here are cross-checked against the published sources
+            below and labelled with how many agree. Several of these are
+            launch-week checklists that may well restate one another, so
+            agreement between them is not the same as independent
+            confirmation, and we do not present it as such. Anything we have
+            since confirmed in game says so on the row.
           </p>
           <ul className="mt-2 space-y-1">
             {sources.map((source) => (
