@@ -42,8 +42,9 @@ yet, see "Doing it free first" at the end.
 1. **New project**.
 2. **Name:** `completion-atlas`
 3. **Database password:** click Generate, then **copy it somewhere safe
-   immediately**. It is shown once. You need it for `SUPABASE_DB_URL`, and
-   resetting it later means updating every place the URL is stored.
+   immediately**. The dashboard will not show it again — Supabase's docs say
+   so outright. You need it for `SUPABASE_DB_URL`, and resetting it later
+   means updating every stored connection string.
 4. **Region:** pick the one closest to your users. If your Vercel deployment
    has a region, match it — every page render that queries the database pays
    the round trip. For a mostly-US/EU audience, `us-east-1` is the usual
@@ -62,35 +63,87 @@ thing you want to discover on staging.
 
 ## Step 4 — Collect the keys
 
-For **each** project: **Project Settings** (gear icon) → **API**.
+Navigation verified against Supabase's own docs on 21 November 2026. **There
+is no longer a "Settings → API" page** — it was replaced, and older guides
+(including an earlier draft of this one) send you somewhere that does not
+exist.
 
-| Dashboard label | Goes to |
+Everything comes from one place: the **Connect** button at the top of the
+project page.
+
+### The Connect dialog — URL and key
+
+1. Open the project, then click **Connect** in the top bar.
+   Direct link: `https://supabase.com/dashboard/project/_?showConnect=true`
+   (the `_` resolves to your current project.)
+2. Pick your framework (Next.js) and it shows the **Project URL** and the
+   **publishable key** together.
+
+| What it shows | Goes to |
 | --- | --- |
 | Project URL | `NEXT_PUBLIC_SUPABASE_URL` |
-| `anon` / `public` key — newer projects may call this **publishable** (`sb_publishable_…`) | `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
-| `service_role` key — newer projects may call this **secret** (`sb_secret_…`) | `SUPABASE_SERVICE_ROLE_KEY` |
+| Publishable key | `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
 
-Supabase is mid-migration to the new key naming, so your dashboard may show
-either. Match by role, not by label: the one marked public/publishable is
-safe in a browser, the one marked service_role/secret is not.
+### Settings → API Keys — for the secret key
 
-Then **Project Settings** → **Database** → **Connection string**:
+The Connect dialog does not show the secret key. For that:
 
-- Take the **URI**, and choose the **Session pooler** tab if offered.
-- Replace `[YOUR-PASSWORD]` with the password from Step 2.
-- That is `SUPABASE_DB_URL`.
+**Settings → API Keys**, or straight to
+`https://supabase.com/dashboard/project/_/settings/api-keys/`
 
-### Which connection string, and why it matters
+Per the docs, *every* key lives there, legacy or not.
 
-Three are offered and only two work for migrations:
+| Key | Goes to |
+| --- | --- |
+| Secret (`sb_secret_…`) — or legacy `service_role` | `SUPABASE_SERVICE_ROLE_KEY` |
 
-| Option | Port | Use for migrations? |
+### Which key type to use
+
+Supabase is **deprecating `anon` and `service_role` by the end of 2026** —
+which is now. The replacements are:
+
+| Legacy | New | Role |
 | --- | --- | --- |
-| Direct (`db.<ref>.supabase.co`) | 5432 | Yes, **but IPv6-only** on new projects. Fails on most home and CI networks unless you buy the IPv4 add-on |
-| **Session pooler** (`…pooler.supabase.com`) | 5432 | **Yes — use this.** IPv4-friendly, behaves like a real session |
-| Transaction pooler | 6543 | **No.** No session state, so advisory locks and prepared statements break, and migration tools rely on both |
+| `anon` | **publishable** `sb_publishable_…` | Safe in a browser |
+| `service_role` | **secret** `sb_secret_…` | Never in a browser |
 
-If a migration hangs or reports a network error, this is almost always why.
+**Use the new ones if your project offers them.** Creating them does not
+revoke the legacy keys — both systems work at once, and disabling the old
+ones is a separate deliberate step.
+
+The environment variable *names* stay as written above, because that is what
+Phase 2 specifies. The names say where a value goes; they do not constrain
+which key type it holds.
+
+### The connection string — also the Connect dialog
+
+Same **Connect** button. Choose the connection method, copy the string, and
+replace the password placeholder.
+
+| Dialog choice | Host : port | IP support | Use for migrations? |
+| --- | --- | --- | --- |
+| Direct connection | `db.<ref>.supabase.co:5432` | **IPv6 only**, unless you buy the IPv4 add-on | Works, but will fail on most home and CI networks |
+| **Session pooler** | `aws-<index>-<region>.pooler.supabase.com:5432` | **IPv4 on every plan** | **Yes — use this** |
+| Transaction pooler | `…pooler.supabase.com:6543` | IPv4 on every plan | **No.** No session state, so advisory locks and prepared statements break, and migration tools need both |
+
+Direct links that preselect the method:
+- Session pooler: `…/project/_?showConnect=true&method=session`
+- Transaction pooler: `…/project/_?showConnect=true&method=transaction`
+
+**The username differs between them.** The shared pooler uses
+`postgres.<project-ref>`; direct connections use plain `postgres`. Copy the
+whole string rather than assembling it by hand.
+
+If a migration hangs or reports a network error, it is almost always one of
+these two things: the transaction pooler, or IPv6.
+
+### If you lost the database password
+
+The dashboard **does not show it again** after project creation. Reset it in
+the Connect dialog, or at
+`https://supabase.com/dashboard/project/_/database/settings#database-password`.
+Resetting means updating the password in every connection string you have
+stored.
 
 ## Step 5 — Write `.env.local`
 
