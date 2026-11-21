@@ -155,6 +155,32 @@ export function requirementsPageIsIndexable(
 }
 
 /**
+ * One requirement's own page.
+ *
+ * Judged differently from a category page, because there are no items to
+ * count — a requirement is a single record. What makes the page worth reading
+ * is a well-evidenced figure plus our own explanation of it, and it ships
+ * with a working counter either way. A single-sourced requirement does not
+ * qualify, however useful the counter is.
+ */
+export function requirementPageIsIndexable(requirement: {
+  verification: { status: string };
+  unlockNote: string | null;
+  notes: string | null;
+  evidence: Evidence | null;
+}): boolean {
+  const wellEvidenced =
+    isConfirmed(requirement.verification.status as VerificationStatus) ||
+    isCrossChecked(requirement.evidence);
+
+  const documented = Boolean(
+    requirement.unlockNote?.trim() || requirement.notes?.trim(),
+  );
+
+  return wellEvidenced && documented;
+}
+
+/**
  * The missions page.
  *
  * A 91-mission list does not earn indexing by having a note against every

@@ -44,12 +44,24 @@ export default function RequirementsPage() {
   return (
     <>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
-        GTA 6 100% completion requirements
+        See your GTA 6 100% progress before the game shows it
       </h1>
-      <p className="mt-2 mb-5 text-sm text-muted">
+      <p className="mt-2 text-sm text-muted">
         {total > 0
-          ? `All ${total} requirements for 100% completion, with the quantity each one needs. Tick them off or enter how far through you are — it saves in your browser.`
+          ? `All ${total} requirements for 100% completion, with the quantity each one needs. Tick them off or enter how far through you are — it saves in your browser, with no account.`
           : "The full list of requirements for 100% completion, with the quantity each one needs. Nothing is published until several published sources agree on it."}
+      </p>
+
+      <p className="mt-2 mb-5 text-sm text-muted">
+        The game is reported to keep its own 100% checklist hidden under
+        Progress → Stats until after the credits, so during the story there is
+        nothing in game to measure yourself against. Everything you do before
+        then still counts — this is somewhere to keep the tally in the
+        meantime. Each requirement links to its own page, with the gap between
+        what exists and what you actually need.{" "}
+        <Link href="/stuck-at-99" className="font-medium hover:text-accent">
+          Already near the end?
+        </Link>
       </p>
 
       <Requirements

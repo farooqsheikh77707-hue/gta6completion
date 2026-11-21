@@ -23,6 +23,7 @@ function requirement(
     type: "boolean",
     required: 1,
     totalAvailable: null,
+    menuPath: null,
     unlockNote: null,
     notes: null,
     derivedFrom: null,

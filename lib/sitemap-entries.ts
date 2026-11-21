@@ -12,9 +12,11 @@ import {
   groupIsIndexable,
   hubIsIndexable,
   missionsPageIsIndexable,
+  requirementPageIsIndexable,
   requirementsPageIsIndexable,
   trophiesPageIsIndexable,
 } from "@/lib/indexable";
+import { requirementSlug } from "@/lib/requirements";
 
 /**
  * Every URL this site would like indexed, grouped by entity type.
@@ -51,14 +53,33 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
   {
     id: "requirements",
     label: "100% requirements",
-    entries: () => [
-      {
-        path: "/gta-6-100-percent-completion",
-        indexable: requirementsPageIsIndexable(getRequirementGroups())
-          .indexable,
-        priority: 0.95,
-      },
-    ],
+    entries: () => {
+      const groups = getRequirementGroups();
+      const hubIndexable = requirementsPageIsIndexable(groups).indexable;
+
+      return [
+        {
+          path: "/gta-6-100-percent-completion",
+          indexable: hubIndexable,
+          priority: 0.95,
+        },
+        {
+          path: "/stuck-at-99",
+          indexable: hubIndexable,
+          priority: 0.9,
+        },
+        // Original explanatory writing, so it does not depend on counts.
+        { path: "/true-completion", indexable: true, priority: 0.8 },
+        ...groups
+          .flatMap((group) => group.requirements)
+          .filter((requirement) => requirement.status === "active")
+          .map((requirement) => ({
+            path: `/requirements/${requirementSlug(requirement.id)}`,
+            indexable: requirementPageIsIndexable(requirement),
+            priority: 0.75,
+          })),
+      ];
+    },
   },
   {
     id: "missions",

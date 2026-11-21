@@ -373,6 +373,13 @@ export const requirementSchema = strict({
    * scans out of an unknown total.
    */
   totalAvailable: z.number().positive().nullable().optional().default(null),
+  /**
+   * The in-game menu path where a player can read their current count, so
+   * they can copy it into the tracker. Null where no source documents it:
+   * a guessed menu path would send someone hunting through menus that may
+   * not exist.
+   */
+  menuPath: z.string().min(1).nullable().optional().default(null),
   /** Our own words on how the requirement unlocks or is satisfied. */
   unlockNote: z.string().min(1).nullable().optional().default(null),
   notes: z.string().min(1).nullable().optional().default(null),

@@ -210,12 +210,16 @@
           "type": "count",
           "required": 15,
           "totalAvailable": 18,
+          "menuPath": "Progress → Collections → Collectible Cards",
           "unlockNote": "15 of the 18 sets are enough. Note this counts whole sets, not individual cards.",
           "addedIn": 2,
           "verification": { "status": "community-reported", "verifiedAt": null },
           "evidence": {
             "sources": ["powerpyx", "endgametools", "game-checklists"],
-            "agreement": 3
+            "agreement": 3,
+            "conflicts": [
+              "The menu path is reported by one guide only. The same guide notes that Progress → Stats counts card sets out of 15 while Progress → Collections indexes 18, which is consistent with 15 being the requirement and 18 the total, but neither screen has been confirmed from a screenshot."
+            ]
           }
         },
         {

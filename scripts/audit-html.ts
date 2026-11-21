@@ -60,9 +60,33 @@ function tagsOf(html: string, tag: string): string[] {
   return html.match(pattern) ?? [];
 }
 
+/**
+ * Decodes the entities the renderer writes, so lengths are measured on the
+ * text a search engine actually shows.
+ *
+ * Without this, an apostrophe counts as the six characters of `&#x27;` and a
+ * perfectly sized title gets reported as too long — which it did.
+ */
+function decodeEntities(value: string): string {
+  return value
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, dec: string) =>
+      String.fromCodePoint(Number(dec)),
+    )
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    // Last, so a double-encoded entity is not decoded twice.
+    .replace(/&amp;/g, "&");
+}
+
 function attr(tag: string, name: string): string | null {
   const match = tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"));
-  return match ? match[1] : null;
+  return match ? decodeEntities(match[1]) : null;
 }
 
 function has(tag: string, name: string): boolean {
@@ -103,7 +127,8 @@ function auditPage(page: string, html: string): void {
 
   /* --- Title and description ------------------------------------------ */
 
-  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+  const rawTitle = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+  const title = rawTitle === undefined ? undefined : decodeEntities(rawTitle);
   if (!title) {
     report(page, "error", "no <title>");
   } else if (title.length > TITLE_MAX) {

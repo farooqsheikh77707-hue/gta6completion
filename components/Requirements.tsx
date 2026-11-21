@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo } from "react";
 
 import {
@@ -14,6 +15,7 @@ import {
   evaluateRequirements,
   formatRequirementTarget,
   formatRequirementValue,
+  requirementSlug,
 } from "@/lib/requirements";
 import type {
   Requirement,
@@ -182,14 +184,17 @@ function RequirementRow({ state }: { state: RequirementState }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <span
+            {/* Each requirement has its own page with the gap, the menu path
+                and a counter bound to this same record. */}
+            <Link
+              href={`/requirements/${requirementSlug(requirement.id)}`}
               className={cx(
-                "text-[15px] leading-snug font-medium",
+                "text-[15px] leading-snug font-medium hover:text-accent",
                 met && "text-muted line-through",
               )}
             >
               {requirement.name}
-            </span>
+            </Link>
 
             <span className="flex flex-wrap items-center gap-1">
               {needsVerificationBadge(status) ? (

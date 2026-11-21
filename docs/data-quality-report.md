@@ -52,7 +52,7 @@ Honest absences, not defects. A null total where no source states one is the cor
 | Items with no writing of our own | 101 | Blocks a category page from being indexed |
 | Trophies with no stated unlock condition | 6 | No source states one; left null rather than guessed |
 | Requirement groups with no weighting | 3 | Deliberate: the weighting is disputed and unproven |
-| Entities carrying a recorded conflict | 34 | Published as a disagreement rather than resolved |
+| Entities carrying a recorded conflict | 35 | Published as a disagreement rather than resolved |
 | Published walkthroughs | 0 | None: we have not played through and no source publishes steps |
 
 ## Evidence standing

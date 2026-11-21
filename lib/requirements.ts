@@ -18,6 +18,12 @@ export type Requirement = {
   type: RequirementKind;
   required: number;
   totalAvailable: number | null;
+  /**
+   * Where in the game's own menus a player can read their current count, so
+   * they can copy the number across. Null where no source documents it — the
+   * page says so rather than guessing a menu path.
+   */
+  menuPath: string | null;
   unlockNote: string | null;
   notes: string | null;
   /** "missions" means it follows from every required mission being checked. */
@@ -71,6 +77,48 @@ export type RequirementsSummary = {
   total: number;
   groups: RequirementGroupState[];
 };
+
+/**
+ * The URL segment for a requirement's own page.
+ *
+ * Derived from the id rather than stored, so a requirement cannot end up with
+ * a slug that disagrees with its id, and so adding a requirement needs no
+ * second decision. Ids are already kebab-case and permanent; the `r-` prefix
+ * is an internal marker and reads as noise in a URL.
+ */
+export function requirementSlug(id: string): string {
+  return id.startsWith("r-") ? id.slice(2) : id;
+}
+
+export function requirementIdFromSlug(slug: string): string {
+  return `r-${slug}`;
+}
+
+export function findRequirement(
+  groups: readonly RequirementGroup[],
+  slug: string,
+): { requirement: Requirement; group: RequirementGroup } | null {
+  const id = requirementIdFromSlug(slug);
+
+  for (const group of groups) {
+    const requirement = group.requirements.find((entry) => entry.id === id);
+    if (requirement) return { requirement, group };
+  }
+
+  return null;
+}
+
+/**
+ * How many are left after what the requirement needs.
+ *
+ * This gap is the whole point of the per-requirement pages: 200 of 277
+ * vehicles means 77 you never have to scan. Null where the total available is
+ * not known — not zero, which would read as "you need all of them".
+ */
+export function requirementSpare(requirement: Requirement): number | null {
+  if (requirement.totalAvailable === null) return null;
+  return Math.max(0, requirement.totalAvailable - requirement.required);
+}
 
 function clampPercent(value: number, required: number): number {
   if (required <= 0) return 0;
