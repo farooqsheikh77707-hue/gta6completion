@@ -24,6 +24,7 @@ import {
 } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
 import { buildPageMetadata, homeTitle, webApplicationJsonLd } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const DESCRIPTION =
   "Free GTA 6 completion tracker, no signup. Tick off missions, collectibles and activities, and watch your 100% progress update as you go.";
@@ -67,7 +68,7 @@ export default function HomePage() {
   ];
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 100% Completion Tracker
       </h1>
@@ -95,6 +96,6 @@ export default function HomePage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={webApplicationJsonLd(DESCRIPTION)} />
-    </>
+    </Container>
   );
 }

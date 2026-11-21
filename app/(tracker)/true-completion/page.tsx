@@ -10,6 +10,7 @@ import {
   getTrophies,
 } from "@/lib/data";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Official 100% vs True Completion";
 const DESCRIPTION =
@@ -39,7 +40,7 @@ export default function TrueCompletionPage() {
     .filter((item) => item.status === "active").length;
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         Two different numbers
       </h1>
@@ -177,6 +178,6 @@ export default function TrueCompletionPage() {
       <JsonLd
         data={breadcrumbJsonLd([{ name: "Two different numbers", path: PATH }])}
       />
-    </>
+    </Container>
   );
 }

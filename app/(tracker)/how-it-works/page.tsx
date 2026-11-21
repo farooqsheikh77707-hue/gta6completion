@@ -5,6 +5,7 @@ import { Changelog, Methodology } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { getChangelog, getManifest } from "@/lib/content";
 import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "How the GTA 6 Completion Tracker Works";
 const DESCRIPTION =
@@ -24,7 +25,7 @@ export default function HowItWorksPage() {
   const manifest = getManifest();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         How this tracker works
       </h1>
@@ -49,6 +50,6 @@ export default function HowItWorksPage() {
       </p>
 
       <JsonLd data={breadcrumbJsonLd([{ name: "How it works", path: PATH }])} />
-    </>
+    </Container>
   );
 }

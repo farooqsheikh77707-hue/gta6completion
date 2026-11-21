@@ -4,6 +4,7 @@ import { LastVerified } from "@/components/InfoSections";
 import { OverlayBuilder } from "@/components/OverlayBuilder";
 import { getManifest } from "@/lib/data";
 import { buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const PATH = "/overlay-setup";
 
@@ -20,7 +21,7 @@ export default function OverlaySetupPage() {
   const manifest = getManifest();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         Stream overlay
       </h1>
@@ -78,6 +79,6 @@ export default function OverlaySetupPage() {
       </section>
 
       <LastVerified updatedAt={manifest.updatedAt} />
-    </>
+    </Container>
   );
 }

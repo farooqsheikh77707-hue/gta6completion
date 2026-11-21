@@ -19,6 +19,7 @@ import {
 } from "@/lib/content";
 import { catalogueGroupIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 type RouteParams = { category: string };
 
@@ -68,7 +69,7 @@ export default async function CatalogueCategoryPage({
   const hasItems = group.items.some((item) => item.status === "active");
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 {group.name}
       </h1>
@@ -108,6 +109,6 @@ export default async function CatalogueCategoryPage({
           { name: group.name, path: `/catalogue/${group.slug}` },
         ])}
       />
-    </>
+    </Container>
   );
 }

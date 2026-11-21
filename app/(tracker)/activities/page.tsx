@@ -21,6 +21,7 @@ import {
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Side Missions & Activities Checklist";
 const DESCRIPTION =
@@ -39,7 +40,7 @@ export default function ActivitiesPage() {
   const activities = getActivityGroups();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Side Missions &amp; Activities Checklist
       </h1>
@@ -69,6 +70,6 @@ export default function ActivitiesPage() {
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, activities)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Activities", path: PATH }])} />
-    </>
+    </Container>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
@@ -12,8 +12,9 @@ import {
   summariseMissables,
 } from "@/lib/missables";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
-const TITLE = "GTA 6 Missable Content — What You Can Lose";
+const TITLE = "GTA 6 Missable Content â€” What You Can Lose";
 const DESCRIPTION =
   "GTA 6 missions cannot be replayed, so some content is lost for that save. Every missable claim here is labelled with how well established it is.";
 const PATH = "/missables";
@@ -31,13 +32,13 @@ export default function MissablesPage() {
   const summary = summariseMissables(claims);
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         What you can miss
       </h1>
       <p className="mt-2 text-sm text-muted">
         GTA 6 does not let you replay missions, so anything tied to a mission
-        or a chapter can be lost for that save. That is why this page exists —
+        or a chapter can be lost for that save. That is why this page exists â€”
         and also why it is short.
       </p>
 
@@ -65,7 +66,7 @@ export default function MissablesPage() {
           What is not on this list, and why
         </h2>
         <p className="mt-2 text-muted">
-          One guide publishes a much longer list — individual magazines in
+          One guide publishes a much longer list â€” individual magazines in
           Chapter 1 houses, a motel safehouse, two early collectible cards,
           several optional jobs. We read it on 21 November 2026. It is a single
           source, and it marks some of its own entries as claimed online and
@@ -118,7 +119,7 @@ export default function MissablesPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={breadcrumbJsonLd([{ name: "Missables", path: PATH }])} />
-    </>
+    </Container>
   );
 }
 

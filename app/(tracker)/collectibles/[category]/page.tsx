@@ -28,6 +28,7 @@ import {
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 type RouteParams = { category: string };
 
@@ -81,7 +82,7 @@ export default async function CollectibleCategoryPage({
   const related = getCollectibleGroups().filter((other) => other.id !== group.id);
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 {group.name} Locations &amp; Checklist
       </h1>
@@ -126,6 +127,6 @@ export default async function CollectibleCategoryPage({
           { name: group.name, path: `/collectibles/${group.slug}` },
         ])}
       />
-    </>
+    </Container>
   );
 }

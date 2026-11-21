@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getCatalogueGroups, getManifest } from "@/lib/content";
 import { catalogueGroupIsIndexable, hubIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Vehicles, Animals & Weapons — Counts & Checklists";
 const DESCRIPTION =
@@ -25,7 +26,7 @@ export default function CataloguePage() {
   const groups = getCatalogueGroups();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         Vehicles, animals &amp; weapons
       </h1>
@@ -76,6 +77,6 @@ export default function CataloguePage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={breadcrumbJsonLd([{ name: "Catalogue", path: PATH }])} />
-    </>
+    </Container>
   );
 }

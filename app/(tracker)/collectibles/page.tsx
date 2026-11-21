@@ -20,6 +20,7 @@ import {
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Collectibles Checklist & Tracker";
 const DESCRIPTION =
@@ -39,7 +40,7 @@ export default function CollectiblesPage() {
   const collectibles = getCollectibleGroups();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Collectibles Checklist &amp; Tracker
       </h1>
@@ -69,6 +70,6 @@ export default function CollectiblesPage() {
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, collectibles)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Collectibles", path: PATH }])} />
-    </>
+    </Container>
   );
 }

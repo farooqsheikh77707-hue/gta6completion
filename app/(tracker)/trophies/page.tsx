@@ -10,6 +10,7 @@ import { getManifest, getSources, getTrophies } from "@/lib/content";
 import { trophiesPageIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Trophies & Achievements — Full List";
 const DESCRIPTION =
@@ -33,7 +34,7 @@ export default function TrophiesPage() {
   const unknown = active.filter((trophy) => !trophy.requirement).length;
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 trophies &amp; achievements
       </h1>
@@ -160,6 +161,6 @@ export default function TrophiesPage() {
           }}
         />
       ) : null}
-    </>
+    </Container>
   );
 }

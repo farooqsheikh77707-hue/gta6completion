@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { TrackerControls } from "@/components/Tracker";
 import { getManifest, getPublicMarkers, getRegions } from "@/lib/content";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Map — Collectible & Mission Locations";
 const DESCRIPTION =
@@ -26,7 +27,7 @@ export default function MapPage() {
   const markers = getPublicMarkers();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">GTA 6 map</h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         Tick locations off as you find them. The outlines below are a
@@ -59,6 +60,6 @@ export default function MapPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={breadcrumbJsonLd([{ name: "Map", path: PATH }])} />
-    </>
+    </Container>
   );
 }

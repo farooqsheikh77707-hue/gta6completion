@@ -16,6 +16,7 @@ import {
 } from "@/lib/data";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "What to Do Next in GTA 6";
 const DESCRIPTION =
@@ -35,7 +36,7 @@ export default function WhatNextPage() {
   const manifest = getManifest();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         What should I do next?
       </h1>
@@ -96,6 +97,6 @@ export default function WhatNextPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={breadcrumbJsonLd([{ name: "What next", path: PATH }])} />
-    </>
+    </Container>
   );
 }

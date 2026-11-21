@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Badge } from "@/components/Badge";
@@ -8,6 +8,7 @@ import { getAllGroups, getRegistry, toSlimGroups } from "@/lib/content";
 import { firstParam, parseVersion } from "@/lib/share-params";
 import { decodeSharePayload, shareErrorMessage, SHARE_VERSION } from "@/lib/share";
 import { absoluteUrl } from "@/lib/site-config";
+import { Container } from "@/components/Container";
 
 /**
  * A read-only view of someone else's progress.
@@ -56,7 +57,7 @@ export async function generateMetadata({
   );
 
   const title = `Shared GTA 6 progress: ${overall.percent}% of known items`;
-  const description = `${overall.requiredCompleted} of ${overall.requiredEffectiveTotal} known required items checked off. Track your own 100% run — no signup.`;
+  const description = `${overall.requiredCompleted} of ${overall.requiredEffectiveTotal} known required items checked off. Track your own 100% run â€” no signup.`;
   const image = absoluteUrl(
     `/api/og?v=${SHARE_VERSION}&p=${encodeURIComponent(payload ?? "")}`,
   );
@@ -89,14 +90,16 @@ export default async function SharePage({
 
   if (!decoded.ok) {
     return (
-      <div className="py-16 text-center">
-        <h1 className="text-2xl font-bold">This link is damaged</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-          {shareErrorMessage(decoded.reason)}
-        </p>
-        <StartYourOwn />
-        <ShareViewTracker outcome="damaged" />
-      </div>
+      <Container>
+        <div className="py-16 text-center">
+          <h1 className="text-2xl font-bold">This link is damaged</h1>
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+            {shareErrorMessage(decoded.reason)}
+          </p>
+          <StartYourOwn />
+          <ShareViewTracker outcome="damaged" />
+        </div>
+      </Container>
     );
   }
 
@@ -107,13 +110,13 @@ export default async function SharePage({
   );
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         Shared GTA 6 progress
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         Someone shared their completion progress with you. This is a read-only
-        view — your own progress is untouched.
+        view â€” your own progress is untouched.
       </p>
 
       <section className="rounded-lg border border-line bg-surface p-4">
@@ -171,7 +174,7 @@ export default async function SharePage({
                   {group.name}
                 </span>
                 <span className="shrink-0 text-xs tabular-nums text-muted">
-                  {group.requiredCompleted}/{group.requiredEffectiveTotal} ·{" "}
+                  {group.requiredCompleted}/{group.requiredEffectiveTotal} Â·{" "}
                   {group.percent}%
                 </span>
               </div>
@@ -193,7 +196,7 @@ export default async function SharePage({
 
       <StartYourOwn />
       <ShareViewTracker outcome="ok" />
-    </>
+    </Container>
   );
 }
 

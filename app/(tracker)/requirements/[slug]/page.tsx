@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { VerificationBadge, CrossCheckedBadge } from "@/components/Badge";
+import { Container } from "@/components/Container";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { RequirementTracker } from "@/components/RequirementTracker";
@@ -155,7 +156,7 @@ export default async function RequirementPage({
     .slice(0, 6);
 
   return (
-    <>
+    <Container>
       <nav aria-label="Breadcrumb" className="pt-6 text-xs text-muted">
         <Link href="/gta-6-100-percent-completion" className="hover:text-accent">
           100% requirements
@@ -362,7 +363,7 @@ export default async function RequirementPage({
           { name: requirement.name, path: `/requirements/${slug}` },
         ])}
       />
-    </>
+    </Container>
   );
 }
 

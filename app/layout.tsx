@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Space_Grotesk } from "next/font/google";
 
 import { Footer, Nav } from "@/components/Chrome";
 import { themeInitScript } from "@/components/ThemeToggle";
@@ -8,6 +9,18 @@ import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+
+/**
+ * Headings only, self-hosted by next/font and subset to Latin, so there is no
+ * request to Google at runtime. Body text stays on the system stack: the
+ * checklist has to paint immediately on a phone next to a TV.
+ */
+const displayFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  display: "swap",
+  variable: "--font-space-grotesk",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.baseUrl),
@@ -24,8 +37,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0d12" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1020" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fb" },
   ],
 };
 
@@ -39,7 +52,12 @@ export default function RootLayout({
   return (
     // Dark by default; the inline script below applies a saved preference
     // before first paint, which is why hydration warnings are suppressed here.
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={displayFont.variable}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {plausibleDomain ? (
@@ -55,10 +73,12 @@ export default function RootLayout({
         <Nav />
 
         {/* The progress provider lives in app/(tracker)/layout.tsx, not here,
-            so /share never reaches a visitor's saved progress. */}
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-10">
-          {children}
-        </main>
+            so /share never reaches a visitor's saved progress.
+
+            No max-width here on purpose: each page picks its own via
+            <Container>, since the map and a requirement page want very
+            different canvases. See components/Container.tsx. */}
+        <main className="w-full flex-1 px-4 pb-10">{children}</main>
 
         <Footer updatedAt={manifest.updatedAt} />
       </body>

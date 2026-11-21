@@ -11,6 +11,7 @@ import {
 } from "@/lib/data";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "Stuck at 99% in GTA 6? Find What You're Missing";
 const DESCRIPTION =
@@ -31,7 +32,7 @@ export default function StuckAt99Page() {
   const groups = getRequirementGroups();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         Stuck at 99%?
       </h1>
@@ -94,6 +95,6 @@ export default function StuckAt99Page() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={breadcrumbJsonLd([{ name: "Stuck at 99%", path: PATH }])} />
-    </>
+    </Container>
   );
 }

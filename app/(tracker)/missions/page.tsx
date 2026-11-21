@@ -23,6 +23,7 @@ import {
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Mission List & Progress Tracker";
 const DESCRIPTION =
@@ -42,7 +43,7 @@ export default function MissionsPage() {
   const missions = getMissionGroups();
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Mission List &amp; Progress Tracker
       </h1>
@@ -95,6 +96,6 @@ export default function MissionsPage() {
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, missions)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Missions", path: PATH }])} />
-    </>
+    </Container>
   );
 }

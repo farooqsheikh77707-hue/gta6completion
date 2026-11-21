@@ -1,60 +1,128 @@
 @import "tailwindcss";
 
 /*
+ * Completion Atlas — Leonida Night.
+ *
  * Theming is driven by `data-theme` on <html>, not by the `dark:` variant, so
  * that a user toggle and `prefers-color-scheme` share one code path.
  * Dark is the default (the tracker gets used in dark rooms next to a TV).
+ *
+ * Every colour below was checked against WCAG 2.1 before being written here;
+ * the ratios are recorded in docs/ui-ux/design-system.md. Two rules came out
+ * of that and are not negotiable:
+ *   1. A coral surface takes DARK text. White on coral is 2.84 and fails.
+ *   2. `--border` is DECORATIVE (1.61 on the background). Anything whose edge
+ *      carries meaning — inputs, checkboxes, focus — uses `--border-strong`.
  */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-ink: var(--text);
   --color-muted: var(--muted);
+
+  /* Brand. Coral is for identity and calls to action, never for status. */
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  --color-accent-2: var(--accent-2);
+  --color-highlight: var(--highlight);
+
+  /* Status. Always paired with a text label — never colour alone. */
+  --color-done: var(--done);
+  --color-progress: var(--progress);
+  --color-disputed: var(--disputed);
+  --color-unverified: var(--unverified);
+  --color-spoiler: var(--spoiler);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
   --color-focus: var(--focus);
+
   --font-sans: var(--font-app-sans);
+  --font-display: var(--font-app-display);
+}
+
+/*
+ * Layout scale. `--container-*` and `--text-*` are Tailwind 4 namespaces, so
+ * these generate `max-w-reading`, `text-hero` and so on.
+ */
+@theme {
+  /* Three widths, by page type. A 1400px line of prose is worse, not better,
+     so reading pages stay narrow on purpose. */
+  --container-reading: 48rem; /* 768px — requirements, explainers */
+  --container-content: 68rem; /* 1088px — tracker, homepage sections */
+  --container-wide: 88rem; /* 1408px — database grids, map */
+
+  /* Responsive type, so the hero does not need breakpoint overrides. */
+  --text-hero: clamp(2.25rem, 5vw, 3.5rem); /* 36 → 56px */
+  --text-page-title: clamp(1.75rem, 3.5vw, 2.5rem); /* 28 → 40px */
+  --text-section: clamp(1.35rem, 2.5vw, 1.75rem); /* 21.6 → 28px */
+
+  --radius-card: 0.75rem; /* 12px, mid of the approved 10–14px */
 }
 
 :root {
-  /* System stack: no webfont request, so the checklist paints immediately. */
+  /* Body stays on the system stack: no webfont request, so the checklist
+     paints immediately. Only headings pay for a webfont. */
   --font-app-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  /* next/font supplies --font-space-grotesk in app/layout.tsx. The fallback
+     keeps headings readable if the font fails to load or the build runs
+     without network. A separate name avoids a specificity tie with :root. */
+  --font-app-display: var(--font-space-grotesk, var(--font-app-sans));
 }
 
 :root,
 [data-theme="dark"] {
-  --bg: #0a0d12;
-  --surface: #121722;
-  --surface-2: #1a2130;
-  --border: #262f3f;
-  --text: #e8edf5;
-  --muted: #93a1b5;
-  --accent: #34d399;
-  --accent-strong: #10b981;
-  --warn: #fbbf24;
-  --danger: #f87171;
-  --focus: #60a5fa;
+  --bg: #0b1020;
+  --surface: #121b2b;
+  --surface-2: #1b293b;
+  --border: #29394d; /* decorative only — 1.61 on --bg */
+  --border-strong: #6b7c94; /* 3.46 worst case; use for real boundaries */
+  --text: #f5f7fb; /* 17.65 */
+  --muted: #aab7ca; /* 9.32 */
+
+  --accent: #ff6482; /* 6.67 — Vice coral */
+  --accent-strong: #ff4d6f; /* 5.90 */
+  --accent-2: #42d6ce; /* 10.59 — Leonida teal */
+  --highlight: #f4c66a; /* 11.84 — sunset gold */
+
+  --done: #42d6ce; /* 10.59 */
+  --progress: #f4c66a; /* 11.84 */
+  --disputed: #f0a63c; /* 9.22 */
+  --unverified: #aab7ca; /* 9.32 — neutral, not alarming */
+  --spoiler: #a78bfa; /* 6.96 */
+  --warn: #f4c66a; /* 11.84 */
+  --danger: #ff5c6c; /* 6.31 */
+  --focus: #42d6ce; /* 10.59 — distinct from coral */
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f6f7f9;
+  --bg: #f7f8fb;
   --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --border: #d7dce4;
-  --text: #11151c;
-  --muted: #5a6677;
-  --accent: #059669;
-  --accent-strong: #047857;
-  --warn: #b45309;
-  --danger: #dc2626;
-  --focus: #2563eb;
+  --surface-2: #eef1f6;
+  --border: #d8dee8; /* decorative only */
+  --border-strong: #7c8899; /* 3.39 worst case */
+  --text: #0b1020; /* 17.83 */
+  --muted: #4c5a6e; /* 6.60 */
+
+  /* Coral and teal must darken on white: #FF6482 is 2.3 here and fails. */
+  --accent: #c62a50; /* 5.14 */
+  --accent-strong: #a81f42; /* 6.73 */
+  --accent-2: #0c6f6a; /* 5.30 */
+  --highlight: #8a5a00; /* 5.58 */
+
+  --done: #0c6f6a; /* 5.30 */
+  --progress: #8a5a00; /* 5.58 */
+  --disputed: #9a5b00; /* 5.11 */
+  --unverified: #4c5a6e; /* 6.60 */
+  --spoiler: #6d47c7; /* 5.86 */
+  --warn: #8a5a00; /* 5.58 */
+  --danger: #c0243a; /* 5.56 */
+  --focus: #0c6f6a; /* 5.30 */
   color-scheme: light;
 }
 
@@ -72,6 +140,20 @@ body {
   /* Avoid iOS Safari auto-zoom on the search input added in phase 1. */
   text-size-adjust: 100%;
 }
+
+/* Headings carry the identity. Body text does not pay for a webfont. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-app-display);
+  letter-spacing: -0.015em;
+}
+
+/* Figures in columns use Tailwind's built-in `tabular-nums` utility; there is
+   deliberately no custom class for it, so there is only one way to do it. */
 
 /* Visible focus everywhere, including for the whole-row checkbox labels. */
 :focus-visible {

@@ -6,9 +6,20 @@ import type { RequiredFor100, VerificationStatus } from "@/lib/types";
  * do not show, so anything below "confirmed" is labelled.
  */
 
+/*
+ * Status tones are deliberately NOT the brand accent. Coral is identity and
+ * calls to action; using it for "confirmed in game" would make a verified
+ * item read as an alert. Teal means settled, gold means reported, amber means
+ * contested, grey means nobody has checked.
+ *
+ * Every tone is paired with a text label at the call site, so none of this
+ * information is carried by colour alone.
+ */
 const TONE = {
   neutral: "border-line bg-surface-2 text-muted",
+  done: "border-done/40 bg-done/10 text-done",
   warn: "border-warn/40 bg-warn/10 text-warn",
+  disputed: "border-disputed/40 bg-disputed/10 text-disputed",
   accent: "border-accent/40 bg-accent/10 text-accent",
   danger: "border-danger/40 bg-danger/10 text-danger",
 } as const;
@@ -59,13 +70,19 @@ const VERIFICATION_HELP: Record<VerificationStatus, string> = {
     "Public footage contradicts this. We have left both versions visible rather than guessing which is right.",
 };
 
+/*
+ * `unverified` and `disputed` used to share the danger tone, which conflated
+ * two different things: nobody has checked this, versus sources contradict
+ * each other. Only the second is a warning. The labels and help text are
+ * unchanged — this is a colour correction, not a change of status.
+ */
 const VERIFICATION_TONE: Record<VerificationStatus, BadgeTone> = {
-  "confirmed-in-game": "accent",
-  "officially-confirmed": "accent",
-  "gameplay-verified": "accent",
+  "confirmed-in-game": "done",
+  "officially-confirmed": "done",
+  "gameplay-verified": "done",
   "community-reported": "warn",
-  unverified: "danger",
-  disputed: "danger",
+  unverified: "neutral",
+  disputed: "disputed",
 };
 
 /**
@@ -116,7 +133,7 @@ export function RequirementBadge({ value }: { value: RequiredFor100 }) {
 export function CrossCheckedBadge({ agreement }: { agreement: number }) {
   return (
     <Badge
-      tone="accent"
+      tone="done"
       title={`Stated by ${agreement} published ${agreement === 1 ? "source" : "sources"} that agree. Independent origin not established, and not confirmed in game by us.`}
     >
       Cross-checked ×{agreement}

@@ -17,6 +17,7 @@ import {
 import { requirementsPageIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
+import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 100% Completion Requirements – Full Checklist";
 const DESCRIPTION =
@@ -42,7 +43,7 @@ export default function RequirementsPage() {
   );
 
   return (
-    <>
+    <Container>
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         See your GTA 6 100% progress before the game shows it
       </h1>
@@ -156,6 +157,6 @@ export default function RequirementsPage() {
           }}
         />
       ) : null}
-    </>
+    </Container>
   );
 }

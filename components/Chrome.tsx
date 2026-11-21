@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { formatDate } from "@/lib/seo";
@@ -24,7 +24,7 @@ const NAV = [
 export function Nav() {
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-reading items-center gap-3 px-4 py-3">
         <Link href="/" className="shrink-0 font-semibold tracking-tight">
           {siteConfig.brand}
         </Link>
@@ -53,7 +53,7 @@ export function Nav() {
 export function Footer({ updatedAt }: { updatedAt: string }) {
   return (
     <footer className="mt-12 border-t border-line">
-      <div className="mx-auto max-w-3xl space-y-2 px-4 py-6 text-xs text-muted">
+      <div className="mx-auto max-w-reading space-y-2 px-4 py-6 text-xs text-muted">
         <p>Content last verified {formatDate(updatedAt)}.</p>
 
         {/* Required disclaimer. No Rockstar branding, logos or official art. */}
