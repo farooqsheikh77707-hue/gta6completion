@@ -1,19 +1,56 @@
 # Database, migrations and security review
 
-## Status: written, never run
+## Status: applied and verified, 21 November 2026
 
-`supabase/migrations/` holds two migrations. **Neither has been applied to a
-database.** There is no Supabase project wired up to this repo: no project
-URL, no keys. They were written from the specification and have not been
-executed or tested.
+Two Supabase projects exist, production and staging, both on Postgres 17.12.
+All three migrations are applied to both, and the dataset is imported.
 
-| Migration | Contents |
-| --- | --- |
-| `0001_core_schema.sql` | Entities, taxonomy, sources, evidence, locations, completion, users, progress, submissions, RLS |
-| `0002_search.sql` | `tsvector` columns, GIN indexes, `pg_trgm` indexes, `search_entities` |
+| Migration | Contents | Applied |
+| --- | --- | --- |
+| `0001_core_schema.sql` | Entities, taxonomy, sources, evidence, locations, completion, users, progress, submissions, RLS | both |
+| `0002_search.sql` | `tsvector` columns, GIN indexes, `pg_trgm` indexes, `search_entities` | both |
+| `0003_grants.sql` | Base table privileges for `anon` and `authenticated` | both |
 
-The site runs entirely without them, from JSON in `/content`. Everything the
-database would do is either done at build time or done in the browser.
+Production holds 185 entities, 35 requirements, 488 evidence claims, and a
+search vector on every entity.
+
+**The live site does not read from it yet.** Pages are still prerendered from
+JSON in `/content`, which is what makes them fast, free and immune to a
+paused database. Switching the data layer is the next decision, not a done
+deal — see [deploy.md](deploy.md).
+
+### Tooling
+
+```bash
+npm run migrate -- --target staging --dry-run
+npm run migrate -- --target staging
+npm run import:dataset -- --target staging --dry-run
+npm run sql -- --target staging --query "select 1"
+```
+
+`--target` is required and never defaults, so production cannot be reached by
+forgetting a flag. Migrations run one file per transaction and are recorded
+with a checksum, so re-running is a no-op and editing an applied file is
+reported rather than silently skipped. The importer is idempotent, never
+deletes, and records a revision row per genuinely changed field.
+
+### Three bugs that only running it could find
+
+Worth recording, because each was invisible on the page:
+
+1. **`0002` would not apply.** `array_to_string` is STABLE, not immutable, so
+   the generated `tsvector` column was rejected. Fixed with an immutable
+   wrapper. The first hypothesis — the `SET search_path` clause — was wrong,
+   and a probe disproved it before any code changed.
+2. **The trigram index could never have been used.** The index expression and
+   the `search_entities` body were written differently, and the planner needs
+   an exact match. Both now use the same wrapper.
+3. **`0001` granted nothing.** It enabled RLS and defined 20 policies but
+   never granted `SELECT`/`INSERT`/`UPDATE`/`DELETE` to `anon` or
+   `authenticated`. RLS filters rows *within* a role's privileges, so with no
+   grant every query failed with `42501: permission denied` before a policy
+   was consulted. The schema as written produced a database the application
+   could not use at all. Fixed in `0003`.
 
 ## Before running them
 
@@ -77,14 +114,32 @@ intent of an anonymous evidence queue.
 
 ## Fixed during this review
 
-Two findings were serious enough to fix in the migration rather than file.
-Both were free to fix because the migration has never been run.
+Three findings in all. The first two were found by reading the file; the
+third only by running it, and it is described under "three bugs" above.
+
+All are now verified **behaviourally** on both projects, by observed effect
+rather than by trusting a policy to do what it says:
+
+| Property | Verified |
+| --- | --- |
+| anon reads published rows only | yes |
+| anon cannot write content | `insert` privilege false |
+| user cannot set own role on INSERT | privilege false, role stays `user` |
+| user cannot set own role on UPDATE | privilege false |
+| cross-user progress isolation | user A sees 1 row, user B sees 0 |
+| editorial history hidden from users | `select` privilege false |
 
 **Privilege escalation via `user_profiles.role`.** The policy was
 `for all using (id = auth.uid()) with check (id = auth.uid())`, which let any
 authenticated user update their **own role column to `admin`** — and
 `is_editor()` reads exactly that column. So any signed-in user could have
 made themselves an editor and gained write access to all content.
+
+That fix turned out to cover only half the hole. `UPDATE` was narrowed, but
+`INSERT` was still open: a user creating their own profile row could have set
+`role = 'admin'` in the same statement, and `WITH CHECK (id = auth.uid())`
+would have passed, because it constrains *which row*, not *which columns*.
+`0003` grants `INSERT` column-by-column with `role` omitted.
 
 Fixed by splitting the blanket policy into select/insert/update, then
 narrowing the writable columns with a grant, since RLS cannot restrict
