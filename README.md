@@ -230,6 +230,32 @@ Vehicle class and animal group are specified filters that render as soon as
 per-item data fills them. The machinery is in place and tested; no values are
 invented to populate it meanwhile.
 
+## Checks
+
+```bash
+npm run validate      # content gate; also runs as prebuild
+npm test              # 428 unit tests
+npm run typecheck
+npm run lint
+npm run editorial     # what needs work, and what is blocking indexing
+npm run audit         # 24 release checks
+
+SITE_INDEXING=on npm run build
+npm run audit:html    # accessibility and SEO over the built HTML
+npm start & npm run probe:api   # 29 API checks
+```
+
+What none of these cover: a real browser. No device, screen reader, contrast
+or Lighthouse testing has been done. See [docs/quality.md](docs/quality.md),
+which lists every gate honestly, including the ones not met.
+
+## Documentation
+
+[docs/](docs/) covers the content files, the evidence model, the three
+completion systems, the atlas coordinate system, the API, progress storage and
+share links, the database schema with its security review, and deploy with
+backup and restore.
+
 ## Unofficial
 
 Unofficial fan-made tool. Not affiliated with or endorsed by Rockstar Games or

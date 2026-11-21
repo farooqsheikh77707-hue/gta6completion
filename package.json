@@ -16,6 +16,7 @@
     "editorial": "tsx scripts/editorial.ts",
     "audit": "tsx scripts/audit.ts",
     "probe:api": "tsx scripts/probe-api.ts",
+    "audit:html": "tsx scripts/audit-html.ts",
     "registry:snapshot": "tsx scripts/update-registry-snapshot.ts"
   },
   "dependencies": {

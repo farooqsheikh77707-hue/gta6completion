@@ -26,7 +26,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildPageMetadata, homeTitle, webApplicationJsonLd } from "@/lib/seo";
 
 const DESCRIPTION =
-  "Free, no-signup GTA 6 completion tracker. Tick off missions, collectibles and side activities, see your 100% progress update instantly, and keep it all in your browser.";
+  "Free GTA 6 completion tracker, no signup. Tick off missions, collectibles and activities, and watch your 100% progress update as you go.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: homeTitle(getManifest().updatedAt),

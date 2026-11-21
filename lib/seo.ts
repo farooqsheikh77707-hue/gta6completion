@@ -20,6 +20,39 @@ export type PageMetaInput = {
   indexable: boolean;
 };
 
+/**
+ * Google truncates a description around 155–160 characters on mobile, so
+ * anything past that is written for nobody. Several pages take their
+ * description from a category blurb, which is written to be read on the page
+ * and is often longer, so the clip happens here rather than being a rule each
+ * page has to remember.
+ *
+ * It ends on a sentence where it can, and on a word otherwise: a description
+ * cut mid-word reads as broken, and that is what people judge the page by.
+ */
+export const DESCRIPTION_LIMIT = 160;
+
+export function clipDescription(
+  description: string,
+  limit: number = DESCRIPTION_LIMIT,
+): string {
+  const text = description.trim().replace(/\s+/g, " ");
+  if (text.length <= limit) return text;
+
+  const head = text.slice(0, limit);
+
+  // Prefer a sentence end, but only if it leaves a description worth having.
+  const sentenceEnd = Math.max(
+    head.lastIndexOf(". "),
+    head.lastIndexOf("? "),
+    head.lastIndexOf("! "),
+  );
+  if (sentenceEnd >= limit * 0.6) return head.slice(0, sentenceEnd + 1);
+
+  const wordEnd = head.lastIndexOf(" ");
+  return `${head.slice(0, wordEnd > 0 ? wordEnd : limit).trimEnd()}…`;
+}
+
 export function buildPageMetadata({
   title,
   description,
@@ -28,15 +61,16 @@ export function buildPageMetadata({
 }: PageMetaInput): Metadata {
   // The whole-site switch wins: nothing is indexed until it is flipped on.
   const index = SITE_INDEXING_ENABLED && indexable;
+  const clipped = clipDescription(description);
 
   return {
     title,
-    description,
+    description: clipped,
     alternates: { canonical: absoluteUrl(path) },
     robots: { index, follow: true },
     openGraph: {
       title,
-      description,
+      description: clipped,
       url: absoluteUrl(path),
       siteName: siteConfig.brand,
       type: "website",
@@ -44,11 +78,27 @@ export function buildPageMetadata({
   };
 }
 
-/** Home page title keeps "(Updated <date>)" while content changes daily. */
+/**
+ * Home page title keeps the update date while content changes daily.
+ *
+ * Shortened to a month and year: the full date pushed the title past the ~65
+ * characters Google shows, which spent the truncation budget on a day number
+ * nobody searches for.
+ */
 export function homeTitle(updatedAt: string): string {
   const base = "GTA 6 100% Completion Tracker & Checklist";
   if (!siteConfig.showUpdatedInHomeTitle) return base;
-  return `${base} (Updated ${formatDate(updatedAt)})`;
+
+  const parsed = new Date(`${updatedAt}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return base;
+
+  const month = parsed.toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  return `${base} (${month})`;
 }
 
 export function formatDate(isoDate: string): string {

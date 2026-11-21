@@ -42,9 +42,13 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: `GTA 6 ${group.name} — How Many There Are`,
+    // Written for the search result rather than taken from the blurb: the
+    // blurb explains the nuance, which is what the page is for, but what
+    // someone searching needs first is the number.
     description:
-      group.blurb ??
-      `How many ${group.name.toLowerCase()} exist in GTA 6 and how many count toward 100% completion.`,
+      `How many ${group.name.toLowerCase()} are in GTA 6` +
+      (group.total === null ? "" : ` — ${group.total} of them`) +
+      `, how many the 100% requirement actually needs, and what that total is made of.`,
     path: `/catalogue/${group.slug}`,
     indexable: catalogueGroupIsIndexable(group).indexable,
   });

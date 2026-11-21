@@ -392,6 +392,11 @@ alter table entities               enable row level security;
 alter table completion_requirements enable row level security;
 alter table locations              enable row level security;
 alter table entity_locations       enable row level security;
+-- Editorial history carries changed_by uuids and withdrawn values, so it is
+-- not public reference data the way categories, regions and sources are.
+alter table content_revisions      enable row level security;
+alter table verification_history   enable row level security;
+alter table evidence_claims        enable row level security;
 alter table user_profiles          enable row level security;
 alter table user_progress          enable row level security;
 alter table user_progress_events   enable row level security;
@@ -440,6 +445,24 @@ create policy entity_locations_public_read on entity_locations
     )
   );
 
+-- Which source supports which claim is part of the public evidence model, so
+-- it is readable for published entities. Who changed what, and when, is not.
+create policy evidence_claims_public_read on evidence_claims
+  for select using (
+    is_editor()
+    or exists (
+      select 1 from entities e
+      where e.id = evidence_claims.entity_id
+        and e.editorial_status = 'published'
+    )
+  );
+
+create policy content_revisions_editor_only on content_revisions
+  for all using (is_editor()) with check (is_editor());
+
+create policy verification_history_editor_only on verification_history
+  for all using (is_editor()) with check (is_editor());
+
 -- Editors may write content.
 create policy entities_editor_write on entities
   for all using (is_editor()) with check (is_editor());
@@ -451,8 +474,27 @@ create policy locations_editor_write on locations
   for all using (is_editor()) with check (is_editor());
 
 -- Users see and change only their own rows.
-create policy profiles_own on user_profiles
-  for all using (id = auth.uid()) with check (id = auth.uid());
+--
+-- Split rather than `for all`, because `role` lives on this table and
+-- `is_editor()` reads it: a blanket self-update policy would let any user set
+-- their own role to 'admin' and become an editor. RLS cannot restrict
+-- individual columns, so the writable set is narrowed with a column-level
+-- grant underneath these policies.
+create policy profiles_own_read on user_profiles
+  for select using (id = auth.uid());
+
+create policy profiles_own_insert on user_profiles
+  for insert with check (id = auth.uid());
+
+create policy profiles_own_update on user_profiles
+  for update using (id = auth.uid()) with check (id = auth.uid());
+
+revoke update on user_profiles from authenticated;
+grant update (display_name, settings) on user_profiles to authenticated;
+
+-- Only an editor may change anyone's role, including their own.
+create policy profiles_editor_write on user_profiles
+  for all using (is_editor()) with check (is_editor());
 
 create policy progress_own on user_progress
   for all using (user_id = auth.uid()) with check (user_id = auth.uid());
