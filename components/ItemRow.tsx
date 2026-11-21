@@ -13,7 +13,11 @@ import { useProgress } from "@/components/ProgressProvider";
 import { Walkthrough } from "@/components/Walkthrough";
 import { cx } from "@/lib/cx";
 import { isSpoilerHidden, spoilerPlaceholder } from "@/lib/item-label";
-import { isConfirmed, isCrossChecked } from "@/lib/types";
+import {
+  isConfirmed,
+  isCrossChecked,
+  needsVerificationBadge,
+} from "@/lib/types";
 import type { GroupKind, TrackedItem } from "@/lib/types";
 
 /**
@@ -91,9 +95,9 @@ export function ItemRow({
 
           <span className="flex shrink-0 flex-wrap items-center justify-end gap-1">
             <RequirementBadge value={item.requiredFor100} />
-            {isConfirmed(item.verification.status) ? null : (
+            {needsVerificationBadge(item.verification.status) ? (
               <VerificationBadge status={item.verification.status} />
-            )}
+            ) : null}
             {!isConfirmed(item.verification.status) &&
             isCrossChecked(item.evidence) ? (
               <CrossCheckedBadge agreement={item.evidence?.agreement ?? 0} />

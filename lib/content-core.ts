@@ -430,6 +430,33 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
         );
       }
 
+      // The load-bearing rule for the evidence hunter: you cannot claim
+      // footage shows something without linking the footage. Without this,
+      // "gameplay-verified" would be an unfalsifiable assertion, which is
+      // exactly the kind of claim this project exists not to make.
+      if (item.verification.status === "gameplay-verified") {
+        const backing = (item.evidence?.claims ?? []).filter(
+          (claim) => !claim.contradicts,
+        );
+        if (backing.length === 0) {
+          issues.push(
+            `item "${item.id}" is marked gameplay-verified but carries no supporting evidence claim`,
+          );
+        }
+      }
+
+      // A dispute has to point at what contradicts us, or it is just a shrug.
+      if (item.verification.status === "disputed") {
+        const contradicting = (item.evidence?.claims ?? []).filter(
+          (claim) => claim.contradicts,
+        );
+        if (contradicting.length === 0 && (item.evidence?.conflicts.length ?? 0) === 0) {
+          issues.push(
+            `item "${item.id}" is marked disputed but records neither a contradicting claim nor a conflict`,
+          );
+        }
+      }
+
       for (const prerequisite of item.prerequisites) {
         if (!seenItemIds.has(prerequisite)) {
           issues.push(

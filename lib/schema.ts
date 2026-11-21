@@ -30,11 +30,24 @@ const itemId = z
   .string()
   .regex(/^[a-z0-9][a-z0-9-]*$/, "expected a lowercase kebab-case or short id");
 
+/**
+ * What level of claim we are making about a fact.
+ *
+ * `gameplay-verified` is deliberately NOT the same as `confirmed-in-game`.
+ * The first means someone else's public footage shows it and we read the
+ * value off that footage ourselves; the second means we played it. Collapsing
+ * the two would have the site claim first-hand verification it does not have,
+ * which is the one thing this project cannot do. They get separate labels on
+ * screen for the same reason.
+ */
 export const verificationStatusSchema = z.enum([
   "confirmed-in-game",
   "officially-confirmed",
+  "gameplay-verified",
   "community-reported",
   "unverified",
+  /** Public footage contradicts what we publish. Never silently overwritten. */
+  "disputed",
 ]);
 
 export const itemStatusSchema = z.enum(["active", "removed"]);
@@ -63,6 +76,50 @@ export const verificationSchema = strict({
  * not always `sources.length` — a trophy that corroborates a mission is
  * recorded as a source but does not count as independent agreement.
  */
+/**
+ * One piece of public footage we read a value off ourselves.
+ *
+ * A claim records what was visible and where, so the judgement can be checked
+ * or overturned by someone else later. It is never a copy of a guide's text
+ * and never a re-host of anyone's image: `url` links to the original post, and
+ * `capturedBy` credits the poster where their handle is public.
+ *
+ * `agentNote` is the important field. It says what is *actually visible* in
+ * the frame, which is what makes a claim auditable — "the Stats page reads
+ * COLLECTIBLE CARD SETS FOUND 0 / 15" can be checked; "confirms the total"
+ * cannot.
+ */
+export const evidenceClaimSchema = strict({
+  /** The field this claim is about, e.g. "total", "requirement", "tier". */
+  field: z.string().min(1),
+  /** The value visible in the footage, as text, exactly as shown. */
+  value: z.string().min(1),
+  type: z.enum(["public_screenshot", "public_video", "official"]),
+  /** Link to the original post. We never re-host the image. */
+  url: z.string().url(),
+  /** Timestamp or chapter in a video, where that is what was read. */
+  timestamp: z.string().min(1).nullable().optional().default(null),
+  /** The poster's public handle, as credit. Nothing else about them. */
+  capturedBy: z.string().min(1).nullable().optional().default(null),
+  checkedAt: isoDate,
+  /** Exactly what is visible in the frame, in our own words. */
+  agentNote: z.string().min(1),
+  /** True where the footage contradicts what we publish. */
+  contradicts: z.boolean().optional().default(false),
+});
+
+/**
+ * Where an item's information came from, for data compiled from public
+ * sources rather than confirmed in game.
+ *
+ * `agreement` is the number of INDEPENDENT sources listing the item, which is
+ * not always `sources.length` — a trophy that corroborates a mission is
+ * recorded as a source but does not count as independent agreement.
+ *
+ * `claims` is a separate axis from `agreement`: agreement counts guides that
+ * say a thing, claims record footage that shows it. Three guides agreeing is
+ * weaker than one unambiguous screenshot, so the two are never added up.
+ */
 export const evidenceSchema = strict({
   /** Ids from content/sources.json. */
   sources: z.array(z.string().min(1)).min(1),
@@ -73,6 +130,8 @@ export const evidenceSchema = strict({
   trophyCorroborated: z.boolean().optional().default(false),
   /** Some sources redact this entry as a spoiler; others name it. */
   redactedInSomeSources: z.boolean().optional().default(false),
+  /** Public footage we read values off ourselves. */
+  claims: z.array(evidenceClaimSchema).optional().default([]),
 });
 
 export const sourcesFileSchema = strict({

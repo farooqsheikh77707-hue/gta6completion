@@ -69,6 +69,12 @@ const KIND_PREFIX: Record<Kind, string> = {
   activity: "a",
 };
 
+/**
+ * What bulk import accepts. `gameplay-verified` and `disputed` are left out
+ * deliberately: both require an evidence claim with a link, which a flat TSV
+ * row has nowhere to put. They are set by the evidence hunter, which writes
+ * the claim at the same time — see docs/evidence/README.md.
+ */
 const VERIFICATIONS = [
   "confirmed-in-game",
   "officially-confirmed",

@@ -3,21 +3,77 @@
  * everything here can cross the server/client boundary as plain JSON.
  */
 
+/**
+ * What level of claim we make about a fact.
+ *
+ * `gameplay-verified` and `confirmed-in-game` are separate on purpose.
+ * "We played it" and "we read it off someone's public screenshot" are
+ * different claims, and the site says which one it is.
+ */
 export type VerificationStatus =
   | "confirmed-in-game"
   | "officially-confirmed"
+  | "gameplay-verified"
   | "community-reported"
-  | "unverified";
+  | "unverified"
+  | "disputed";
 
-/** Statuses that count as "confirmed" for the indexing threshold and trust tag. */
+/**
+ * Statuses that count as "confirmed" for the indexing threshold and trust tag.
+ *
+ * `gameplay-verified` is included: an unambiguous in-game screen that we read
+ * the value off is stronger evidence than three guides agreeing, which is
+ * already enough to index. It still carries its own label, so a reader is
+ * never told we played it.
+ */
 export const CONFIRMED_STATUSES: readonly VerificationStatus[] = [
   "confirmed-in-game",
   "officially-confirmed",
+  "gameplay-verified",
 ];
 
 export function isConfirmed(status: VerificationStatus): boolean {
   return CONFIRMED_STATUSES.includes(status);
 }
+
+/**
+ * Public footage contradicts what we publish.
+ *
+ * A dispute is never resolved by overwriting: the conflicting claim is added,
+ * the status changes, and the disagreement is shown. Disputed facts are not
+ * treated as confirmed, so they stop counting toward indexing until a human
+ * settles them.
+ */
+export function isDisputed(status: VerificationStatus): boolean {
+  return status === "disputed";
+}
+
+/**
+ * Whether the UI should show a verification badge.
+ *
+ * Only our own in-game check goes unlabelled. Everything else carries a tag,
+ * including `gameplay-verified` — it counts as confirmed for indexing, but it
+ * is a weaker claim than having played it, so it is never shown bare.
+ */
+export function needsVerificationBadge(status: VerificationStatus): boolean {
+  return status !== "confirmed-in-game";
+}
+
+/** One piece of public footage we read a value off ourselves. */
+export type EvidenceClaim = {
+  field: string;
+  value: string;
+  type: "public_screenshot" | "public_video" | "official";
+  /** Link to the original post. We never re-host anyone's image. */
+  url: string;
+  timestamp: string | null;
+  /** The poster's public handle, as credit. Nothing else about them. */
+  capturedBy: string | null;
+  checkedAt: string;
+  /** Exactly what is visible in the frame, in our own words. */
+  agentNote: string;
+  contradicts: boolean;
+};
 
 export type ItemStatus = "active" | "removed";
 
@@ -42,6 +98,11 @@ export type Evidence = {
   agreement: number;
   conflicts: string[];
   trophyCorroborated: boolean;
+  /**
+   * Public footage we read values off. A separate axis from `agreement`:
+   * guides saying a thing and footage showing it are never added together.
+   */
+  claims?: EvidenceClaim[];
 };
 
 export type SourceRecord = {

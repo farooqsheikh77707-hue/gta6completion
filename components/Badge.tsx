@@ -40,25 +40,44 @@ export function Badge({
 const VERIFICATION_LABEL: Record<VerificationStatus, string> = {
   "confirmed-in-game": "Confirmed in game",
   "officially-confirmed": "Officially confirmed",
+  // Not "confirmed": we read this off someone else's footage, not our own save.
+  "gameplay-verified": "Verified from gameplay footage",
   "community-reported": "Community-reported",
   unverified: "Unverified",
+  disputed: "Disputed",
 };
 
 const VERIFICATION_HELP: Record<VerificationStatus, string> = {
   "confirmed-in-game": "We checked this in game ourselves.",
   "officially-confirmed": "Confirmed by an official source.",
+  "gameplay-verified":
+    "Read off a public in-game screenshot or video by us. We have not checked it in our own game.",
   "community-reported":
     "Reported by players but not yet confirmed in game, so it may be wrong.",
   unverified: "Not verified yet. Treat it as a lead, not a fact.",
+  disputed:
+    "Public footage contradicts this. We have left both versions visible rather than guessing which is right.",
 };
 
-/** Only rendered for statuses below "confirmed". */
+const VERIFICATION_TONE: Record<VerificationStatus, BadgeTone> = {
+  "confirmed-in-game": "accent",
+  "officially-confirmed": "accent",
+  "gameplay-verified": "accent",
+  "community-reported": "warn",
+  unverified: "danger",
+  disputed: "danger",
+};
+
+/**
+ * Rendered for every status below "confirmed in game", and for disputes.
+ *
+ * `gameplay-verified` gets a badge too, even though it counts as confirmed for
+ * indexing: it is a different claim from having played it, so it is never left
+ * unlabelled.
+ */
 export function VerificationBadge({ status }: { status: VerificationStatus }) {
   return (
-    <Badge
-      tone={status === "unverified" ? "danger" : "warn"}
-      title={VERIFICATION_HELP[status]}
-    >
+    <Badge tone={VERIFICATION_TONE[status]} title={VERIFICATION_HELP[status]}>
       {VERIFICATION_LABEL[status]}
     </Badge>
   );

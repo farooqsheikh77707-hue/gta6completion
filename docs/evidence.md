@@ -6,16 +6,35 @@ evidence model is how that happens.
 
 ## The claim each level makes
 
-| `verification.status` | What it claims |
-| --- | --- |
-| `confirmed-in-game` | We did this ourselves and saw it |
-| `officially-confirmed` | An official source states it |
-| `community-reported` | Players report it; not verified, may be wrong |
-| `unverified` | A lead, not a fact |
+| `verification.status` | What it claims | On screen |
+| --- | --- | --- |
+| `confirmed-in-game` | We did this ourselves and saw it | *(no badge)* |
+| `officially-confirmed` | An official source states it | Officially confirmed |
+| `gameplay-verified` | Public footage shows it, and we read the value off that footage | Verified from gameplay footage |
+| `community-reported` | Players report it; not verified, may be wrong | Community-reported |
+| `unverified` | A lead, not a fact | Unverified |
+| `disputed` | Public footage contradicts what we publish | Disputed |
 
-Anything below "confirmed" is **labelled on screen**. That label is the
-product: the large guide sites do not show it, and it is the reason to trust
-this one.
+Everything except our own in-game check is **labelled on screen**. That label
+is the product: the large guide sites do not show it, and it is the reason to
+trust this one.
+
+### `gameplay-verified` is not `confirmed-in-game`
+
+These are deliberately separate statuses with separate labels. "We played it"
+and "we read it off someone else's public screenshot" are different claims,
+and collapsing them would have the site assert first-hand verification it does
+not have — the one thing this project cannot do.
+
+`gameplay-verified` **does** count as confirmed for the indexing threshold: an
+unambiguous in-game screen we read the value off is stronger than three guides
+agreeing, which already qualifies. It still carries its own badge, so a reader
+is never told we played something we did not.
+
+Both `gameplay-verified` and `disputed` are set by the evidence hunter, not by
+hand — see [evidence/README.md](evidence/README.md). `npm run add` does not
+accept either, because both require a claim with a link that a flat TSV row
+has nowhere to put.
 
 ## Evidence blocks
 
@@ -44,6 +63,44 @@ something "cross-checked". A cross-checked claim:
 This exists because a launch-week list compiled from several sources that
 agree is real information, and pretending otherwise would mean publishing
 nothing for weeks. It is not a substitute for playing the game.
+
+## Evidence claims
+
+Separate from `sources` and `agreement`: a claim is one piece of public
+footage we read a value off ourselves.
+
+```jsonc
+"claims": [{
+  "field": "total",
+  "value": "0 / 15",
+  "type": "public_screenshot",
+  "url": "https://...",        // the original post. Never re-hosted
+  "timestamp": null,            // or a video position
+  "capturedBy": "someone",      // public handle, as credit
+  "checkedAt": "2026-11-21",
+  "agentNote": "Progress > Stats reads COLLECTIBLE CARD SETS FOUND 0 / 15.",
+  "contradicts": false
+}]
+```
+
+`claims` and `agreement` are **never added together**. Agreement counts guides
+that say a thing; a claim records footage that shows it. One unambiguous
+screenshot outweighs three agreeing guides, so adding them would produce a
+number that means nothing.
+
+`agentNote` must say what is **visible in the frame**, not what it proves.
+That is what makes a claim auditable by someone who did not make it.
+
+### Enforced at build time
+
+`npm run validate` fails when:
+
+- an entity is `gameplay-verified` with no supporting claim
+- its only claim is one that *contradicts* it
+- an entity is `disputed` with nothing recorded that contradicts it
+
+So neither status can be asserted by hand. Full procedure, including what
+does **not** count as footage, in [evidence/README.md](evidence/README.md).
 
 ## Conflicts are published, not resolved
 

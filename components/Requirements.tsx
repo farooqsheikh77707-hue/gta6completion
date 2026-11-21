@@ -20,7 +20,11 @@ import type {
   RequirementGroup,
   RequirementState,
 } from "@/lib/requirements";
-import { isConfirmed, isCrossChecked } from "@/lib/types";
+import {
+  isConfirmed,
+  isCrossChecked,
+  needsVerificationBadge,
+} from "@/lib/types";
 import type { VerificationStatus } from "@/lib/types";
 
 /**
@@ -188,9 +192,9 @@ function RequirementRow({ state }: { state: RequirementState }) {
             </span>
 
             <span className="flex flex-wrap items-center gap-1">
-              {isConfirmed(status) ? null : (
+              {needsVerificationBadge(status) ? (
                 <VerificationBadge status={status} />
-              )}
+              ) : null}
               {!isConfirmed(status) && isCrossChecked(requirement.evidence) ? (
                 <CrossCheckedBadge
                   agreement={requirement.evidence?.agreement ?? 0}

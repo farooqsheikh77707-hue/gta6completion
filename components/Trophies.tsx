@@ -17,7 +17,11 @@ import {
   TIER_ORDER,
 } from "@/lib/trophies";
 import type { Trophy } from "@/lib/trophies";
-import { isConfirmed, isCrossChecked } from "@/lib/types";
+import {
+  isConfirmed,
+  isCrossChecked,
+  needsVerificationBadge,
+} from "@/lib/types";
 import type { VerificationStatus } from "@/lib/types";
 
 /**
@@ -180,9 +184,9 @@ function TrophyRow({
               </span>
 
               <span className="flex flex-wrap items-center gap-1">
-                {isConfirmed(status) ? null : (
+                {needsVerificationBadge(status) ? (
                   <VerificationBadge status={status} />
-                )}
+                ) : null}
                 {!isConfirmed(status) && isCrossChecked(trophy.evidence) ? (
                   <CrossCheckedBadge
                     agreement={trophy.evidence?.agreement ?? 0}

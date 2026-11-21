@@ -30,11 +30,14 @@ import type { VerificationStatus } from "@/lib/types";
 
 const KINDS = ["mission", "collectible", "activity", "catalogue"] as const;
 
+/** Every status is filterable. A test asserts this list stays complete. */
 const VERIFICATION: readonly VerificationStatus[] = [
   "confirmed-in-game",
   "officially-confirmed",
+  "gameplay-verified",
   "community-reported",
   "unverified",
+  "disputed",
 ];
 
 export async function GET(request: Request) {

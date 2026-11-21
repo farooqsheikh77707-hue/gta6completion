@@ -17,11 +17,18 @@ import type {
  * competing with the one thing each page should be unique for.
  */
 
-const STATUS_ORDER: VerificationStatus[] = [
+/**
+ * Strongest claim first. Every status must appear: this is the page that
+ * explains what each label means, so a missing one is a label the reader
+ * sees on an item and cannot look up. A test asserts the list is complete.
+ */
+export const STATUS_ORDER: VerificationStatus[] = [
   "confirmed-in-game",
   "officially-confirmed",
+  "gameplay-verified",
   "community-reported",
   "unverified",
+  "disputed",
 ];
 
 /** Two sentences and a link. Used on every checklist page. */
