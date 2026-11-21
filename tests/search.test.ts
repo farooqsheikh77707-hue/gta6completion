@@ -45,6 +45,7 @@ function doc(
       categorySlug: "things",
       region: null,
       chapter: null,
+      character: null,
       className: null,
       group: null,
       verification: "community-reported",
@@ -311,6 +312,7 @@ describe("filters", () => {
         categorySlug: null,
         region: "Vice City",
         chapter: "Chapter 1",
+        character: null,
         className: null,
         group: null,
         verification: "confirmed-in-game",
@@ -323,6 +325,7 @@ describe("filters", () => {
         categorySlug: "cards",
         region: "Leonida Keys",
         chapter: null,
+        character: null,
         className: null,
         group: null,
         verification: "community-reported",
@@ -346,6 +349,37 @@ describe("filters", () => {
     expect(only({ regions: ["Vice City"] })).toEqual(["a"]);
     expect(only({ chapters: ["Chapter 1"] })).toEqual(["a"]);
     expect(only({ verification: ["community-reported"] })).toEqual(["b"]);
+  });
+
+  it("filters by character, and never guesses one", () => {
+    const withCharacter = [
+      doc("jason-mission", "A Jason Job", {
+        facets: { ...doc("x", "x").facets, character: "jason" },
+      }),
+      doc("lucia-mission", "A Lucia Job", {
+        facets: { ...doc("x", "x").facets, character: "lucia" },
+      }),
+      // Untagged: not evidence that it belongs to either protagonist, so a
+      // character filter must exclude it rather than assume.
+      doc("untagged", "A Job"),
+    ];
+
+    const ids = (characters: string[]) =>
+      search(
+        withCharacter,
+        "job",
+        withFilters({ characters }),
+        NO_PROGRESS,
+      ).map((result) => result.doc.id);
+
+    expect(ids(["jason"])).toEqual(["jason-mission"]);
+    expect(ids(["lucia"])).toEqual(["lucia-mission"]);
+    expect(ids(["jason", "lucia"]).sort()).toEqual([
+      "jason-mission",
+      "lucia-mission",
+    ]);
+    // No filter means everything, including the untagged one.
+    expect(ids([]).length).toBe(3);
   });
 
   it("combines facets as AND", () => {
@@ -409,6 +443,8 @@ describe("facet options", () => {
     ]);
 
     expect(options.regions).toEqual([{ value: "Vice City", count: 2 }]);
+    // Nothing in this fixture carries a protagonist, so no control is offered.
+    expect(options.characters).toEqual([]);
     // Nothing carries a vehicle class yet, so no control should be offered.
     expect(options.classNames).toEqual([]);
     expect(options.groups).toEqual([]);
@@ -524,6 +560,11 @@ describe("the search index built from the repo's content", () => {
     expect(options.kinds.length).toBeGreaterThan(1);
     expect(options.categories.length).toBeGreaterThan(1);
     expect(options.verification.length).toBeGreaterThan(0);
+    // 28 missions carry a protagonist, so the control has real values now.
+    expect(options.characters.map((option) => option.value).sort()).toEqual([
+      "jason",
+      "lucia",
+    ]);
   });
 
   it("stamps the file with the content version it was built from", () => {

@@ -126,6 +126,7 @@ export function Search({ initialQuery }: { initialQuery: string }) {
       filters.categories.length +
       filters.regions.length +
       filters.chapters.length +
+      filters.characters.length +
       filters.classNames.length +
       filters.groups.length +
       filters.verification.length >
@@ -360,6 +361,13 @@ function Filters({
         options={options.chapters}
         selected={filters.chapters}
         onToggle={(value) => toggle("chapters", value)}
+      />
+      <FacetRow
+        label="Character"
+        options={options.characters}
+        selected={filters.characters}
+        onToggle={(value) => toggle("characters", value)}
+        format={(value) => (value === "jason" ? "Jason" : value === "lucia" ? "Lucia" : value)}
       />
       <FacetRow
         label="Category"

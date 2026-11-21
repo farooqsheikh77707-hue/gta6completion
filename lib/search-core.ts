@@ -49,6 +49,8 @@ export type SearchFacets = {
   categorySlug: string | null;
   region: string | null;
   chapter: string | null;
+  /** Which protagonist, where the record states one. */
+  character: string | null;
   /** Vehicle class, weapon class. */
   className: string | null;
   /** Animal group. */
@@ -89,6 +91,7 @@ export type SearchFilters = {
   categories: string[];
   regions: string[];
   chapters: string[];
+  characters: string[];
   classNames: string[];
   groups: string[];
   verification: VerificationStatus[];
@@ -100,6 +103,7 @@ export const EMPTY_FILTERS: SearchFilters = {
   categories: [],
   regions: [],
   chapters: [],
+  characters: [],
   classNames: [],
   groups: [],
   verification: [],
@@ -304,6 +308,7 @@ export function matchesFilters(
   if (!passesList(filters.categories, facets.category)) return false;
   if (!passesList(filters.regions, facets.region)) return false;
   if (!passesList(filters.chapters, facets.chapter)) return false;
+  if (!passesList(filters.characters, facets.character)) return false;
   if (!passesList(filters.classNames, facets.className)) return false;
   if (!passesList(filters.groups, facets.group)) return false;
   if (!passesList(filters.verification, facets.verification)) return false;
@@ -413,6 +418,7 @@ export type FacetOptions = {
   categories: FacetOption[];
   regions: FacetOption[];
   chapters: FacetOption[];
+  characters: FacetOption[];
   classNames: FacetOption[];
   groups: FacetOption[];
   verification: FacetOption[];
@@ -442,6 +448,7 @@ export function facetOptions(docs: readonly SearchDocument[]): FacetOptions {
     categories: tally(docs.map((doc) => doc.facets.category)),
     regions: tally(docs.map((doc) => doc.facets.region)),
     chapters: tally(docs.map((doc) => doc.facets.chapter)),
+    characters: tally(docs.map((doc) => doc.facets.character)),
     classNames: tally(docs.map((doc) => doc.facets.className)),
     groups: tally(docs.map((doc) => doc.facets.group)),
     verification: tally(docs.map((doc) => doc.facets.verification)),

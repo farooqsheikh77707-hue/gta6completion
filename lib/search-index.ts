@@ -100,6 +100,9 @@ function itemDocument(
       categorySlug: group.slug,
       region: regionNameFor(item, regionNames),
       chapter: group.kind === "chapter" ? group.name : null,
+      // Only where the record states one. An untagged mission is not
+      // evidence that it belongs to the other protagonist.
+      character: item.character,
       className: null,
       group: null,
       verification: item.verification.status,
@@ -131,6 +134,8 @@ function groupDocument(group: TrackedGroup): SearchDocument {
       categorySlug: group.slug,
       region: null,
       chapter: group.kind === "chapter" ? group.name : null,
+      // A category is not one protagonist's.
+      character: null,
       className: null,
       group: null,
       verification: null,
@@ -177,6 +182,7 @@ export function buildSearchIndex(bundle: ContentBundle): SearchDocument[] {
           categorySlug: null,
           region: null,
           chapter: null,
+          character: null,
           className: null,
           group: null,
           verification: requirement.verification.status as VerificationStatus,
@@ -208,6 +214,7 @@ export function buildSearchIndex(bundle: ContentBundle): SearchDocument[] {
         categorySlug: null,
         region: null,
         chapter: null,
+        character: null,
         className: null,
         group: null,
         verification: trophy.verification.status as VerificationStatus,

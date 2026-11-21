@@ -10,6 +10,7 @@ import { buildSearchIndex } from "@/lib/search-index";
  *
  *   ?kind=mission,trophy,...   restrict by entity kind
  *   ?region=<name>             restrict by region
+ *   ?character=jason|lucia     restrict by protagonist, where one is recorded
  *   ?limit=1..100
  *
  * Spoilers are NOT applied here, and cannot be: spoiler mode is a per-device
@@ -57,6 +58,7 @@ export async function GET(request: Request) {
       ...EMPTY_FILTERS,
       kinds: kinds.value,
       regions: listParam(params, "region"),
+      characters: listParam(params, "character"),
     },
     // No progress and no spoiler state exist server-side. Spoilers off means
     // the engine ranks on real names; the caller applies its own rule using
