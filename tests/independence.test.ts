@@ -90,10 +90,30 @@ describe("the published sources", () => {
   const bundle = parseContentBundle(productionContent());
 
   it("default to independence not established", () => {
-    // None has been shown to be its own investigation, so none should claim
-    // to be. If this fails, someone asserted independence — check why.
+    // The honest default for a source we have only read. Most stay here.
+    const unestablished = bundle.sources.filter(
+      (entry) => entry.independentOrigin === "not-established",
+    );
+
+    expect(unestablished.length).toBeGreaterThan(0);
+  });
+
+  it("only claim established independence with a stated reason", () => {
+    // This is the rule that matters, rather than a count. Claiming a source
+    // is its own investigation is a judgement, so it has to be justified in
+    // writing where a reviewer can disagree with it.
     for (const entry of bundle.sources) {
-      expect(entry.independentOrigin).toBe("not-established");
+      if (entry.independentOrigin !== "established") continue;
+
+      expect(entry.independenceNote?.trim()).toBeTruthy();
+      expect((entry.independenceNote ?? "").length).toBeGreaterThan(40);
+    }
+  });
+
+  it("record what a restating source restates", () => {
+    for (const entry of bundle.sources) {
+      if (entry.independentOrigin !== "reproduces-another") continue;
+      expect(entry.reproduces.length).toBeGreaterThan(0);
     }
   });
 

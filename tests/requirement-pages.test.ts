@@ -243,16 +243,39 @@ describe("in-game menu paths", () => {
   it("are published only where a source documents one", () => {
     const withPath = all.filter((entry) => entry.menuPath !== null);
 
-    // Exactly one is sourced today. The rest say so on the page rather than
-    // sending someone hunting through menus that may not exist.
-    expect(withPath.map((entry) => entry.id)).toEqual(["r-card-sets"]);
+    // A handful are sourced; the rest say so on the page rather than sending
+    // someone hunting through menus that may not exist. The rule, not the
+    // count, is what is asserted — the count grows as paths are sourced.
+    expect(withPath.length).toBeGreaterThan(0);
+    expect(withPath.length).toBeLessThan(all.length);
+
+    for (const entry of withPath) {
+      // Every published path must cite something.
+      expect(entry.evidence).not.toBeNull();
+      expect((entry.evidence?.sources.length ?? 0)).toBeGreaterThan(0);
+      // And read like a menu path rather than prose.
+      expect(entry.menuPath).toMatch(/→|>/);
+    }
   });
 
-  it("record the uncertainty of the one that is published", () => {
-    const cards = all.find((entry) => entry.id === "r-card-sets");
+  it("say where the uncertainty lies, one way or another", () => {
+    for (const entry of all.filter((e) => e.menuPath !== null)) {
+      const conflicts = entry.evidence?.conflicts.length ?? 0;
+      const claims = entry.evidence?.claims?.length ?? 0;
 
-    expect(cards?.menuPath).toContain("Progress");
-    // Single-sourced, so it carries a conflict note saying so.
-    expect(cards?.evidence?.conflicts.length ?? 0).toBeGreaterThan(0);
+      // Either a recorded conflict (single-sourced, flagged) or a claim
+      // linking footage we read. A bare path with neither is an assertion.
+      expect(conflicts + claims).toBeGreaterThan(0);
+    }
+  });
+
+  it("back a claim with a link and a note on what was actually visible", () => {
+    for (const entry of all) {
+      for (const claim of entry.evidence?.claims ?? []) {
+        expect(claim.url).toMatch(/^https?:\/\//);
+        expect(claim.agentNote.trim().length).toBeGreaterThan(40);
+        expect(claim.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
   });
 });

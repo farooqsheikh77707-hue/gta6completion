@@ -289,12 +289,25 @@
           "type": "count",
           "required": 100,
           "totalAvailable": 125,
-          "unlockNote": "100 of the 125 are enough.",
+          "menuPath": "Progress → Collections → Exploration → Cocaine Flamingos",
+          "unlockNote": "100 of the 125 are enough. The counter only appears in the menu once you have found your first one, so an empty Collections page does not mean you are looking in the wrong place.",
           "addedIn": 2,
           "verification": { "status": "community-reported", "verifiedAt": null },
           "evidence": {
-            "sources": ["powerpyx", "endgametools", "game-checklists"],
-            "agreement": 3
+            "sources": ["powerpyx", "endgametools", "game-checklists", "powerpyx-flamingos"],
+            "agreement": 3,
+            "claims": [
+              {
+                "field": "menuPath",
+                "value": "Progress → Collections → Exploration → Cocaine Flamingos",
+                "type": "public_screenshot",
+                "url": "https://www.powerpyx.com/wp-content/uploads/gta-6-cocaine-flamingo-1-1.jpg",
+                "capturedBy": "PowerPyx",
+                "checkedAt": "2026-11-22",
+                "agentNote": "Read the capture directly. It is an in-game map screen whose top navigation reads JASON & LUCIA | MAP | BRIEF | PROGRESS, which confirms a PROGRESS menu exists where the guide says the counter lives. The capture does not show the Collections page itself, so the rest of the path is still the guide's word and the count has not been seen.",
+                "contradicts": false
+              }
+            ]
           }
         },
         {

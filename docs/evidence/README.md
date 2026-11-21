@@ -38,10 +38,28 @@ All tested on 21 November 2026. Re-test before assuming any of this changed.
 | Steam community | **Not applicable.** GTA 6 has no PC release, so there is no GTA 6 Steam app. The nearest app id is GTA V Enhanced |
 | YouTube | Returns an empty shell to automated clients. And frames may not be extracted, so video can only ever yield text |
 | X | Requires a login for most content |
-| Guide pages | **Fetchable**, but the ones checked carried only banners, logos and article thumbnails — no in-game captures |
+| Guide pages | **Fetchable, and the best source available.** Two general guides carried only banners, but per-collectible guides publish their own in-game captures — PowerPyx gives three per location. Images from these can be fetched and read |
 | Rockstar, PSN, Xbox | The only route to `officially-confirmed` |
 
-### Why this is hard, and will stay hard
+### Correction, 22 November 2026: reading images works
+
+Run 1 concluded this task was structurally blocked. That was too pessimistic,
+and the error was never testing the thing that actually mattered.
+
+**Images can be fetched and read directly.** Verified end to end: a guide's
+in-game capture was fetched, saved locally and read — an in-game map screen
+whose top navigation reads `JASON & LUCIA | MAP | BRIEF | PROGRESS`, with the
+money HUD and control hints legible.
+
+So the blocker was never the reading. It was the three specific hosts tried
+first. **Guide sites that embed their own in-game captures are both fetchable
+and readable**, and some carry several captures per entry. PowerPyx's
+collectible pages, for instance, publish three in-game images per location.
+
+That makes guide pages a first-class source for this task rather than a
+fallback, and it is where runs should start.
+
+### Why the screenshot-sharing sites are still hard
 
 **GTA 6 launched on PS5 and Xbox Series only.** There is no PC version, so
 there is no Steam screenshot gallery and no local screenshot folder anyone can
