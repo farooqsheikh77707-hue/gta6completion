@@ -18,12 +18,49 @@ in Vercel and redeploying is the way to go live.
 
 The default is off. Nothing is indexed until someone deliberately flips it.
 
+## First deploy — the site is not live yet
+
+As of 22 November 2026 `gta6completion.app` serves a **registrar parking
+page**: `<title>Parking Page</title>` over port 80, with port 443 closed, so
+there is no HTTPS at all. There is no Vercel project and no `.vercel`
+directory in the repo. The code is on GitHub; nothing is serving it.
+
+Everything below needs an account only the owner has, so it cannot be
+scripted from here. In order:
+
+1. **Import the repo.** On Vercel, New Project → import
+   `annabraun015-stack/gta6completion`. It is a private repo, so Vercel needs
+   permission to read it. Framework detection should say Next.js; leave the
+   build command alone, since `prebuild` already runs the content gate.
+2. **Set the environment variables** before the first build, under Settings →
+   Environment Variables, Production scope:
+   - `NEXT_PUBLIC_SITE_URL` = `https://gta6completion.app`
+   - `SITE_INDEXING` = `on` — exactly that, lowercase
+   Both are read at **build** time, so setting them after a build means
+   redeploying. Getting them in first saves a cycle.
+3. **Deploy**, and check the `.vercel.app` URL works before touching DNS.
+   Confirm the homepage has no `noindex` meta tag and `/sitemap.xml` lists
+   URLs. If indexing is off, those are the two symptoms.
+4. **Add the domain.** Settings → Domains → add `gta6completion.app`. Vercel
+   then shows the exact DNS records to create — **use the values on that
+   screen**, not values from any guide, since they vary by project. It is
+   normally an `A` record on the apex and a `CNAME` for `www`.
+5. **Change the records at the registrar**, replacing the parking records
+   currently pointing at `34.216.117.25` and `54.149.79.189`. Propagation is
+   usually minutes but may take hours. Vercel issues the TLS certificate
+   automatically once the records resolve, which is what finally opens 443.
+6. **Verify live**: HTTPS loads, `/robots.txt` is served, `/sitemap.xml` has
+   entries, and no page carries `noindex`.
+
+Then submit the sitemap in Google Search Console. Indexing is not instant;
+this is the reason the deploy is worth doing before more content work.
+
 ## Going live
 
 ```bash
 npm ci
 npm run validate          # content gate (also runs via prebuild)
-npm test                  # 417 tests
+npm test                  # 611 tests
 npm run typecheck
 npm run lint
 npm run editorial         # what is still thin, and why
@@ -98,6 +135,7 @@ Prevention is the whole point of the snapshot check. Do not bypass it.
 
 ## Database
 
-None in use. If one is ever added, see [database.md](database.md) — including
-the security findings that must be resolved first, and the note that the
-migrations have never been run.
+None in use by the running site. The Supabase schema was applied and verified
+once, but the live site reads JSON from git and does not connect to it; see
+[database.md](database.md) for what exists and the privilege fixes it took to
+get there. Nothing in the deploy above depends on it.
