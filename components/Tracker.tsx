@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { itemLabel } from "@/lib/item-label";
 
 import { Badge } from "@/components/Badge";
+import Link from "next/link";
+
 import { Icon, categoryIcon } from "@/components/Icon";
 import { ItemRow, RemovedItemRow } from "@/components/ItemRow";
 import { PlaythroughSwitcher } from "@/components/PlaythroughSwitcher";
@@ -30,7 +32,9 @@ export function Tracker({
   allGroups,
   displayGroups,
   lastVerified,
-  emptyMessage = "Being mapped — check back",
+  // Not "Being mapped — check back": that promised a list we had no date
+  // for, in the most valuable space on the page.
+  emptyMessage = "No full list has been published anywhere yet, so there is nothing to tick here.",
 }: {
   allGroups: CompletionGroupInput[];
   displayGroups: TrackedGroup[];
@@ -185,7 +189,13 @@ export function Tracker({
               </header>
 
               {active.length === 0 ? (
-                <EmptyGroup message={emptyMessage} lastVerified={lastVerified} />
+                <EmptyGroup
+                  message={emptyMessage}
+                  lastVerified={lastVerified}
+                  href={categoryHref(group)}
+                  hasGuide={group.guide.length > 0}
+                  name={group.name}
+                />
               ) : visible.length === 0 ? (
                 <p className="px-3 py-6 text-center text-sm text-muted">
                   {query !== ""
@@ -388,18 +398,75 @@ function GroupCounts({
   );
 }
 
+/**
+ * The category's own page. Written out rather than pluralising `kind`, which
+ * would send "catalogue" to /catalogues/ and 404. Chapters have no page.
+ */
+function categoryHref(group: TrackedGroup): string | null {
+  if (!group.slug) return null;
+
+  switch (group.kind) {
+    case "collectible":
+      return `/collectibles/${group.slug}`;
+    case "activity":
+      return `/activities`;
+    case "catalogue":
+      return `/catalogue/${group.slug}`;
+    case "chapter":
+      return null;
+  }
+}
+
+/**
+ * What a category shows before anyone has listed its individual items.
+ *
+ * This used to read "Being mapped — check back" and nothing else, on every
+ * collectible category, in the most valuable space on the page. It was a
+ * promise we were not keeping and it told a player nothing.
+ *
+ * Now it sends them to whatever actually exists. Where the category has a
+ * written guide — how to recognise the thing, how to collect it, what the
+ * counter does — that is the useful destination, and it says so. Where there
+ * is no guide either, it is honest about that rather than implying a list is
+ * days away.
+ */
 function EmptyGroup({
   message,
   lastVerified,
+  href,
+  hasGuide,
+  name,
 }: {
   message: string;
   lastVerified?: string | null;
+  href?: string | null;
+  hasGuide?: boolean;
+  name?: string;
 }) {
   return (
-    <div className="px-3 py-8 text-center">
-      <p className="text-sm text-muted">{message}</p>
+    <div className="px-3 py-6 text-center">
+      {hasGuide && href ? (
+        <>
+          <p className="text-sm text-ink">
+            No one has published a full list of every one yet, so there is
+            nothing to tick here.
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            The guide covers how to spot them and how the counter works.
+          </p>
+          <Link
+            href={href}
+            className="row-tap mt-3 inline-flex items-center rounded-card border border-line-strong px-3 text-sm font-medium text-accent hover:border-accent"
+          >
+            Read the {name ? name.toLowerCase() : ""} guide →
+          </Link>
+        </>
+      ) : (
+        <p className="text-sm text-muted">{message}</p>
+      )}
+
       {lastVerified ? (
-        <p className="mt-1 text-xs text-muted/70">
+        <p className="mt-2 text-xs text-muted/70">
           Last updated {lastVerified}
         </p>
       ) : null}

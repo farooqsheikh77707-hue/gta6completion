@@ -9,6 +9,61 @@
       "totalConfirmed": false,
       "trackedVia": "r-card-sets",
       "blurb": "Eighteen sets totalling 480 individual cards. Completion counts whole sets, not cards, and you only need fifteen of the eighteen. Cards can be sold at pawn shops, so picking up duplicates is not wasted.",
+      "guide": [
+        {
+          "heading": "What counts, and how many sets you need",
+          "body": "There are 18 card sets in the game, holding 480 individual cards between them. Sets vary in size, roughly 18 to 36 cards each. The 100% checklist wants 15 of the 18 sets finished, which works out at about 372 of the 480 cards depending which three sets you skip. Completing any three sets also earns the Don't Touch My Deck trophy, so you pass that long before you finish the requirement.",
+          "sourceIds": [
+            "powerpyx",
+            "games-gg-cards"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Where the cards are",
+          "body": "Cards are fixed pickups in the world. You cannot buy packs and they do not drop at random, so every card is somewhere specific and the same place every playthrough. Guides point to porches, shop fronts and indoor spots rather than open streets, so it is worth walking up to buildings instead of driving past them.",
+          "sourceIds": [
+            "powerpyx",
+            "games-gg-cards"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Duplicates are worth money, not progress",
+          "body": "The same card can be found in more than one place. A second copy does nothing for set completion, but it is not wasted: pawn shops buy them, and the price depends on the card's rarity. Reported prices run from about $20 to over $1,000, so it is worth picking duplicates up on the way past.",
+          "sourceIds": [
+            "powerpyx",
+            "games-gg-cards"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "You can pawn a card before finishing anything",
+          "body": "One of the exploration tasks asks you to pawn a collectible card. It only needs a single sale, so take any spare card to a pawn shop and it is done. You do not need a completed set first, which is easy to assume and wastes time.",
+          "sourceIds": [
+            "games-gg-cards"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Where to check your progress",
+          "body": "Your set progress lives under Progress, then Collections, then Collectible Card Sets. It shows sets rather than loose cards, so a set that is one card short still reads as incomplete.",
+          "sourceIds": [
+            "powerpyx",
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "A disagreement worth knowing about",
+          "body": "Most guides describe 480 distinct cards across the 18 sets. One instead describes each card as having Bronze, Silver and Gold variants, with each variant counting separately in the collection. Those two accounts cannot both be right about what the 480 counts.",
+          "sourceIds": [
+            "powerpyx",
+            "games-gg-cards"
+          ],
+          "conflict": "One guide reports Bronze, Silver and Gold variants counting as separate cards, which contradicts the 480 total every other guide gives. We have not checked the collection screen ourselves, so both are recorded and neither is presented as settled."
+        }
+      ],
       "breakdown": [
         {
           "name": "Vice City Flamingos",
