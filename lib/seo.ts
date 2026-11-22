@@ -53,6 +53,19 @@ export function clipDescription(
   return `${head.slice(0, wordEnd > 0 ? wordEnd : limit).trimEnd()}…`;
 }
 
+/**
+ * The share card, drawn by app/opengraph-image.tsx from our own tokens — no
+ * third-party artwork. One image for every page: a per-page card would be
+ * better, but a branded card beats the bare text every shared link produced
+ * before this existed.
+ */
+const SHARE_IMAGE = {
+  url: absoluteUrl("/opengraph-image"),
+  width: 1200,
+  height: 630,
+  alt: "Completion Atlas — the GTA 6 100% completion tracker",
+} as const;
+
 export function buildPageMetadata({
   title,
   description,
@@ -74,6 +87,18 @@ export function buildPageMetadata({
       url: absoluteUrl(path),
       siteName: siteConfig.brand,
       type: "website",
+      images: [SHARE_IMAGE],
+    },
+    // Both the image and the card type are named explicitly. Next's
+    // file-based opengraph-image convention injects og:image on its own only
+    // when a page does not declare `openGraph` at all — and every page here
+    // does, so relying on the convention silently produced no og:image.
+    // Verified in the built HTML, not assumed.
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: clipped,
+      images: [SHARE_IMAGE],
     },
   };
 }

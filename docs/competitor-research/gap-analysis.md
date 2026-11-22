@@ -1,0 +1,172 @@
+# What competitors have that we do not
+
+Measured 22 November 2026 against the live deployment at
+`gta6completion.vercel.app`. Figures are counted from the served HTML, not
+estimated, and competitor claims are quoted as their claims.
+
+## The headline numbers
+
+| | Images | YouTube refs | Approx. words |
+| --- | --- | --- | --- |
+| **Completion Atlas homepage** | **0** | **0** | 1,462 |
+| **Completion Atlas collectible page** | **0** | **0** | 492 |
+| PowerPyx 100% checklist | 39 | 5 | 6,123 |
+| GTABase 100% guide | 43 | 2 (+1 iframe) | 3,741 |
+| TimeSaver completion tool | 33 | 0 | 3,189 |
+| GTABoss checklist | 32 | 0 | 1,773 |
+
+We have **no images at all** on any page. The only `<svg>` elements are my
+own search and theme-toggle icons. Every competitor runs 32–43 images per
+page. This is the most visible difference and the first thing a visitor
+notices.
+
+## Gap 1 — Images, and the decision behind it
+
+The 32–43 images competitors carry are not all the same thing, and the
+distinction decides what we can do about it.
+
+**(a) Rockstar promotional art used as section and region headers.**
+TimeSaver serves `/cdn/tools/gta-6/art/` files named `vice-city-towers`,
+`leonida-keys`, `grassrivers`, `port-gellhorn`, `ambrosia`, `mount-kalaga`,
+`vice-city-harbor`, `kalaga-heli`. GTABoss leads with
+`gta-6-pc-jason-lucia-red-muscle-car-sunset-1200x675.webp`. These are
+Rockstar's own screenshots, re-hosted on their CDNs and used as decorative
+region art.
+
+This is where almost all of their visual richness comes from, and **it is a
+policy decision, not an engineering one.** Our footer currently states no
+Rockstar branding, logos or official art, and that was a deliberate choice.
+Fan sites widely re-host press-kit screenshots and Rockstar generally
+tolerates it, but "widely done" is not the same as "permitted", and I am not
+in a position to give a legal opinion. **This one needs the owner's
+decision.**
+
+**(b) Site and navigation icons.** GTABoss's `/nav/marks/` game logos,
+TimeSaver's SVG logo, menu, dropdown and social icons. Ordinary interface
+furniture.
+
+**(c) In-game location captures.** PowerPyx publishes roughly three per
+collectible location. These are their own captures. We already read them as
+evidence and link rather than re-host, which is the right policy and should
+not change.
+
+### What we can do with no legal risk at all
+
+- **Our own icon set.** One SVG per collectible category, activity type,
+  trophy grade and evidence status. Drawn by us, so no provenance question.
+  This alone would close most of the *perceived* gap, because a large share of
+  competitor images are small icons rather than photography.
+- **Original region illustrations** for the nine or so Leonida regions —
+  commissioned or generated, and ours. This is the same approval item already
+  blocking the map.
+- **Open Graph images** so shared links are not bare text. We currently have
+  none, which hurts every share on Discord, Reddit and X.
+
+## Gap 2 — The interactive map, and it is a chasm
+
+GTABase's map page states, in its own words, that it "currently lists 3391
+locations" across "97 categories", with found-tracking free for guests in the
+browser and synced across devices for signed-in "MyBase" members.
+
+Ours renders **zero markers**, because no location has been positioned from
+footage we have read, and eyeballing a coordinate would be inventing data.
+
+Two honest observations about closing it:
+
+1. **We cannot copy their data.** That is their compiled database. Copying it
+   would be both a rights problem and a breach of our own rule against
+   restating other people's work as ours.
+2. **The only scalable source is players.** Community submissions with
+   review — which is Phase 2 and currently blocked on the Supabase budget.
+   Without that, the map stays sparse no matter how good the interface is.
+
+So the map gap is not a design problem and not a coding problem. It is a data
+pipeline that needs either a budget or a different free backend.
+
+Worth noting for calibration: not every competitor is ahead here. A
+launch-week Italian companion site ships a map with only 20 demonstration
+markers, and several fan maps are built from trailers and are explicitly
+speculative. Sparse-but-honest is a defensible position; **silent** sparseness
+is not, which is why the map page says so.
+
+## Gap 3 — Content depth per page
+
+PowerPyx's single checklist page runs ~6,123 words. Our homepage is 1,462 and
+our flamingo collectible page is 492. Thin pages rank poorly and convert
+poorly, and this is the gap that needs **no new data and no permission** —
+only writing.
+
+The cheapest real wins, in order:
+
+1. **Per-requirement detail.** We now hold menu paths for 26 of the 35
+   requirements. Each requirement page could carry how the counter behaves,
+   what the common mistake is, and whether progress during the story counts.
+   That is our own writing about facts we already have.
+2. **The nine remaining requirements with no menu path**, which are mostly
+   value-based totals.
+3. **Per-collectible-category guidance** even without per-item locations:
+   what the category is, how the counter appears, what order to do it in.
+
+## Gap 4 — Video
+
+PowerPyx references YouTube five times on one page; GTABase embeds an iframe.
+We have none. Embedding someone else's video is low effort and legitimate
+(YouTube's player is built for it), and it adds dwell time. The caution is
+that an embed is third-party JavaScript on a site whose pages already carry
+178 KB — so link thumbnails rather than auto-embedding, or load the player on
+click.
+
+## Gap 5 — Accounts and cross-device sync
+
+GTABase syncs found-state across devices for signed-in members. Our progress
+is browser-local by design, with share links and export as the escape hatch.
+This is a real gap for anyone playing on a console and browsing on a phone,
+and it is the same Phase 2 blocker as the map.
+
+## Gap 6 — Things we deliberately do not have
+
+Recording these so they are not mistaken for oversights:
+
+- **Per-mission detail pages.** 91 missions hold five fields each; 91 stub
+  pages would be the thin-page generation the content spec forbids.
+- **Vehicle, character, weapon and animal databases.** Totals only, because no
+  source publishes verified per-item lists. Inventing 277 vehicle records is
+  the one thing the design brief and the content rules both forbid.
+
+## What we have that none of them do
+
+The differentiator is not volume, and it is worth being clear about, because
+the right strategy follows from it.
+
+- **Per-field evidence labelling** with sources, agreement counts, recorded
+  conflicts, and an explicit refusal to call three agreeing publications
+  "independent". At least one rival states its counts come from PowerPyx and
+  are unverified; none of them label *per field*.
+- **In-game menu paths** for 26 of 35 requirements — where to actually read
+  your count — each marked when it is single-sourced.
+- **Three completion systems kept apart.** Every competitor blends them into
+  one percentage.
+- **Multiple playthroughs**, and **share links that encode progress with no
+  account**.
+- **A stream overlay** that renders as a chrome-free, zero-JavaScript page.
+- **Ctrl+K search that redacts spoiler names by construction.**
+- **Missables with three-valued permanence**, including "disputed" where
+  sources contradict.
+- **A "Stuck at 99%?" diagnostic**, which is the highest-intent query in this
+  niche.
+- **No signup and no tracking.**
+
+## Recommended order
+
+1. **Turn on indexing.** `SITE_INDEXING=on` in Vercel and redeploy. Nothing
+   else on this list matters while every page says `noindex` — and it is
+   currently the only thing standing between all of the above and a visitor.
+2. **Decide the Rockstar-art policy.** It gates the single most visible gap.
+   If the answer is no, commission the icon set and region art instead.
+3. **Add Open Graph images.** Cheap, and every shared link is currently bare
+   text.
+4. **Write the per-requirement depth.** No permission and no new data needed.
+5. **Draw our own icon set.** Closes most of the perceived image gap with zero
+   rights risk.
+6. **Decide on a free backend** for submissions and sync, since the map and
+   accounts both depend on it and Supabase is out on cost.
