@@ -30,6 +30,9 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "gta-6-100-percent-completion/page.tsx": "content",
   "missables/page.tsx": "content",
   "missions/page.tsx": "content",
+  // Mission walkthroughs are prose to read while playing, so they take the
+  // narrow reading width like requirement pages do.
+  "missions/[slug]/page.tsx": "reading",
   "trophies/page.tsx": "content",
   "what-next/page.tsx": "content",
   "how-it-works/page.tsx": "reading",

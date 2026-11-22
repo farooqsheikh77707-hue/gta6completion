@@ -125,16 +125,46 @@ describe("the destination link", () => {
 });
 
 describe("walkthroughs", () => {
-  it("are absent from published content, because we have not played it", () => {
+  /*
+   * This used to assert there were none at all, on the grounds that no source
+   * published verified steps and we had not played through. The first half of
+   * that stopped being true — VGC, Beebom and games.gg all publish mission
+   * walkthroughs now — so the test does what its own comment instructed:
+   * it was updated rather than deleted.
+   *
+   * What it guards now is the thing that actually matters. A walkthrough is
+   * only legitimate if it is researched; an uncited one is invention, which
+   * is the one thing the project must never ship.
+   */
+  it("are only published with sources behind them", () => {
     const bundle = parseContentBundle(productionContent());
     const withSteps = bundle.allGroups
       .flatMap((group) => group.items)
       .filter((item) => item.walkthrough);
 
-    // This is the honest state, not an oversight: no source publishes verified
-    // steps and we have not played through. If this ever fails, it is because
-    // real walkthroughs were added — update the number, do not delete the test.
-    expect(withSteps).toHaveLength(0);
+    for (const item of withSteps) {
+      const evidence = item.walkthrough?.evidence;
+
+      expect(evidence, `${item.id} has steps but no evidence`).not.toBeNull();
+      expect(
+        evidence?.sources.length ?? 0,
+        `${item.id} cites no sources`,
+      ).toBeGreaterThan(0);
+    }
+  });
+
+  it("have enough steps to be worth the page they generate", () => {
+    // A two-step "walkthrough" is a note. Pages are generated from these, so
+    // a thin one becomes a thin page.
+    const bundle = parseContentBundle(productionContent());
+
+    for (const item of bundle.allGroups.flatMap((group) => group.items)) {
+      if (!item.walkthrough) continue;
+      expect(
+        item.walkthrough.steps.length,
+        `${item.id} walkthrough is too short`,
+      ).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("parse, with per-step spoiler flags, in the dev fixture", () => {

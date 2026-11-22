@@ -44,6 +44,11 @@
       "contentVersion": 9,
       "date": "2026-11-23",
       "summary": "Five of the nine collectible pages are proper guides now. The card page lists all 18 sets and works out which 15 to do - skip the three biggest and you finish with 372 cards instead of 480 - plus the three fastest sets for the trophy, 54 cards in total. Meditation explains that 10 places give 18 meditations because most count once for Jason and once for Lucia, so visiting eight of the ten is enough for the 15 you need. WAiNK warns that scanning does not work from a vehicle, which is the single thing that trips people up, and that magazine tattoos scan but count toward Styles instead. Underwater discoveries explains why they get missed and that they share a questline with Kenton. Where guides contradict each other, the page says so and tells you what to plan around."
+    },
+    {
+      "contentVersion": 10,
+      "date": "2026-11-23",
+      "summary": "Missions can have their own walkthrough pages now, and the Prologue is the first. It covers what the opening actually asks of you, including the two things people get wrong: shooting the teller is not the objective, and the arrest at the coffee shop is scripted, so being caught is not a failure and there is nothing to restart for. Story steps stay hidden in spoiler-free mode. A mission only gets a page once it has a real walkthrough behind it, so the set grows as the writing does."
     }
   ]
 }
