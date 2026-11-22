@@ -10,6 +10,66 @@ milestone actually verified is in [qa-results.md](qa-results.md). The tables
 below are the plan as written and are not rewritten as work lands, so the
 "Action" column still describes the intent rather than the state.
 
+## State of play — 22 November 2026
+
+Where each milestone actually stands, including the ones that are blocked and
+why. Verification detail per milestone is in [qa-results.md](qa-results.md).
+
+| | Milestone | State |
+| --- | --- | --- |
+| M0 | Audit | **Done.** Three documents, four decisions taken at the review gate |
+| M1 | Layout system, palette, webfont | **Done.** Tokens live, Space Grotesk headings self-hosted, three container widths |
+| M2 | Header, navigation, search | **Done.** Six sections, merged sticky header, Ctrl+K palette, footer links, skip link |
+| M3 | Homepage | **Done.** Hero, three systems kept apart, database grid, map preview |
+| M4 | Database category and detail templates | **Partly done.** Widths applied and the canvas guarded. The *image-led* grid treatment is **not built, deliberately** — see below |
+| M5 | Tracker, missions, collectibles | **Partly done.** All on the content canvas. No structural rework; the existing components were already sound |
+| M6 | Map controls and mobile map | **Blocked.** See below |
+| M7 | Trophies, guides, player dashboard | **Not started** |
+| M8 | Mobile, a11y, performance, regression | **Partly done.** Perf measured and one fix landed; a11y baseline holds; **viewport and screenshot work is blocked** |
+
+### Why M4's grid treatment is not built
+
+The brief's §7 asks for image-led grids with manufacturer and detail pages for
+vehicles, portrait cards for characters, comparison cards for weapons. The
+dataset holds **totals and zero individual records** for all of those, because
+no source publishes verified per-item lists. Building the grid means inventing
+277 vehicles, which the brief forbids two sections earlier.
+
+What exists instead: the category template is applied to the sections that
+have real records, and the homepage says out loud that vehicles, animals and
+weapons become browsable sections the week real records exist. That is the
+honest version of this milestone, and it is a content problem rather than a
+design one.
+
+### Why M6 is blocked
+
+Two hard dependencies, neither of which is a coding task:
+
+1. **Original map artwork** has to be commissioned and approved. Rockstar's
+   map is theirs. This was flagged as an owner decision at the start and has
+   not been made.
+2. **There are no coordinates.** `getPublicMarkers()` returns zero, because no
+   location has been positioned from footage we have read. Converting a
+   partial in-game map screenshot to the normalised `atlas_map_v1` system
+   needs a full-map reference, and eyeballing a position would be inventing
+   data.
+
+Building a filter sidebar, a legend and a mobile bottom sheet for an empty map
+would be elaborate furniture around nothing. The map page is on the wide
+canvas and states its coverage honestly; the rest waits on the two items
+above.
+
+### What M8 still needs
+
+- **A browser.** No viewport inspection at 360/390/768/1024/1440px has
+  happened, and the brief's nine before/after screenshots do not exist. This
+  needs a browser tool enabled for the agent, or captures from a local
+  `npm run dev`.
+- **Code-splitting the search palette** so its dialog loads on first use
+  rather than on every page. Identified and measured, not attempted.
+- **A Lighthouse or CLS measurement**, which is now possible because the site
+  is deployed.
+
 ## Revised milestone order
 
 One change from the brief's order, for the reason in audit §3: the token
