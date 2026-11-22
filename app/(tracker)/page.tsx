@@ -105,12 +105,14 @@ export default function HomePage() {
     {
       href: "/missions",
       title: "Missions",
+      icon: "list",
       blurb: "Story and side missions, by chapter, with spoiler controls.",
       count: itemCount(missions),
     },
     {
       href: "/collectibles",
       title: "Collectibles",
+      icon: "cards",
       blurb: "Every discovery category and what each one needs.",
       count: collectibles.length,
       unit: "categories",
@@ -118,12 +120,14 @@ export default function HomePage() {
     {
       href: "/activities",
       title: "Activities",
+      icon: "flag",
       blurb: "Races, sports, stunts and the rest of the side content.",
       count: itemCount(activities),
     },
     {
       href: "/catalogue",
       title: "Catalogue",
+      icon: "car",
       blurb: "Vehicles, animals and weapons, with the totals that are agreed.",
       count: catalogue.length,
       unit: "groups",
@@ -131,12 +135,14 @@ export default function HomePage() {
     {
       href: "/trophies",
       title: "Trophies",
+      icon: "trophy",
       blurb: "All trophies with grades, hidden ones kept hidden until asked.",
       count: trophyCount,
     },
     {
       href: "/missables",
       title: "Missables",
+      icon: "warning",
       blurb: "What you can lock yourself out of, and what you cannot.",
       count: null,
     },

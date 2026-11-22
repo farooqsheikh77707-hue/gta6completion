@@ -104,6 +104,26 @@ export function buildPageMetadata({
 }
 
 /**
+ * FAQPage structured data.
+ *
+ * Google only honours this when the markup matches the visible questions and
+ * answers, so callers must build both from one array rather than writing the
+ * copy twice. The answer is plain text on purpose: any link in the rendered
+ * version is extra, not part of the answer.
+ */
+export function faqJsonLd(entries: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entries.map((entry) => ({
+      "@type": "Question",
+      name: entry.q,
+      acceptedAnswer: { "@type": "Answer", text: entry.a },
+    })),
+  };
+}
+
+/**
  * Home page title keeps the update date while content changes daily.
  *
  * Shortened to a month and year: the full date pushed the title past the ~65

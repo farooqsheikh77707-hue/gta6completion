@@ -21,7 +21,7 @@ import {
   requirementSpare,
 } from "@/lib/requirements";
 import type { Requirement } from "@/lib/requirements";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildPageMetadata, faqJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import {
   independenceSummary,
@@ -155,6 +155,89 @@ export default async function RequirementPage({
     )
     .slice(0, 6);
 
+  /*
+   * The questions people actually type, in their words.
+   *
+   * Phrasing comes from SERP research rather than from what reads nicely:
+   * people search "do I need all of them", "where do I check", "when does
+   * the checklist unlock", not "requirement detail". Every answer is built
+   * from this requirement's own record, so the set differs page to page
+   * instead of being the same boilerplate 35 times.
+   *
+   * Written for a 13-year-old reader: short sentences, plain words, one idea
+   * each. If a sentence needs a comma to survive, it gets split.
+   */
+  const faqs: { q: string; a: string; more?: React.ReactNode }[] = [];
+
+  if (requirement.totalAvailable !== null && spare !== null && spare > 0) {
+    faqs.push({
+      q: `Do I need to find all ${amount(requirement, requirement.totalAvailable)}?`,
+      a: `No. You only need ${amount(requirement, requirement.required)}. That leaves ${amount(requirement, spare)} spare, so you can skip the hardest ones and still hit 100%.`,
+    });
+  } else if (requirement.totalAvailable !== null) {
+    faqs.push({
+      q: `Do I need to find all ${amount(requirement, requirement.totalAvailable)}?`,
+      a: `Yes. This is one of the requirements with no spare. You need every one of the ${amount(requirement, requirement.required)} to finish it.`,
+    });
+  }
+
+  if (requirement.menuPath) {
+    const seen = (requirement.evidence?.claims?.length ?? 0) > 0;
+    faqs.push({
+      q: "Where do I check my count in the game?",
+      a:
+        `Go to ${requirement.menuPath}. ` +
+        (seen
+          ? "We have read that screen in a real screenshot, so we know it is there."
+          : "A guide told us this path. We have not seen it in a screenshot yet, so treat it as a strong hint."),
+    });
+  }
+
+  faqs.push({
+    q: "When does the 100% checklist unlock?",
+    a: "After you finish the story. Everything you do before that still counts. You just cannot open the list until the story is over. That is why it helps to track it here while you play.",
+  });
+
+  faqs.push({
+    q: "Why is there no percentage here?",
+    a: "The game decides how much each item is worth, and nobody has worked those values out. A percentage would be a guess. So we show you a plain count instead.",
+    more: (
+      <>
+        {" "}
+        <Link href="/true-completion" className="underline hover:text-accent">
+          Why there are two different numbers
+        </Link>
+        .
+      </>
+    ),
+  });
+
+  faqs.push({
+    q: "Can I miss this and lock myself out?",
+    a: "Not as far as we know. Guides agree that the 100% list can still be finished in free roam after the story. A few other things in the game can be missed for good, so check the missables page if you are early in the story.",
+    more: (
+      <>
+        {" "}
+        <Link href="/missables" className="underline hover:text-accent">
+          See what you can miss
+        </Link>
+        .
+      </>
+    ),
+  });
+
+  faqs.push({
+    q: "Do I need to sign up?",
+    a: "No. Your ticks are saved in this browser, in the playthrough you have open. Nothing is sent to us and there is no account.",
+  });
+
+  if (requirement.totalAvailable === null) {
+    faqs.push({
+      q: "Why is there no total?",
+      a: "No guide we read gives one. We would rather tell you that than make up a number.",
+    });
+  }
+
   return (
     <Container>
       <nav aria-label="Breadcrumb" className="pt-6 text-xs text-muted">
@@ -280,41 +363,20 @@ export default async function RequirementPage({
         ) : null}
       </section>
 
-      {/* --- FAQ --- */}
+      {/* --- FAQ ---
+          Built from one array so the FAQPage structured data below cannot
+          drift from the visible text; Google only honours it when they
+          match. `more` is rendered but deliberately left out of the markup,
+          since a link is not part of an answer. */}
       <section className="mt-8 text-sm">
         <h2 className="text-base font-semibold">Questions</h2>
         <div className="mt-2 space-y-3">
-          {requirement.totalAvailable !== null && spare !== null && spare > 0 ? (
-            <Question
-              q={`Do I need all ${amount(requirement, requirement.totalAvailable)}?`}
-            >
-              No. {amount(requirement, requirement.required)} is enough, so{" "}
-              {amount(requirement, spare)} are spare. You can leave the
-              awkward ones.
+          {faqs.map((entry) => (
+            <Question key={entry.q} q={entry.q}>
+              {entry.a}
+              {entry.more}
             </Question>
-          ) : null}
-
-          <Question q="Does this show a percentage?">
-            No. The game weights its requirements internally and that weighting
-            has never been proven, so turning this into a percentage would mean
-            inventing the weights.{" "}
-            <Link href="/true-completion" className="underline hover:text-accent">
-              Why there are two different numbers
-            </Link>
-            .
-          </Question>
-
-          <Question q="Do I need an account?">
-            No. Your count is saved in this browser, in whichever playthrough
-            is active, and never sent anywhere.
-          </Question>
-
-          {requirement.totalAvailable === null ? (
-            <Question q="Why is there no total?">
-              Because no source we read states one. We would rather say that
-              than publish a number nobody can support.
-            </Question>
-          ) : null}
+          ))}
         </div>
       </section>
 
@@ -363,6 +425,13 @@ export default async function RequirementPage({
           { name: requirement.name, path: `/requirements/${slug}` },
         ])}
       />
+
+      {/* Same array as the visible questions above, so the two cannot
+          disagree. Only emitted where the page is indexable: marking up an
+          FAQ on a noindex page is pointless. */}
+      {requirementPageIsIndexable(requirement) ? (
+        <JsonLd data={faqJsonLd(faqs)} />
+      ) : null}
     </Container>
   );
 }

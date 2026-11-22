@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { itemLabel } from "@/lib/item-label";
 
 import { Badge } from "@/components/Badge";
+import { Icon, categoryIcon } from "@/components/Icon";
 import { ItemRow, RemovedItemRow } from "@/components/ItemRow";
 import { PlaythroughSwitcher } from "@/components/PlaythroughSwitcher";
 import { useProgress } from "@/components/ProgressProvider";
@@ -168,7 +169,13 @@ export function Tracker({
             >
               <header className="border-b border-line px-3 py-2.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h2 className="text-base font-semibold">{group.name}</h2>
+                  <h2 className="flex items-center gap-2 text-base font-semibold">
+                    <Icon
+                      name={categoryIcon(group.slug)}
+                      className="size-5 shrink-0 text-accent-2"
+                    />
+                    {group.name}
+                  </h2>
                   <GroupCounts group={group} result={result} />
                 </div>
 

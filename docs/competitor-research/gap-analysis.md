@@ -156,6 +156,57 @@ the right strategy follows from it.
   niche.
 - **No signup and no tracking.**
 
+## Query research — what people actually type
+
+From SERP research, 22 November 2026. These phrasings now drive the
+requirement-page FAQ wording, rather than wording that merely reads well.
+
+| Intent | How people phrase it | Covered? |
+| --- | --- | --- |
+| Can I skip some | "do I need all of them", "how much can you skip" | Yes — answer varies by the record's spare count |
+| Where to look | "where do I check my progress", "where is the checklist" | Yes — uses the menu path, on 26 of 35 pages |
+| When it unlocks | "when does the 100% checklist unlock" | Yes |
+| Losing access | "is anything missable", "points of no return" | Yes, and links to `/missables` |
+| Why no percentage | "gta 6 completion percentage" | Yes |
+| How long | "how long to 100%", "how long to platinum" | **No — we hold no time data** |
+| Per character | "does it count for Jason and Lucia" | **No — unestablished except for meditation spots** |
+
+Two were deliberately left unanswered rather than guessed. Trophy guides put
+the platinum near 200 hours, but that is the platinum and not the 100% list,
+and conflating them would be wrong. Only one character-specific detail turned
+up anywhere — meditation spots are said to count once for Jason and once for
+Lucia — and nothing states whether the checklist is shared or per character.
+
+### Facts found in research, not yet entered
+
+Each is single-sourced or loosely sourced, so none has been added to the
+dataset. Listed here so the next evidence run can cross-check them rather
+than rediscover them:
+
+- Meditation spots reportedly count **once per protagonist**, so each spot
+  counts twice. If true this changes how the requirement should be explained.
+- Animals are **studied with binoculars, not hunted** — unlike RDR2. A
+  genuinely useful clarification if confirmed.
+- PowerPyx estimates **200–300+ optional tasks exist** against the 100
+  required.
+- One guide puts the whole 100% list at roughly **60% of everything the game
+  offers**.
+- Stick-ups given as **50 of 91** by one guide; worth checking against ours.
+- "A Long Road" is worth **100 Gamerscore** on Xbox.
+
+## What has been closed so far
+
+- **Share card.** The site had no `og:image` at all; every shared link was
+  bare text. Now generated at build time from our own tokens, with counts
+  read from the content bundle.
+- **Our own icon set.** 24 line icons in `components/Icon.tsx`, mapped to all
+  25 real category slugs, applied to every tracker group header and the
+  homepage database grid. A hub page went from 2 SVGs to 11. No third-party
+  artwork, so no rights question.
+- **FAQ depth and structured data.** Requirement pages now answer six
+  questions in the wording people search, with `FAQPage` markup built from
+  the same array as the visible text so the two cannot drift apart.
+
 ## Recommended order
 
 1. **Turn on indexing.** `SITE_INDEXING=on` in Vercel and redeploy. Nothing

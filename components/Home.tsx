@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { Icon } from "@/components/Icon";
+import type { IconName } from "@/components/Icon";
+
 /**
  * The homepage's static furniture. Server components on purpose: none of this
  * is interactive, so none of it should cost the visitor any JavaScript.
@@ -180,6 +183,7 @@ export type DatabaseEntry = {
   /** Null where we hold no per-item records, which is said out loud. */
   count: number | null;
   unit?: string;
+  icon: IconName;
 };
 
 export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
@@ -197,7 +201,13 @@ export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
               className="flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
             >
               <span className="flex items-baseline justify-between gap-2">
-                <span className="font-medium text-ink">{entry.title}</span>
+                <span className="flex items-center gap-2 font-medium text-ink">
+                  <Icon
+                    name={entry.icon}
+                    className="size-5 shrink-0 text-accent-2"
+                  />
+                  {entry.title}
+                </span>
                 {entry.count !== null ? (
                   <span className="shrink-0 text-sm text-muted tabular-nums">
                     {entry.count}
