@@ -224,7 +224,75 @@
           "No source states an overall WAiNK total. The four counted types add up to 112, but a fifth type is listed without a count, so the real total is higher than 112 by an unknown amount."
         ]
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "What WAiNK actually is",
+          "body": "WAiNK is an app on your in-game phone. Certain things in the world can be scanned with it — landmarks, odd curiosities, sculptures and tags — and each one you scan counts toward 100%. You need 100 scans.",
+          "sourceIds": [
+            "powerpyx",
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "You cannot scan from a car",
+          "body": "This catches people out more than anything else. Scanning only works on foot. If you pull up beside a landmark and nothing happens, get out and try again — the app will not work while you are in a vehicle.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "How to scan something",
+          "body": "The game tells you when something scannable is nearby, so you do not have to guess. Open your phone with D-pad Up, then press R1 or RB to open WAiNK, and point the camera at the object until it registers.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Tattoos look like scans but are not",
+          "body": "You can also point WAiNK at magazine tattoos, and it works — but those count toward Discovered Styles, not your WAiNK total. If your scan count is not moving the way you expect, this is usually why.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Nobody agrees how many exist",
+          "body": "You need 100, and that figure is settled. How many there are in total is not. Since you only need 100 either way, scan everything the game flags and stop worrying about the total — you will pass 100 long before you run out.",
+          "sourceIds": [
+            "powerpyx",
+            "game-checklists"
+          ],
+          "conflict": "Counts range from 89 across three categories, to 112, to five separate sets with one of them uncounted. The requirement of 100 is the same in all of them."
+        },
+        {
+          "heading": "Where to check your count",
+          "body": "Progress, then Collections, then WAiNK Locations. It breaks the scans into types, so you can see which kind you are short on.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The scans come in types, and they are not equal",
+          "body": "The progress screen splits your scans into groups — landmarks, curiosities, sculptures and tags among them. One reported split puts landmarks at 31, curiosities at 35 and sculptures at 23. Knowing which group you are short on is the fastest way to finish, because each type tends to appear in different places: landmarks at famous buildings and views, curiosities at odd roadside things, sculptures in parks and plazas.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Scan as you travel, not as a separate trip",
+          "body": "Because the game flags scannable things as you approach them, WAiNK is the one collectible you should never make a special journey for. Leave the prompt switched on, and scan whatever appears while you drive between missions and other collectibles. Most players reach 100 without ever setting out to hunt them.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": null
+        }
+      ]
     },
     {
       "id": "cocaine-flamingos",
@@ -316,7 +384,57 @@
         ],
         "agreement": 3
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "What these are",
+          "body": "Underwater discoveries are sunken wrecks on the sea floor around Leonida. You find them by diving rather than driving, which makes them the most-missed group on the whole checklist — nothing on land points you to them.",
+          "sourceIds": [
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "They tie into Kenton's treasure hunt",
+          "body": "The wrecks are not a standalone collectible. They are part of the Kenton treasure questline, so working through that line and sweeping the wrecks are the same job. Doing them together saves a second pass across the same water.",
+          "sourceIds": [
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Take something that moves underwater",
+          "body": "These are spread across open water, so swimming between them wastes a lot of time. A boat to cross the surface and a dive from above is far quicker than approaching from shore.",
+          "sourceIds": [
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Why these get missed",
+          "body": "Nothing on land tells you a wreck is below you. There is no roadside prompt and no icon as you drive past, so unlike almost every other collectible you cannot stumble into these while doing something else. They have to be a deliberate trip, which is why players reach the end of the checklist with these still at zero.",
+          "sourceIds": [
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Work the water in one pass",
+          "body": "Because the wrecks sit out in open water and share a questline with Kenton's treasure, the efficient approach is a single boat trip per stretch of coast rather than returning to shore between each one. Clear one area of water completely before moving to the next, and keep the Kenton objectives running at the same time so one journey serves both.",
+          "sourceIds": [
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "How many there are",
+          "body": "A wiki listing puts the number at 33 wrecks. That is one source rather than several, so treat it as a working figure and check your own counter as you go.",
+          "sourceIds": [
+            "game-checklists"
+          ],
+          "conflict": "Only one source gives a total of 33. No second guide corroborates it yet, so it is published as a single-source figure rather than a settled one."
+        }
+      ]
     },
     {
       "id": "magazines-books-comics",
@@ -365,7 +483,69 @@
           "One source suggests a Chapter 1 meditation spot may be lost once the chapter ends, and ties it to a trophy. It states that this is unconfirmed, and the other sources do not mention it."
         ]
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "Ten places, eighteen meditations",
+          "body": "There are 10 meditation spots in the world, but 18 meditations to complete. That is because most spots can be done once as Jason and once as Lucia, and each one counts on its own. So the map shows fewer pins than the number you need.",
+          "sourceIds": [
+            "games-gg-meditation",
+            "beebom-meditation"
+          ],
+          "conflict": "Some guides list 18 spots rather than 10 spots with 18 meditations. The 10-and-18 version is the more common one, and it matches the requirement needing 15."
+        },
+        {
+          "heading": "Visit eight places and you are done",
+          "body": "You need 15 of the 18 meditations for 100%, not all of them. Since most spots give you two, visiting eight of the ten locations and meditating as both characters at each gets you to 16 — one more than you need. Two spots can be skipped entirely.",
+          "sourceIds": [
+            "games-gg-meditation"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The trophy wants all eighteen",
+          "body": "100% needs 15, but the Positive Mental Attitude trophy wants all 18. If you are going for the platinum, do not stop at 15 — go back and finish the last two spots with both characters while you are still in the area.",
+          "sourceIds": [
+            "games-gg-meditation",
+            "beebom-meditation"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Switch characters while you are there",
+          "body": "The slow way to do this is to finish a lap as one character and then start again. The fast way is to switch at the spot: meditate, swap character, meditate again, move on. Same travel, double the progress.",
+          "sourceIds": [
+            "games-gg-meditation"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Where the spots are",
+          "body": "They are spread wide and several are off-road. Named ones include Smooth Sand in Mariana County, Swamp Meditation in Buckskin Swamp, Red Rocks in Manifest County, Seaside Meditation in Waning Sands, and Ascent at the summit of Mount Kalaga in southern Lummox County. Mount Kalaga is the awkward one — take a helicopter if you have access to one.",
+          "sourceIds": [
+            "games-gg-meditation",
+            "beebom-meditation"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "What the spots look like",
+          "body": "Meditation spots are quiet, scenic places rather than marked buildings — a stretch of sand, a clearing in swamp, a rock outcrop, a summit. There is no shop front or icon to look for from the road, which is why several are easy to drive straight past. When you are close the prompt appears and you hold it to meditate.",
+          "sourceIds": [
+            "games-gg-meditation",
+            "beebom-meditation"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Plan the awkward ones around other trips",
+          "body": "The spots are spread across the whole state, and the far ones cost more travel time than the meditation itself. Mount Kalaga in southern Lummox County is on a summit, so take a helicopter if you have one. Waning Sands and Buckskin Swamp are both well off the main roads. Pair them with other collectibles in the same county rather than driving out twice.",
+          "sourceIds": [
+            "games-gg-meditation"
+          ],
+          "conflict": null
+        }
+      ]
     },
     {
       "id": "styles",
