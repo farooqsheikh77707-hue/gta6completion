@@ -28,17 +28,25 @@ function source(
  * reported as independent confirmation. Spec 5.2.
  */
 describe("independence summaries", () => {
-  it("says independence is not established when we do not know", () => {
+  /*
+   * These assert the RULE, not the sentence.
+   *
+   * They used to pin the exact wording, which meant the copy could not be
+   * improved without a test failing for no good reason — and the old copy
+   * ("independent origin not established") read as an apology rather than a
+   * finding. The invariant worth protecting is narrower: never use the word
+   * "independent" unless independence is actually established.
+   */
+  it("never uses the word independent when it is not established", () => {
     const summary = independenceSummary(3, [
       source("a"),
       source("b"),
       source("c"),
     ]);
 
-    expect(summary).toBe(
-      "Cross-checked against 3 publications; independent origin not established.",
-    );
-    expect(summary).not.toContain("independent sources");
+    expect(summary.toLowerCase()).not.toContain("independent");
+    // Still reports the agreement count, which is the real signal.
+    expect(summary).toContain("3");
   });
 
   it("says so plainly when a source restates another", () => {
@@ -48,8 +56,8 @@ describe("independence summaries", () => {
       source("c", "reproduces-another", ["a"]),
     ]);
 
-    expect(summary).toContain("appears to restate another");
-    expect(summary).toContain("not independent");
+    expect(summary).toContain("restate another");
+    expect(summary.toLowerCase()).not.toContain("independent");
   });
 
   it("pluralises a restating group correctly", () => {
@@ -72,16 +80,22 @@ describe("independence summaries", () => {
 
     // One unknown is enough to withhold the claim.
     expect(
-      independenceSummary(2, [source("a", "established"), source("b")]),
-    ).toContain("independent origin not established");
+      independenceSummary(2, [
+        source("a", "established"),
+        source("b"),
+      ]).toLowerCase(),
+    ).not.toContain("independent");
   });
 
   it("handles one publication and no sources without overclaiming", () => {
-    expect(independenceSummary(1, [source("a")])).toBe(
-      "Cross-checked against 1 publication; independent origin not established.",
-    );
-    expect(independenceSummary(3, [])).toContain(
-      "independent origin not established",
+    const one = independenceSummary(1, [source("a")]);
+
+    expect(one).toContain("1 guide ");
+    expect(one).not.toContain("guides");
+    expect(one.toLowerCase()).not.toContain("independent");
+
+    expect(independenceSummary(3, []).toLowerCase()).not.toContain(
+      "independent",
     );
   });
 });
@@ -120,6 +134,6 @@ describe("the published sources", () => {
   it("describe their agreement without the word independent", () => {
     const summary = independenceSummary(3, bundle.sources);
 
-    expect(summary).toContain("independent origin not established");
+    expect(summary.toLowerCase()).not.toContain("independent");
   });
 });

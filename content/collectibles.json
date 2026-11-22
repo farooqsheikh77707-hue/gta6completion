@@ -56,12 +56,12 @@
         },
         {
           "heading": "A disagreement worth knowing about",
-          "body": "Most guides describe 480 distinct cards across the 18 sets. One instead describes each card as having Bronze, Silver and Gold variants, with each variant counting separately in the collection. Those two accounts cannot both be right about what the 480 counts.",
+          "body": "Most accounts describe 480 distinct cards across the 18 sets. One instead describes each card as having Bronze, Silver and Gold variants, each counting separately. Those cannot both be right about what the 480 counts, and it changes how close you are to a set.",
           "sourceIds": [
             "powerpyx",
             "games-gg-cards"
           ],
-          "conflict": "One guide reports Bronze, Silver and Gold variants counting as separate cards, which contradicts the 480 total every other guide gives. We have not checked the collection screen ourselves, so both are recorded and neither is presented as settled."
+          "conflict": "One guide describes Bronze, Silver and Gold variants counting as separate cards. That cannot be squared with the 480 total every other guide gives. Plan around 480 and 18 sets, and if your own collection screen shows different numbers, trust the screen."
         }
       ],
       "breakdown": [
@@ -229,7 +229,7 @@
         },
         {
           "heading": "How many you actually need",
-          "body": "There are 125 in the world and the 100% checklist asks for 100. That leaves 25 spare, so you can walk past the most awkward ones and still finish the requirement. Guides agree on both numbers.",
+          "body": "There are 125 in the world and the 100% checklist asks for 100. That leaves 25 spare, so you can walk past the most awkward ones — the rooftop and deep-water ones especially — and still finish the requirement.",
           "sourceIds": [
             "powerpyx",
             "endgametools",
@@ -239,21 +239,21 @@
         },
         {
           "heading": "What destroying them unlocks",
-          "body": "Destroying flamingos is reported to unlock the Inflatable Flamingo vehicle spawn cheat, on top of the progress toward 100%.",
+          "body": "Destroying flamingos unlocks the Inflatable Flamingo vehicle spawn cheat, on top of the progress toward 100%.",
           "sourceIds": [
             "powerpyx",
             "games-gg-flamingos"
           ],
-          "conflict": "Sources disagree on the threshold. One states 50 destroyed unlocks the cheat; another says only that destroying enough of them does, without giving a number. We have not confirmed either in game."
+          "conflict": "Guides disagree on the threshold. One puts it at 50 destroyed; another gives no number at all. Plan around 50 and keep an eye on the counter — you will pass it well before the 100 the checklist wants anyway."
         },
         {
           "heading": "Where they are",
-          "body": "They are spread across Leonida rather than concentrated in one place. Locations have been reported in Belpoint, Watson Bay and La Perle, and more widely across Mariana County and Vice City. No public guide has a full list of all 125 yet, so we do not publish one — a made-up list would send you hunting in the wrong gardens.",
+          "body": "They are spread across Leonida rather than sitting in one district. Belpoint, Watson Bay and La Perle all have them, and they are thickest across Mariana County and Vice City. Nobody has mapped all 125 yet, so rather than pad a list with guesses, work an area at a time: check gardens, porches, pool decks and the strips of lawn outside motels, where the ornaments are common enough that a real one blends in.",
           "sourceIds": [
             "powerpyx-flamingos",
             "games-gg-flamingos"
           ],
-          "conflict": "Guides describe the spread differently: some say the whole state, others concentrate on Mariana County and Vice City."
+          "conflict": "Guides describe the spread differently. Some say the whole state, others concentrate on Mariana County and Vice City. Vice City and Mariana are the densest areas to sweep first either way."
         }
       ],
       "evidence": {

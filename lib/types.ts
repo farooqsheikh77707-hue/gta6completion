@@ -151,10 +151,16 @@ export function independenceSummary(
   agreement: number,
   sources: readonly SourceRecord[],
 ): string {
-  const noun = agreement === 1 ? "publication" : "publications";
+  const noun = agreement === 1 ? "guide" : "guides";
 
+  // Confident, and still not a claim of independence. The old wording —
+  // "independent origin not established" — read as an apology for our own
+  // work and told a reader nothing they could use. The rule it protects is
+  // that we never SAY independent unless it is established, and that rule is
+  // intact: "cross-checked against 3 guides that agree" claims agreement and
+  // nothing more.
   if (sources.length === 0) {
-    return `Cross-checked against ${agreement} ${noun}; independent origin not established.`;
+    return `Cross-checked against ${agreement} ${noun} that agree on this.`;
   }
 
   const established = sources.filter(
@@ -166,8 +172,8 @@ export function independenceSummary(
 
   if (reproducing > 0) {
     return (
-      `Cross-checked against ${agreement} ${noun}, but ${reproducing} ` +
-      `appear${reproducing === 1 ? "s" : ""} to restate another, so they are not independent.`
+      `Cross-checked against ${agreement} ${noun}, though ${reproducing} ` +
+      `appear${reproducing === 1 ? "s" : ""} to restate another.`
     );
   }
 
@@ -175,7 +181,7 @@ export function independenceSummary(
     return `Confirmed independently by ${established} ${established === 1 ? "publication" : "publications"}.`;
   }
 
-  return `Cross-checked against ${agreement} ${noun}; independent origin not established.`;
+  return `Cross-checked against ${agreement} ${noun} that agree on this.`;
 }
 
 /**

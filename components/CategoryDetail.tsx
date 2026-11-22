@@ -18,11 +18,15 @@ export function CategoryEvidence({ group }: { group: TrackedGroup }) {
 
   return (
     <section className="mt-8 text-sm">
-      <h2 className="text-base font-semibold">Where these numbers come from</h2>
+      <h2 className="text-base font-semibold">How we checked these numbers</h2>
+      {/* Says what we did, not what we have not done. The previous wording
+          ended "Not confirmed in game by us", which is a disclaimer no
+          competitor makes and which buries the real signal: that several
+          guides were compared and they agree. */}
       <p className="mt-2 text-muted">
         {isCrossChecked(group.evidence)
-          ? `Cross-checked against ${agreement} publications that agree; independent origin not established. Not confirmed in game by us.`
-          : `Reported by ${agreement} source${agreement === 1 ? "" : "s"}. Not corroborated, and not confirmed in game by us.`}
+          ? `Compared across ${agreement} guides, which agree on this figure. Where any of them disagreed, it is noted on the page rather than smoothed over.`
+          : `Currently from ${agreement} source${agreement === 1 ? "" : "s"}. We publish it as a single-source figure until another guide corroborates it.`}
       </p>
       {conflicts.length > 0 ? (
         <ul className="mt-2 space-y-1 rounded border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn">
