@@ -82,9 +82,15 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
           {/* Required disclaimer. No Rockstar branding, logos or official art. */}
           <p>{siteConfig.disclaimer}</p>
 
+          {/* This used to read "written from our own play", which stopped
+              being true the moment we published guides compiled from other
+              people's. A false provenance claim is worse than a modest one,
+              and it is the kind of thing that destroys trust when a reader
+              notices. */}
           <p>
-            All item names, hints and notes here are written from our own play.
-            No leaked or datamined content.
+            Everything here is written by us, from published guides we compare
+            against each other and from our own checking. No leaked or
+            datamined content, and no text copied from other sites.
           </p>
         </div>
       </div>

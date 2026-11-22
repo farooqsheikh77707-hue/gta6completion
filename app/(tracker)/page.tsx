@@ -34,6 +34,7 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
+import { computeCompletion } from "@/lib/completion";
 import { buildPageMetadata, homeTitle, webApplicationJsonLd } from "@/lib/seo";
 import { Container } from "@/components/Container";
 
@@ -77,13 +78,22 @@ export default function HomePage() {
 
   const atlasItemCount = itemCount(getAllGroups());
 
+  // How many missions the tracker actually counts, via the same path the
+  // tracker takes, so the two can never disagree.
+  const confirmedMissionCount = computeCompletion(
+    toSlimGroups(missions),
+    new Set<string>(),
+  ).requiredEffectiveTotal;
+
   const systems: SystemCard[] = [
     {
       href: "/gta-6-100-percent-completion",
       label: "Official in-game 100%",
       count: requirementCount,
       unit: "requirements",
-      what: "The checklist the game itself scores you against.",
+      // Was "the checklist the game itself scores you against", which claims
+      // we know what the game does. We know what three guides agree it does.
+      what: "What three guides agree the game counts toward 100%.",
     },
     {
       href: "/catalogue",
@@ -106,7 +116,10 @@ export default function HomePage() {
       href: "/missions",
       title: "Missions",
       icon: "list",
-      blurb: "Story and side missions, by chapter, with spoiler controls.",
+      // Computed with the same function the tracker uses, not typed in. The
+      // homepage said 101 and the tracker said 91, which read as a bug; it is
+      // really "101 missions exist, 91 are confirmed as counting".
+      blurb: `All ${itemCount(missions)} story missions by chapter. ${confirmedMissionCount} are confirmed as counting toward 100%; the rest are unconfirmed and stay out of the percentage.`,
       count: itemCount(missions),
     },
     {
