@@ -1,0 +1,58 @@
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/seo";
+
+/**
+ * A question-and-answer block, plus its FAQPage structured data.
+ *
+ * One component for both so they are built from a single array. Google only
+ * honours FAQPage markup when it matches the visible text, and writing the
+ * copy twice is exactly how the two drift apart.
+ *
+ * House style for the `a` strings, per the project's content guidelines:
+ * readable by a 13-year-old. Short sentences, plain words, one idea each. The
+ * questions use the wording people actually search, which comes from SERP
+ * research rather than from what reads nicely — see
+ * docs/competitor-research/gap-analysis.md.
+ *
+ * `more` is rendered after the answer but left out of the markup, because a
+ * link is not part of an answer.
+ */
+
+export type FaqEntry = {
+  q: string;
+  a: string;
+  more?: React.ReactNode;
+};
+
+export function Faq({
+  entries,
+  heading = "Questions",
+  /** Markup on a noindex page is pointless, so callers pass their own gate. */
+  structured = true,
+}: {
+  entries: readonly FaqEntry[];
+  heading?: string;
+  structured?: boolean;
+}) {
+  if (entries.length === 0) return null;
+
+  return (
+    <section className="mt-8 text-sm">
+      <h2 className="text-base font-semibold">{heading}</h2>
+
+      <div className="mt-2 space-y-3">
+        {entries.map((entry) => (
+          <div key={entry.q}>
+            <h3 className="font-medium text-ink">{entry.q}</h3>
+            <p className="mt-0.5 text-muted">
+              {entry.a}
+              {entry.more}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {structured ? <JsonLd data={faqJsonLd(entries)} /> : null}
+    </section>
+  );
+}

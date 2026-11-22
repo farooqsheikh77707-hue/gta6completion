@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 
 import { VerificationBadge, CrossCheckedBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
+import { Faq } from "@/components/Faq";
+import type { FaqEntry } from "@/components/Faq";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { RequirementTracker } from "@/components/RequirementTracker";
@@ -21,7 +23,7 @@ import {
   requirementSpare,
 } from "@/lib/requirements";
 import type { Requirement } from "@/lib/requirements";
-import { breadcrumbJsonLd, buildPageMetadata, faqJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import {
   independenceSummary,
@@ -167,7 +169,7 @@ export default async function RequirementPage({
    * Written for a 13-year-old reader: short sentences, plain words, one idea
    * each. If a sentence needs a comma to survive, it gets split.
    */
-  const faqs: { q: string; a: string; more?: React.ReactNode }[] = [];
+  const faqs: FaqEntry[] = [];
 
   if (requirement.totalAvailable !== null && spare !== null && spare > 0) {
     faqs.push({
@@ -364,21 +366,12 @@ export default async function RequirementPage({
       </section>
 
       {/* --- FAQ ---
-          Built from one array so the FAQPage structured data below cannot
-          drift from the visible text; Google only honours it when they
-          match. `more` is rendered but deliberately left out of the markup,
-          since a link is not part of an answer. */}
-      <section className="mt-8 text-sm">
-        <h2 className="text-base font-semibold">Questions</h2>
-        <div className="mt-2 space-y-3">
-          {faqs.map((entry) => (
-            <Question key={entry.q} q={entry.q}>
-              {entry.a}
-              {entry.more}
-            </Question>
-          ))}
-        </div>
-      </section>
+          The shared component renders the questions and emits the matching
+          FAQPage markup from the same array, so the two cannot drift. */}
+      <Faq
+        entries={faqs}
+        structured={requirementPageIsIndexable(requirement)}
+      />
 
       <p className="mt-8 text-sm">
         <Link
@@ -426,12 +419,6 @@ export default async function RequirementPage({
         ])}
       />
 
-      {/* Same array as the visible questions above, so the two cannot
-          disagree. Only emitted where the page is indexable: marking up an
-          FAQ on a noindex page is pointless. */}
-      {requirementPageIsIndexable(requirement) ? (
-        <JsonLd data={faqJsonLd(faqs)} />
-      ) : null}
     </Container>
   );
 }
@@ -451,11 +438,5 @@ function Fact({
   );
 }
 
-function Question({ q, children }: { q: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h3 className="font-medium">{q}</h3>
-      <p className="mt-0.5 text-muted">{children}</p>
-    </div>
-  );
-}
+/* `Question` lived here until the FAQ moved to components/Faq.tsx, which
+   renders the questions and their FAQPage markup from one array. */

@@ -6,6 +6,8 @@ import {
   CategoryEvidence,
   CategoryTracking,
 } from "@/components/CategoryDetail";
+import { Faq } from "@/components/Faq";
+import type { FaqEntry } from "@/components/Faq";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
@@ -15,6 +17,7 @@ import {
   getCatalogueGroup,
   getCatalogueGroups,
   getManifest,
+  getRequirementGroups,
   toSlimGroups,
 } from "@/lib/content";
 import { catalogueGroupIsIndexable } from "@/lib/indexable";
@@ -68,6 +71,67 @@ export default async function CatalogueCategoryPage({
   const manifest = getManifest();
   const hasItems = group.items.some((item) => item.status === "active");
 
+  // The 100% requirement this category is counted through, for the "do I need
+  // all of them" and "where do I check" answers.
+  const requirement = group.trackedVia
+    ? getRequirementGroups()
+        .flatMap((entry) => entry.requirements)
+        .find((entry) => entry.id === group.trackedVia)
+    : undefined;
+
+  const lower = group.name.toLowerCase();
+
+  /*
+   * Written to the queries people actually use for these pages — "how many
+   * vehicles are in GTA 6", "gta 6 all animals list", "do I need to scan
+   * every vehicle" — and at a 13-year-old's reading level. Every answer comes
+   * from this group's own record, so no page repeats another.
+   */
+  const faqs: FaqEntry[] = [];
+
+  faqs.push({
+    q: `How many ${lower} are in GTA 6?`,
+    a:
+      group.total === null
+        ? `No guide we read gives a total yet. We would rather tell you that than make one up.`
+        : `${group.total}${group.totalConfirmed ? "" : ", as far as anyone has counted"}. ` +
+          (group.breakdown.length > 0
+            ? `That number is made up of ${group.breakdown.length} smaller groups, listed above.`
+            : `That is the figure our sources agree on.`),
+  });
+
+  if (requirement && requirement.totalAvailable !== null) {
+    const spare = requirement.totalAvailable - requirement.required;
+    faqs.push({
+      q: `Do I need all of them for 100%?`,
+      a:
+        spare > 0
+          ? `No. The 100% list only asks for ${requirement.required} of ${requirement.totalAvailable}. That leaves ${spare} you can skip.`
+          : `Yes. The 100% list asks for all ${requirement.required}, so there is no room to skip any.`,
+    });
+  }
+
+  if (requirement?.menuPath) {
+    faqs.push({
+      q: "Where do I check my count in the game?",
+      a: `Go to ${requirement.menuPath}. A guide told us this path, so treat it as a strong hint rather than a certainty.`,
+    });
+  }
+
+  if (!hasItems) {
+    faqs.push({
+      q: `Why is there no list of all the ${lower} here?`,
+      a: `Because nobody has published a verified list yet. We know the total and we know how many you need, but not the name of each one. A made-up list would be worse than none, so this page gives you the numbers and tells you where they came from. The list appears here when real records exist.`,
+    });
+  }
+
+  if (group.evidence && group.evidence.agreement > 0) {
+    faqs.push({
+      q: "Where do these numbers come from?",
+      a: `${group.evidence.agreement} published ${group.evidence.agreement === 1 ? "guide" : "guides"} that agree with each other. We have not checked them in our own game, and we cannot tell whether those guides counted separately or copied one another, so we do not call them independent.`,
+    });
+  }
+
   return (
     <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
@@ -92,6 +156,11 @@ export default async function CatalogueCategoryPage({
       <CategoryBreakdown group={group} />
       <CategoryEvidence group={group} />
       <CategoryTracking group={group} />
+
+      <Faq
+        entries={faqs}
+        structured={catalogueGroupIsIndexable(group).indexable}
+      />
 
       <SubmitEvidence
         entityId={group.id}
