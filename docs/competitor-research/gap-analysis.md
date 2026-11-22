@@ -156,6 +156,88 @@ the right strategy follows from it.
   niche.
 - **No signup and no tracking.**
 
+## How the interactive maps are actually built — 22 November 2026
+
+Investigated after a prompt to look at `promptowy.com/en/gta-6/gta-6-interactive-map/`.
+This is the most important finding in this document, because it removes the
+blocker I had recorded as needing commissioned artwork.
+
+**Promptowy's map is Leaflet, and its base tiles are not its own.** They are
+hotlinked from a public GitHub repository:
+
+```
+raw.githubusercontent.com/rolux/gtadb.org/<sha>/maps/tiles/6/day/{z}/{z},{y},{x}.jpg
+```
+
+### What that repository licenses
+
+`rolux/gtadb.org` carries two licence files, and the second is the one that
+matters:
+
+- `LICENSE` — **MIT**, for the code.
+- `LICENSE-DATA` — **Creative Commons Attribution 4.0**, and it names the
+  assets explicitly: *"all data and image files in this repository (e.g.
+  map/data/\*/landmarks.json, map/photos/\*\*.jpg, map/tiles/\*\*.jpg, etc.)
+  are licensed under CC BY 4.0."*
+
+Required attribution, as the file states it:
+
+> "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
+> "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org"
+
+### What it contains
+
+`map/data/6/landmarks.json`, 709 KB, inspected directly:
+
+| | |
+| --- | --- |
+| Landmark records | **3,754** |
+| Named, rather than "?" | 1,022 |
+| With a real-world address | 1,996 |
+| Coordinates | In-game map x/y per record |
+| Regions | Vice City 1,151 · Vice Beach 531 · Key Lento 256 · Port Gellhorn 242 · Capri 196 · Hamlet 175 · Mariana County 109 · Ambrosia 96 … |
+
+Each record pairs an in-game landmark with the **real Miami building it is
+based on**, including street address and real-world latitude and longitude —
+for example the in-game "Vice Regal" in Washington Beach against *The
+Ritz-Carlton Bal Harbour, 10295 Collins Ave*.
+
+The region names match ours, which means positions can be reconciled with
+`content/regions.json` rather than guessed.
+
+### What this does and does not solve
+
+**Solves:** the base map. We no longer need artwork commissioned before a map
+can exist, and the tile set gives the full-map reference that coordinate
+derivation needs. That was the hard blocker.
+
+**Does not solve:** collectible positions. This is a landmark and building
+database, not a 100%-completion dataset. There are no flamingo positions in
+it. Tracking collectibles on a map still needs per-item data, which still
+comes from guides filling in or from player submissions.
+
+**Opens something new:** 1,996 in-game landmarks paired with their real
+Miami counterparts is a genuinely strong page that none of the completion
+competitors publish. It is also CC BY, so it is usable with credit.
+
+### Three honest caveats
+
+1. **CC BY covers their work, not Rockstar's.** The tiles are presumably
+   derived from the in-game map, and the repository cannot license Rockstar's
+   underlying rights. This is the same underlying question as re-hosting
+   Rockstar screenshots. What is different is that here there is an explicit,
+   documented grant with clear attribution terms from the people who made the
+   tile set — a materially better position than scraping a competitor, and
+   it is what other sites are relying on.
+2. **Do not hotlink `raw.githubusercontent.com`.** That is what Promptowy
+   does, but GitHub's terms discourage using raw as a CDN, and a repository
+   rename or a rate limit breaks the map silently. CC BY permits
+   redistribution, so the tiles should be copied and served from our own
+   origin. The repository is 3.6 GB in total, so only the GTA VI tile
+   pyramid at the zoom levels we need.
+3. **Attribution is not optional.** It must be visible on the map itself, not
+   buried in a methodology page.
+
 ## Query research — what people actually type
 
 From SERP research, 22 November 2026. These phrasings now drive the
