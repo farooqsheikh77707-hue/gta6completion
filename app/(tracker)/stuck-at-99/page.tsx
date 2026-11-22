@@ -53,11 +53,10 @@ export default function StuckAt99Page() {
           Why the game is not telling you
         </h2>
         <p className="mt-2 text-muted">
-          The 100% checklist is reported to stay hidden until after the
-          credits, so during the story there is no in-game list to compare
-          against. Several outlets also report that the completion figure a
-          save displays drops once the story is finished, which is why a
-          player can be at 99% with nothing obvious left to do.
+          The game keeps its 100% checklist hidden until you finish the story,
+          so there is no list to compare against while you play. Guides also
+          report that the figure on your save drops once the story ends. That
+          is how you end up at 99% with nothing obvious left to do.
         </p>
         <p className="mt-2 text-muted">
           Both of those are reported rather than confirmed by us — we have not
