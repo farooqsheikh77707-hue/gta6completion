@@ -27,7 +27,7 @@ export default function MapPage() {
   const markers = getPublicMarkers();
 
   return (
-    <Container>
+    <Container width="wide">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">GTA 6 map</h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         Tick locations off as you find them. The outlines below are a

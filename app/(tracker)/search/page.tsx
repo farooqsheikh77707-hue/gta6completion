@@ -32,7 +32,7 @@ export default async function SearchPage({
   const manifest = getManifest();
 
   return (
-    <Container>
+    <Container width="wide">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">Search</h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         Everything published on the site, in one place. Partial words and

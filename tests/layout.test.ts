@@ -1,0 +1,162 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+/**
+ * Guards the canvas.
+ *
+ * Since M1 the root layout imposes no max-width, so a page that forgets its
+ * <Container> renders edge to edge on a 1440px screen. That is invisible in
+ * tests, invisible in the HTML audit, and I shipped exactly that bug once
+ * already — app/share/page.tsx has an early return for a damaged link which
+ * went full-bleed because only the main return was wrapped.
+ *
+ * So: every page must declare a width, and the expected width is written
+ * down here rather than inferred, which means changing one is a deliberate
+ * edit to this file.
+ */
+
+const APP = join(process.cwd(), "app");
+
+/** Width per route. `reading` is the component default and may be implicit. */
+const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
+  "page.tsx": "content", // homepage
+  "activities/page.tsx": "content",
+  "catalogue/page.tsx": "content",
+  "catalogue/[category]/page.tsx": "content",
+  "collectibles/page.tsx": "content",
+  "collectibles/[category]/page.tsx": "content",
+  "gta-6-100-percent-completion/page.tsx": "content",
+  "missables/page.tsx": "content",
+  "missions/page.tsx": "content",
+  "trophies/page.tsx": "content",
+  "what-next/page.tsx": "content",
+  "how-it-works/page.tsx": "reading",
+  "overlay-setup/page.tsx": "reading",
+  "requirements/[slug]/page.tsx": "reading",
+  "stuck-at-99/page.tsx": "reading",
+  "true-completion/page.tsx": "reading",
+  "map/page.tsx": "wide",
+  "search/page.tsx": "wide",
+  "share/page.tsx": "reading",
+};
+
+function findPages(dir: string, out: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) findPages(path, out);
+    else if (entry.name === "page.tsx") out.push(path);
+  }
+  return out;
+}
+
+/** Route-group folders like `(tracker)` do not appear in the URL. */
+function routeKey(absolute: string): string {
+  return absolute
+    .slice(APP.length + 1)
+    .split(/[\\/]/)
+    .filter((part) => !(part.startsWith("(") && part.endsWith(")")))
+    .join("/");
+}
+
+const pages = findPages(APP).map((path) => ({
+  key: routeKey(path),
+  source: readFileSync(path, "utf8"),
+}));
+
+/**
+ * Just the default-exported page component's body: from `export default` up
+ * to the next top-level declaration, so helper components defined below the
+ * page are not counted as part of it.
+ */
+function defaultExportBody(source: string): string {
+  const start = source.lastIndexOf("\nexport default");
+  if (start === -1) return source;
+
+  const tail = source.slice(start + 1);
+  // The page's own closing brace is followed by the next top-level `function`
+  // or `const`. Skip the export line itself before looking.
+  const firstLineEnd = tail.indexOf("\n");
+  const rest = tail.slice(firstLineEnd);
+  const next = rest.search(/\n(function|const) /);
+
+  return next === -1 ? tail : tail.slice(0, firstLineEnd + next);
+}
+
+function declaredWidth(source: string): string | null {
+  const explicit = source.match(/<Container width="(\w+)">/);
+  if (explicit) return explicit[1];
+  if (source.includes("<Container>")) return "reading";
+  return null;
+}
+
+describe("the page canvas", () => {
+  it("finds every page", () => {
+    // A sanity check on the walk itself, so a broken glob cannot make the
+    // rest of this file pass by testing nothing.
+    expect(pages.length).toBeGreaterThanOrEqual(18);
+  });
+
+  it("gives every page a container", () => {
+    for (const page of pages) {
+      expect(
+        declaredWidth(page.source),
+        `${page.key} has no <Container>, so it renders full-bleed`,
+      ).not.toBeNull();
+    }
+  });
+
+  it("uses the width each route is meant to have", () => {
+    for (const page of pages) {
+      const expected = EXPECTED[page.key];
+
+      expect(expected, `${page.key} is not listed in EXPECTED`).toBeDefined();
+      expect(declaredWidth(page.source), `${page.key}`).toBe(expected);
+    }
+  });
+
+  it("wraps every early return in the page component, not just the main one", () => {
+    // The /share damaged-link bug: the page had a second, earlier return for
+    // an invalid link, and only the main one was wrapped, so that branch
+    // rendered edge to edge.
+    //
+    // Getting this precise took three attempts, so the reasoning is here to
+    // stop it being "simplified" back:
+    //
+    //   - counting returns across the whole file fails on missables/page.tsx,
+    //     which defines a `Stat` helper below the page — false positive;
+    //   - matching only `^  return (` misses the /share bug entirely, because
+    //     that early return sits at four spaces inside an `if`;
+    //   - matching `^\s*return (` fires on catalogue/page.tsx, where a
+    //     `.map()` callback returns an `<li>` at ten spaces — false positive.
+    //
+    // Indentation is what separates them: the page's own returns are at two
+    // spaces, an early return inside one `if` is at four, and a callback
+    // inside JSX is deeper. Hence 2–4.
+    for (const page of pages) {
+      const body = defaultExportBody(page.source);
+      const returns = (body.match(/^ {2,4}return \(/gm) ?? []).length;
+      const containers = (body.match(/<Container[ >]/g) ?? []).length;
+
+      expect(
+        containers,
+        `${page.key}: the page component has ${returns} return(s) but only ${containers} container(s), so a branch renders full-bleed`,
+      ).toBeGreaterThanOrEqual(returns);
+    }
+  });
+
+  it("keeps the width vocabulary to the three we defined", () => {
+    for (const page of pages) {
+      const width = declaredWidth(page.source);
+      expect(["reading", "content", "wide"]).toContain(width);
+    }
+  });
+
+  it("does not reintroduce a hardcoded page width", () => {
+    // The whole point of M1 was removing max-w-3xl from the layout.
+    for (const page of pages) {
+      expect(page.source, `${page.key}`).not.toMatch(/max-w-3xl/);
+    }
+  });
+});

@@ -26,7 +26,7 @@ export default function CataloguePage() {
   const groups = getCatalogueGroups();
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         Vehicles, animals &amp; weapons
       </h1>

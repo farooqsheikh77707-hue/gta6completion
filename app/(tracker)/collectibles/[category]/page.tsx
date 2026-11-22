@@ -82,7 +82,7 @@ export default async function CollectibleCategoryPage({
   const related = getCollectibleGroups().filter((other) => other.id !== group.id);
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 {group.name} Locations &amp; Checklist
       </h1>

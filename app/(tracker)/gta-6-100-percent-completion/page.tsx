@@ -43,7 +43,7 @@ export default function RequirementsPage() {
   );
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         See your GTA 6 100% progress before the game shows it
       </h1>

@@ -43,7 +43,7 @@ export default function MissionsPage() {
   const missions = getMissionGroups();
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Mission List &amp; Progress Tracker
       </h1>

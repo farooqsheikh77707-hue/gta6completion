@@ -32,7 +32,7 @@ export default function MissablesPage() {
   const summary = summariseMissables(claims);
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         What you can miss
       </h1>

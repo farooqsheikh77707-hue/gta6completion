@@ -36,7 +36,7 @@ export default function WhatNextPage() {
   const manifest = getManifest();
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         What should I do next?
       </h1>

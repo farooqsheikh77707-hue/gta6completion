@@ -40,7 +40,7 @@ export default function CollectiblesPage() {
   const collectibles = getCollectibleGroups();
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Collectibles Checklist &amp; Tracker
       </h1>

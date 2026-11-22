@@ -40,7 +40,7 @@ export default function ActivitiesPage() {
   const activities = getActivityGroups();
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Side Missions &amp; Activities Checklist
       </h1>

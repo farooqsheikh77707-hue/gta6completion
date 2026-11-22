@@ -69,7 +69,7 @@ export default async function CatalogueCategoryPage({
   const hasItems = group.items.some((item) => item.status === "active");
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 {group.name}
       </h1>

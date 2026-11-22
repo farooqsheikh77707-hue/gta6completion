@@ -34,7 +34,7 @@ export default function TrophiesPage() {
   const unknown = active.filter((trophy) => !trophy.requirement).length;
 
   return (
-    <Container>
+    <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 trophies &amp; achievements
       </h1>
