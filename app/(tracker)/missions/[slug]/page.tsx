@@ -110,6 +110,26 @@ export default async function MissionPage({
         </p>
       )}
 
+      {/* Disagreements between guides are published, not resolved silently.
+          On a walkthrough this is practical rather than academic: knowing
+          two guides name the shop differently stops you hunting for the
+          wrong one. */}
+      {walkthrough && (walkthrough.evidence?.conflicts.length ?? 0) > 0 ? (
+        <section className="mt-8 text-sm">
+          <h2 className="text-base font-semibold">Where guides disagree</h2>
+          <ul className="mt-2 space-y-2">
+            {walkthrough.evidence?.conflicts.map((conflict) => (
+              <li
+                key={conflict}
+                className="border-l-2 border-disputed pl-3 text-muted"
+              >
+                {conflict}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {walkthrough && walkthrough.rewards.length > 0 ? (
         <section className="mt-8 text-sm">
           <h2 className="text-base font-semibold">What you get</h2>

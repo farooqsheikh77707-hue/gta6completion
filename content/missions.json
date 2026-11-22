@@ -123,6 +123,76 @@
             ],
             "agreement": 3,
             "trophyCorroborated": true
+          },
+          "character": "jason",
+          "region": "Key Lento",
+          "giver": "Story",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Gone Fishing starts on its own once the Prologue ends. This is your first time playing as Jason, and it begins on the water.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Follow Donnie's plane in the boat. It drops packages into the sea for you to pick up as you go.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Slow down as you come up on each package. This is the one part people repeat: at full speed Cal cannot reach them, so you overshoot and have to circle back. Ease off and let the boat drift in.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "With the drops collected, the mission moves to a camp where Donnie is being held inside one of the buildings.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "There is a hammer behind that building if you want a melee option before going in. It is optional — you can handle the camp without it.",
+                "spoiler": true,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "text": "Once Donnie is free, take the seaplane and fly to Brian's marina. This is where the game introduces Brian Heder.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Drive Cal home to finish. Completing the mission unlocks Jason's house in Key Lento, which becomes a save point and a fast-travel anchor for the rest of the early game.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-prologue"
+            ],
+            "unlocks": [
+              "m-gear-up"
+            ],
+            "rewards": [
+              "Unlocks Jason's house in Key Lento",
+              "Introduces Brian Heder"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-gone-fishing",
+                "beebom-prologue",
+                "games-gg"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on how many packages there are: one says three, another just says several. Follow the plane until the objective clears rather than counting."
+              ]
+            }
           }
         },
         {
@@ -142,6 +212,62 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "region": "Leonida",
+          "giver": "Story",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Gear Up is a short shopping mission with a fight on the end of it. The objective is simply to go to the gun shop.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Inside, Andrew sells you a longarm. Guides disagree about whether the choice matters; the practical read is that it does not change the mission, so take the shotgun if you would rather keep the money.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Shotgun is the cheaper pick; the tactical rifle costs more and plays at longer range."
+              },
+              {
+                "text": "The ambush begins as you leave the shop, not while you are browsing. Finish your shopping before you step outside, because you will not get a quiet moment to do it afterwards.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Fight your way clear with whatever you just bought. Use the cars and the shop front for cover rather than standing in the open.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Dying here does not fail the mission. You respawn at Jason's house and the mission still completes — there is no retry screen and no lost progress, so do not reload a save over it.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-gone-fishing"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "A longarm of your choosing"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-gear-up",
+                "beebom-gear-up",
+                "gtabase-missions"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides name the shop differently — most call it Ammu-Nation, one calls it Chuck's Tackle & Shot.",
+                "Guides disagree on what follows Gear Up: some say Lab Fees, others Just a Scratch. Our own mission order lists Just a Scratch next."
+              ]
+            }
           }
         },
         {

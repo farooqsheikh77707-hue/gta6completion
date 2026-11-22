@@ -24,6 +24,7 @@ import {
   itemListJsonLd,
 } from "@/lib/seo";
 import { Container } from "@/components/Container";
+import { missionSlug, missionsWithPages } from "@/lib/missions";
 
 const TITLE = "GTA 6 Mission List & Progress Tracker";
 const DESCRIPTION =
@@ -41,6 +42,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function MissionsPage() {
   const manifest = getManifest();
   const missions = getMissionGroups();
+  const withWalkthroughs = missionsWithPages(missions);
 
   return (
     <Container width="content">
@@ -52,13 +54,45 @@ export default function MissionsPage() {
         you check a mission off or reveal it yourself.
       </p>
 
+      {/* Walkthroughs first. Someone searching for a mission by name wants
+          the guide, not a checkbox — and nothing else on the site linked to
+          these pages, so they were unreachable except by URL. */}
+      {withWalkthroughs.length > 0 ? (
+        <section className="mb-8">
+          <h2 className="text-section font-bold tracking-tight">
+            Mission walkthroughs
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Written up step by step, with story beats hidden until you reveal
+            them. More are added as they are researched.
+          </p>
+
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {withWalkthroughs.map(({ mission, chapter }) => (
+              <li key={mission.id}>
+                <Link
+                  href={`/missions/${missionSlug(mission.id)}`}
+                  className="flex h-full flex-col rounded-card border border-line bg-surface p-3 transition-colors hover:border-line-strong"
+                >
+                  <span className="font-medium text-ink">{mission.name}</span>
+                  <span className="mt-0.5 text-xs text-muted">
+                    {chapter.name} ·{" "}
+                    {mission.walkthrough?.steps.length ?? 0} steps
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <TrackerControls />
 
       <Tracker
         allGroups={toSlimGroups(getAllGroups())}
         displayGroups={missions}
         lastVerified={formatDate(manifest.updatedAt)}
-        emptyMessage="The story list is still being confirmed â€” check back"
+        emptyMessage="The story list is still being confirmed — check back"
       />
 
       {missions.length === 0 ? (

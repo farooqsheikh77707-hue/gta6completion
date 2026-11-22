@@ -152,6 +152,34 @@
       "url": "https://beebom.com/gta-6-prologue/",
       "accessedAt": "2026-11-23",
       "publishedAt": null
+    },
+    {
+      "id": "vgc-gone-fishing",
+      "name": "Video Games Chronicle — GTA 6 Gone Fishing Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-gear-up",
+      "name": "Video Games Chronicle — GTA 6 Gear Up Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-gear-up-mission-walkthrough/",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
+    },
+    {
+      "id": "beebom-gear-up",
+      "name": "Beebom — GTA 6 Gear Up Mission Guide",
+      "url": "https://beebom.com/gta-6-gear-up-mission/",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
+    },
+    {
+      "id": "gtabase-missions",
+      "name": "GTABase — GTA 6 Story Missions Guide & Walkthrough",
+      "url": "https://gtabase.com/gta-6/missions",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
     }
   ]
 }

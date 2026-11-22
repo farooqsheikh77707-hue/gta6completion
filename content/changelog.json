@@ -48,7 +48,7 @@
     {
       "contentVersion": 10,
       "date": "2026-11-23",
-      "summary": "Missions can have their own walkthrough pages now, and the Prologue is the first. It covers what the opening actually asks of you, including the two things people get wrong: shooting the teller is not the objective, and the arrest at the coffee shop is scripted, so being caught is not a failure and there is nothing to restart for. Story steps stay hidden in spoiler-free mode. A mission only gets a page once it has a real walkthrough behind it, so the set grows as the writing does."
+      "summary": "Mission walkthroughs have their own pages now, starting with the first three of Chapter 1. The Prologue covers the two things people get wrong - shooting the teller is not the objective, and the arrest at the coffee shop is scripted, so being caught is not a failure. Gone Fishing warns that you have to slow the boat near each package or Cal cannot reach them. Gear Up points out that the ambush starts as you leave the shop, so finish buying first, and that dying there does not fail the mission. Story steps stay hidden in spoiler-free mode, and where guides contradict each other the page lists the disagreement instead of picking a side."
     }
   ]
 }
