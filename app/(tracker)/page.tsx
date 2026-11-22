@@ -13,13 +13,24 @@ import { Overview } from "@/components/Overview";
 import type { OverviewCard } from "@/components/Overview";
 import { WhatsNew } from "@/components/WhatsNew";
 import {
+  DatabaseGrid,
+  Hero,
+  MapPreview,
+  ThreeSystems,
+} from "@/components/Home";
+import type { DatabaseEntry, SystemCard } from "@/components/Home";
+import {
   getActivityGroups,
   getAllGroups,
+  getCatalogueGroups,
   getChangelog,
   getCollectibleGroups,
   getManifest,
   getMissionGroups,
+  getPublicMarkers,
   getRecentChanges,
+  getRequirementGroups,
+  getTrophies,
   toSlimGroups,
 } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
@@ -37,12 +48,99 @@ export const metadata: Metadata = buildPageMetadata({
   indexable: true,
 });
 
+/** Active trackable items across a set of groups. */
+function itemCount(groups: { items: { status: string }[] }[]): number {
+  return groups.reduce(
+    (total, group) =>
+      total + group.items.filter((item) => item.status === "active").length,
+    0,
+  );
+}
+
 export default function HomePage() {
   const manifest = getManifest();
   const missions = getMissionGroups();
   const collectibles = getCollectibleGroups();
   const activities = getActivityGroups();
+  const catalogue = getCatalogueGroups();
   const allGroups = toSlimGroups(getAllGroups());
+
+  // Every figure below is derived here, from the content bundle, so none of
+  // them can drift out of step with the data.
+  const requirementCount = getRequirementGroups()
+    .flatMap((group) => group.requirements)
+    .filter((entry) => entry.status === "active").length;
+
+  const trophyCount = getTrophies().filter(
+    (trophy) => trophy.status === "active",
+  ).length;
+
+  const atlasItemCount = itemCount(getAllGroups());
+
+  const systems: SystemCard[] = [
+    {
+      href: "/gta-6-100-percent-completion",
+      label: "Official in-game 100%",
+      count: requirementCount,
+      unit: "requirements",
+      what: "The checklist the game itself scores you against.",
+    },
+    {
+      href: "/catalogue",
+      label: "Atlas catalogue",
+      count: atlasItemCount,
+      unit: "tracked items",
+      what: "Everything we can name and verify, which is more than 100% asks for.",
+    },
+    {
+      href: "/trophies",
+      label: "Trophies",
+      count: trophyCount,
+      unit: "trophies",
+      what: "Platform trophies and achievements, scored separately again.",
+    },
+  ];
+
+  const database: DatabaseEntry[] = [
+    {
+      href: "/missions",
+      title: "Missions",
+      blurb: "Story and side missions, by chapter, with spoiler controls.",
+      count: itemCount(missions),
+    },
+    {
+      href: "/collectibles",
+      title: "Collectibles",
+      blurb: "Every discovery category and what each one needs.",
+      count: collectibles.length,
+      unit: "categories",
+    },
+    {
+      href: "/activities",
+      title: "Activities",
+      blurb: "Races, sports, stunts and the rest of the side content.",
+      count: itemCount(activities),
+    },
+    {
+      href: "/catalogue",
+      title: "Catalogue",
+      blurb: "Vehicles, animals and weapons, with the totals that are agreed.",
+      count: catalogue.length,
+      unit: "groups",
+    },
+    {
+      href: "/trophies",
+      title: "Trophies",
+      blurb: "All trophies with grades, hidden ones kept hidden until asked.",
+      count: trophyCount,
+    },
+    {
+      href: "/missables",
+      title: "Missables",
+      blurb: "What you can lock yourself out of, and what you cannot.",
+      count: null,
+    },
+  ];
 
   const cards: OverviewCard[] = [
     {
@@ -68,34 +166,45 @@ export default function HomePage() {
   ];
 
   return (
-    <Container>
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
-        GTA 6 100% Completion Tracker
-      </h1>
-      <p className="mt-2 mb-5 text-sm text-muted">
-        Tick things off as you play and your 100% progress updates instantly.
-        No account, spoiler-free by default, and saved in this browser.
-      </p>
+    <>
+      <Hero />
 
-      <WhatsNew
-        changes={getRecentChanges()}
-        contentVersion={manifest.contentVersion}
-      />
-      <ContinueCard allGroups={allGroups} />
-      <BackupReminder contentVersion={manifest.contentVersion} />
+      <Container width="content">
+        {/* Returning visitors come back to carry on, so their own progress
+            sits above the marketing. First-timers see nothing here. */}
+        <div className="pt-8">
+          <ContinueCard allGroups={allGroups} />
+          <BackupReminder contentVersion={manifest.contentVersion} />
+        </div>
 
-      <Overview allGroups={allGroups} cards={cards} />
+        <ThreeSystems cards={systems} />
 
-      <div className="mt-6">
-        <DataPanel contentVersion={manifest.contentVersion} />
-      </div>
+        <Overview allGroups={allGroups} cards={cards} />
 
-      <Changelog entries={getChangelog()} />
-      <RelatedCategories categories={collectibles} />
-      <MethodologySummary />
-      <LastVerified updatedAt={manifest.updatedAt} />
+        <DatabaseGrid entries={database} />
 
-      <JsonLd data={webApplicationJsonLd(DESCRIPTION)} />
-    </Container>
+        <MapPreview markerCount={getPublicMarkers().length} />
+
+        {/* Changelog supplies its own "Recently updated" heading, so this
+            section deliberately has no wrapper heading of its own. */}
+        <div className="mt-10">
+          <WhatsNew
+            changes={getRecentChanges()}
+            contentVersion={manifest.contentVersion}
+          />
+          <Changelog entries={getChangelog()} />
+        </div>
+
+        <div className="mt-10">
+          <DataPanel contentVersion={manifest.contentVersion} />
+        </div>
+
+        <RelatedCategories categories={collectibles} />
+        <MethodologySummary />
+        <LastVerified updatedAt={manifest.updatedAt} />
+
+        <JsonLd data={webApplicationJsonLd(DESCRIPTION)} />
+      </Container>
+    </>
   );
 }

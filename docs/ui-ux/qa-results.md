@@ -69,6 +69,33 @@ this paragraph.
 Either way it is a real M8 item: a prose page should not need 183 KB of
 JavaScript, and the lever is `ProgressProvider`, not the new header.
 
+## M3 — homepage
+
+Status: green. All seven checks.
+
+| Claim | How it was verified |
+| --- | --- |
+| Every figure comes from the content bundle | Read the built HTML: the three system cards render 35, 117 and 55, which match `npm run validate`'s own report exactly (35 requirements, 117 active items, 55 trophies). Nothing is hardcoded in the page |
+| The three systems are not combined | Three separate cards, three separate counts, three separate links, under a heading that says they do not sum. No total appears anywhere on the page |
+| The map preview tells the truth about coverage | Read the built HTML: it renders the zero-state, "No locations placed yet", because no coordinate has been derived from footage yet. It would have shown a count had there been one |
+| The heading outline has no duplicates | Read the built HTML. One `h1`, then one `h2` per section. An earlier draft duplicated "Recently updated" because `Changelog` already supplies that heading; caught by reading the outline, not by a test |
+| The primary call to action is contrast-safe | Read the built HTML: the coral button carries `text-bg`, i.e. dark text, per the design system's first colour rule |
+| No JS was added | Every new section is a server component. Homepage JS is 189 KB gzipped across 9 scripts, in line with the other pages and unchanged in kind |
+
+Two deliberate deviations from the brief, both recorded in code comments:
+
+1. **The `h1` is not the brief's hero line.** It reads "The complete GTA 6
+   100% completion tracker and world database"; "Explore Leonida. Discover
+   everything." is the tagline beneath it. This is the highest-intent page on
+   the site and trading its `h1` keyword for a slogan would be a real SEO
+   regression, which the brief's own performance-and-SEO section cautions
+   against.
+2. **There is no hero artwork.** The brief asks for "large cinematic Leonida
+   artwork" and we have none we are entitled to use — Rockstar's art is
+   theirs, and original artwork needs commissioning and approval. The hero is
+   typographic with one restrained radial wash, and is built so an image can
+   be dropped behind the text later without the layout changing.
+
 ## Not verified, by any milestone so far
 
 Recorded so none of this is mistaken for done:
