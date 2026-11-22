@@ -39,13 +39,23 @@ export function CategoryEvidence({ group }: { group: TrackedGroup }) {
   );
 }
 
-export function CategoryBreakdown({ group }: { group: TrackedGroup }) {
+export function CategoryBreakdown({
+  group,
+  heading,
+}: {
+  group: TrackedGroup;
+  /** "What the total is made of" is right for a vehicle count and wrong for
+   *  a list of 18 named card sets, which is the page's main content. */
+  heading?: string;
+}) {
   if (group.breakdown.length === 0) return null;
 
   return (
     <section className="mt-8 text-sm">
-      <h2 className="text-base font-semibold">What the total is made of</h2>
-      <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
+      <h2 className="text-section font-bold tracking-tight">
+        {heading ?? "What the total is made of"}
+      </h2>
+      <ul className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">
         {group.breakdown.map((part) => (
           <li
             key={part.name}

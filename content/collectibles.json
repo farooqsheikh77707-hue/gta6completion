@@ -8,11 +8,28 @@
       "total": 18,
       "totalConfirmed": false,
       "trackedVia": "r-card-sets",
-      "blurb": "Eighteen sets totalling 480 individual cards. Completion counts whole sets, not cards, and you only need fifteen of the eighteen. Cards can be sold at pawn shops, so picking up duplicates is not wasted.",
+      "blurb": "Eighteen sets holding 480 cards between them. You only need to finish 15 sets, and picking the right 15 cuts the hunt to 372 cards.",
       "guide": [
         {
-          "heading": "What counts, and how many sets you need",
-          "body": "There are 18 card sets in the game, holding 480 individual cards between them. Sets vary in size, roughly 18 to 36 cards each. The 100% checklist wants 15 of the 18 sets finished, which works out at about 372 of the 480 cards depending which three sets you skip. Completing any three sets also earns the Don't Touch My Deck trophy, so you pass that long before you finish the requirement.",
+          "heading": "What you actually need",
+          "body": "There are 18 card sets and 480 cards in total. For 100% completion you need to finish 15 of the 18 sets. You do not need all 480 cards, and you do not need every set. Three sets can be skipped entirely.",
+          "sourceIds": [
+            "powerpyx",
+            "games-gg-cards"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Skip the right three sets and save 108 cards",
+          "body": "The sets are not the same size. The smallest has 12 cards and the biggest have 36. Since you only need 15 sets, skip the three biggest ones — The Legends of Ratface, Right Wing: America's Hero, Ed Comics Universe. Do that and you finish the requirement with 372 cards instead of 480. Skip three small sets by mistake and you hunt over a hundred cards you never needed.",
+          "sourceIds": [
+            "games-gg-cards"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Want the trophy fast? Do these three",
+          "body": "Finishing any three sets earns the Don't Touch My Deck trophy. The quickest three are Backyard Wrestling (12), Delights Dancers (18), Vice City Flamingos (24) — 54 cards in total. That is the cheapest trophy in the collection, and all three count toward the 15 you need anyway.",
           "sourceIds": [
             "powerpyx",
             "games-gg-cards"
@@ -21,25 +38,33 @@
         },
         {
           "heading": "Where the cards are",
-          "body": "Cards are fixed pickups in the world. You cannot buy packs and they do not drop at random, so every card is somewhere specific and the same place every playthrough. Guides point to porches, shop fronts and indoor spots rather than open streets, so it is worth walking up to buildings instead of driving past them.",
+          "body": "Cards sit in fixed spots, so they are in the same place in every playthrough and nothing is random. Look indoors on tables, counters and shelves, and on walls. Outside, check the yellow phone boxes mounted on walls, and toolboxes around garages and workshops. When you stop at a building, search inside and outside before you move on — people miss half the cards by only doing one.",
           "sourceIds": [
-            "powerpyx",
+            "games-gg-cards",
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Colours count as different cards",
+          "body": "The same design comes in different colours, and each colour is its own entry in the set. Some sets use Bronze, Silver and Gold; others use Red, Blue and Purple. So finding a card you recognise does not always mean you already have it — check the colour before you walk past it.",
+          "sourceIds": [
             "games-gg-cards"
           ],
           "conflict": null
         },
         {
-          "heading": "Duplicates are worth money, not progress",
-          "body": "The same card can be found in more than one place. A second copy does nothing for set completion, but it is not wasted: pawn shops buy them, and the price depends on the card's rarity. Reported prices run from about $20 to over $1,000, so it is worth picking duplicates up on the way past.",
+          "heading": "Duplicates are money, not progress",
+          "body": "A true duplicate does not move your set along, but do not leave it. Any pawn shop will buy it, and prices run from about $20 to over $1,000 depending on how rare the card is. Selling a card does not remove it from your collection, so you keep the credit and the cash.",
           "sourceIds": [
-            "powerpyx",
-            "games-gg-cards"
+            "games-gg-cards",
+            "powerpyx"
           ],
           "conflict": null
         },
         {
-          "heading": "You can pawn a card before finishing anything",
-          "body": "One of the exploration tasks asks you to pawn a collectible card. It only needs a single sale, so take any spare card to a pawn shop and it is done. You do not need a completed set first, which is easy to assume and wastes time.",
+          "heading": "One easy task people overthink",
+          "body": "There is an exploration task called Pawn a Collectible Card. It needs one card sold, nothing more. Take any spare to a pawn shop and it is done — you do not need a finished set first.",
           "sourceIds": [
             "games-gg-cards"
           ],
@@ -47,95 +72,104 @@
         },
         {
           "heading": "Where to check your progress",
-          "body": "Your set progress lives under Progress, then Collections, then Collectible Card Sets. It shows sets rather than loose cards, so a set that is one card short still reads as incomplete.",
+          "body": "Your progress is under Progress, then Collections, then Collectible Card Sets. It counts finished sets, not loose cards, so a set that is one card short still shows as unfinished.",
           "sourceIds": [
             "powerpyx",
             "game-checklists"
           ],
-          "conflict": null
-        },
-        {
-          "heading": "A disagreement worth knowing about",
-          "body": "Most accounts describe 480 distinct cards across the 18 sets. One instead describes each card as having Bronze, Silver and Gold variants, each counting separately. Those cannot both be right about what the 480 counts, and it changes how close you are to a set.",
-          "sourceIds": [
-            "powerpyx",
-            "games-gg-cards"
-          ],
-          "conflict": "One guide describes Bronze, Silver and Gold variants counting as separate cards. That cannot be squared with the 480 total every other guide gives. Plan around 480 and 18 sets, and if your own collection screen shows different numbers, trust the screen."
+          "conflict": "One guide counts 480 distinct cards; another counts each colour variant separately, which would make the real number higher. Plan around 480 and 18 sets, and if your own collection screen disagrees, trust the screen."
         }
       ],
       "breakdown": [
         {
           "name": "Vice City Flamingos",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Vice City Narcos",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Vice City Manatees",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Vice City Club De Fútbol",
-          "total": 30
+          "total": 30,
+          "note": null
         },
         {
           "name": "Liberty City Swingers",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Liberty City Penetrators",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Liberty City Wrath",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Los Santos Corkers",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Los Santos Panic",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Los Santos Pounders",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Backyard Wrestling",
-          "total": 12
+          "total": 12,
+          "note": null
         },
         {
           "name": "America's Next Top Hooker",
-          "total": 24
+          "total": 24,
+          "note": null
         },
         {
           "name": "Delights Dancers",
-          "total": 18
+          "total": 18,
+          "note": null
         },
         {
           "name": "Jack of Hearts Dancers",
-          "total": 36
+          "total": 36,
+          "note": null
         },
         {
           "name": "Nine1Nine Dancers",
-          "total": 36
+          "total": 36,
+          "note": null
         },
         {
           "name": "The Legends of Ratface",
-          "total": 36
+          "total": 36,
+          "note": null
         },
         {
           "name": "Right Wing: America's Hero",
-          "total": 36
+          "total": 36,
+          "note": null
         },
         {
           "name": "Ed Comics Universe",
-          "total": 36
+          "total": 36,
+          "note": null
         }
       ],
       "evidence": {

@@ -102,6 +102,11 @@ export default async function CollectibleCategoryPage({
         categoryName={group.name}
       />
 
+      <CategoryBreakdown
+        group={group}
+        heading={`All ${group.breakdown.length} ${group.name.toLowerCase()}`}
+      />
+
       <h2 className="mt-10 text-section font-bold tracking-tight">
         Track your {group.name.toLowerCase()}
       </h2>
@@ -116,7 +121,6 @@ export default async function CollectibleCategoryPage({
         lastVerified={formatDate(manifest.updatedAt)}
       />
 
-      <CategoryBreakdown group={group} />
       <CategoryEvidence group={group} />
       <CategoryTracking group={group} />
 
