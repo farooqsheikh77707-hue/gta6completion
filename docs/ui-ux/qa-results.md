@@ -96,6 +96,94 @@ Two deliberate deviations from the brief, both recorded in code comments:
    typographic with one restrained radial wash, and is built so an image can
    be dropped behind the text later without the layout changing.
 
+## M4/M5 — per-route widths, and the canvas guard
+
+Status: green. All seven checks, plus six new tests in `tests/layout.test.ts`.
+
+Correcting my own first pass: the checklist pages were briefly on the 1408px
+`wide` canvas. A checklist with checkboxes is a scanning task, not a gallery,
+and 1088px is already generous — so `wide` is now only the map and search,
+where there is grid content to fill it.
+
+`tests/layout.test.ts` guards the canvas, and its early-return check **found
+a bug class I had already shipped once**. Getting it precise took three
+attempts, all recorded in the test:
+
+| Attempt | Result |
+| --- | --- |
+| Count every `return (` in the file | False positive on `missables/page.tsx`, which defines a `Stat` helper below the page |
+| Match only `^  return (` | **Missed the bug it was written for** — `/share`'s early return sits at four spaces inside an `if` |
+| Match `^\s*return (` | False positive on `catalogue/page.tsx`, where a `.map()` callback returns an `<li>` at ten spaces |
+| Match `^ {2,4}return (` in the default export's body | Correct |
+
+Verified it is not decorative: removing one `<Container>` from
+`app/share/page.tsx` makes it fail.
+
+## Perf: moving prose pages out of the tracker group
+
+Acting on the M2 finding that a prose page needed 183 KB of JavaScript.
+
+`/how-it-works` and `/true-completion` import nothing that touches progress,
+yet both loaded the whole `ProgressProvider` because they sat inside the
+`(tracker)` route group. They now sit in `app/(static)/`, which has no layout
+and so inherits the root layout alone. **URLs are unchanged** — a route group
+does not appear in the path.
+
+Measured, before and after:
+
+| Page | Scripts | Gzipped |
+| --- | --- | --- |
+| `/how-it-works` before | 9 | 183 KB |
+| `/how-it-works` after | **7** | **178 KB** |
+| `/stuck-at-99` (still in the group, needs progress) | 9 | 186 KB |
+| `/missions` | 9 | 192 KB |
+
+**I was wrong about the size of this lever.** I expected `ProgressProvider` to
+be most of the weight; it is worth about 5 KB gzipped, or 3%. The bulk is
+React, the Next runtime and the root-layout client components — the header and
+the search palette — which every page needs by definition.
+
+The move is still worth keeping, but for a behavioural reason rather than a
+byte count: `ProgressProvider` performs a storage probe write and opens
+IndexedDB to decide whether storage works. On a page with no progress UI that
+is pointless work and a pointless database handle. Two fewer scripts is a
+bonus.
+
+Getting the rest of that 178 KB down means code-splitting the search palette
+so its dialog loads on first use rather than on every page — a real M8 task,
+not attempted here.
+
+## Live deployment audit — 22 November 2026
+
+The site **is** live at `gta6completion.vercel.app`; only the custom domain is
+unattached. So this is a real audit, not a desk check.
+
+| Checked | Result |
+| --- | --- |
+| 23 routes, including detail pages, `/api/search`, `/overlay`, `/share` and a deliberate 404 | **All correct.** Every page 200, the 404 returns 404, the API returns well-formed results, `/overlay` is `noindex, nofollow` as intended |
+| Internal link integrity | **63 distinct internal links crawled from 8 seed pages; all 200.** No broken links |
+| `/share` with no payload | Correctly renders "This link is damaged" rather than erroring |
+| Live `/api/search?q=flamingo` | Returns three sane results with `spoiler: false` and correct URLs — the palette's data path works in production |
+| M1, M2 and M3 are deployed | Confirmed by content: the new `h1`, the skip link, the Leonida tokens and Space Grotesk are all live |
+
+### The one blocking defect, and it needs the owner
+
+**Every live page serves `<meta name="robots" content="noindex, follow">`, and
+`/sitemap.xml` contains zero `<loc>` entries.**
+
+`SITE_INDEXING` is not set to `on` in the Vercel project. The flag is read at
+**build** time, so setting it requires a redeploy, not a restart. Until then
+Google will not index a single page, and every piece of content and SEO work
+in this repository has no effect.
+
+`robots.txt` is served correctly and advertises all eight sitemaps, so the
+moment the flag is set and a build runs, discovery works.
+
+`NEXT_PUBLIC_SITE_URL` is also unset — currently harmless, because Next falls
+back to the Vercel URL and `robots.txt` reflects that correctly, but it must
+be set to the real origin when the domain is attached, or canonicals will
+point at `gta6completion.vercel.app`.
+
 ## Not verified, by any milestone so far
 
 Recorded so none of this is mistaken for done:
