@@ -181,6 +181,7 @@ export function trackedGroup(
     evidence: null,
     trackedVia: null,
     breakdown: [],
+    guide: [],
     items,
   };
 }

@@ -19,6 +19,7 @@ import {
   getCollectibleGroup,
   getCollectibleGroups,
   getManifest,
+  getSources,
   toSlimGroups,
 } from "@/lib/content";
 import { groupIsIndexable } from "@/lib/indexable";
@@ -28,6 +29,7 @@ import {
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { CategoryGuide } from "@/components/CategoryGuide";
 import { Container } from "@/components/Container";
 
 type RouteParams = { category: string };
@@ -91,7 +93,22 @@ export default async function CollectibleCategoryPage({
           `Every ${group.name} we have confirmed, with a location hint for each one.`}
       </p>
 
-      <TrackerControls />
+      {/* The guide comes before the checklist on purpose: someone arriving
+          from a search wants to know how to recognise the thing, not a
+          filter row. */}
+      <CategoryGuide
+        sections={group.guide}
+        sources={getSources()}
+        categoryName={group.name}
+      />
+
+      <h2 className="mt-10 text-section font-bold tracking-tight">
+        Track your {group.name.toLowerCase()}
+      </h2>
+
+      <div className="mt-4">
+        <TrackerControls />
+      </div>
 
       <Tracker
         allGroups={toSlimGroups(getAllGroups())}

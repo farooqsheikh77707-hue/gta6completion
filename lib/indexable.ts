@@ -282,11 +282,49 @@ export function trophiesPageIsIndexable(
   };
 }
 
+/** A guide has to be substantial, not one line, before it earns indexing. */
+export const MIN_GUIDE_SECTIONS = 4;
+export const MIN_GUIDE_WORDS = 250;
+
+export function guideIsSubstantial(group: TrackedGroup): boolean {
+  if (group.guide.length < MIN_GUIDE_SECTIONS) return false;
+
+  const words = group.guide.reduce(
+    (total, section) => total + section.body.trim().split(/\s+/).length,
+    0,
+  );
+
+  return words >= MIN_GUIDE_WORDS;
+}
+
+/**
+ * A collectible category page.
+ *
+ * Judged on its items first, as it always was. But a category with no items
+ * can still be worth reading: the written guide — how to recognise the thing,
+ * how to collect it, what the counter does, what you get — is what someone
+ * searching actually wants, and it is our own writing with sources behind it.
+ *
+ * This matters because nine categories were `noindex` purely for having no
+ * item list, while carrying nothing else either. The answer was never to
+ * lower the item bar; it was to write the guide. So a category qualifies on
+ * a substantial guide, and a thin one still does not.
+ */
 export function groupIsIndexable(group: TrackedGroup): IndexDecision {
-  return evaluateItemSet(group.items, {
+  const byItems = evaluateItemSet(group.items, {
     total: group.total,
     totalConfirmed: group.totalConfirmed,
   });
+  if (byItems.indexable) return byItems;
+
+  if (guideIsSubstantial(group)) {
+    return {
+      indexable: true,
+      reason: `${group.guide.length} guide sections in our own words, with sources`,
+    };
+  }
+
+  return byItems;
 }
 
 /** How many breakdown parts count as real work on a total's composition. */

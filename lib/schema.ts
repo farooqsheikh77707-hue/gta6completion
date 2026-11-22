@@ -310,6 +310,31 @@ const groupShape = {
     )
     .optional()
     .default([]),
+  /**
+   * The actual guide: how to recognise the thing, how to collect it, what the
+   * counter does, what you get.
+   *
+   * This exists because the site had checklists and no guides. A page titled
+   * "Cocaine Flamingos Locations & Checklist" carried two sentences of game
+   * information and a paragraph about our sourcing. Players arriving from
+   * search got nothing they came for.
+   *
+   * Every section cites the sources it came from, so adding one is still
+   * research rather than invention. `conflict` records where sources
+   * disagree, which is published rather than silently resolved.
+   */
+  guide: z
+    .array(
+      strict({
+        heading: z.string().min(1),
+        /** Our own words. Never a quotation from a guide. */
+        body: z.string().min(40),
+        sourceIds: z.array(slug).min(1),
+        conflict: z.string().min(1).nullable().optional().default(null),
+      }),
+    )
+    .optional()
+    .default([]),
   evidence: evidenceSchema.nullable().optional().default(null),
   items: z.array(contentItemSchema),
 };

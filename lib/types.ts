@@ -313,7 +313,18 @@ export type TrackedGroup = {
   trackedVia: string | null;
   /** Sub-counts inside the category, where a source breaks them out. */
   breakdown: { name: string; total: number | null; note: string | null }[];
+  /** The written guide for this category. See groupShape in lib/schema.ts. */
+  guide: GuideSection[];
   items: TrackedItem[];
+};
+
+/** One section of a category's written guide, with the sources behind it. */
+export type GuideSection = {
+  heading: string;
+  body: string;
+  sourceIds: string[];
+  /** Where sources disagree, said out loud rather than resolved silently. */
+  conflict: string | null;
 };
 
 export type Manifest = {

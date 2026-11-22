@@ -39,6 +39,11 @@
       "contentVersion": 8,
       "date": "2026-11-22",
       "summary": "Twenty-six of the thirty-five requirements now tell you exactly which in-game menu shows your count — Progress → Collections → Exploration → Cocaine Flamingos, Progress → Activities → Top Fun Drones, and so on — instead of leaving you to hunt for it. Twenty-four of those come from one guide's text and say so on the page; the two we had already are now confirmed by a second source. Also corrected: the full 100% checklist appears once the story is finished, not once the credits roll, and progress made during the story still counts toward it."
+    },
+    {
+      "contentVersion": 9,
+      "date": "2026-11-23",
+      "summary": "Collectible pages now carry an actual guide instead of just a checklist. The cocaine flamingo page explains how to tell a real one from the garden ornaments that fill Leonida (it is the beak), that you shoot them rather than pick them up, why the counter looks broken until you destroy your first, and what destroying them unlocks. Where guides disagree on the reward threshold, the page says so rather than picking a winner. Every section names the guides it came from and is written in our own words."
     }
   ]
 }

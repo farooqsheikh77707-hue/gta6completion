@@ -168,6 +168,7 @@ function normaliseGroup(
     evidence: group.evidence,
     trackedVia: group.trackedVia,
     breakdown: group.breakdown,
+    guide: group.guide,
     items,
   };
 }
