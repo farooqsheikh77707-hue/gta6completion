@@ -47,7 +47,7 @@ export function Trophies({ trophies }: { trophies: Trophy[] }) {
 
   return (
     <>
-      <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm">
+      <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm md:top-[var(--header-h)]">
         <div className="flex items-center gap-3">
           <span className="shrink-0 text-3xl leading-none font-bold tabular-nums">
             {summary.earned}

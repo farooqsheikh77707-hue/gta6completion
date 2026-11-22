@@ -1,8 +1,14 @@
 # Route-by-route redesign plan
 
 Companion to [current-state-audit.md](current-state-audit.md), written against
-commit `6733284`. Nothing here is implemented yet; this is the plan the brief
-asks for *before* destructive changes.
+commit `6733284` as the plan the brief asks for *before* destructive changes.
+
+**Progress: M1 and M2 are done.** M1 delivered the tokens, the headings
+webfont and the container system; M2 delivered the navigation hierarchy, the
+merged sticky header, the global search palette and the footer. What each
+milestone actually verified is in [qa-results.md](qa-results.md). The tables
+below are the plan as written and are not rewritten as work lands, so the
+"Action" column still describes the intent rather than the state.
 
 ## Revised milestone order
 

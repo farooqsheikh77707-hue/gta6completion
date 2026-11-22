@@ -244,7 +244,7 @@ function StickyHeader({
         : "warn";
 
   return (
-    <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm">
+    <div className="sticky top-0 z-20 mb-5 border-b border-line bg-bg/95 py-3 backdrop-blur-sm md:top-[var(--header-h)]">
       <div className="flex items-center gap-3">
         {/*
           Rendered from real totals, not gated on storage. The server and the

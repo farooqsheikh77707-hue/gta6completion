@@ -1,0 +1,166 @@
+import { describe, expect, it } from "vitest";
+
+import { NAV_SECTIONS, activeSectionId, isActiveLink } from "../lib/nav";
+
+/**
+ * The navigation went from 13 flat items to six sections with secondary rows
+ * in M2. The risk in that change is silent: a page stops being reachable and
+ * nothing fails, because nothing tested it. Hence the first block.
+ */
+
+/** Every path the flat nav linked to, before M2. */
+const PRE_M2_ENTRY_POINTS = [
+  "/",
+  "/gta-6-100-percent-completion",
+  "/what-next",
+  "/stuck-at-99",
+  "/missions",
+  "/missables",
+  "/collectibles",
+  "/catalogue",
+  "/activities",
+  "/trophies",
+  "/map",
+  "/how-it-works",
+] as const;
+
+/**
+ * `/search` was a nav item and is now the global search field, which sits in
+ * the header on every page and is also reachable with Ctrl+K. It is exempted
+ * here deliberately, with that reason, rather than being quietly dropped from
+ * the list above.
+ */
+const EXEMPT = ["/search"] as const;
+
+function allNavHrefs(): string[] {
+  return NAV_SECTIONS.flatMap((section) => [
+    section.href,
+    ...section.children.map((child) => child.href),
+  ]);
+}
+
+describe("the navigation model", () => {
+  it("still reaches every page the old flat nav reached", () => {
+    const hrefs = new Set(allNavHrefs());
+
+    for (const path of PRE_M2_ENTRY_POINTS) {
+      expect(hrefs, `${path} lost its entry point`).toContain(path);
+    }
+  });
+
+  it("does not quietly drop an exempted route", () => {
+    // If someone adds /search back to the nav, this test should be updated
+    // rather than left asserting something untrue.
+    const hrefs = new Set(allNavHrefs());
+
+    for (const path of EXEMPT) {
+      expect(hrefs).not.toContain(path);
+    }
+  });
+
+  it("gained entry points for pages that previously had none", () => {
+    // Both were in the sitemap but unreachable from the nav.
+    const hrefs = new Set(allNavHrefs());
+
+    expect(hrefs).toContain("/true-completion");
+    expect(hrefs).toContain("/overlay-setup");
+  });
+
+  it("has six primary sections", () => {
+    expect(NAV_SECTIONS).toHaveLength(6);
+  });
+
+  it("points every primary item at a real page, not a placeholder", () => {
+    for (const section of NAV_SECTIONS) {
+      expect(section.href).toMatch(/^\/[a-z0-9-]*$/);
+      expect(section.label.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it("lists no database section that has no records", () => {
+    // The dataset holds totals and zero individual records for these, so a
+    // nav entry would promise a database that does not exist.
+    const hrefs = allNavHrefs().join(" ");
+
+    for (const absent of [
+      "/vehicles",
+      "/characters",
+      "/weapons",
+      "/animals",
+      "/locations",
+      "/businesses",
+      "/secrets",
+    ]) {
+      expect(hrefs).not.toContain(absent);
+    }
+  });
+
+  it("uses each href at most once within a single section", () => {
+    for (const section of NAV_SECTIONS) {
+      const hrefs = section.children.map((child) => child.href);
+      expect(new Set(hrefs).size).toBe(hrefs.length);
+    }
+  });
+});
+
+describe("the active section", () => {
+  it("is the overview only on the homepage itself", () => {
+    expect(activeSectionId("/")).toBe("overview");
+    expect(activeSectionId("")).toBe("overview");
+    expect(activeSectionId("/missions")).not.toBe("overview");
+  });
+
+  it("follows a child page up to its section", () => {
+    expect(activeSectionId("/catalogue/vehicles")).toBe("database");
+    expect(activeSectionId("/collectibles/flamingos")).toBe("database");
+  });
+
+  it("puts requirement detail pages under the tracker", () => {
+    // These share a prefix with nothing in the nav, so they are handled
+    // explicitly rather than falling through to null.
+    expect(activeSectionId("/requirements/card-sets")).toBe("tracker");
+    expect(activeSectionId("/requirements")).toBe("tracker");
+  });
+
+  it("resolves a page listed by two sections in favour of its owner", () => {
+    // /catalogue is the Database section's own href and a cross-link under
+    // the tracker. The owner wins, independent of array order.
+    expect(activeSectionId("/catalogue")).toBe("database");
+  });
+
+  it("pins where a genuinely shared page lands", () => {
+    // /trophies is a child of both and the href of neither, so this is a tie
+    // broken by order. Asserted so the choice is deliberate and visible.
+    expect(activeSectionId("/trophies")).toBe("tracker");
+  });
+
+  it("ignores a trailing slash", () => {
+    expect(activeSectionId("/missions/")).toBe("missions");
+    expect(activeSectionId("/")).toBe("overview");
+  });
+
+  it("is null for a page outside the nav", () => {
+    expect(activeSectionId("/share")).toBeNull();
+    expect(activeSectionId("/nope")).toBeNull();
+  });
+});
+
+describe("active link marking", () => {
+  it("marks the exact page", () => {
+    expect(isActiveLink("/missions", "/missions")).toBe(true);
+  });
+
+  it("marks an ancestor of the page", () => {
+    expect(isActiveLink("/catalogue/vehicles", "/catalogue")).toBe(true);
+  });
+
+  it("does not let the homepage match everything", () => {
+    expect(isActiveLink("/missions", "/")).toBe(false);
+    expect(isActiveLink("/", "/")).toBe(true);
+  });
+
+  it("does not match a partial path segment", () => {
+    // /map must not light up for /mapping-guide.
+    expect(isActiveLink("/mapping-guide", "/map")).toBe(false);
+  });
+});

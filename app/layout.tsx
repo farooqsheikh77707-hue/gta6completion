@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 
-import { Footer, Nav } from "@/components/Chrome";
+import { Footer } from "@/components/Chrome";
+import { GlobalHeader } from "@/components/GlobalHeader";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { getManifest } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -70,7 +71,7 @@ export default function RootLayout({
       </head>
 
       <body className="flex min-h-dvh flex-col">
-        <Nav />
+        <GlobalHeader />
 
         {/* The progress provider lives in app/(tracker)/layout.tsx, not here,
             so /share never reaches a visitor's saved progress.
@@ -78,7 +79,9 @@ export default function RootLayout({
             No max-width here on purpose: each page picks its own via
             <Container>, since the map and a requirement page want very
             different canvases. See components/Container.tsx. */}
-        <main className="w-full flex-1 px-4 pb-10">{children}</main>
+        <main id="main" className="w-full flex-1 px-4 pb-10">
+          {children}
+        </main>
 
         <Footer updatedAt={manifest.updatedAt} />
       </body>
