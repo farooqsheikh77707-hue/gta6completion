@@ -243,6 +243,40 @@ export function Tracker({
                 ) : null}
               </Head>
 
+              {/*
+               * A chapter's preparation guide, where it has one, above its
+               * mission list. This is the "is there anything I will regret
+               * not doing before this ends" answer, and it is useless after
+               * the fact — so it goes before the checklist, not after it.
+               */}
+              {group.guide.length > 0 ? (
+                <div className="border-b border-line bg-surface-2/40 px-3 py-3">
+                  <h3 className="text-sm font-semibold text-ink">
+                    Before you leave {group.name.split(":")[0]}
+                  </h3>
+                  <div className="mt-2 space-y-3">
+                    {group.guide.map((section) => (
+                      <div key={section.heading}>
+                        <p className="text-xs font-semibold text-accent-2">
+                          {section.heading}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                          {section.body}
+                        </p>
+                        {section.conflict ? (
+                          <p className="mt-1 border-l-2 border-disputed pl-2 text-[11px] text-muted">
+                            <strong className="text-disputed">
+                              Worth knowing:
+                            </strong>{" "}
+                            {section.conflict}
+                          </p>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
               {active.length === 0 ? (
                 <EmptyGroup
                   message={emptyMessage}

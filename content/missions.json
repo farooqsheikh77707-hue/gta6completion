@@ -1165,6 +1165,49 @@
             "agreement": 3
           }
         }
+      ],
+      "guide": [
+        {
+          "heading": "What this chapter is",
+          "body": "Twenty-two missions in the Leonida Keys, played almost entirely as Jason. You work through early jobs for Brian, Cal and Donnie while the game teaches you smuggling, robberies, driving and banking, and it ends with Lucia back in the picture. Lucia is playable in the Prologue and again at the end, so most of the chapter is Jason's.",
+          "sourceIds": [
+            "keengamer-walkthrough",
+            "gtabase-missions"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Do this before Tourist Trap — it is the one that costs you",
+          "body": "Tourist Trap starts a sequence that takes away access to Jason's original house, and cash in your pockets is lost during the story events that follow. Move your money into Family Savings first, and make a manual save you are happy to go back to. This is the single most expensive thing to get wrong in the chapter, and you cannot fix it afterwards.",
+          "sourceIds": [
+            "keengamer-walkthrough"
+          ],
+          "conflict": "The figure of at least $5,000 comes from one chapter guide. The underlying warning — pocket cash lost, house access gone — is the part worth acting on, and banking money before a story mission costs nothing if the number turns out to be wrong."
+        },
+        {
+          "heading": "Take the balcony meditation after Down to Earth",
+          "body": "The morning after Down to Earth, Lucia invites you to meditate on the balcony at Jason's house. Say yes. It is reported to count toward the Positive Mental Attitude trophy, it takes a minute, and it is gone once the chapter ends. There is no way back for it.",
+          "sourceIds": [
+            "keengamer-walkthrough"
+          ],
+          "conflict": "One source states both that it counts toward the trophy and that it expires with the chapter. Neither half is corroborated elsewhere, so treat it as cheap insurance rather than a settled requirement."
+        },
+        {
+          "heading": "Two optional jobs you can lose",
+          "body": "Get Shirley's Rum has to be done before you leave the Leonida Keys, and Steal the Scooter before the chapter ends. Neither blocks 100% on its own, because the checklist asks for 100 optional tasks and there are far more than 100 in the game — but they are gone if you move on without them.",
+          "sourceIds": [
+            "keengamer-walkthrough"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Keep manual saves as you go",
+          "body": "GTA 6 has no mission replay. If you want to see an alternative outcome, or you realise afterwards that you missed something chapter-locked, a manual save is the only way back. Save at the start and end of each chapter at minimum.",
+          "sourceIds": [
+            "keengamer-walkthrough"
+          ],
+          "conflict": null
+        }
       ]
     },
     {
