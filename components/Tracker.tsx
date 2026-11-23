@@ -124,6 +124,7 @@ export function Tracker({
     <>
       <StickyHeader
         overall={overall}
+        noun={trackedNoun(displayGroups)}
         activeGroup={displayGroups.length > 1 ? activeGroup : undefined}
         filter={filter}
         onFilterChange={changeFilter}
@@ -240,6 +241,7 @@ export function Tracker({
 /** Overall % and the current category % stay visible while scrolling. */
 function StickyHeader({
   overall,
+  noun,
   activeGroup,
   filter,
   onFilterChange,
@@ -247,6 +249,8 @@ function StickyHeader({
   onSearchChange,
 }: {
   overall: ReturnType<typeof computeCompletion>;
+  /** What is being tracked here: missions, collectibles, activities. */
+  noun: string;
   activeGroup?: GroupCompletion;
   filter: ItemFilter;
   onFilterChange: (next: ItemFilter) => void;
@@ -288,9 +292,18 @@ function StickyHeader({
             />
           </div>
 
+          {/*
+           * "known required items" was wrong on a missions page in two ways:
+           * they are missions, not items, and "required" borrowed the
+           * vocabulary of the official 100% checklist, which this is not.
+           * The noun now follows whatever is being tracked, and the number
+           * is described as what it is — the entries whose status is
+           * confirmed, with the unconfirmed ones left out rather than
+           * silently counted.
+           */}
           <p className="mt-1 truncate text-xs text-muted">
             {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-            known required items
+            confirmed {noun}
             {overall.optionalEffectiveTotal > 0 ? (
               <>
                 {" · "}Optional: {overall.optionalCompleted} of{" "}
@@ -389,13 +402,46 @@ function GroupCounts({
         </span>
       ) : null}
 
+      {/*
+       * "4 unclear if they count" said nothing useful: unclear about what,
+       * counting toward what, and does it affect the number above it? It now
+       * says what is actually true — those entries are held out of the
+       * figure rather than silently folded into it.
+       */}
       {result.unclearCount > 0 ? (
         <span className="block text-[11px] text-warn/90">
-          {result.unclearCount} unclear if they count
+          {result.unclearCount} more here, left out until sources agree they
+          count
         </span>
       ) : null}
     </div>
   );
+}
+
+/**
+ * What the tracker is counting, for the progress line.
+ *
+ * A missions page saying "known required items" reads as though it were the
+ * official 100% checklist, which it is not — and they are missions, not
+ * items. Where a page tracks one kind of thing, the line says so; where it
+ * mixes kinds, "entries" is the honest fallback.
+ */
+function trackedNoun(groups: readonly TrackedGroup[]): string {
+  const kinds = new Set(groups.map((group) => group.kind));
+  if (kinds.size !== 1) return "entries";
+
+  switch ([...kinds][0]) {
+    case "chapter":
+      return "missions";
+    case "collectible":
+      return "collectibles";
+    case "activity":
+      return "activities";
+    case "catalogue":
+      return "entries";
+    default:
+      return "entries";
+  }
 }
 
 /**
