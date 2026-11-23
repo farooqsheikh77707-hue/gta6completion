@@ -517,6 +517,47 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Brian Heder",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Another rent run for Brian. Drive out to Key Lento to see Mandy, one of his tenants.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The rent is not what you leave with. Mandy's kitchen sink is blocked, and the job turns into unblocking it — follow the prompts in her kitchen rather than looking for a way to press her about money.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Finish the plumbing and the mission closes. It is short, and it is mandatory for 100%, so do not skip it on the assumption that a sink is optional.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [
+              "m-hey-arnold"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-pipework",
+                "powerpyx",
+                "gtabase-missions"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides number this sixth or seventh in the chapter depending on how they count the Prologue."
+              ]
+            }
           }
         },
         {
@@ -539,6 +580,60 @@
             "conflicts": [
               "One source notes this mission involves a choice."
             ]
+          },
+          "character": "jason",
+          "giver": "Brian Heder",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Meet Brian at the Crastenburg pool bar in southern Key Lento to start. Cal is part of this one too.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Stop at the liquor store for Cal on the way. It is a short errand and the mission will not move on until it is done.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Arnold is at the Radar Station on Maroon Key. Drive out there — this is the longest stretch of the mission, so take something quick.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "He runs. The chase is in two parts: by vehicle first, then on foot once he abandons it. Stay close on the driving section, because catching up after he bails is harder than not falling behind in the first place.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "At the end you choose whether to kill Arnold or let him go. Guides report the choice shapes your criminal profile, and that neither option opens any further missions involving him — so pick the one you want for your playthrough rather than hunting for the one that unlocks more. Nothing is lost either way.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Kill Arnold, or spare him. Reported to affect your criminal profile and nothing else."
+              }
+            ],
+            "unlockedBy": [
+              "m-pipework"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-hey-arnold",
+                "beebom-hey-arnold",
+                "games-gg"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides number this seventh or eighth in the chapter.",
+                "The consequences of sparing Arnold are described only in general terms — guides agree it touches your criminal profile, and none states precisely what that changes."
+              ]
+            }
           }
         },
         {
@@ -558,6 +653,56 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Kenton Rees",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Kenton Rees runs a shop in Key Lento. Meet him there — this is your introduction to him, and he matters later: the Kenton treasure line and the underwater discoveries both run through him.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The job is leading a bachelor party out on a dive. Take them out to the wreck; the group follows you rather than the other way round.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "This is the game teaching you to dive, so pay attention to the breath and descent controls here. The underwater discoveries on the 100% list use exactly these mechanics, and there is no gentler place to learn them.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Finish the dive and return to close the job. Reported payout is around $400, and Feng Shui follows.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [
+              "m-feng-shui"
+            ],
+            "rewards": [
+              "Around $400, as reported",
+              "Introduces Kenton Rees and the diving controls"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx",
+                "gtabase-missions",
+                "games-gg"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides place this anywhere from eighth to tenth in the chapter."
+              ]
+            }
           }
         },
         {
@@ -577,6 +722,53 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Cal Hampton",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Finish Island Dreams and Cal texts Jason. The marker appears at Jason's house in Key Lento, so there is nowhere to drive to — this one starts at home.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Help Cal move the furniture around. Follow the prompts; there is no right arrangement to work out and nothing to get wrong.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Then you play two in-game games with him, Tenebrae Lux and Street Trash 3. Neither can be lost, so play them for the scene rather than trying to win.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "That is the whole mission. There is no timer, no combat and no fail state, and no reward at the end — if you are chasing 100% this is a box to tick rather than a job to prepare for.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-island-dreams"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-feng-shui",
+                "beebom-feng-shui",
+                "gtabase-missions"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides number this anywhere from seventh to twelfth in the chapter, depending on whether they count optional errands. Taking it as the mission after Island Dreams is more reliable than any number."
+              ]
+            }
           }
         },
         {
@@ -653,6 +845,49 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Story",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "A smuggling run, flown with Lucia. You are the pilot: the job is to reach marked spots on the water and put the aircraft down at each one to drop packages.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Land on the water at each marker rather than flying over it. The drops do not happen from the air, which is the part people fight with on a first run.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Work through the markers until the run is done, then finish the flight.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Then do this before you move on. The next morning, talk to Lucia at Jason's house and accept when she invites you to meditate on the balcony. It is easy to walk past and it is reported to be needed for the Positive Mental Attitude trophy — and it is gone once Chapter 1 ends.",
+                "spoiler": true,
+                "optional": true,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "keengamer-walkthrough",
+                "gtabase-missions"
+              ],
+              "agreement": 2,
+              "conflicts": [
+                "The balcony meditation is reported by one chapter guide as being needed for the Positive Mental Attitude trophy and unavailable after Chapter 1. We have not found a second source confirming either half, so treat it as cheap insurance rather than a settled fact — it costs a minute to do and cannot be gone back for."
+              ]
+            }
           }
         },
         {
@@ -774,6 +1009,57 @@
             "conflicts": [
               "One source reports that two optional errands in Key Lento become unavailable once this mission starts. Neither is required for 100%."
             ]
+          },
+          "character": "jason",
+          "giver": "Story",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Read this before you start the mission, because it is the one point in Chapter 1 where being unprepared costs you money you cannot get back. Make a manual save you are happy to return to, and move your cash — a reported $5,000 or more — into Family Savings. Money in your pockets is lost during what follows, and banked money is not.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "This mission also begins the sequence that takes away access to Jason's original house. Anything you were treating as stored there is worth dealing with first.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The job itself starts at the Visitor Center: collect the bag from the locker there.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The handover goes wrong and you are confronted by corrupt officers. Survive it — this is the fight the mission is built around.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Escape by boat to finish. Home Sweet Home follows, picking up the aftermath as Lucia.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [
+              "m-home-sweet-home"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "keengamer-walkthrough",
+                "gtabase-missions"
+              ],
+              "agreement": 2,
+              "conflicts": [
+                "The advice to bank at least $5,000 beforehand comes from a single chapter guide. The underlying warning — that pocket cash is lost and access to Jason's house ends — is the part worth acting on, and banking money before a story mission costs nothing if the guide turns out to be wrong."
+              ]
+            }
           }
         },
         {
