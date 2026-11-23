@@ -6,9 +6,10 @@ import { VerificationBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
 import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { LastVerified } from "@/components/InfoSections";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoEmbed } from "@/components/VideoEmbed";
-import { Walkthrough } from "@/components/Walkthrough";
+import { MissionWalkthrough } from "@/components/MissionWalkthrough";
 import { getManifest, getMissionGroups } from "@/lib/content";
 import {
   findMission,
@@ -131,7 +132,7 @@ export default async function MissionPage({
 
       {walkthrough ? (
         <div className="mt-6">
-          <Walkthrough walkthrough={walkthrough} itemName={mission.name} />
+          <MissionWalkthrough walkthrough={walkthrough} missionName={mission.name} />
         </div>
       ) : (
         <p className="mt-6 rounded-card border border-line bg-surface p-4 text-sm text-muted">
@@ -189,6 +190,36 @@ export default async function MissionPage({
           </Link>
         </p>
       ) : null}
+
+      {/* Benchmarking found the ranking pages carry FAQPage here and we did
+          not. Built from this mission's own record, so no two pages repeat
+          the same answers. */}
+      <Faq
+        entries={[
+          {
+            q: `How long is ${mission.name} in GTA 6?`,
+            a: `${walkthrough?.steps.length ?? 0} steps. Guides do not agree on a time, and the spread between them is too wide to be useful, so we do not publish one.`,
+          },
+          {
+            q: `Can you fail ${mission.name}?`,
+            a: "Story missions can be restarted from the last checkpoint if things go wrong. Where a mission has a moment that looks like failure but is not — a scripted arrest, for instance — the step says so rather than letting you reload for nothing.",
+          },
+          {
+            q: `Does ${mission.name} count toward 100% completion?`,
+            a: "Story missions count toward the official checklist as a group rather than individually. The 100% requirements page shows what the game actually scores you against.",
+          },
+          {
+            q: "Is anything here missable?",
+            a: "Guides agree the 100% requirements can still be finished in free roam after the story. A few other things are chapter-locked, and where that applies to this mission the step says so.",
+          },
+          {
+            q: "Do I need an account to track this?",
+            a: "No. Tick missions off and it saves in this browser, in whichever playthrough is open. Nothing is sent to us.",
+          },
+        ]}
+        heading={`Questions about ${mission.name}`}
+        structured={missionPageIsIndexable(mission)}
+      />
 
       <p className="mt-4 text-sm">
         <Link href="/missions" className="font-medium hover:text-accent">

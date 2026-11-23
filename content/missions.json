@@ -33,58 +33,67 @@
           "walkthrough": {
             "steps": [
               {
-                "text": "The Prologue begins the moment you start a new game — there is no mission marker to drive to and nothing to find. You open as Lucia inside Hamlet Correctional, and the whole opening is on rails, so your job is to follow the prompts and let the scene play.",
+                "text": "The Prologue begins the moment you start a new game, so there is no marker to drive to and nothing to find. You open as Lucia inside Hamlet Correctional. The whole opening is on rails: your job is to follow the prompts and let the scene play, and you cannot fail any of it.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Start the Prologue in Hamlet Correctional"
               },
               {
-                "text": "Talk to your cellmates when the prompt appears. This is a conversation scene with no fail state and no wrong answer, so take it at your own pace. One guide mentions an inmate working on a crossword; no other guide we checked mentions it, so treat that as a detail rather than something to go looking for.",
+                "text": "Talk to your cellmates when the prompt appears. This is a conversation scene with no fail state and no wrong answer, so take it at your own pace rather than hunting for the best reply. One guide mentions an inmate working on a crossword; no other guide we checked mentions it, so treat that as a detail rather than something to go looking for.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Talk to your cellmates"
               },
               {
-                "text": "A prison guard, CO Wilson, arrives to collect you and the objective changes to go with the prison guard. Follow him through the corridor. You cannot outpace him or wander off — the route is fixed.",
+                "text": "A prison guard, CO Wilson, arrives to collect you and the objective changes to go with the prison guard. Follow him through the corridor. You cannot outpace him or wander off — the route is fixed, and the objective only updates when he reaches the door, so walking ahead achieves nothing.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Follow CO Wilson down the corridor"
               },
               {
-                "text": "You end up in the counselor's office, where the subject is early release. This conversation is what triggers the flashback, so if you are wondering when you get to actually play, this is the handover point.",
+                "text": "You end up in the counselor's office, where the subject is early release. This conversation is what triggers the flashback, so if you have been wondering when you actually get to play rather than walk, this is the handover point.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet the counselor about early release"
               },
               {
-                "text": "The flashback puts you in a Payday Loan store, and this section is the game teaching you its robbery controls — aim, threaten, collect. Everything you learn here is reused by every robbery later in the game, so it is worth paying attention rather than skipping through.",
+                "text": "The flashback puts you in a Payday Loan store, and this section is the game teaching you its robbery controls: aim, threaten, collect. Everything here is reused by every robbery later in the game, including the ones on the 100% checklist, so it is worth paying attention rather than pressing through.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Learn the robbery controls in the flashback"
               },
               {
-                "text": "Aim at the teller and threaten him. Do not shoot. Shooting is not the objective and does not move the scene on — the robbery progresses because you threaten him and take the cash. Players reach for the trigger out of habit here and it achieves nothing.",
+                "text": "Aim at the teller and threaten him. Do not shoot. Shooting is not the objective and it does not move the scene on — the robbery progresses because you threaten him and take the cash. Players reach for the trigger out of habit here and it achieves nothing except noise.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Threaten the teller — do not shoot him"
               },
               {
-                "text": "A customer lunges at Lucia mid-robbery and a button prompt appears. Mash the button as soon as it shows. One guide reports you take a hit if you are slow to react, so do not wait to read it — the prompt is the cue.",
+                "text": "A customer lunges at Lucia mid-robbery and a button prompt appears on screen. Mash the button as soon as it shows rather than waiting to read it; one guide reports you take a hit if you are slow. The prompt itself is the cue.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Break free when the customer grabs Lucia"
               },
               {
-                "text": "You leave the store into a police chase. Keep moving and keep driving until the game takes over; the sequence ends with Lucia arrested outside the coffee shop. There is no reward for trying to lose the police, and being caught is not a failure — you have not done anything wrong and there is nothing to restart.",
+                "text": "You leave the store into a police chase. Keep moving and keep driving until the game takes over. The sequence ends with Lucia arrested outside the coffee shop, there is no reward for trying to lose the police, and being caught is not a failure — you have done nothing wrong and there is nothing to restart.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Keep driving through the scripted police chase"
               },
               {
-                "text": "The scene cuts back to the counselor's office, the flashback closes, and the story moves to Jason. Gone Fishing is next, and it is where you first get to drive something of your own.",
+                "text": "The scene cuts back to the counselor's office, the flashback closes, and the story moves to Jason. Gone Fishing is next, and it is the first mission where you get to drive something of your own.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Watch the arrest and the handover to Jason"
               }
             ],
             "unlockedBy": [],
@@ -142,43 +151,50 @@
                 "text": "Gone Fishing starts on its own once the Prologue ends. This is your first time playing as Jason, and it begins on the water.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Start Gone Fishing as Jason"
               },
               {
                 "text": "Follow Donnie's plane in the boat. It drops packages into the sea for you to pick up as you go.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Follow Donnie's plane in the boat"
               },
               {
                 "text": "Slow down as you come up on each package. This is the one part people repeat: at full speed Cal cannot reach them, so you overshoot and have to circle back. Ease off and let the boat drift in.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Slow down to collect each package"
               },
               {
                 "text": "With the drops collected, the mission moves to a camp where Donnie is being held inside one of the buildings.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Reach the camp where Donnie is held"
               },
               {
                 "text": "There is a hammer behind that building if you want a melee option before going in. It is optional — you can handle the camp without it.",
                 "spoiler": true,
                 "optional": true,
-                "choice": null
+                "choice": null,
+                "heading": "Grab the hammer behind the building"
               },
               {
                 "text": "Once Donnie is free, take the seaplane and fly to Brian's marina. This is where the game introduces Brian Heder.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Fly the seaplane to Brian's marina"
               },
               {
                 "text": "Drive Cal home to finish. Completing the mission unlocks Jason's house in Key Lento, which becomes a save point and a fast-travel anchor for the rest of the early game.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive Cal home to unlock Jason's house"
               }
             ],
             "unlockedBy": [
@@ -230,31 +246,36 @@
                 "text": "Gear Up is a short shopping mission with a fight on the end of it. The objective is simply to go to the gun shop.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive to the gun shop"
               },
               {
                 "text": "Inside, Andrew sells you a longarm. Guides disagree about whether the choice matters; the practical read is that it does not change the mission, so take the shotgun if you would rather keep the money.",
                 "spoiler": false,
                 "optional": false,
-                "choice": "Shotgun is the cheaper pick; the tactical rifle costs more and plays at longer range."
+                "choice": "Shotgun is the cheaper pick; the tactical rifle costs more and plays at longer range.",
+                "heading": "Buy a longarm from Andrew"
               },
               {
                 "text": "The ambush begins as you leave the shop, not while you are browsing. Finish your shopping before you step outside, because you will not get a quiet moment to do it afterwards.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Survive the ambush as you leave"
               },
               {
                 "text": "Fight your way clear with whatever you just bought. Use the cars and the shop front for cover rather than standing in the open.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Use cover rather than standing in the open"
               },
               {
                 "text": "Dying here does not fail the mission. You respawn at Jason's house and the mission still completes — there is no retry screen and no lost progress, so do not reload a save over it.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Dying here does not fail the mission"
               }
             ],
             "unlockedBy": [
@@ -304,25 +325,29 @@
                 "text": "Jason's Ganado has taken a beating and this short mission is the game showing you the repair shop. Get in and drive to Coastal Auto Care.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive the Ganado to Coastal Auto Care"
               },
               {
                 "text": "Joey handles the work. Take the engine restore — guides put it at about $100 — which is the repair the mission is actually asking for.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Pay Joey for the engine restore"
               },
               {
                 "text": "The respray is free here, so change the colour while you are in the bay even if you do not need to. It costs nothing and you will want to know where this shop is later, because a respray is how you drop police heat.",
                 "spoiler": false,
                 "optional": true,
-                "choice": null
+                "choice": null,
+                "heading": "Take the free respray while you are there"
               },
               {
                 "text": "Drive out to finish. The real payoff is the shop itself: from now on you know somewhere to repair and respray, which matters more than this mission does.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Leave the shop to finish"
               }
             ],
             "unlockedBy": [
@@ -373,31 +398,36 @@
                 "text": "Brian sends Jason to collect rent from a tenant. It is a boutique on paper; what is behind it is the reason the mission exists.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Go to collect Brian's rent"
               },
               {
                 "text": "Talk to the clerk. He cannot pay, and no amount of pressing changes that — the conversation is going where it is going.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Talk to the clerk who cannot pay"
               },
               {
                 "text": "The shop is a front for an acid lab. Since the rent is not coming, Jason takes the product instead. Head through the back.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Find the acid lab behind the shop"
               },
               {
                 "text": "There are keypad doors inside. Several guides publish codes for them; we have not been able to confirm those numbers against a second source, so we do not print them here — follow the prompts in the mission rather than typing in a code from a guide that might be wrong.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Work past the keypad doors"
               },
               {
                 "text": "Load up and drive the goods to Brian's lockup to finish. Reported payout is around $600.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Deliver the goods to Brian's lockup"
               }
             ],
             "unlockedBy": [],
@@ -446,43 +476,50 @@
                 "text": "Cal has a job: there is a red Imponte Phoenix sitting in the Hamlet police impound, and he would like it not to be. Meet him to start.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Cal about the Imponte Phoenix"
               },
               {
                 "text": "Get into the impound yard. There is more than one way in — guides describe using the tow truck to drop the car out, or simply bursting through the gate. Neither is wrong; the quiet option just buys you a few seconds.",
                 "spoiler": false,
                 "optional": false,
-                "choice": "Tow truck is the quieter way in; the gate is the faster one."
+                "choice": "Tow truck is the quieter way in; the gate is the faster one.",
+                "heading": "Get into the Hamlet police impound"
               },
               {
                 "text": "Starting the engine is what alerts the yard, not approaching the car. So line up your exit before you turn the key rather than after.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Line up your exit before starting the engine"
               },
               {
                 "text": "You will be chased. Lose the police rather than fighting them — you are in a car Cal wants back in one piece.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Lose the police rather than fighting them"
               },
               {
                 "text": "Get the Phoenix resprayed. This is the mission teaching you that a new colour drops your heat, which is worth remembering well past this job.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Respray the Phoenix to drop your heat"
               },
               {
                 "text": "Change your clothes as well. Guides report that a change of outfit clears heat the same way a respray does, and the mission uses it to finish clean.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Change your clothes to clear the rest"
               },
               {
                 "text": "Deliver the car to Brian's garage to close the job.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Deliver the car to Brian's garage"
               }
             ],
             "unlockedBy": [],
@@ -530,19 +567,22 @@
                 "text": "Another rent run for Brian. Drive out to Key Lento to see Mandy, one of his tenants.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive to Key Lento to see Mandy"
               },
               {
                 "text": "The rent is not what you leave with. Mandy's kitchen sink is blocked, and the job turns into unblocking it — follow the prompts in her kitchen rather than looking for a way to press her about money.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Unblock the kitchen sink instead of collecting rent"
               },
               {
                 "text": "Finish the plumbing and the mission closes. It is short, and it is mandatory for 100%, so do not skip it on the assumption that a sink is optional.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Finish the plumbing to close the mission"
               }
             ],
             "unlockedBy": [],
@@ -593,31 +633,36 @@
                 "text": "Meet Brian at the Crastenburg pool bar in southern Key Lento to start. Cal is part of this one too.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Brian at the Crastenburg pool bar"
               },
               {
                 "text": "Stop at the liquor store for Cal on the way. It is a short errand and the mission will not move on until it is done.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Stop at the liquor store for Cal"
               },
               {
                 "text": "Arnold is at the Radar Station on Maroon Key. Drive out there — this is the longest stretch of the mission, so take something quick.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive to the Radar Station on Maroon Key"
               },
               {
                 "text": "He runs. The chase is in two parts: by vehicle first, then on foot once he abandons it. Stay close on the driving section, because catching up after he bails is harder than not falling behind in the first place.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Chase Arnold by vehicle, then on foot"
               },
               {
                 "text": "At the end you choose whether to kill Arnold or let him go. Guides report the choice shapes your criminal profile, and that neither option opens any further missions involving him — so pick the one you want for your playthrough rather than hunting for the one that unlocks more. Nothing is lost either way.",
                 "spoiler": true,
                 "optional": false,
-                "choice": "Kill Arnold, or spare him. Reported to affect your criminal profile and nothing else."
+                "choice": "Kill Arnold, or spare him. Reported to affect your criminal profile and nothing else.",
+                "heading": "Choose whether to kill or spare Arnold"
               }
             ],
             "unlockedBy": [
@@ -666,25 +711,29 @@
                 "text": "Kenton Rees runs a shop in Key Lento. Meet him there — this is your introduction to him, and he matters later: the Kenton treasure line and the underwater discoveries both run through him.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Kenton Rees at his Key Lento shop"
               },
               {
                 "text": "The job is leading a bachelor party out on a dive. Take them out to the wreck; the group follows you rather than the other way round.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Take the bachelor party out to the wreck"
               },
               {
                 "text": "This is the game teaching you to dive, so pay attention to the breath and descent controls here. The underwater discoveries on the 100% list use exactly these mechanics, and there is no gentler place to learn them.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Learn the diving controls you will need later"
               },
               {
                 "text": "Finish the dive and return to close the job. Reported payout is around $400, and Feng Shui follows.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Finish the dive and collect your pay"
               }
             ],
             "unlockedBy": [],
@@ -735,25 +784,29 @@
                 "text": "Finish Island Dreams and Cal texts Jason. The marker appears at Jason's house in Key Lento, so there is nowhere to drive to — this one starts at home.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Answer Cal's text at Jason's house"
               },
               {
                 "text": "Help Cal move the furniture around. Follow the prompts; there is no right arrangement to work out and nothing to get wrong.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Move the furniture with Cal"
               },
               {
                 "text": "Then you play two in-game games with him, Tenebrae Lux and Street Trash 3. Neither can be lost, so play them for the scene rather than trying to win.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Play Tenebrae Lux and Street Trash 3"
               },
               {
                 "text": "That is the whole mission. There is no timer, no combat and no fail state, and no reward at the end — if you are chasing 100% this is a box to tick rather than a job to prepare for.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Finish — there is nothing to fail here"
               }
             ],
             "unlockedBy": [
@@ -857,25 +910,29 @@
                 "text": "A smuggling run, flown with Lucia. You are the pilot: the job is to reach marked spots on the water and put the aircraft down at each one to drop packages.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Fly the smuggling run with Lucia"
               },
               {
                 "text": "Land on the water at each marker rather than flying over it. The drops do not happen from the air, which is the part people fight with on a first run.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Land on the water at each marker"
               },
               {
                 "text": "Work through the markers until the run is done, then finish the flight.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Work through every drop"
               },
               {
                 "text": "Then do this before you move on. The next morning, talk to Lucia at Jason's house and accept when she invites you to meditate on the balcony. It is easy to walk past and it is reported to be needed for the Positive Mental Attitude trophy — and it is gone once Chapter 1 ends.",
                 "spoiler": true,
                 "optional": true,
-                "choice": null
+                "choice": null,
+                "heading": "Take Lucia's balcony meditation the next morning"
               }
             ],
             "unlockedBy": [],
@@ -1021,31 +1078,36 @@
                 "text": "Read this before you start the mission, because it is the one point in Chapter 1 where being unprepared costs you money you cannot get back. Make a manual save you are happy to return to, and move your cash — a reported $5,000 or more — into Family Savings. Money in your pockets is lost during what follows, and banked money is not.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Bank your cash and save before you start"
               },
               {
                 "text": "This mission also begins the sequence that takes away access to Jason's original house. Anything you were treating as stored there is worth dealing with first.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Deal with anything stored at Jason's house"
               },
               {
                 "text": "The job itself starts at the Visitor Center: collect the bag from the locker there.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Collect the bag from the Visitor Center locker"
               },
               {
                 "text": "The handover goes wrong and you are confronted by corrupt officers. Survive it — this is the fight the mission is built around.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Survive the corrupt officers"
               },
               {
                 "text": "Escape by boat to finish. Home Sweet Home follows, picking up the aftermath as Lucia.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Escape by boat"
               }
             ],
             "unlockedBy": [],

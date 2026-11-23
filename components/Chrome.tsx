@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 import { NAV_SECTIONS } from "@/lib/nav";
 import { formatDate } from "@/lib/seo";
@@ -25,9 +25,13 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
         >
           {columns.map((section) => (
             <div key={section.id}>
-              <h2 className="text-xs font-semibold tracking-wide text-ink uppercase">
+              {/* Not <h2>. These are navigation labels, and as headings they
+                  appeared in the outline of every page on the site — four of
+                  the Prologue page's seven h2 elements were footer columns,
+                  which buries the page's real structure. */}
+              <p className="text-xs font-semibold tracking-wide text-ink uppercase">
                 {section.label}
-              </h2>
+              </p>
               <ul className="mt-2 space-y-1.5">
                 {section.children.map((child) => (
                   <li key={child.href}>
@@ -44,9 +48,9 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
           ))}
 
           <div>
-            <h2 className="text-xs font-semibold tracking-wide text-ink uppercase">
+            <p className="text-xs font-semibold tracking-wide text-ink uppercase">
               Explore
-            </h2>
+            </p>
             <ul className="mt-2 space-y-1.5">
               <li>
                 <Link

@@ -204,6 +204,20 @@ export const missableSchema = strict({
  * mission's own name is visible.
  */
 export const walkthroughStepSchema = strict({
+  /**
+   * A short action title, rendered as a heading above the step.
+   *
+   * Added after benchmarking against the pages that rank: our walkthrough
+   * had no headings at all, so the nine steps were an unlabelled list and
+   * the actual guidance was invisible to anything reading the heading
+   * outline. The pages that rank make every step a heading and write it as
+   * an action — "Follow CO Wilson to the counselor's office" rather than
+   * "step 3".
+   *
+   * Write it as something a stuck player would recognise or search for.
+   * Optional, because an older walkthrough without one still renders.
+   */
+  heading: z.string().min(1).nullable().optional().default(null),
   /** Our own description. Never copied from a guide. */
   text: z.string().min(1),
   spoiler: z.boolean().optional().default(false),

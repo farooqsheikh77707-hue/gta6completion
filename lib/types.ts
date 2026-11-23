@@ -201,6 +201,8 @@ export function isCrossChecked(evidence: Evidence | null): boolean {
  * to read where the step after it is not.
  */
 export type WalkthroughStep = {
+  /** Short action title, rendered as the step's heading. See lib/schema.ts. */
+  heading: string | null;
   text: string;
   spoiler: boolean;
   optional: boolean;
