@@ -54,6 +54,11 @@
       "contentVersion": 11,
       "date": "2026-11-23",
       "summary": "The Prologue walkthrough is longer and more careful. It now explains where each scene goes and what to expect, including the counselor office conversation that starts the flashback and the button prompt when a customer lunges during the robbery. Two earlier claims were corrected: whether the police chase can be escaped is disputed between guides, so the page records the disagreement instead of stating one version as fact, and the crossword detail is marked as coming from a single guide. A full playthrough video by GTA Series Videos is embedded, and nothing loads from YouTube until you press play."
+    },
+    {
+      "contentVersion": 12,
+      "date": "2026-11-23",
+      "summary": "Six missions now have full walkthroughs. Unwanted Attention explains that starting the engine is what alerts the impound yard, not walking up to the car, so you line up your exit first, and that a respray or a change of clothes both drop police heat. Just a Scratch points out the respray at Coastal Auto Care is free and worth doing while you are there. Lab Fees deliberately does not reprint the keypad codes other guides publish, because no second source confirms them and a wrong code wastes your time."
     }
   ]
 }

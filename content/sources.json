@@ -180,6 +180,27 @@
       "url": "https://gtabase.com/gta-6/missions",
       "accessedAt": "2026-11-23",
       "publishedAt": null
+    },
+    {
+      "id": "vgc-lab-fees",
+      "name": "Video Games Chronicle — GTA 6 Lab Fees Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-lab-fees-mission-walkthrough/",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-unwanted-attention",
+      "name": "Video Games Chronicle — GTA 6 Unwanted Attention Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-unwanted-attention-mission-walkthrough/",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
+    },
+    {
+      "id": "gtabase-unwanted-attention",
+      "name": "GTABase — GTA 6 Unwanted Attention",
+      "url": "https://www.gtabase.com/gta-6/missions/unwanted-attention",
+      "accessedAt": "2026-11-23",
+      "publishedAt": null
     }
   ]
 }

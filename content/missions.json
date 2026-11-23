@@ -295,6 +295,53 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Story",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Jason's Ganado has taken a beating and this short mission is the game showing you the repair shop. Get in and drive to Coastal Auto Care.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Joey handles the work. Take the engine restore — guides put it at about $100 — which is the repair the mission is actually asking for.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The respray is free here, so change the colour while you are in the bay even if you do not need to. It costs nothing and you will want to know where this shop is later, because a respray is how you drop police heat.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "text": "Drive out to finish. The real payoff is the shop itself: from now on you know somewhere to repair and respray, which matters more than this mission does.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-gear-up"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "Introduces Coastal Auto Care for repairs and resprays"
+            ],
+            "evidence": {
+              "sources": [
+                "gtabase-missions",
+                "powerpyx"
+              ],
+              "agreement": 2,
+              "conflicts": [
+                "No guide we read gives a full step list for this mission, which fits how short it is. The repair price of about $100 comes from a single source."
+              ]
+            }
           }
         },
         {
@@ -314,6 +361,59 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Brian",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Brian sends Jason to collect rent from a tenant. It is a boutique on paper; what is behind it is the reason the mission exists.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Talk to the clerk. He cannot pay, and no amount of pressing changes that — the conversation is going where it is going.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The shop is a front for an acid lab. Since the rent is not coming, Jason takes the product instead. Head through the back.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "There are keypad doors inside. Several guides publish codes for them; we have not been able to confirm those numbers against a second source, so we do not print them here — follow the prompts in the mission rather than typing in a code from a guide that might be wrong.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Load up and drive the goods to Brian's lockup to finish. Reported payout is around $600.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [],
+            "rewards": [
+              "Around $600, as reported by one guide"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-lab-fees",
+                "games-gg",
+                "gtabase-missions"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on where Lab Fees sits in the order — one lists it fourth overall, while our own order places it fifth, after Just a Scratch.",
+                "Keypad codes are published by some guides but we found no second source confirming them, so they are not repeated here."
+              ]
+            }
           }
         },
         {
@@ -333,6 +433,71 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Cal Hampton",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "text": "Cal has a job: there is a red Imponte Phoenix sitting in the Hamlet police impound, and he would like it not to be. Meet him to start.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Get into the impound yard. There is more than one way in — guides describe using the tow truck to drop the car out, or simply bursting through the gate. Neither is wrong; the quiet option just buys you a few seconds.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Tow truck is the quieter way in; the gate is the faster one."
+              },
+              {
+                "text": "Starting the engine is what alerts the yard, not approaching the car. So line up your exit before you turn the key rather than after.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "You will be chased. Lose the police rather than fighting them — you are in a car Cal wants back in one piece.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Get the Phoenix resprayed. This is the mission teaching you that a new colour drops your heat, which is worth remembering well past this job.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Change your clothes as well. Guides report that a change of outfit clears heat the same way a respray does, and the mission uses it to finish clean.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "Deliver the car to Brian's garage to close the job.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [],
+            "rewards": [
+              "Teaches that a respray and a change of clothes both drop heat"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-unwanted-attention",
+                "gtabase-unwanted-attention",
+                "games-gg"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides give different starting points: one says to meet Cal on the north beach of Key Lento, another points to a marker at Corsair Keys."
+              ]
+            }
           }
         },
         {
