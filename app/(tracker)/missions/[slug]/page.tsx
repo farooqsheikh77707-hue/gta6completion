@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { VerificationBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
 import { LastVerified } from "@/components/InfoSections";
+import { RegionMap } from "@/components/RegionMap";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { Walkthrough } from "@/components/Walkthrough";
@@ -101,6 +102,12 @@ export default async function MissionPage({
 
       {mission.hint ? (
         <p className="mt-4 text-sm text-muted">{mission.hint}</p>
+      ) : null}
+
+      {/* We cannot screenshot the mission, but we can show where it happens
+          on a real map. See components/RegionMap.tsx. */}
+      {mission.region ? (
+        <RegionMap region={mission.region} label={mission.name} />
       ) : null}
 
       {walkthrough ? (
