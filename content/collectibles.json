@@ -861,7 +861,7 @@
       "requiredFor100": false,
       "total": 112,
       "totalConfirmed": false,
-      "blurb": "Also listed as Geographies of Trash. A hundred and twelve pieces spread across eleven kinds of discarded object. It does not appear in any 100% checklist we read, so it is tracked here as optional rather than counted toward completion.",
+      "blurb": "A hundred and twelve discarded objects — mattresses, fridges, pallets, cones — painted and left where they lie, copying the real Miami project the name comes from. No 100% checklist we read includes them, so they are tracked here as optional.",
       "breakdown": [
         {
           "name": "Containers",
@@ -910,14 +910,95 @@
       ],
       "evidence": {
         "sources": [
-          "powerpyx"
+          "powerpyx",
+          "gtabase-ahol",
+          "icileonida-ahol"
         ],
-        "agreement": 1,
+        "agreement": 2,
         "conflicts": [
-          "Only one source lists this category. Its total is not corroborated, and no 100% checklist we read includes it."
+          "Two sources list the category and a third restates its total, but that third page also carries claims we know to be wrong, so the 112 is recorded as weakly supported rather than corroborated. Published totals run 28, 33, 50 and 112, partly because some guides count the commissioned wall murals instead of these painted objects. No 100% checklist we read includes the category at all."
         ]
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "You do not need these for 100%",
+          "body": "This is the first thing to know, because the category is large enough to look intimidating. Ahol Street Art does not appear in any 100% completion checklist we have read. The game counts the pieces you find, but nothing on the completion requirement list asks for them. Collect them because you want to, not because the percentage needs it.",
+          "sourceIds": [
+            "powerpyx",
+            "endgametools",
+            "game-checklists"
+          ],
+          "conflict": "Said from absence rather than from a statement: no checklist we read includes this category, and none of them explicitly rules it out either. If your in-game completion tracker lists it, trust the tracker."
+        },
+        {
+          "heading": "What they actually are",
+          "body": "They are not murals on walls. They are discarded objects that have been painted and left where they lie — mattresses, fridges, pallets, traffic cones, buckets, wheels, chairs, armchairs, tyres, televisions and shipping containers. The game tracks them as Ahol Street Art out of 112. Because they are rubbish by design, they sit where rubbish sits: alleyways, back lots, kerbsides and the gaps behind buildings.",
+          "sourceIds": [
+            "powerpyx",
+            "gtabase-ahol",
+            "icileonida-ahol"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The real artist behind them",
+          "body": "Ahol Sniffs Glue is a real Miami street artist, David Anasagasti, known for painting heavy-lidded droopy eyes around the city. Geographies of Trash is his own long-running project: he rides through Miami, paints the discarded objects he finds, and leaves them exactly where they were. The collectible copies that method rather than inventing one, which is why the pieces are scattered in alleys instead of displayed anywhere. Rockstar is reported to have commissioned more than fifty real street artists for the artwork in the game, and his work was among the first that players recognised.",
+          "sourceIds": [
+            "geographies-of-trash",
+            "nbcnews-ahol",
+            "hyperallergic-miami-artists",
+            "usaartnews-gta6-artists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Not the same as the murals",
+          "body": "Searching for GTA 6 street art will bring up two different things, and the counts will not line up. The commissioned wall murals around the map are one collection. Ahol's painted objects are another. A list of thirty-odd street art or mural locations is describing the murals, not these. Check which one a guide means before you follow its map.",
+          "sourceIds": [
+            "gta6map-uk-street-art",
+            "gtabase-ahol"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Which objects are most common",
+          "body": "If you want to know what you are scanning for, the pieces are reported to break down as 15 containers, 13 cones, 13 pallets, 11 buckets, 10 mattresses, 9 wheels, 9 fridges, 9 chairs, 8 tyres, 8 televisions and 7 armchairs. Containers, cones and pallets are over a third of the total between them, so industrial and service areas are better hunting than residential streets.",
+          "sourceIds": [
+            "powerpyx"
+          ],
+          "conflict": "This breakdown comes from one guide. The eleven figures do add up to 112, which is at least internally consistent, but no second source lists them by type."
+        },
+        {
+          "heading": "Collect them while you are doing something else",
+          "body": "There is no reward tied to the count that any guide reports, and the pieces are in the sort of places other collectibles already take you. Treat them as something to pick up in passing while you work on cards, magazines or WAiNK scans, rather than a trip of their own.",
+          "sourceIds": [
+            "powerpyx",
+            "gtabase-ahol"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Nobody agrees how many there are",
+          "body": "Work from your own in-game counter on this one. It is the only number that is definitely about the right collection.",
+          "sourceIds": [
+            "powerpyx",
+            "gtabase-ahol",
+            "gta6map-uk-street-art",
+            "icileonida-ahol"
+          ],
+          "conflict": "Totals run 28, 33, 50 and 112 across the guides we read. Some of that gap is the murals being counted instead of these objects, and some is maps that are simply incomplete and say so. The 112 has weak second-source support: one page restates it along with the in-game counter format, but that page also carries claims we know to be wrong."
+        },
+        {
+          "heading": "Where to check your progress",
+          "body": "Progress, then Collections. It shows your finds against the total the game itself uses, which settles the disagreement above for your save.",
+          "sourceIds": [
+            "powerpyx",
+            "icileonida-ahol"
+          ],
+          "conflict": null
+        }
+      ]
     }
   ]
 }

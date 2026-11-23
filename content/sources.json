@@ -362,6 +362,64 @@
       "url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
       "accessedAt": "2026-11-24",
       "publishedAt": null
+    },
+    {
+      "id": "gtabase-ahol",
+      "name": "GTABase — All GTA 6 Ahol Street Art Locations",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=ahol-street-art",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gta6map-uk-street-art",
+      "name": "GTA6Map.uk — All GTA 6 Street Art or Mural Locations (Map and List)",
+      "url": "https://gta6map.uk/markers/street-art/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "icileonida-ahol",
+      "name": "Ici Leonida — Ahol Street Art GTA 6",
+      "url": "https://icileonida.com/wiki/ahol-street-art-gta-6/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null,
+      "independenceNote": "Corroborates the 112 figure and the in-game counter format, but the same page carries claims we know to be wrong, so it is recorded as weak support rather than confirmation."
+    },
+    {
+      "id": "geographies-of-trash",
+      "name": "Geographies of Trash — Ahol Sniffs Glue (the artist's own site)",
+      "url": "https://www.geographiesoftrash.org/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null,
+      "independentOrigin": "established",
+      "independenceNote": "The artist's own site, and the primary source for his working method. Not a games guide and not derived from one."
+    },
+    {
+      "id": "hyperallergic-miami-artists",
+      "name": "Hyperallergic — The Real Miami Museums and Artists Behind GTA VI's Vice City",
+      "url": "https://hyperallergic.com/the-real-miami-museums-and-artists-behind-gta-vis-vice-city/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null,
+      "independentOrigin": "established",
+      "independenceNote": "Art-press reporting on the real artists behind the game's murals. Independent of the completion-guide ecosystem."
+    },
+    {
+      "id": "usaartnews-gta6-artists",
+      "name": "USA Art News — GTA 6 Features Miami's Bass Museum and Pérez Art Museum",
+      "url": "https://usaartnews.com/news/grand-theft-auto-vi-features-miami-art-museums-and-artists/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null,
+      "independentOrigin": "established",
+      "independenceNote": "Art-press reporting on Rockstar's commissions. Independent of the completion-guide ecosystem."
+    },
+    {
+      "id": "nbcnews-ahol",
+      "name": "NBC News — An 'eye' for trash? This Latino artist is a hit during Art Basel",
+      "url": "https://www.nbcnews.com/news/latino/eye-trash-latino-artist-hit-art-basel-rcna7560",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null,
+      "independentOrigin": "established",
+      "independenceNote": "News reporting on the artist, predating the game. Primary context for who he is."
     }
   ]
 }
