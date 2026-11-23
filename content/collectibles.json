@@ -443,7 +443,7 @@
       "total": 34,
       "totalConfirmed": false,
       "trackedVia": "r-magazines",
-      "blurb": "Thirty of the thirty-four are enough. The category is two things counted together, and one guide reports that some of them sit inside buildings you pass through during the story.",
+      "blurb": "Thirty of the thirty-four are enough, so you have four spare. Five of them are in Jason's house and reported to close with it when Tourist Trap starts — which is most of your margin in one building.",
       "breakdown": [
         {
           "name": "Magazines, books and comics",
@@ -462,7 +462,84 @@
         ],
         "agreement": 3
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "What you actually need",
+          "body": "You need 30 of the 34, so you have four spare. The 34 is two different things added together: 27 magazines, books and comics that you read where you find them, and 7 book swaps. Both count toward the same requirement, so you cannot finish this one without doing some of each.",
+          "sourceIds": [
+            "powerpyx-magazines",
+            "game-checklists-magazines",
+            "endgametools"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Read the five at Jason's house before Tourist Trap",
+          "body": "Five of them sit in and around Jason's house in Key Lento, and the house is reported to close for good once Tourist Trap starts. Ashes of Glory is on the table beside the bed. Lethal By Design is on the living room table. Orca: A Whole Different Animal is on the living room table by the east window. Off the Hook is on the workbench in the tool shed underneath the house. Body Copy is on the back deck near the weight equipment. Collect all five in one walk through the house before you start that mission.",
+          "sourceIds": [
+            "powerpyx-magazines",
+            "game-checklists-magazines",
+            "keengamer-ch1-missables",
+            "archynewsy-magazines"
+          ],
+          "conflict": "Guides disagree on how bad missing these is. Some report the same titles spawn elsewhere later, and one counts only three of the five as truly lost. Here is why it is worth five minutes anyway: you need 30 of 34. If all five really were gone, you would be left with 29 — one short. Nobody can tell you from outside which version is right, and the house walk costs you almost nothing."
+        },
+        {
+          "heading": "Two more are inside the motel in Chapter 2",
+          "body": "Two magazine pickups are in the Starlet Motel, and the motel closes when Checking Out begins. These are reported to appear in other places later, so they are less urgent than the house five — but they are free if you grab them while you still live there.",
+          "sourceIds": [
+            "thegameswiki-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Check every shop magazine rack",
+          "body": "Most of the non-missable ones are on magazine racks inside shops and gas stations, which are easy to drive straight past. Confirmed racks include the 247 in Key Lento, the Xero Food Mart in La Perle, the Alpha gas station near the Starlet Motel in Gellhorn, and the Ron Stop'n'Snack on Washington Beach. One is not in a shop at all: High Rollerz is in the upstairs hallway of Jack of Hearts in Crosstown. Make a habit of looking at the rack whenever you walk into a store.",
+          "sourceIds": [
+            "powerpyx-magazines",
+            "metaforge-magazines"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Book swaps work differently",
+          "body": "The seven book swaps are not shop pickups. They are at the little free libraries you find around the map, and you read the title from the library itself. Seven of them exist and all seven count, so if you are short near the end these are the most reliable places to pick up the difference.",
+          "sourceIds": [
+            "powerpyx-magazines",
+            "game-checklists"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Reading one is not the same as scanning it",
+          "body": "This is the thing people get wrong most. Reading a magazine adds to this count. Scanning a magazine cover with the WAiNK app on your phone is a separate action that unlocks a look, and that goes toward Discovered Styles instead. Two different counters, from the same object. If this number is not moving, check whether you scanned when you meant to read.",
+          "sourceIds": [
+            "allgtaworld-styles",
+            "egamers-styles"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Where to check your progress",
+          "body": "Progress, then Collections, then Exploration, then Magazines, Books & Comics. It counts the magazines and the book swaps together, which is the same way the requirement counts them.",
+          "sourceIds": [
+            "powerpyx",
+            "endgametools"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The total is not settled",
+          "body": "Plan around 30 of 34, because that is the figure three checklists agree on, and trust your own collection screen over any guide if the two disagree.",
+          "sourceIds": [
+            "powerpyx-magazines",
+            "metaforge-magazines",
+            "game-checklists-magazines"
+          ],
+          "conflict": "Totals range from 27 to 29 to 34 depending on whether a guide counts book swaps in the same number. Individual entries are disputed too: Foiled is placed west of Gullet Marsh by one guide and in Belville by another, and issue numbers do not always match between guides."
+        }
+      ]
     },
     {
       "id": "meditation-spots",
@@ -554,7 +631,7 @@
       "total": 79,
       "totalConfirmed": false,
       "trackedVia": "r-styles",
-      "blurb": "Seventy of the seventy-nine are enough. Styles are not one kind of thing: the count folds together looks taken from magazines, tattoo designs and watches.",
+      "blurb": "Seventy of the seventy-nine are enough. Styles are four things counted as one: magazine scans for Jason, for Lucia, magazine tattoos, and luxury watches. Neither the scans nor the watches get you to seventy alone.",
       "breakdown": [
         {
           "name": "Jason's magazine styles",
@@ -581,7 +658,82 @@
         ],
         "agreement": 3
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "What you actually need",
+          "body": "You need 70 of the 79, so you have nine spare. The 79 is four different things counted as one: 13 magazine styles for Jason, 15 for Lucia, 17 magazine tattoos, and 34 luxury watches. The first three are all magazine scans, which makes 45 scans and 34 watches.",
+          "sourceIds": [
+            "game-checklists-styles",
+            "allgtaworld-styles",
+            "egamers-styles"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "You cannot finish this with only one half",
+          "body": "This is worth working out before you start hunting. Scan every magazine and you have 45, which still leaves 25 watches to find. Pick up every watch and you have 34, which still leaves 36 magazine scans. There is no route through this requirement that skips either side, so plan on doing both rather than committing to one.",
+          "sourceIds": [
+            "game-checklists-styles",
+            "allgtaworld-styles"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Magazine styles are scanned, not bought",
+          "body": "You unlock these by pointing the WAiNK app on your in-game phone at a magazine cover. Open the phone with D-pad Up, press R1 or RB for WAiNK, and aim at the cover until it registers. Some magazines are tied to one character, so if a scan will not take, switch to the other one and try again. A few covers unlock more than one look.",
+          "sourceIds": [
+            "allgtaworld-styles",
+            "egamers-styles",
+            "game-checklists-styles"
+          ],
+          "conflict": "One guide states that scanning covers does not unlock styles, which contradicts every other guide we read and the way the progress screen is described. We have gone with the majority."
+        },
+        {
+          "heading": "The watches come to you if you do Gang Operations",
+          "body": "Luxury watches are ordinary pickups with a gold icon, not scans. Most of them are reported to sit inside Gang Operations locations, and clearing those is already required for 100%. So do the Gang Operations first and a large share of the 34 arrives without a separate hunt. Whatever is left afterward is a short cleanup rather than a full sweep.",
+          "sourceIds": [
+            "allgtaworld-styles",
+            "egamers-styles"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Watches also unlock two cheats",
+          "body": "Ten watches unlock Move Time Forward and twenty unlock Pause Time of Day. Both only work after you finish the story, so they are a reward for the cleanup rather than something to rush for early.",
+          "sourceIds": [
+            "allgtaworld-styles"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Scanning a tattoo does not help your WAiNK count",
+          "body": "WAiNK is used for two separate requirements and this trips people up in both directions. Scanning a magazine tattoo counts here, toward Discovered Styles. Scanning a landmark, curiosity, sculpture or tag counts toward the 100 WAiNK Locations instead. Same app, two counters, and neither one feeds the other.",
+          "sourceIds": [
+            "allgtaworld-styles",
+            "powerpyx"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Where to check your progress",
+          "body": "Progress, then Collections, then Discovered Styles. It shows the total rather than splitting it cleanly by type, so the fastest way to tell where you stand is to count your watches — if you have most of the 34, the rest of the gap is magazine scans.",
+          "sourceIds": [
+            "game-checklists-styles",
+            "allgtaworld-styles"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Published location lists are still incomplete",
+          "body": "Nine spare out of 79 is a comfortable margin, so scan every cover you pass and pick up watches as you clear Gang Operations, and you are unlikely to need a full location list at all.",
+          "sourceIds": [
+            "game-checklists-styles",
+            "egamers-styles"
+          ],
+          "conflict": "Coverage is thin and uneven. One guide lists only 11 magazines and 4 watches by name, and the 79 total has not been corroborated against a finished collection screen anywhere we looked."
+        }
+      ]
     },
     {
       "id": "kenton-sets",
