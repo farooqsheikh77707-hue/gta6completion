@@ -31,6 +31,7 @@ import {
 } from "@/lib/seo";
 import { CategoryGuide } from "@/components/CategoryGuide";
 import { Container } from "@/components/Container";
+import { SetSizeChart } from "@/components/SetSizeChart";
 
 type RouteParams = { category: string };
 
@@ -101,6 +102,16 @@ export default async function CollectibleCategoryPage({
         sources={getSources()}
         categoryName={group.name}
       />
+
+      {/* Where a category's parts differ in size, the chart makes the
+          "skip the biggest" advice obvious in a way the sentence does not. */}
+      {group.id === "collectible-card-sets" ? (
+        <SetSizeChart
+          sets={group.breakdown}
+          skipCount={3}
+          caption="Every set is a different size, and you only need fifteen of the eighteen. Skipping the three longest is the difference between hunting 372 cards and 480."
+        />
+      ) : null}
 
       <CategoryBreakdown
         group={group}
