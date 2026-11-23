@@ -2091,6 +2091,111 @@
             ]
           }
         }
+      ],
+      "guide": [
+        {
+          "heading": "What this chapter is",
+          "body": "Thirty missions and the longest stretch in the game. You move to Vice City, meet the people who will give you work, and build toward the heist that closes the chapter. It is also where missions start splitting between Jason and Lucia individually, so expect to switch characters more than you did before.",
+          "sourceIds": [
+            "vgc-chapter-3",
+            "keengamer-walkthrough",
+            "readdork-walkthrough"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "There is no single mission to prepare for",
+          "body": "Chapters 1 and 2 each had one door that closed. This one does not work that way. Instead, several things expire at different moments — some when you leave a particular building, some on a timer, some when the chapter simply ends. So rather than one save before one mission, work through the list below as you go.",
+          "sourceIds": [
+            "vgc-chapter-3",
+            "everyblip-missables",
+            "metaforge-ch3-missables"
+          ],
+          "conflict": "Guides split three ways. One names The Cartel Heist as the point of no return, one says no guide identifies one, and one says there is no hard gate like Tourist Trap. We have not taken a side, because the practical advice is the same either way."
+        },
+        {
+          "heading": "Vanessa's laptop is the best thing in the chapter",
+          "body": "In the apartment there is a laptop that leads to a free garage and a free car, and it is gone the moment you leave for good. The clues are in the room with you: a romance novel in the bathroom, a notepad by the bed, and a framed photo with her dog's collar by the door. If you would rather not work it out, the password is Muffins, Queen, 15. The laptop then points you to a garage past the closed-down Auntie's Place, the one with a bow drawn by the door, and the code there is 92665. Inside is Vanessa's Growler. Do all of this before you leave the apartment, because afterwards the garage is reported to refuse the code.",
+          "sourceIds": [
+            "gamerant-laptop",
+            "gtaboom-growler",
+            "thebiglead-growler",
+            "metaforge-ch3-missables",
+            "theclick-ch3-missables"
+          ],
+          "conflict": "What it costs to register the car is disputed: one guide says it is free at Pan 'n' Spray, another reports a fee of about $29,450. Guides also call the apartment Boobie's, Vanessa's and Auntie's Place, which makes searching for it confusing."
+        },
+        {
+          "heading": "Three missions are really one chain",
+          "body": "This is the most useful thing to know about the chapter, and no mission list shows it. In Company Property you are moving weapons crates, and every crate you lose costs you one explosive charge later. In Hidden Charges you use those charges on the East, South and West cell towers, in any order you like. In The Cartel Heist, the towers you managed to bring down decide how long you have inside the bank — all three is reported to buy you about eleven minutes before the police arrive. So protect the crates in the first mission even though nothing on screen tells you they matter yet.",
+          "sourceIds": [
+            "egamers-company-property",
+            "magicgameworld-company-property",
+            "egamers-cartel-heist"
+          ],
+          "conflict": "The exact timer varies by source between about 10:47 and 11 minutes. One guide also claims the vault will not open at all unless all three towers went down, which the others contradict by describing fewer charges as simply less time. Saving every crate makes the question moot."
+        },
+        {
+          "heading": "Robbing the vault makes the escape the hard part",
+          "body": "Opening the vault is reported to put you at a four-star wanted level straight away. That means the plan that matters is how you get out, not how you get in — have a route and a vehicle in mind before you start, rather than working it out while being shot at.",
+          "sourceIds": [
+            "egamers-cartel-heist"
+          ],
+          "conflict": "The heist payout is given as $120,000 by one guide and $150,000 by another. Sources also disagree on whether the Professional bonus comes from keeping every crate or from a clean escape."
+        },
+        {
+          "heading": "Call Halifax back about the statue",
+          "body": "Dubious Provenance is a three-part job. If you turn Halifax down and then ignore his follow-up call, parts two and three are lost. The objective to ring him stays open until the chapter ends, so this is recoverable for a long while — but only inside this chapter.",
+          "sourceIds": [
+            "metaforge-ch3-missables",
+            "everyblip-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Race Against Yago is on a clock",
+          "body": "Yago is one of the Strangers and Freaks strands, and one job in it does not wait. The race appears a few in-game days after an earlier side job called Bumper to Bumper, and it carries an hourglass icon, which is the game telling you it expires. Do it when it shows up. Guides disagree about whether missing it blocks the Strangers and Freaks trophy, which is reason enough not to find out.",
+          "sourceIds": [
+            "everyblip-missables",
+            "theclick-ch3-missables"
+          ],
+          "conflict": "Whether Yago's strand still counts toward the trophy if you miss the race is unresolved between guides."
+        },
+        {
+          "heading": "Take the red bag in Bricked Up",
+          "body": "At the end of Bricked Up there is a red bag of drugs in the apartment. Pick it up before you leave: the $3,500 payment at the end of the mission is reported to depend on having taken it. Walk out without it and the money does not arrive.",
+          "sourceIds": [
+            "metaforge-ch3-missables"
+          ],
+          "conflict": "Reported by one guide. The bag costs you nothing to pick up, so there is no downside to treating it as true."
+        },
+        {
+          "heading": "Help yourself to the Y Hotel driveway first",
+          "body": "The Y Hotel in Vice Beach becomes your home early in Chapter 4, and once it does you can no longer steal the cars parked in its driveway. If any of them appeal, take them while they are still somebody else's.",
+          "sourceIds": [
+            "metaforge-ch3-missables",
+            "everyblip-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Clear your optional work before the chapter ends",
+          "body": "Early in Chapter 4 something changes for Jason and Lucia that makes several missions unavailable for a few hours of play. Nothing is permanently lost, but it is an awkward time to have a backlog. Finish the side jobs, strangers and collectible runs you have open in Vice City while the map is fully yours.",
+          "sourceIds": [
+            "vgc-chapter-3",
+            "everyblip-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Keep manual saves as you go",
+          "body": "There is still no mission replay. With this many expiring things in one chapter, a save at the start and another before the heist is the only way back if you find out too late that you walked past something.",
+          "sourceIds": [
+            "keengamer-walkthrough",
+            "vgc-chapter-3"
+          ],
+          "conflict": null
+        }
       ]
     },
     {
