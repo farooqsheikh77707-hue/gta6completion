@@ -899,6 +899,53 @@ describe("collectRecentChanges", () => {
 });
 
 /* -------------------------------------------------------------------------- */
+/* Guides must not leak what the list hides                                   */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * A group's guide renders directly above its checklist. Where an item's name
+ * is spoiler-hidden in that list, printing the same name in the prose one line
+ * up defeats the whole mechanism.
+ *
+ * This bites hardest on the final chapter, where every mission is hidden
+ * because the guides we work from redact the ending themselves — so its guide
+ * is written without naming a single mission. The rule is general, though: any
+ * group with hidden items and a guide is covered.
+ */
+describe("published guides and spoiler-hidden items", () => {
+  const groupsWithGuides = parseContentBundle(productionContent()).allGroups
+    .filter((group) => group.guide.length > 0)
+    .map((group) => ({
+      name: group.name,
+      prose: group.guide
+        .map((s) => `${s.heading} ${s.body} ${s.conflict ?? ""}`)
+        .join(" ")
+        .toLowerCase(),
+      hidden: group.items
+        .filter((item) => item.spoiler && item.status === "active")
+        .map((item) => item.name),
+    }));
+
+  it("covers groups that actually have hidden items", () => {
+    // Guards the test itself: if nothing is hidden anywhere, the loop below
+    // would pass without checking a thing.
+    const withHidden = groupsWithGuides.filter((g) => g.hidden.length > 0);
+
+    expect(groupsWithGuides.length).toBeGreaterThan(0);
+    expect(withHidden.length).toBeGreaterThan(0);
+  });
+
+  it.each(groupsWithGuides.filter((g) => g.hidden.length > 0))(
+    "$name names none of its spoiler-hidden items",
+    ({ prose, hidden }) => {
+      const leaked = hidden.filter((name) => prose.includes(name.toLowerCase()));
+
+      expect(leaked).toEqual([]);
+    },
+  );
+});
+
+/* -------------------------------------------------------------------------- */
 /* Slim payload                                                               */
 /* -------------------------------------------------------------------------- */
 

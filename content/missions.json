@@ -3087,6 +3087,96 @@
             ]
           }
         }
+      ],
+      "guide": [
+        {
+          "heading": "No spoilers below",
+          "body": "This chapter's mission names are hidden in the list underneath, because the guides we work from redact the ending themselves. So nothing here names a mission or says what happens. It is all about what to do before you start, and what is still possible afterwards.",
+          "sourceIds": [
+            "happygamer-finale"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The ending does not close the door on 100%",
+          "body": "This is the thing worth knowing before anything else. Finishing the story does not lock you out of completion. When the credits end the game puts you back in free roam at a point shortly before the finale, with everything you had done still done, and everything you had not still waiting. The completion checklist is there to work through afterwards. Nothing required for 100% can be missed in this chapter.",
+          "sourceIds": [
+            "gamesradar-after-credits",
+            "sportskeeda-free-roam",
+            "vifieldguide-after-story",
+            "games-gg-after-story"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Make a manual save as soon as the credits finish",
+          "body": "The game hands you an auto-save when it returns you to free roam, and that auto-save is not permanent. Loading an older save or starting the story again can take it away. Make your own save straight away, before you do anything else, and you keep your post-story world for good.",
+          "sourceIds": [
+            "gamesradar-after-credits",
+            "vifieldguide-after-story"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Keep a save from before the chapter, not just before the last mission",
+          "body": "Most advice says to save before the final mission, and you should. But the ending is reported to follow from the whole playthrough rather than one decision at the end, so a save from before this chapter started gives you far more room to get a different result. Keep both, and do not overwrite either.",
+          "sourceIds": [
+            "happygamer-finale",
+            "finalboss-ch5"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The game asks before it commits you",
+          "body": "You are warned when you reach the point of no return, and you can say you are not ready and go back to free roam. So you will not walk into the finale by accident. If you still have jobs open and would rather clear them first, that is the moment to decline.",
+          "sourceIds": [
+            "happygamer-finale"
+          ],
+          "conflict": "Reported by one guide. It costs nothing to assume the prompt is not there and save beforehand anyway."
+        },
+        {
+          "heading": "Do not count on replaying the finale",
+          "body": "Whether you can start the last mission again from the map is genuinely unsettled. Plan as though you cannot, which means your own saves are the only reliable way to see a different outcome.",
+          "sourceIds": [
+            "gamesradar-after-credits",
+            "games-gg-after-story"
+          ],
+          "conflict": "One outlet says the finale can be restarted and the marker stays on the map. Another says story missions cannot be replayed at all. A third says it is unconfirmed. The three cannot all be right, so the guide tells you to rely on saves instead."
+        },
+        {
+          "heading": "There is no New Game Plus",
+          "body": "You cannot start the story over and keep your money, vehicles and unlocks. A second playthrough begins from nothing, so if there is something you want to carry forward, the only place it exists is a save you kept.",
+          "sourceIds": [
+            "games-gg-after-story",
+            "vifieldguide-after-story"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Leave cheats alone until you are done",
+          "body": "Cheats are reported to switch off saving and trophies while they are active. If you are chasing 100% or the trophy list, that is an expensive way to have a few minutes of fun. Finish the checklist first and use them in a save you do not mind losing.",
+          "sourceIds": [
+            "vifieldguide-after-story"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Your earlier choices are already part of this",
+          "body": "The finale is reported to draw on decisions you made across the whole story, not only on anything you pick in this chapter. That means there is nothing you can do now to undo an earlier call — which is a reason to stop worrying about it, and to let the ending you get be the one your playthrough earned.",
+          "sourceIds": [
+            "happygamer-finale",
+            "finalboss-ch5"
+          ],
+          "conflict": "How many endings exist is unclear. Estimates run from two to four, and the sources making those claims do not support them."
+        },
+        {
+          "heading": "One guide's pre-finale checklist",
+          "body": "If you want a target to aim at before you commit, one guide suggests reaching Family Savings of $2,000,000, the Professional rating for both Jason and Lucia, and a relationship at its highest level of four out of four. We cannot corroborate any of it, so treat it as one person's recipe rather than a requirement — but each item is something you would want anyway, so it does no harm as a goal.",
+          "sourceIds": [
+            "finalboss-ch5"
+          ],
+          "conflict": "A single source, and the only place we found this list. Nothing confirms these figures change the outcome."
+        }
       ]
     }
   ]
