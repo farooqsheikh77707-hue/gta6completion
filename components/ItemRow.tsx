@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 
 import {
@@ -107,6 +109,29 @@ export function ItemRow({
             ) : null}
           </span>
         </label>
+
+        {/*
+         * Guide coverage, shown where it exists. The point is not decoration:
+         * twelve of 101 missions have a walkthrough, and from the checklist
+         * there was no way to tell which — so the ones we have written were
+         * invisible to anyone browsing. The step count is the honest measure
+         * of how much is there.
+         *
+         * Outside the label, because a link inside a <label> would fight the
+         * checkbox for the click.
+         */}
+        {!hidden && item.walkthrough && item.walkthrough.steps.length > 0 ? (
+          <Link
+            href={`/missions/${item.id.replace(/^m-/, "")}`}
+            className="row-tap flex shrink-0 items-center gap-1 border-l border-line px-3 text-xs font-medium text-accent transition-colors hover:bg-surface-2"
+            title={`${item.walkthrough.steps.length}-step walkthrough for ${label}`}
+          >
+            Guide
+            <span className="text-[10px] text-muted tabular-nums">
+              {item.walkthrough.steps.length}
+            </span>
+          </Link>
+        ) : null}
 
         {hidden ? (
           <button

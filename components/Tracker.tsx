@@ -34,11 +34,14 @@ export function Tracker({
   lastVerified,
   // Not "Being mapped — check back": that promised a list we had no date
   // for, in the most valuable space on the page.
+  collapseGroups = false,
   emptyMessage = "No full list has been published anywhere yet, so there is nothing to tick here.",
 }: {
   allGroups: CompletionGroupInput[];
   displayGroups: TrackedGroup[];
   lastVerified?: string | null;
+  /** Collapse each group behind a summary. The missions page wants this. */
+  collapseGroups?: boolean;
   emptyMessage?: string;
 }) {
   const { checked, ready, settings, setSetting, noteCategory } = useProgress();
@@ -49,6 +52,22 @@ export function Tracker({
     settings.hideCompleted ? "remaining" : "all",
   );
   const [search, setSearch] = useState("");
+
+  const [character, setCharacter] = useState<string>("all");
+
+  /** Characters actually present in what is on screen, so the filter never
+   *  offers an option that would return nothing. */
+  const characters = useMemo(() => {
+    const found = new Set<string>();
+    for (const group of displayGroups) {
+      for (const item of group.items) {
+        if (item.status === "active" && item.character) {
+          found.add(item.character);
+        }
+      }
+    }
+    return [...found].sort();
+  }, [displayGroups]);
 
   function changeFilter(next: ItemFilter) {
     setFilter(next);
@@ -128,12 +147,15 @@ export function Tracker({
         activeGroup={displayGroups.length > 1 ? activeGroup : undefined}
         filter={filter}
         onFilterChange={changeFilter}
+        character={character}
+        onCharacterChange={setCharacter}
+        characters={characters}
         search={search}
         onSearchChange={setSearch}
       />
 
       <div className="space-y-6">
-        {displayGroups.map((group) => {
+        {displayGroups.map((group, groupIndex) => {
           const result = byId.get(group.id);
           if (!result) return null;
 
@@ -146,6 +168,18 @@ export function Tracker({
 
             if (filter === "remaining" && isChecked) return false;
             if (filter === "completed" && !isChecked) return false;
+
+            // "unknown" is its own bucket rather than a silent exclusion:
+            // two thirds of missions have no character recorded, and a
+            // filter that hid them would misrepresent the data.
+            if (character === "unknown" && item.character) return false;
+            if (
+              character !== "all" &&
+              character !== "unknown" &&
+              item.character !== character
+            ) {
+              return false;
+            }
 
             if (query === "") return true;
             // Match the name as it is currently shown, so searching can never
@@ -165,14 +199,34 @@ export function Tracker({
             (item) => item.status === "removed" && checked.has(item.id),
           );
 
+          /*
+           * Collapsible where there are several large groups, which in
+           * practice means the missions page: five chapters of twenty-odd
+           * each meant scrolling past all of Chapter 1 to reach Chapter 3.
+           * Native <details> so it works without JavaScript and keeps
+           * keyboard behaviour for free. The first group opens, so the page
+           * never looks empty, and a group the visitor is working through
+           * stays open because the summary toggles it.
+           */
+          const collapsible = collapseGroups && displayGroups.length > 2;
+          const Wrapper = collapsible ? "details" : "section";
+          // <details> only toggles from a <summary>, so the header element
+          // itself has to change, not just the wrapper.
+          const Head = collapsible ? "summary" : "header";
+
           return (
-            <section
+            <Wrapper
               key={group.id}
               id={group.id}
               data-group-section={group.id}
+              {...(collapsible ? { open: groupIndex === 0 } : {})}
               className="scroll-mt-32 overflow-hidden rounded-lg border border-line bg-surface"
             >
-              <header className="border-b border-line px-3 py-2.5">
+              <Head
+                className={`border-b border-line px-3 py-2.5${
+                  collapsible ? " cursor-pointer" : ""
+                }`}
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h2 className="flex items-center gap-2 text-base font-semibold">
                     <Icon
@@ -187,7 +241,7 @@ export function Tracker({
                 {group.blurb ? (
                   <p className="mt-1 text-xs text-muted">{group.blurb}</p>
                 ) : null}
-              </header>
+              </Head>
 
               {active.length === 0 ? (
                 <EmptyGroup
@@ -230,7 +284,7 @@ export function Tracker({
                   </ul>
                 </div>
               ) : null}
-            </section>
+            </Wrapper>
           );
         })}
       </div>
@@ -245,6 +299,9 @@ function StickyHeader({
   activeGroup,
   filter,
   onFilterChange,
+  character,
+  onCharacterChange,
+  characters,
   search,
   onSearchChange,
 }: {
@@ -254,6 +311,9 @@ function StickyHeader({
   activeGroup?: GroupCompletion;
   filter: ItemFilter;
   onFilterChange: (next: ItemFilter) => void;
+  character: string;
+  onCharacterChange: (next: string) => void;
+  characters: string[];
   search: string;
   onSearchChange: (next: string) => void;
 }) {
@@ -362,6 +422,31 @@ function StickyHeader({
             <option value="completed">Completed only</option>
           </select>
         </label>
+
+        {/*
+         * Only rendered where the data supports it. 35 of 101 missions have
+         * a character recorded and 66 do not, so "Not recorded" is a real
+         * option rather than a bucket we pretend is empty — filtering to
+         * Jason must not quietly imply the other 66 are Lucia's.
+         */}
+        {characters.length > 0 ? (
+          <label className="shrink-0">
+            <span className="sr-only">Filter by character</span>
+            <select
+              value={character}
+              onChange={(event) => onCharacterChange(event.target.value)}
+              className="row-tap rounded border border-line bg-surface px-2 text-sm capitalize"
+            >
+              <option value="all">Any character</option>
+              {characters.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+              <option value="unknown">Not recorded</option>
+            </select>
+          </label>
+        ) : null}
       </div>
     </div>
   );

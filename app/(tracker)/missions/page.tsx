@@ -91,6 +91,7 @@ export default function MissionsPage() {
       <Tracker
         allGroups={toSlimGroups(getAllGroups())}
         displayGroups={missions}
+        collapseGroups
         lastVerified={formatDate(manifest.updatedAt)}
         emptyMessage="The story list is still being confirmed — check back"
       />
