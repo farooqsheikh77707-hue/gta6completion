@@ -2180,12 +2180,13 @@
         },
         {
           "heading": "Clear your optional work before the chapter ends",
-          "body": "Early in Chapter 4 something changes for Jason and Lucia that makes several missions unavailable for a few hours of play. Nothing is permanently lost, but it is an awkward time to have a backlog. Finish the side jobs, strangers and collectible runs you have open in Vice City while the map is fully yours.",
+          "body": "Chapter 4 forces Jason and Lucia apart, and after that you only have them together during certain missions and at the hotel. That makes it an awkward time to be carrying a backlog of work that wants one or both of them. Finish the side jobs, strangers and collectible runs you have open in Vice City while the map is fully yours.",
           "sourceIds": [
             "vgc-chapter-3",
-            "everyblip-missables"
+            "everyblip-missables",
+            "game8-ch4"
           ],
-          "conflict": null
+          "conflict": "How long the separation lasts is not stated in any guide we read. One describes it as temporary; none gives a duration."
         },
         {
           "heading": "Keep manual saves as you go",
@@ -2784,6 +2785,111 @@
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
           }
+        }
+      ],
+      "guide": [
+        {
+          "heading": "What this chapter is",
+          "body": "Twenty-nine missions of security work, surveillance and intelligence gathering, building toward an airport job. It splits between Jason-only and Lucia-only work more than any other chapter, so you will be switching characters constantly.",
+          "sourceIds": [
+            "game8-ch4",
+            "gfinity-missions",
+            "readdork-walkthrough"
+          ],
+          "conflict": "Mission counts differ again: 25 in two guides, 27 in another, 29 in ours. The guides also order the chapter differently, so a mission may appear earlier or later than another site shows."
+        },
+        {
+          "heading": "Ocean Beach is your last chance at the laptop",
+          "body": "The chapter's first mission moves you out of the apartment for good. If you have not yet cracked Vanessa's laptop for the free garage and the Growler, do it before you start Ocean Beach — that is the real deadline, not the end of Chapter 3. After this mission the apartment is gone and so is the car.",
+          "sourceIds": [
+            "metaforge-ch4-missables",
+            "game8-missables",
+            "everyblip-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Get your money out before Sunset",
+          "body": "Your BuckMe checking account is reported to be frozen after the mission Sunset. The cash you are carrying stays yours. This is the opposite of the Chapter 1 advice, so read it twice: back then you banked your money to protect it, and here banking it is what puts it out of reach. Spend it or withdraw it before Sunset.",
+          "sourceIds": [
+            "metaforge-ch4-missables",
+            "game8-missables"
+          ],
+          "conflict": "Which parts of your money are affected is reported by two guides without a figure. Carrying cash through one mission costs you nothing, so there is no reason to test it."
+        },
+        {
+          "heading": "Bad Driver! ends when Power Play starts",
+          "body": "Bad Driver! is an optional job that disappears the moment you begin Power Play, which is a mission you will reach mid-chapter. It also has a decision worth knowing in advance: killing Felipe pays you $20,000 and closes the job, while sparing him means he leaves you his car, which you collect later in a follow-up called Collect Felipe's Gift. Money now or a vehicle later — but you only get the choice if you do the job before Power Play.",
+          "sourceIds": [
+            "metaforge-ch4-missables",
+            "game8-missables",
+            "readdork-walkthrough"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "One of Lucia's calls is on a timer",
+          "body": "A side mission called This Is a Free Call From... is time-limited and played as Lucia. No guide we read states the deadline, so treat it the way you would any hourglass marker: do it when it appears rather than filing it away.",
+          "sourceIds": [
+            "metaforge-ch4-missables",
+            "everyblip-missables"
+          ],
+          "conflict": "Every guide that mentions it says it expires; none of them gives a window."
+        },
+        {
+          "heading": "Jason and Lucia get split up",
+          "body": "One mission in this chapter forces the two apart for most of what follows, and from then on you are only together during certain missions and back at the hotel. Their relationship can also slip while you are free roaming if you do not keep it up. If you like having both characters on hand, do the jobs that need them together before this happens.",
+          "sourceIds": [
+            "game8-ch4",
+            "vgc-chapter-3"
+          ],
+          "conflict": "That the separation happens is agreed. How long it lasts is not stated anywhere we read, and one guide's phrasing suggests it is temporary rather than permanent."
+        },
+        {
+          "heading": "The Y Hotel becomes home",
+          "body": "Vice Beach's Y Hotel replaces the apartment as your safe house for this chapter. Worth remembering if you were planning to take anything from its driveway — those cars stop being stealable once the place is yours, so that was a Chapter 3 job.",
+          "sourceIds": [
+            "metaforge-ch4-missables",
+            "everyblip-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Sell what you are holding",
+          "body": "If you have stolen goods waiting to be fenced, clear them in this chapter. Some fences are reported to stop being available as the story advances, and there is no sense carrying inventory into the finale that nobody will buy.",
+          "sourceIds": [
+            "game8-missables",
+            "everyblip-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Pick up the pre-order boat if you have it",
+          "body": "The boat that comes with the Ultimate Edition sits at Washington Beach. One guide says it is only available during this chapter and another says it is always there. Collecting it now settles the question at no cost.",
+          "sourceIds": [
+            "game8-missables",
+            "metaforge-ch4-missables"
+          ],
+          "conflict": "Availability is genuinely disputed between two guides, which is why the advice is to collect it rather than to believe either one."
+        },
+        {
+          "heading": "Save before the last mission",
+          "body": "The story has more than one ending and there is still no mission replay. Make a manual save before the chapter's final mission, and keep it. If you want to see how a different choice plays out, that save is the only route back.",
+          "sourceIds": [
+            "game8-missables",
+            "keengamer-walkthrough"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Your 100% is not actually at risk here",
+          "body": "Worth saying plainly, because this chapter has a long list of warnings. Guides agree that nothing required for 100% completion can be missed in Chapter 4. The things above are money, vehicles and optional jobs. At most one trophy is thought to be at risk anywhere in the game, and it is the Chapter 1 meditation one, not anything here.",
+          "sourceIds": [
+            "game8-missables",
+            "outputlag-missables",
+            "gameta-missables"
+          ],
+          "conflict": "One guide claims the McKittrick Farm questline contains a plane ride that can block 100% completion. No other source we read supports that, and several state the opposite, so it is recorded here rather than acted on."
         }
       ]
     },
