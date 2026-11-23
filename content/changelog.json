@@ -74,6 +74,11 @@
       "contentVersion": 15,
       "date": "2026-11-24",
       "summary": "Magazines and Styles now have full guides, written together because the two get mixed up with each other: you read a magazine for the magazine count and scan its cover for a style, and those are two separate counters fed by the same object. Both guides now say so. For magazines, the urgent part is that five of the thirty-four are in Jason's house and close with it when Tourist Trap starts - and you need thirty, so those five are most of your margin sitting in one building. Guides disagree about whether copies appear elsewhere, so the page gives the arithmetic and lets you decide. Named shop racks are listed, and book swaps are explained as the separate seven they are. For styles, the useful finding is that neither half gets you there alone: all forty-five magazine scans still leaves twenty-five watches to find, and all thirty-four watches still leaves thirty-six scans. Watches mostly sit in Gang Operations, which 100% already requires, so most of them arrive without a separate hunt."
+    },
+    {
+      "contentVersion": 16,
+      "date": "2026-11-24",
+      "summary": "Kenton Sets has a guide, and writing it turned up a mistake of ours. We had described the thirty-three Underwater Discoveries as thirty-three separate wrecks. They are thirty-three treasures spread across the seven wrecks in Kenton's questline, and that error mattered: it made the Kenton requirement look like it had two spare sets. It does not really. Five of seven is enough for Kenton, but all thirty-three discoveries are required with no margin, so the two sets you would skip hold treasures you still need. Both pages now say this, and the Underwater Discoveries entry has been corrected. The rest of the guide covers unlocking the hunt after the Chapter 1 mission Island Dreams, how to sweep with the metal detector, five named wrecks with directions, and the fact that the This Was No Boat Accident trophy wants all seven wrecks plus Kenton's final mission - a different finish line from 100%, which is why this site keeps the two counts apart."
     }
   ]
 }

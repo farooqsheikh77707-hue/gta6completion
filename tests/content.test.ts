@@ -855,12 +855,46 @@ describe("collectRecentChanges", () => {
   });
 
   it("reports the published missions as added in their content version", () => {
+    const bundle = parseContentBundle(productionContent());
+
+    /*
+     * The window is passed explicitly rather than left at its default.
+     *
+     * The default looks back ten versions from the current one, so this
+     * assertion used to depend on an item having been added recently. Content
+     * versions 10 through 16 added only guide prose, which this feed does not
+     * model, and the window slid past the last real addition — so the default
+     * now yields an empty feed for production data, correctly.
+     *
+     * What is worth protecting is that real items are attributed to the
+     * version they landed in. Spanning every version tests that and does not
+     * expire the next time the counter moves.
+     */
     const changes = collectRecentChanges(
-      parseContentBundle(productionContent()),
+      bundle,
+      bundle.manifest.contentVersion,
     );
 
     expect(changes.length).toBeGreaterThan(0);
     expect(changes[0].added.length).toBeGreaterThan(0);
+
+    for (const change of changes) {
+      expect(change.contentVersion).toBeGreaterThan(0);
+      expect(change.contentVersion).toBeLessThanOrEqual(
+        bundle.manifest.contentVersion,
+      );
+    }
+  });
+
+  /*
+   * Pins the consequence of the above: prose-only releases leave the
+   * "since your last visit" feed empty, and WhatsNew renders nothing rather
+   * than an empty panel. The changelog carries that news instead.
+   */
+  it("returns an empty feed when recent versions only changed prose", () => {
+    const bundle = parseContentBundle(productionContent());
+
+    expect(collectRecentChanges(bundle)).toEqual([]);
   });
 });
 

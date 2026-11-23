@@ -375,7 +375,7 @@
       "total": 33,
       "totalConfirmed": false,
       "trackedVia": "r-underwater-discoveries",
-      "blurb": "All thirty-three are required, with no margin. One of the few categories where every single one counts.",
+      "blurb": "All thirty-three are required, with no margin. They are treasures spread across the seven wrecks in Kenton's questline, not thirty-three separate wrecks.",
       "evidence": {
         "sources": [
           "powerpyx",
@@ -388,9 +388,10 @@
       "guide": [
         {
           "heading": "What these are",
-          "body": "Underwater discoveries are sunken wrecks on the sea floor around Leonida. You find them by diving rather than driving, which makes them the most-missed group on the whole checklist — nothing on land points you to them.",
+          "body": "Underwater discoveries are treasures on the sea floor at sunken wreck sites around Leonida. You find them by diving and sweeping with a metal detector rather than driving, which makes them the most-missed group on the whole checklist — nothing on land points to them.",
           "sourceIds": [
-            "game-checklists"
+            "pushsquare-underwater",
+            "keengamer-kenton"
           ],
           "conflict": null
         },
@@ -427,12 +428,14 @@
           "conflict": null
         },
         {
-          "heading": "How many there are",
-          "body": "A wiki listing puts the number at 33 wrecks. That is one source rather than several, so treat it as a working figure and check your own counter as you go.",
+          "heading": "All thirty-three, across seven wrecks",
+          "body": "The 33 are individual treasures, not 33 separate wrecks. They are spread across the seven shipwrecks in Kenton's questline, and all 33 are required with no margin. That is the reason to clear all seven wrecks even though the Kenton requirement only asks for five sets — the spare two sets hold discoveries you still need.",
           "sourceIds": [
-            "game-checklists"
+            "keengamer-kenton",
+            "bo3gg-kenton",
+            "pushsquare-underwater"
           ],
-          "conflict": "Only one source gives a total of 33. No second guide corroborates it yet, so it is published as a single-source figure rather than a settled one."
+          "conflict": "The total is 33 in one guide and 41 in another, and neither has been checked against a finished collection screen. The seven-wreck structure is the part the guides agree on."
         }
       ]
     },
@@ -742,7 +745,7 @@
       "total": 7,
       "totalConfirmed": false,
       "trackedVia": "r-kenton-sets",
-      "blurb": "Five of the seven sets are enough. The smallest required collectible category in the game.",
+      "blurb": "Five of the seven sets are enough, the smallest required collectible list in the game. The margin is thinner than it looks: all thirty-three Underwater Discoveries are also required, and they are spread across the same seven wrecks.",
       "evidence": {
         "sources": [
           "powerpyx",
@@ -751,7 +754,106 @@
         ],
         "agreement": 3
       },
-      "items": []
+      "items": [],
+      "guide": [
+        {
+          "heading": "Five of seven is the smallest requirement in the game",
+          "body": "There are 7 Kenton sets and you need 5 of them, which is the shortest required collectible list on the whole checklist. Each set is one shipwreck, and finishing a set means recovering every treasure at that wreck.",
+          "sourceIds": [
+            "powerpyx",
+            "endgametools",
+            "game-checklists",
+            "keengamer-kenton"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "But do not plan on skipping two",
+          "body": "The margin looks generous and it is not really there. 100% also asks for all 33 Underwater Discoveries with no margin at all, and those treasures are spread across these same seven wrecks. So clearing only five sets leaves you short on the other requirement. Treat this as a seven-wreck job and both requirements close together.",
+          "sourceIds": [
+            "keengamer-kenton",
+            "bo3gg-kenton",
+            "pushsquare-underwater"
+          ],
+          "conflict": "This follows from two figures rather than from any guide saying it outright: 33 discoveries required, spread over seven wrecks. If the 33 turns out to sit inside five wrecks, the spare two would be real. Doing all seven costs one extra dive trip and removes the question."
+        },
+        {
+          "heading": "How to unlock it",
+          "body": "The hunt opens up after the Chapter 1 mission Island Dreams. Kenton Rees sends Jason out to a wreck with scuba gear and a metal detector, and afterwards he texts you to come back to his shop. At Island Dreams Boat Charters in Key Lento he hands over a boat, the scuba gear and the detector, which is everything you need for the rest of it. This is Jason's questline, so switch to him before setting out.",
+          "sourceIds": [
+            "powerpyx-island-dreams",
+            "gtaboom-kenton",
+            "nerdschalk-metal-detector"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "How the metal detector works",
+          "body": "Equip the detector with L1 and hold still, then sweep the sea floor slowly. A green flash means something is near. Keep moving that way and the pings speed up as you close in. When a gold icon appears, interact with it to dig the treasure up. Sweeping fast is the usual mistake — the detector needs you almost stationary to register anything.",
+          "sourceIds": [
+            "nerdschalk-metal-detector",
+            "gtaboom-kenton"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Sell as you go, you do not need a finished set",
+          "body": "Treasures can be sold whenever you like, so there is no reason to hold on to a part-finished set. Follow Kenton's marker back to the Island Dreams Boat Charters shop and go inside to cash in. Selling does not remove anything from your collection progress.",
+          "sourceIds": [
+            "gtaboom-kenton",
+            "powerpyx-island-dreams"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Where the wrecks are",
+          "body": "All of them are in Mariana County, mostly clustered off the southern and eastern coast of Key Lento. Nuestra Señora de la Noche is southeast of the tip of Key Lento and holds seven treasures, among them the Antique Candlestick, the Dragon Pipe and the Ivory Saint. Nuestra Señora del Ocio is northeast of Kenton's shop in open water past the small offshore island, and carries ten doubloons. Urca de Santa Sierra is east of Key Lento. Urca de Cinco Torres is off southeastern Key Lento, just east of the small hooked island in the offshore chain. Nuestra Señora de la Ética Laxa is further south than La Noche, off Abismo Key, and holds five treasures. The remaining open-water dive sites are reported near Belpoint and Bobcat Key.",
+          "sourceIds": [
+            "keengamer-kenton",
+            "bo3gg-kenton",
+            "retrogems-kenton"
+          ],
+          "conflict": "Only six wrecks are named across the guides we read, and two of them stop there and list the seventh as unconfirmed. The five above are the ones with locations that more than one guide supports."
+        },
+        {
+          "heading": "Use the boat Kenton gives you",
+          "body": "Swimming between wrecks wastes a lot of time, and these sit well offshore. Kenton hands you a boat for exactly this reason. Cross on the surface, dive straight down, and clear one wreck fully before moving on rather than hopping between them.",
+          "sourceIds": [
+            "keengamer-kenton",
+            "pushsquare-underwater"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The trophy wants all seven and a mission",
+          "body": "This Was No Boat Accident is a bronze trophy for finishing Kenton's last mission, and that mission is reported to open only once all seven wrecks are cleared. So if you are going for the platinum, the five-of-seven figure does not apply to you at all. Trophies are tracked separately from 100% completion on this site, and this is a good example of why: the same activity has two different finish lines.",
+          "sourceIds": [
+            "press-start",
+            "insider-gaming",
+            "timesaver",
+            "bo3gg-kenton"
+          ],
+          "conflict": "Our trophy list records the requirement as finishing Kenton's last mission, which three sources agree on. That the mission needs all seven wrecks first comes from one guide."
+        },
+        {
+          "heading": "Where to check your progress",
+          "body": "Two places show it. Progress, then Characters, then Kenton Rees covers the questline. Progress, then Collections, then Kenton's Treasures counts the sets. Check the set count rather than the treasure count, because a wreck that is one treasure short still shows as unfinished.",
+          "sourceIds": [
+            "powerpyx",
+            "endgametools"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "How many treasures exist is disputed",
+          "body": "Plan around seven sets, and let your own collection screen settle the rest.",
+          "sourceIds": [
+            "keengamer-kenton",
+            "bo3gg-kenton"
+          ],
+          "conflict": "One guide totals 33 treasures across the seven sets; another gives 41. The seven-set figure is the one that matters for the requirement and it is the more consistent of the two."
+        }
+      ]
     },
     {
       "id": "ahol-street-art",
