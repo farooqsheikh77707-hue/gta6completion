@@ -1432,6 +1432,60 @@
             ]
           }
         }
+      ],
+      "guide": [
+        {
+          "heading": "What this chapter is",
+          "body": "Eleven missions in and around Port Gellhorn, and the shortest stretch before the finale. Lucia starts taking jobs of her own while the pair build up the money they need to move on. You live out of the Starlet Motel for the whole chapter, which matters for the reason below.",
+          "sourceIds": [
+            "gamingpromax-ch2",
+            "keengamer-walkthrough"
+          ],
+          "conflict": "Mission counts for this chapter range from 11 to 27 across guides, because they disagree about which side jobs count as story missions. Ours lists 11 and tracks the disputed ones as side activities."
+        },
+        {
+          "heading": "Checking Out is the point of no return",
+          "body": "The last mission of the chapter is the door closing. Before you start it, finish anything you still want in Port Gellhorn, empty the motel, and make a manual save. Everything below is lost once that mission begins.",
+          "sourceIds": [
+            "gamingpromax-ch2",
+            "thegameswiki-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Bank at least $15,000 first",
+          "body": "Guides agree you need a minimum balance before Checking Out will start, and put the figure at $15,000. It is also what sets you up for Vice City, so there is no reason to arrive with less.",
+          "sourceIds": [
+            "gamingpromax-ch2",
+            "keengamer-walkthrough"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The Vicki card in the motel is gone for good",
+          "body": "There is a collectible card in the motel office bathroom, and no other location for it has been reported anywhere. If you leave without it, that set cannot be completed. The 100% requirement wants fifteen complete sets out of eighteen, so losing one card is not fatal on its own — but it removes a set from the fifteen you can choose.",
+          "sourceIds": [
+            "thegameswiki-missables"
+          ],
+          "conflict": "Reported by one missables listing, and that wiki's own revisions differ on the detail. The card takes seconds to pick up, so it is worth doing whether or not the warning turns out to be exact."
+        },
+        {
+          "heading": "Two magazines in the motel, recoverable elsewhere",
+          "body": "Two magazine pickups inside the motel are also lost after the chapter, but these are reported to appear in other places later, so missing them is an inconvenience rather than a dead end.",
+          "sourceIds": [
+            "thegameswiki-missables"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "The motel stops being your home",
+          "body": "Checking Out ends your use of the Starlet Motel as a base for the rest of the game. Garages, on the other hand, are safe: they become purchasable from Daily Driver onward and no guide reports losing one you have bought.",
+          "sourceIds": [
+            "gamingpromax-ch2",
+            "thegameswiki-missables"
+          ],
+          "conflict": null
+        }
       ]
     },
     {
