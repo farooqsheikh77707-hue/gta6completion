@@ -39,11 +39,21 @@ export type MissionVideo = {
 const VIDEOS: Record<string, MissionVideo> = {
   "m-prologue": {
     videoId: "Zh6VrJuW_i8",
-    title: "GTA 6 — Prologue",
+    title: "GTA 6 — Prologue [Full Walkthrough — PS5 4K]",
     creator: "GTA Series Videos",
-    // No chapter list: the timestamps have not been checked against the
-    // video, and guessing them would send people to the wrong moment.
-    chapters: [],
+    /*
+     * These are the creator's OWN published chapter markers, not timings we
+     * measured. That distinction is why they can be shown at all: I would not
+     * invent a timestamp, but repeating the ones the publisher states is
+     * ordinary citation. The UI says they are the creator's.
+     */
+    chapters: [
+      { at: 16, label: "Vice City, two years earlier" },
+      { at: 342, label: "Nine months earlier", spoiler: true },
+      { at: 400, label: "Present-day prison", spoiler: true },
+      { at: 642, label: "Back to the flashback", spoiler: true },
+      { at: 988, label: "Closing sequence", spoiler: true },
+    ],
   },
 };
 

@@ -46,7 +46,7 @@ export default function HowItWorksPage() {
       </p>
 
       <p className="mt-8 text-xs text-muted/70">
-        Last verified {formatDate(manifest.updatedAt)}.
+        Sources last reviewed {formatDate(manifest.updatedAt)}.
       </p>
 
       <JsonLd data={breadcrumbJsonLd([{ name: "How it works", path: PATH }])} />

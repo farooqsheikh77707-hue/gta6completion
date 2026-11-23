@@ -24,33 +24,52 @@ Anything we draw, render or capture ourselves.
 No permission needed, no attribution needed, no risk. **This is the tier to
 exhaust first**, and it is the only one that was open before today.
 
-### 2. CC BY map imagery — allowed, attribution required
+### 2. CC BY imagery from gtadb.org — allowed, attribution required
 
-The gtadb.org map tiles we self-host are CC BY 4.0. Crops, zooms and
-annotated extracts of them are permitted derivative works.
+This tier turned out to be the answer to the whole problem, so it is worth
+being precise about what it covers.
 
-Conditions: credit must be visible wherever the imagery appears, name the
-licence, and state that we changed it. The map already does this in its
-attribution control.
+**Map tiles.** The gtadb.org tiles we self-host are CC BY 4.0. Crops, zooms
+and annotated extracts are permitted derivative works.
 
-### 3. Official promotional material — allowed, labelled, sparingly
+**In-game landmark photographs.** The same project publishes its own in-game
+captures of Leonida landmarks under the same licence, at `map/photos/6`,
+named `L<id>,ig.jpg`. These are real screenshots of the game, taken by them,
+licensed for reuse with credit. Twenty-seven are self-hosted under
+`/public/landmarks`.
 
-Rockstar's published promotional screenshots and key art, used editorially:
-a region header, a character portrait, a hero image.
+**Excluded from this tier: the paired `rl.jpg` files.** Each landmark also
+has a real-world photograph of the Miami building it is based on. Those are
+Google Street View captures and carry Google's visible watermark. gtadb
+cannot license Google's imagery onward, whatever its own licence file says
+about "image files in this repository". None are used, and none should be.
 
-Conditions, all of them:
+Conditions for everything in this tier: credit visible wherever the imagery
+appears, the licence named, and any change stated. The map does this in its
+attribution control; the photographs do it in the caption under each one.
 
-- Labelled in visible text as official promotional material, not as a
-  gameplay capture of the thing being described.
-- Credited to Rockstar Games.
-- The site's non-affiliation disclaimer stays in the footer.
-- Never used to illustrate a specific collectible, mission step or location
-  it does not actually show. A promotional shot of Vice City is not evidence
-  of where a flamingo is.
+### 3. Official promotional material — NOT self-hosted. Link only.
 
-This tier carries real, if small, risk. It is widely done by fan sites and
-generally tolerated, which is not the same as permitted. It is open because
-the owner decided it, and it is kept narrow deliberately.
+**Revised 23 November, same day it was written, because the first version was
+wrong.**
+
+The original said this tier was "widely done by fan sites and generally
+tolerated". That understates the problem for this site specifically.
+Rockstar's published policy frames its tolerance around *occasional,
+non-commercial* use, excludes digital publishing from that scope, handles
+licensing individually, and reserves the right to demand removal.
+
+Completion Atlas is a commercial site, or intends to be. "Widely done" is not
+a licence, and attribution is not permission. Hosting Rockstar's screenshots
+on our server to illustrate guides we may run advertising against is a
+different proposition from a fan posting one on a forum.
+
+So: **we do not self-host Rockstar imagery.** We may link readers to the
+official media library. If a specific licence is ever obtained in writing, it
+gets recorded against the asset and this section changes again.
+
+This costs us the easy hero images every competitor has. It is still the
+right call, and tier 2 below turned out to make it mostly moot.
 
 ### 4. Licensed or explicitly permitted material — allowed with the grant recorded
 

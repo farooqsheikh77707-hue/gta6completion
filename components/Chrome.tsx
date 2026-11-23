@@ -77,7 +77,9 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
         </nav>
 
         <div className="mt-8 space-y-2 border-t border-line pt-6 text-xs text-muted">
-          <p>Content last verified {formatDate(updatedAt)}.</p>
+          {/* Not "verified": see components/InfoSections.tsx. Nothing here
+              has been tested in game by us. */}
+          <p>Sources last reviewed {formatDate(updatedAt)}.</p>
 
           {/* Required disclaimer. No Rockstar branding, logos or official art. */}
           <p>{siteConfig.disclaimer}</p>

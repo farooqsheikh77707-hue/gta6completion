@@ -194,10 +194,32 @@ export function RelatedCategories({
   );
 }
 
-export function LastVerified({ updatedAt }: { updatedAt: string }) {
+/**
+ * "Last verified" was wrong, and it was on every page.
+ *
+ * Verified means tested. What actually happens is that published guides are
+ * read and compared against each other, which is research — useful, and not
+ * the same thing. A reader seeing "last verified" reasonably concludes
+ * somebody here played the mission and checked. Nobody has.
+ *
+ * The two states are now separate: when the sources were last reviewed, and
+ * whether anything was confirmed in game. The second is the honest answer to
+ * a question readers are entitled to ask, and no competitor answers it.
+ */
+export function LastVerified({
+  updatedAt,
+  /** Set where something on the page WAS read off real footage. */
+  gameplayChecked = false,
+}: {
+  updatedAt: string;
+  gameplayChecked?: boolean;
+}) {
   return (
     <p className="mt-8 text-xs text-muted/70">
-      Last verified {formatDate(updatedAt)}.
+      Sources last reviewed {formatDate(updatedAt)}.{" "}
+      {gameplayChecked
+        ? "Parts of this page were read off published gameplay footage; the rest is compiled from guides."
+        : "Compiled from published guides and compared against each other. Not tested in game by us."}
     </p>
   );
 }

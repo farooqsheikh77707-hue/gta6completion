@@ -107,6 +107,11 @@ export function VideoEmbed({
           <h3 className="mt-4 text-sm font-semibold text-ink">
             Jump to a part
           </h3>
+          {/* Whose timings these are matters: they are the creator's own
+              published markers, not timings we measured. */}
+          <p className="mt-0.5 text-xs text-muted">
+            Chapter markers as published by {creator}.
+          </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {chapters.map((chapter) => (
               <li key={`${chapter.at}-${chapter.label}`}>
