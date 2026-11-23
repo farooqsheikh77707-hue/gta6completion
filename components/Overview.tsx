@@ -58,9 +58,28 @@ export function Overview({
               />
             </div>
 
+            {/*
+             * This meter sits under the three system cards and used to read
+             * "0 of 91 known required items" with nothing saying which of the
+             * three it was. A visitor reads the biggest number on the page as
+             * the headline, so an unlabelled 91 right below a card saying 35
+             * looks like a contradiction. It is the Atlas catalogue, and it
+             * now says so.
+             */}
             <p className="mt-2 text-sm text-muted">
               {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-              known required items
+              items in the Atlas catalogue
+            </p>
+            <p className="mt-0.5 text-xs text-muted">
+              This is our own catalogue, not the game&apos;s 35-requirement
+              checklist.{" "}
+              <Link
+                href="/true-completion"
+                className="underline hover:text-ink"
+              >
+                Why there are two numbers
+              </Link>
+              .
             </p>
 
             <div className="mt-2">

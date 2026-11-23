@@ -57,7 +57,7 @@ export async function generateMetadata({
   );
 
   const title = `Shared GTA 6 progress: ${overall.percent}% of known items`;
-  const description = `${overall.requiredCompleted} of ${overall.requiredEffectiveTotal} known required items checked off. Track your own 100% run â€” no signup.`;
+  const description = `${overall.requiredCompleted} of ${overall.requiredEffectiveTotal} known required items checked off. Track your own 100% run — no signup.`;
   const image = absoluteUrl(
     `/api/og?v=${SHARE_VERSION}&p=${encodeURIComponent(payload ?? "")}`,
   );
@@ -116,7 +116,7 @@ export default async function SharePage({
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         Someone shared their completion progress with you. This is a read-only
-        view â€” your own progress is untouched.
+        view — your own progress is untouched.
       </p>
 
       <section className="rounded-lg border border-line bg-surface p-4">
