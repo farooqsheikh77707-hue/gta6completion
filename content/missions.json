@@ -33,49 +33,55 @@
           "walkthrough": {
             "steps": [
               {
-                "text": "The Prologue starts on its own when you begin a new game. You play as Lucia inside Hamlet Correctional, so there is nothing to find and nowhere to drive — follow the prompts.",
+                "text": "The Prologue begins the moment you start a new game — there is no mission marker to drive to and nothing to find. You open as Lucia inside Hamlet Correctional, and the whole opening is on rails, so your job is to follow the prompts and let the scene play.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "Talk to your cellmates when the prompt appears. One of them is working on a crossword. This is a talking section, not a test; you cannot get it wrong.",
+                "text": "Talk to your cellmates when the prompt appears. This is a conversation scene with no fail state and no wrong answer, so take it at your own pace. One guide mentions an inmate working on a crossword; no other guide we checked mentions it, so treat that as a detail rather than something to go looking for.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "A prison guard, CO Wilson, comes to collect you. The objective changes to go with the prison guard. Follow him.",
+                "text": "A prison guard, CO Wilson, arrives to collect you and the objective changes to go with the prison guard. Follow him through the corridor. You cannot outpace him or wander off — the route is fixed.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "The game moves into a flashback robbery. This is the tutorial for the robbery controls you use for the rest of the game: aim, threaten, and collect the cash.",
+                "text": "You end up in the counselor's office, where the subject is early release. This conversation is what triggers the flashback, so if you are wondering when you get to actually play, this is the handover point.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "Do not shoot the teller. Shooting is not the objective and it is not what moves things on — threaten him and take the money. Players reach for the trigger here out of habit.",
+                "text": "The flashback puts you in a Payday Loan store, and this section is the game teaching you its robbery controls — aim, threaten, collect. Everything you learn here is reused by every robbery later in the game, so it is worth paying attention rather than skipping through.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "A bystander grabs Lucia during the robbery. Press the struggle button shown on screen to break free, then get out.",
+                "text": "Aim at the teller and threaten him. Do not shoot. Shooting is not the objective and does not move the scene on — the robbery progresses because you threaten him and take the cash. Players reach for the trigger out of habit here and it achieves nothing.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "A police chase follows, and it is scripted. You are arrested at a coffee shop and there is no way to avoid it. You have not failed the mission and there is no better outcome to find, so do not restart hunting for one.",
+                "text": "A customer lunges at Lucia mid-robbery and a button prompt appears. Mash the button as soon as it shows. One guide reports you take a hit if you are slow to react, so do not wait to read it — the prompt is the cue.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "text": "The mission ends when the flashback does and the story moves to Jason. Gone Fishing is next.",
+                "text": "You leave the store into a police chase. Keep moving and keep driving until the game takes over; the sequence ends with Lucia arrested outside the coffee shop. There is no reward for trying to lose the police, and being caught is not a failure — you have not done anything wrong and there is nothing to restart.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "text": "The scene cuts back to the counselor's office, the flashback closes, and the story moves to Jason. Gone Fishing is next, and it is where you first get to drive something of your own.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
@@ -93,11 +99,14 @@
               "sources": [
                 "vgc-prologue",
                 "beebom-prologue",
-                "games-gg"
+                "games-gg",
+                "powerpyx"
               ],
-              "agreement": 3,
+              "agreement": 4,
               "conflicts": [
-                "Guides estimate anywhere from 30 minutes to an hour for this mission, so the figure is not settled and is left off the page."
+                "Whether the police chase can be escaped at all is disputed. Most guides describe it as fully scripted with the arrest unavoidable; at least one is reported to describe a brief escape before Lucia is caught. Either way the mission ends with the arrest, so the practical advice does not change — but we have not played it, so we do not declare a winner.",
+                "Guides describe the trigger for the flashback differently: some say talking to a cellmate leads straight to it, others place it in the counselor's office during a conversation about early release.",
+                "Completion time estimates range from 30 minutes to an hour across guides, which is too wide to be useful, so no figure is published."
               ]
             }
           },

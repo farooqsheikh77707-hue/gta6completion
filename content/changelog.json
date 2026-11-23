@@ -49,6 +49,11 @@
       "contentVersion": 10,
       "date": "2026-11-23",
       "summary": "Mission walkthroughs have their own pages now, starting with the first three of Chapter 1. The Prologue covers the two things people get wrong - shooting the teller is not the objective, and the arrest at the coffee shop is scripted, so being caught is not a failure. Gone Fishing warns that you have to slow the boat near each package or Cal cannot reach them. Gear Up points out that the ambush starts as you leave the shop, so finish buying first, and that dying there does not fail the mission. Story steps stay hidden in spoiler-free mode, and where guides contradict each other the page lists the disagreement instead of picking a side."
+    },
+    {
+      "contentVersion": 11,
+      "date": "2026-11-23",
+      "summary": "The Prologue walkthrough is longer and more careful. It now explains where each scene goes and what to expect, including the counselor office conversation that starts the flashback and the button prompt when a customer lunges during the robbery. Two earlier claims were corrected: whether the police chase can be escaped is disputed between guides, so the page records the disagreement instead of stating one version as fact, and the crossword detail is marked as coming from a single guide. A full playthrough video by GTA Series Videos is embedded, and nothing loads from YouTube until you press play."
     }
   ]
 }

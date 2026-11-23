@@ -17,6 +17,40 @@ export type MissionWithChapter = {
   chapter: TrackedGroup;
 };
 
+/**
+ * Walkthrough videos, keyed by mission id.
+ *
+ * Kept in code rather than the content files on purpose: these are third-party
+ * videos we embed and never re-host, so they are a presentation choice rather
+ * than game data. Nothing here is downloaded, and the player only loads when
+ * a visitor asks for it — see components/VideoEmbed.tsx.
+ *
+ * Chapter timestamps are only listed where they have been checked against the
+ * video itself. An unverified timestamp is worse than none: it drops the
+ * viewer in the wrong place and looks broken.
+ */
+export type MissionVideo = {
+  videoId: string;
+  title: string;
+  creator: string;
+  chapters: { at: number; label: string; spoiler?: boolean }[];
+};
+
+const VIDEOS: Record<string, MissionVideo> = {
+  "m-prologue": {
+    videoId: "Zh6VrJuW_i8",
+    title: "GTA 6 — Prologue",
+    creator: "GTA Series Videos",
+    // No chapter list: the timestamps have not been checked against the
+    // video, and guessing them would send people to the wrong moment.
+    chapters: [],
+  },
+};
+
+export function missionVideo(missionId: string): MissionVideo | null {
+  return VIDEOS[missionId] ?? null;
+}
+
 /** `m-prologue` becomes `prologue`, matching how requirement slugs work. */
 export function missionSlug(id: string): string {
   return id.startsWith("m-") ? id.slice(2) : id;

@@ -6,12 +6,14 @@ import { VerificationBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
 import { LastVerified } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { Walkthrough } from "@/components/Walkthrough";
 import { getManifest, getMissionGroups } from "@/lib/content";
 import {
   findMission,
   missionPageIsIndexable,
   missionSlug,
+  missionVideo,
   missionsWithPages,
   nextInChapter,
 } from "@/lib/missions";
@@ -61,6 +63,7 @@ export default async function MissionPage({
   const manifest = getManifest();
   const next = nextInChapter(chapter, mission);
   const walkthrough = mission.walkthrough;
+  const video = missionVideo(mission.id);
 
   return (
     <Container width="reading">
@@ -109,6 +112,15 @@ export default async function MissionPage({
           No walkthrough written yet for this mission.
         </p>
       )}
+
+      {video ? (
+        <VideoEmbed
+          videoId={video.videoId}
+          title={video.title}
+          creator={video.creator}
+          chapters={video.chapters}
+        />
+      ) : null}
 
       {/* Disagreements between guides are published, not resolved silently.
           On a walkthrough this is practical rather than academic: knowing
