@@ -13,6 +13,7 @@ import { getManifest, getMissionGroups } from "@/lib/content";
 import {
   findMission,
   missionPageIsIndexable,
+  missionPlace,
   missionSlug,
   missionVideo,
   missionsWithPages,
@@ -104,10 +105,14 @@ export default async function MissionPage({
         <p className="mt-4 text-sm text-muted">{mission.hint}</p>
       ) : null}
 
-      {/* A real in-game photo of where the mission happens. */}
-      {mission.region ? (
-        <LandmarkPhoto region={mission.region} context={mission.name} priority />
-      ) : null}
+      {/* A real in-game photo of where the mission happens — the specific
+          building where we have one, the region otherwise. */}
+      <LandmarkPhoto
+        place={missionPlace(mission.id)}
+        region={mission.region}
+        context={mission.name}
+        priority
+      />
 
       {/*
        * The region map was removed from here on 23 November.

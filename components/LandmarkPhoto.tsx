@@ -37,6 +37,15 @@ type Photo = {
 
 const PHOTOS = manifest.photos as Record<string, Photo>;
 
+/**
+ * Photos of specific buildings, keyed by our own id rather than by region.
+ *
+ * Preferred over a region photo wherever one exists, because a picture of
+ * the actual shop a step sends you to is worth more than a picture of the
+ * county it is in.
+ */
+const PLACES = manifest.places as Record<string, Photo>;
+
 /** Content and the photo set do not always spell a region identically. */
 function lookup(region: string): Photo | null {
   const direct = PHOTOS[region];
@@ -58,16 +67,29 @@ function lookup(region: string): Photo | null {
 
 export function LandmarkPhoto({
   region,
+  place,
   context,
   priority = false,
 }: {
-  region: string;
+  region?: string | null;
+  /** A specific building, which beats the region photo when given. */
+  place?: string | null;
   /** What the page is about, so the caption connects picture to subject. */
   context: string;
   priority?: boolean;
 }) {
-  const photo = lookup(region);
+  const exact = place ? (PLACES[place] ?? null) : null;
+  const photo = exact ?? (region ? lookup(region) : null);
   if (!photo) return null;
+
+  /*
+   * A picture of the actual building and a picture of the surrounding county
+   * are different claims, so they get different wording. Saying "the area
+   * where Gear Up takes place" under a photograph of the shop front
+   * undersells it; saying "where Gear Up takes place" under a random street
+   * in the right county would oversell it.
+   */
+  const isExact = exact !== null;
 
   const where = photo.district
     ? `${photo.subject}, ${photo.district}`
@@ -77,7 +99,11 @@ export function LandmarkPhoto({
     <figure className="mt-6">
       <Image
         src={photo.src}
-        alt={`${where} in ${photo.region}, GTA 6 — the area where ${context} takes place.`}
+        alt={
+          isExact
+            ? `${where} in ${photo.region}, GTA 6 — where ${context} takes place.`
+            : `${where} in ${photo.region}, GTA 6 — the area where ${context} takes place.`
+        }
         width={1120}
         height={630}
         sizes="(max-width: 768px) 100vw, 768px"
@@ -85,8 +111,11 @@ export function LandmarkPhoto({
         className="w-full rounded-card border border-line"
       />
       <figcaption className="mt-2 text-xs text-muted">
-        <strong className="text-ink">{where}</strong> in {photo.region}, where{" "}
-        {context} takes place. In-game photo by{" "}
+        <strong className="text-ink">{where}</strong> in {photo.region}.{" "}
+        {isExact
+          ? `This is where ${context} takes place.`
+          : `${context} takes place in this area — the photo shows the region, not the exact spot.`}{" "}
+        In-game photo by{" "}
         <a
           href="https://map.gtadb.org"
           rel="nofollow noopener"

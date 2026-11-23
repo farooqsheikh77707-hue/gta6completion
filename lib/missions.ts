@@ -61,6 +61,27 @@ export function missionVideo(missionId: string): MissionVideo | null {
   return VIDEOS[missionId] ?? null;
 }
 
+/**
+ * A photo of the specific building a mission sends you to, where one exists
+ * in the landmark set. Beats the region photo: Gear Up buys a longarm at
+ * Phil's Ammu-Nation, so a picture of that shop front is more use than a
+ * picture of the county.
+ *
+ * Only exact matches are listed. Hey Arnold genuinely happens at the Air
+ * Force Radar Station on Maroon Key and there is a photo of it, but the file
+ * is 8 KB and renders as a blur, so it is left out — the region photo is
+ * better than an unreadable one.
+ */
+const MISSION_PLACES: Record<string, string> = {
+  "m-gear-up": "place-ammu-nation",
+  "m-gone-fishing": "place-brians-marina",
+  "m-tourist-trap": "place-visitor-center",
+};
+
+export function missionPlace(missionId: string): string | null {
+  return MISSION_PLACES[missionId] ?? null;
+}
+
 /** `m-prologue` becomes `prologue`, matching how requirement slugs work. */
 export function missionSlug(id: string): string {
   return id.startsWith("m-") ? id.slice(2) : id;

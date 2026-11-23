@@ -31,6 +31,7 @@ import {
 } from "@/lib/seo";
 import { CategoryGuide } from "@/components/CategoryGuide";
 import { Container } from "@/components/Container";
+import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { SetSizeChart } from "@/components/SetSizeChart";
 
 type RouteParams = { category: string };
@@ -102,6 +103,15 @@ export default async function CollectibleCategoryPage({
         sources={getSources()}
         categoryName={group.name}
       />
+
+      {/* Card duplicates are sold at pawn shops, so a picture of one is
+          actually relevant rather than decorative. */}
+      {group.id === "collectible-card-sets" ? (
+        <LandmarkPhoto
+          place="place-pawn-and-gun"
+          context="selling duplicate cards"
+        />
+      ) : null}
 
       {/* Where a category's parts differ in size, the chart makes the
           "skip the biggest" advice obvious in a way the sentence does not. */}

@@ -200,5 +200,35 @@
       "region": "Key Largo",
       "bytes": 20472
     }
+  },
+  "places": {
+    "place-ammu-nation": {
+      "src": "/landmarks/place-ammu-nation.jpg",
+      "subject": "Phil's Ammu-Nation",
+      "region": "Leonida",
+      "district": null,
+      "bytes": 84601
+    },
+    "place-brians-marina": {
+      "src": "/landmarks/place-brians-marina.jpg",
+      "subject": "Brian's Marina Workshop",
+      "region": "Key Lento",
+      "district": null,
+      "bytes": 117518
+    },
+    "place-visitor-center": {
+      "src": "/landmarks/place-visitor-center.jpg",
+      "subject": "Grassrivers Visitor Center",
+      "region": "Mariana County",
+      "district": null,
+      "bytes": 339659
+    },
+    "place-pawn-and-gun": {
+      "src": "/landmarks/place-pawn-and-gun.jpg",
+      "subject": "Pawn & Gun",
+      "region": "Port Gellhorn",
+      "district": null,
+      "bytes": 186492
+    }
   }
 }

@@ -339,10 +339,13 @@
               ],
               "agreement": 2,
               "conflicts": [
-                "No guide we read gives a full step list for this mission, which fits how short it is. The repair price of about $100 comes from a single source."
+                "No guide we read gives a full step list for this mission, which fits how short it is. The repair price of about $100 comes from a single source.",
+                "Guides place Coastal Auto Care in Key Lento, near Jason’s house; one county listing instead files it under Mariana County.",
+                "One guide places Just a Scratch AFTER Lab Fees; our own order has it before."
               ]
             }
-          }
+          },
+          "region": "Key Lento"
         },
         {
           "id": "m-lab-fees",
