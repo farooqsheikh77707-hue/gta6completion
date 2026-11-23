@@ -5,6 +5,7 @@ import {
   LastVerified,
   MethodologySummary,
 } from "@/components/InfoSections";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Requirements } from "@/components/Requirements";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
@@ -158,6 +159,37 @@ export default function RequirementsPage() {
           }}
         />
       ) : null}
+
+      {/* Drawn from what the page already says, in the wording people
+          search. The component emits the matching FAQPage markup. */}
+      <Faq
+        entries={[
+          {
+            q: "How many requirements are there for 100% in GTA 6?",
+            a: `${total}. They cover the story and optional tasks, the robbery and fencing totals, exploration and activities, and the discovery counts for vehicles, animals and weapons.`,
+          },
+          {
+            q: "Do I have to do everything in the game?",
+            a: "No, and this is the part people get wrong. Most requirements ask for part of a category rather than all of it, so there is spare almost everywhere. Each requirement page shows the gap between what exists and what you actually need.",
+          },
+          {
+            q: "When does the 100% checklist appear in game?",
+            a: "After you finish the story. Everything you do before that still counts toward it — you just cannot open the list until the end. That is why tracking it here is useful while you play.",
+          },
+          {
+            q: "Why is there no percentage on this page?",
+            a: "The game decides how much each requirement is worth and nobody has worked those values out. A percentage would be a guess, so we show plain counts instead.",
+          },
+          {
+            q: "Is 100% the same as the platinum trophy?",
+            a: "No. The in-game checklist, our own Atlas catalogue and the 55 trophies are three separate scores that do not add up to each other, which is why we keep them apart.",
+          },
+          {
+            q: "Do I need an account to track my progress?",
+            a: "No. Your ticks save in this browser, in whichever playthrough is open, and nothing is sent to us.",
+          },
+        ]}
+      />
     </Container>
   );
 }

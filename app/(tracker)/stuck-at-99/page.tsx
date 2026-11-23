@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { StuckChecker } from "@/components/StuckChecker";
 import {
@@ -89,6 +90,35 @@ export default function StuckAt99Page() {
           Track all 35 requirements as you go →
         </Link>
       </p>
+
+      {/* Questions drawn from what this page already explains, in the
+          wording people search. The component emits the matching FAQPage
+          markup from the same array. */}
+      <Faq
+        entries={[
+          {
+            q: "Why am I stuck at 99% in GTA 6?",
+            a: "Almost always one requirement is short by a small amount rather than anything being broken. The game hides its own 100% checklist until the story is finished, so while you are playing there is no list to compare against, and guides report that the figure on your save drops once the story ends. That is how you end up at 99 with nothing obvious left.",
+          },
+          {
+            q: "Where do I see what is missing?",
+            a: "In game, the checklist is under Progress, then Stats, then 100% Completion, and only after the story. Before that, work down the 35 requirements here and check each count against the menu it lives in.",
+          },
+          {
+            q: "Does the game tell me which requirement is short?",
+            a: "It shows each requirement with its count, so a line reading 97 of 100 is your answer. What it does not do is point you at the missing items, which is why the per-requirement pages here list where to read each count.",
+          },
+          {
+            q: "Can I be locked out of 100%?",
+            a: "Guides agree that the requirements themselves can still be finished in free roam after the story. A few other things in the game can be missed for good, so check the missables page if you are early on.",
+          },
+          {
+            q: "Is 100% the same as the platinum trophy?",
+            a: "No. The in-game 100% checklist, our own catalogue and the 55 trophies are three different scores, and they do not add up to each other. Finishing 100% earns one trophy; it does not earn the rest.",
+          },
+        ]}
+        heading="Common questions when you are stuck"
+      />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />

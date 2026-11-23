@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { MissableList } from "@/components/MissableList";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
@@ -113,6 +114,34 @@ export default function MissablesPage() {
         entityName="the missables list"
         path={PATH}
         contentVersion={manifest.contentVersion}
+      />
+
+      {/* Drawn from what this page already establishes, including the
+          three-state permanence model it is built on. */}
+      <Faq
+        entries={[
+          {
+            q: "Can you miss anything needed for 100% in GTA 6?",
+            a: "Guides agree the 35 requirements themselves can still be finished in free roam after the story. What can be missed for good is other content — a few side things tied to a chapter or a character — which is what this page lists.",
+          },
+          {
+            q: "What does 'disputed' mean on this page?",
+            a: "It means published guides contradict each other about whether something is permanently missable, and nobody has settled it. Rather than pick a side we show both and mark it disputed, so you can decide how cautious to be.",
+          },
+          {
+            q: "Should I keep separate save files?",
+            a: "Yes. GTA 6 has no mission replay, so a manual save at the start and end of each chapter is the only way back if you miss something chapter-locked.",
+          },
+          {
+            q: "Is anything missable in the trophy list?",
+            a: "At least one trophy is reported to be at risk, and it is flagged here rather than buried. The 55 trophies are scored separately from the 100% checklist, so a missed trophy does not block 100%.",
+          },
+          {
+            q: "How do you decide something is missable?",
+            a: "More than one guide has to state it, and where they disagree it is published as disputed rather than resolved quietly. Nothing is listed here because a single source said so.",
+          },
+        ]}
+        heading="Questions about missable content"
       />
 
       <MethodologySummary />
