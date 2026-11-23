@@ -1,0 +1,204 @@
+{
+  "note": "In-game screenshots of Leonida landmarks, one per region. Sourced from the GTA VI landmark photo set published by the gtadb.org project under CC BY 4.0, and self-hosted here. ONLY the project's own in-game captures are used: the paired real-world files in the same source are Google Street View images carrying Google watermarks, which gtadb cannot license onward, so none are used.",
+  "attribution": "GTA VI landmark photos (CC BY 4.0) - https://map.gtadb.org",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "addedAt": "2026-11-23",
+  "photos": {
+    "Vice Beach": {
+      "src": "/landmarks/vice-beach.jpg",
+      "subject": "Effluvia",
+      "district": "Ocean Beach",
+      "region": "Vice Beach",
+      "bytes": 323747
+    },
+    "Port Gellhorn": {
+      "src": "/landmarks/port-gellhorn.jpg",
+      "subject": "Gellhorn Roadhouse",
+      "district": null,
+      "region": "Port Gellhorn",
+      "bytes": 312230
+    },
+    "Vice City": {
+      "src": "/landmarks/vice-city.jpg",
+      "subject": "Redford Gallery",
+      "district": "Stockyard",
+      "region": "Vice City",
+      "bytes": 291719
+    },
+    "Kelly County": {
+      "src": "/landmarks/kelly-county.jpg",
+      "subject": "Pool",
+      "district": "Starlet Motel",
+      "region": "Kelly County",
+      "bytes": 249621
+    },
+    "Leonard County": {
+      "src": "/landmarks/leonard-county.jpg",
+      "subject": "Lake Leonida",
+      "district": null,
+      "region": "Leonard County",
+      "bytes": 212960
+    },
+    "Ambrosia": {
+      "src": "/landmarks/ambrosia.jpg",
+      "subject": "Guard Booth",
+      "district": "Allied Crystal",
+      "region": "Ambrosia",
+      "bytes": 197980
+    },
+    "Mariana County": {
+      "src": "/landmarks/mariana-county.jpg",
+      "subject": "Gas Station",
+      "district": null,
+      "region": "Mariana County",
+      "bytes": 192150
+    },
+    "Key Lento": {
+      "src": "/landmarks/key-lento.jpg",
+      "subject": "Intersection",
+      "district": null,
+      "region": "Key Lento",
+      "bytes": 123849
+    },
+    "Gloriana Key": {
+      "src": "/landmarks/gloriana-key.jpg",
+      "subject": "Gloriana Key",
+      "district": null,
+      "region": "Gloriana Key",
+      "bytes": 119138
+    },
+    "Capri": {
+      "src": "/landmarks/capri.jpg",
+      "subject": "Xero Gas Station",
+      "district": null,
+      "region": "Capri",
+      "bytes": 114014
+    },
+    "Mount Kalaga National Park": {
+      "src": "/landmarks/mount-kalaga-national-park.jpg",
+      "subject": "Fire Danger Sign",
+      "district": null,
+      "region": "Mount Kalaga National Park",
+      "bytes": 109966
+    },
+    "Vice CIty": {
+      "src": "/landmarks/vice-city.jpg",
+      "subject": "Vice CIty",
+      "district": "Stockyard",
+      "region": "Vice CIty",
+      "bytes": 291719
+    },
+    "Hamlet": {
+      "src": "/landmarks/hamlet.jpg",
+      "subject": "Boone Speedway",
+      "district": null,
+      "region": "Hamlet",
+      "bytes": 107463
+    },
+    "Waning Sands": {
+      "src": "/landmarks/waning-sands.jpg",
+      "subject": "Construction Site",
+      "district": null,
+      "region": "Waning Sands",
+      "bytes": 106647
+    },
+    "Vice City International Airport": {
+      "src": "/landmarks/vice-city-international-airport.jpg",
+      "subject": "Autograph",
+      "district": null,
+      "region": "Vice City International Airport",
+      "bytes": 105365
+    },
+    "Leonida": {
+      "src": "/landmarks/leonida.jpg",
+      "subject": "Phil's Ammu-Nation",
+      "district": null,
+      "region": "Leonida",
+      "bytes": 84601
+    },
+    "Port Vice City": {
+      "src": "/landmarks/port-vice-city.jpg",
+      "subject": "Tunnel Entrance",
+      "district": null,
+      "region": "Port Vice City",
+      "bytes": 76993
+    },
+    "Belville": {
+      "src": "/landmarks/belville.jpg",
+      "subject": "Arrow Gas Station",
+      "district": null,
+      "region": "Belville",
+      "bytes": 58165
+    },
+    "Watson Bay": {
+      "src": "/landmarks/watson-bay.jpg",
+      "subject": "Bridge",
+      "district": null,
+      "region": "Watson Bay",
+      "bytes": 48417
+    },
+    "Catalan Key": {
+      "src": "/landmarks/catalan-key.jpg",
+      "subject": "Lighthouse",
+      "district": null,
+      "region": "Catalan Key",
+      "bytes": 46105
+    },
+    "Abismo Key": {
+      "src": "/landmarks/abismo-key.jpg",
+      "subject": "Abismo Key",
+      "district": null,
+      "region": "Abismo Key",
+      "bytes": 39325
+    },
+    "Vice-Dale County": {
+      "src": "/landmarks/vice-dale-county.jpg",
+      "subject": "Star Island Bridge",
+      "district": null,
+      "region": "Vice-Dale County",
+      "bytes": 31464
+    },
+    "Dalton Island": {
+      "src": "/landmarks/dalton-island.jpg",
+      "subject": "Dalton Island",
+      "district": null,
+      "region": "Dalton Island",
+      "bytes": 30724
+    },
+    "Southwind": {
+      "src": "/landmarks/southwind.jpg",
+      "subject": "Southwind",
+      "district": null,
+      "region": "Southwind",
+      "bytes": 29640
+    },
+    "Lummox County": {
+      "src": "/landmarks/lummox-county.jpg",
+      "subject": "\"Maple Syrup Hill\"",
+      "district": null,
+      "region": "Lummox County",
+      "bytes": 28985
+    },
+    "Peregrine Bay": {
+      "src": "/landmarks/peregrine-bay.jpg",
+      "subject": "Peregrine Bay",
+      "district": null,
+      "region": "Peregrine Bay",
+      "bytes": 27960
+    },
+    "Rialto Islands": {
+      "src": "/landmarks/rialto-islands.jpg",
+      "subject": "Redwood Suites",
+      "district": null,
+      "region": "Rialto Islands",
+      "bytes": 21764
+    },
+    "Key Largo": {
+      "src": "/landmarks/key-largo.jpg",
+      "subject": "Key Largo",
+      "district": null,
+      "region": "Key Largo",
+      "bytes": 20472
+    }
+  }
+}

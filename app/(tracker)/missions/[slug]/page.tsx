@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 
 import { VerificationBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
+import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { LastVerified } from "@/components/InfoSections";
-import { RegionMap } from "@/components/RegionMap";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { Walkthrough } from "@/components/Walkthrough";
@@ -104,11 +104,25 @@ export default async function MissionPage({
         <p className="mt-4 text-sm text-muted">{mission.hint}</p>
       ) : null}
 
-      {/* We cannot screenshot the mission, but we can show where it happens
-          on a real map. See components/RegionMap.tsx. */}
+      {/* A real in-game photo of where the mission happens. */}
       {mission.region ? (
-        <RegionMap region={mission.region} label={mission.name} />
+        <LandmarkPhoto region={mission.region} context={mission.name} priority />
       ) : null}
+
+      {/*
+       * The region map was removed from here on 23 November.
+       *
+       * It rendered the whole state at zoom 0, which is mostly ocean, with
+       * the region as a small outlined square. It was correctly licensed,
+       * correctly attributed and geometrically honest, and it helped nobody:
+       * you could not see what the place looked like, or where it sat
+       * relative to anything you would recognise. I checked everything about
+       * it except whether a reader got anything from it.
+       *
+       * The component is kept because the idea is sound at the right zoom —
+       * a crop showing actual streets would be useful. It stays out of the
+       * page until it is that.
+       */}
 
       {walkthrough ? (
         <div className="mt-6">
