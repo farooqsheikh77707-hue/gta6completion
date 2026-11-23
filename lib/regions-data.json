@@ -1,0 +1,501 @@
+{
+  "note": "Regions of Leonida, with named landmarks and in-game photographs. Built from the gtadb.org landmark data and photo set, both CC BY 4.0. Only the project's own in-game captures are used; the paired real-world files are Google Street View images and are excluded.",
+  "attribution": "GTA VI landmark data and photos (CC BY 4.0) - https://map.gtadb.org",
+  "builtAt": "2026-11-23",
+  "regions": {
+    "vice-city": {
+      "name": "Vice City",
+      "landmarksWithPhotos": 68,
+      "photos": [
+        {
+          "key": "L2473",
+          "src": "/regions/vice-city-l2473.jpg",
+          "subject": "Bridge",
+          "district": null,
+          "kind": "transportation",
+          "bytes": 397382
+        },
+        {
+          "key": "L1320",
+          "src": "/regions/vice-city-l1320.jpg",
+          "subject": "Liquor Store",
+          "district": "Miramar Dr",
+          "kind": "#liquor",
+          "bytes": 367233
+        },
+        {
+          "key": "L3129",
+          "src": "/regions/vice-city-l3129.jpg",
+          "subject": "Park",
+          "district": "Little Cuba",
+          "kind": "l7",
+          "bytes": 315145
+        }
+      ]
+    },
+    "vice-beach": {
+      "name": "Vice Beach",
+      "landmarksWithPhotos": 39,
+      "photos": [
+        {
+          "key": "L1555",
+          "src": "/regions/vice-beach-l1555.jpg",
+          "subject": "Hobbs Milford",
+          "district": "SW 4th St",
+          "kind": "enterable",
+          "bytes": 326645
+        },
+        {
+          "key": "L104",
+          "src": "/regions/vice-beach-l104.jpg",
+          "subject": "Effluvia",
+          "district": "Ocean Beach",
+          "kind": "#drinks",
+          "bytes": 323747
+        },
+        {
+          "key": "L2640",
+          "src": "/regions/vice-beach-l2640.jpg",
+          "subject": "Paño Rojo",
+          "district": "Ocean Beach",
+          "kind": null,
+          "bytes": 235717
+        }
+      ]
+    },
+    "port-gellhorn": {
+      "name": "Port Gellhorn",
+      "landmarksWithPhotos": 20,
+      "photos": [
+        {
+          "key": "L615",
+          "src": "/regions/port-gellhorn-l615.jpg",
+          "subject": "Crossroad Park Minimall",
+          "district": null,
+          "kind": "demolished",
+          "bytes": 331753
+        },
+        {
+          "key": "L1383",
+          "src": "/regions/port-gellhorn-l1383.jpg",
+          "subject": "Gellhorn Roadhouse",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 312230
+        },
+        {
+          "key": "L803",
+          "src": "/regions/port-gellhorn-l803.jpg",
+          "subject": "Water Tower",
+          "district": null,
+          "kind": "unconfirmed",
+          "bytes": 304737
+        }
+      ]
+    },
+    "ambrosia": {
+      "name": "Ambrosia",
+      "landmarksWithPhotos": 15,
+      "photos": [
+        {
+          "key": "L1112",
+          "src": "/regions/ambrosia-l1112.jpg",
+          "subject": "Guard Booth",
+          "district": "Allied Crystal",
+          "kind": null,
+          "bytes": 197980
+        },
+        {
+          "key": "L922",
+          "src": "/regions/ambrosia-l922.jpg",
+          "subject": "Warehouse",
+          "district": "Allied Crystal",
+          "kind": "industrial",
+          "bytes": 136082
+        },
+        {
+          "key": "L921",
+          "src": "/regions/ambrosia-l921.jpg",
+          "subject": "Office Building",
+          "district": "Allied Crystal",
+          "kind": "office",
+          "bytes": 133366
+        }
+      ]
+    },
+    "key-lento": {
+      "name": "Key Lento",
+      "landmarksWithPhotos": 10,
+      "photos": [
+        {
+          "key": "L3269",
+          "src": "/regions/key-lento-l3269.jpg",
+          "subject": "Brian's Marina Boat Racks",
+          "district": null,
+          "kind": null,
+          "bytes": 168599
+        },
+        {
+          "key": "L504",
+          "src": "/regions/key-lento-l504.jpg",
+          "subject": "\"House B\"",
+          "district": null,
+          "kind": "residential",
+          "bytes": 139921
+        },
+        {
+          "key": "L341",
+          "src": "/regions/key-lento-l341.jpg",
+          "subject": "24/7 Supermarket",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 72799
+        }
+      ]
+    },
+    "mariana-county": {
+      "name": "Mariana County",
+      "landmarksWithPhotos": 9,
+      "photos": [
+        {
+          "key": "L277",
+          "src": "/regions/mariana-county-l277.jpg",
+          "subject": "Guard Booth",
+          "district": null,
+          "kind": null,
+          "bytes": 370163
+        },
+        {
+          "key": "L625",
+          "src": "/regions/mariana-county-l625.jpg",
+          "subject": "Grassrivers Visitor Center",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 339659
+        },
+        {
+          "key": "L265",
+          "src": "/regions/mariana-county-l265.jpg",
+          "subject": "Sunrise RV Park",
+          "district": null,
+          "kind": "agriculture",
+          "bytes": 255565
+        }
+      ]
+    },
+    "catalan-key": {
+      "name": "Catalan Key",
+      "landmarksWithPhotos": 9,
+      "photos": [
+        {
+          "key": "L2211",
+          "src": "/regions/catalan-key-l2211.jpg",
+          "subject": "Vice City Oceanarium",
+          "district": null,
+          "kind": "closed",
+          "bytes": 385851
+        },
+        {
+          "key": "L2762",
+          "src": "/regions/catalan-key-l2762.jpg",
+          "subject": "Tennis Court",
+          "district": null,
+          "kind": "l6",
+          "bytes": 194738
+        },
+        {
+          "key": "L2210",
+          "src": "/regions/catalan-key-l2210.jpg",
+          "subject": "Vice City Oceanarium",
+          "district": null,
+          "kind": "closed",
+          "bytes": 355994
+        }
+      ]
+    },
+    "kelly-county": {
+      "name": "Kelly County",
+      "landmarksWithPhotos": 8,
+      "photos": [
+        {
+          "key": "L2467",
+          "src": "/regions/kelly-county-l2467.jpg",
+          "subject": "Train Bridge",
+          "district": null,
+          "kind": null,
+          "bytes": 346901
+        },
+        {
+          "key": "L1159",
+          "src": "/regions/kelly-county-l1159.jpg",
+          "subject": "Pool",
+          "district": "Starlet Motel",
+          "kind": "l1",
+          "bytes": 249621
+        },
+        {
+          "key": "L307",
+          "src": "/regions/kelly-county-l307.jpg",
+          "subject": "Starlet Motel Sign",
+          "district": null,
+          "kind": "landmark",
+          "bytes": 224263
+        }
+      ]
+    },
+    "hamlet": {
+      "name": "Hamlet",
+      "landmarksWithPhotos": 5,
+      "photos": [
+        {
+          "key": "L2607",
+          "src": "/regions/hamlet-l2607.jpg",
+          "subject": "Hamlet Platinum(?) Plaza",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 108314
+        },
+        {
+          "key": "L1570",
+          "src": "/regions/hamlet-l1570.jpg",
+          "subject": "Boone Speedway",
+          "district": null,
+          "kind": "l4",
+          "bytes": 107463
+        },
+        {
+          "key": "L370",
+          "src": "/regions/hamlet-l370.jpg",
+          "subject": "Kurt's Barber Shop",
+          "district": "Route 61",
+          "kind": "#hair",
+          "bytes": 106457
+        }
+      ]
+    },
+    "watson-bay": {
+      "name": "Watson Bay",
+      "landmarksWithPhotos": 4,
+      "photos": [
+        {
+          "key": "L393",
+          "src": "/regions/watson-bay-l393.jpg",
+          "subject": "Bite House",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 267707
+        },
+        {
+          "key": "L902",
+          "src": "/regions/watson-bay-l902.jpg",
+          "subject": "Outdoor Movie Screen?",
+          "district": null,
+          "kind": "leisure",
+          "bytes": 139599
+        },
+        {
+          "key": "L619",
+          "src": "/regions/watson-bay-l619.jpg",
+          "subject": "Marina",
+          "district": null,
+          "kind": "#marina",
+          "bytes": 79940
+        }
+      ]
+    },
+    "leonida": {
+      "name": "Leonida",
+      "landmarksWithPhotos": 4,
+      "photos": [
+        {
+          "key": "L905",
+          "src": "/regions/leonida-l905.jpg",
+          "subject": "Train Bridge",
+          "district": null,
+          "kind": "transportation",
+          "bytes": 340583
+        },
+        {
+          "key": "L1074",
+          "src": "/regions/leonida-l1074.jpg",
+          "subject": "Phil's Ammu-Nation",
+          "district": null,
+          "kind": "#guns",
+          "bytes": 84601
+        },
+        {
+          "key": "L835",
+          "src": "/regions/leonida-l835.jpg",
+          "subject": "Giant Fish Building",
+          "district": null,
+          "kind": "demolished",
+          "bytes": 64133
+        }
+      ]
+    },
+    "vice-city-international-airport": {
+      "name": "Vice City International Airport",
+      "landmarksWithPhotos": 4,
+      "photos": [
+        {
+          "key": "L2431",
+          "src": "/regions/vice-city-international-airport-l2431.jpg",
+          "subject": "Hangars",
+          "district": null,
+          "kind": "l4",
+          "bytes": 154716
+        },
+        {
+          "key": "L2552",
+          "src": "/regions/vice-city-international-airport-l2552.jpg",
+          "subject": "Electric Substation",
+          "district": null,
+          "kind": null,
+          "bytes": 127651
+        },
+        {
+          "key": "L1275",
+          "src": "/regions/vice-city-international-airport-l1275.jpg",
+          "subject": "Autograph",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 105365
+        }
+      ]
+    },
+    "capri": {
+      "name": "Capri",
+      "landmarksWithPhotos": 4,
+      "photos": [
+        {
+          "key": "L1726",
+          "src": "/regions/capri-l1726.jpg",
+          "subject": "Footbridge",
+          "district": null,
+          "kind": "l4",
+          "bytes": 156743
+        },
+        {
+          "key": "L1612",
+          "src": "/regions/capri-l1612.jpg",
+          "subject": "Xero Gas Station",
+          "district": null,
+          "kind": "#gas",
+          "bytes": 114014
+        },
+        {
+          "key": "L1619",
+          "src": "/regions/capri-l1619.jpg",
+          "subject": "Xero Gas Station",
+          "district": null,
+          "kind": "#gas",
+          "bytes": 81381
+        }
+      ]
+    },
+    "waning-sands": {
+      "name": "Waning Sands",
+      "landmarksWithPhotos": 3,
+      "photos": [
+        {
+          "key": "L160",
+          "src": "/regions/waning-sands-l160.jpg",
+          "subject": "Construction Site",
+          "district": null,
+          "kind": "construction",
+          "bytes": 106647
+        },
+        {
+          "key": "L3093",
+          "src": "/regions/waning-sands-l3093.jpg",
+          "subject": "Xero Gas Station",
+          "district": null,
+          "kind": "#gas",
+          "bytes": 83521
+        },
+        {
+          "key": "L163",
+          "src": "/regions/waning-sands-l163.jpg",
+          "subject": "Evergreen Mall",
+          "district": null,
+          "kind": "enterable",
+          "bytes": 72897
+        }
+      ]
+    },
+    "millport": {
+      "name": "Millport",
+      "landmarksWithPhotos": 3,
+      "photos": [
+        {
+          "key": "L3398",
+          "src": "/regions/millport-l3398.jpg",
+          "subject": "Jacob's Tavern Bar",
+          "district": null,
+          "kind": "#bar",
+          "bytes": 298817
+        },
+        {
+          "key": "L3399",
+          "src": "/regions/millport-l3399.jpg",
+          "subject": "Reynold's Pharmacy",
+          "district": null,
+          "kind": "#pharmacy",
+          "bytes": 221475
+        },
+        {
+          "key": "L3397",
+          "src": "/regions/millport-l3397.jpg",
+          "subject": "Trotman's Super Market",
+          "district": null,
+          "kind": "#supermarket",
+          "bytes": 146456
+        }
+      ]
+    },
+    "mount-kalaga-national-park": {
+      "name": "Mount Kalaga National Park",
+      "landmarksWithPhotos": 2,
+      "photos": [
+        {
+          "key": "L822",
+          "src": "/regions/mount-kalaga-national-park-l822.jpg",
+          "subject": "USCAS?",
+          "district": null,
+          "kind": "demolished",
+          "bytes": 318537
+        },
+        {
+          "key": "L1207",
+          "src": "/regions/mount-kalaga-national-park-l1207.jpg",
+          "subject": "Fire Danger Sign",
+          "district": null,
+          "kind": "landmark",
+          "bytes": 109966
+        }
+      ]
+    },
+    "lummox-county": {
+      "name": "Lummox County",
+      "landmarksWithPhotos": 2,
+      "photos": [
+        {
+          "key": "L2937",
+          "src": "/regions/lummox-county-l2937.jpg",
+          "subject": "Footbridge",
+          "district": null,
+          "kind": "unconfirmed",
+          "bytes": 369249
+        },
+        {
+          "key": "L2939",
+          "src": "/regions/lummox-county-l2939.jpg",
+          "subject": "Footbridge",
+          "district": null,
+          "kind": null,
+          "bytes": 60745
+        }
+      ]
+    }
+  }
+}

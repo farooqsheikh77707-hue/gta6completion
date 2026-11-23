@@ -74,7 +74,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: "map",
     href: "/map",
     label: "Map",
-    children: [],
+    children: [
+      { href: "/map", label: "Interactive map" },
+      { href: "/regions", label: "Regions of Leonida" },
+    ],
   },
   {
     id: "guides",

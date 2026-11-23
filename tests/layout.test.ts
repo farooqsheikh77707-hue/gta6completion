@@ -33,6 +33,9 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   // Mission walkthroughs are prose to read while playing, so they take the
   // narrow reading width like requirement pages do.
   "missions/[slug]/page.tsx": "reading",
+  // Region pages are image-led, so they need the room a gallery wants.
+  "regions/page.tsx": "content",
+  "regions/[slug]/page.tsx": "content",
   "trophies/page.tsx": "content",
   "what-next/page.tsx": "content",
   "how-it-works/page.tsx": "reading",
