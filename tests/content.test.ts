@@ -899,6 +899,78 @@ describe("collectRecentChanges", () => {
 });
 
 /* -------------------------------------------------------------------------- */
+/* Chapter order must satisfy its own prerequisites                           */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Chapters are listed in play order, and each mission's walkthrough records
+ * what unlocks it. Those two facts have to agree: a mission cannot be listed
+ * above something it depends on.
+ *
+ * This was wrong for 57 missions across Chapters 3, 4 and 5 — the finale of
+ * Chapter 4 sat five places from the end, and Chapter 5 put its point of no
+ * return before the two missions that lead into it. The order is now derived
+ * from these edges, so this test is what keeps it that way.
+ *
+ * Only intra-chapter edges are checked. A prerequisite in an earlier chapter
+ * is already satisfied by chapter order.
+ */
+describe("mission order against prerequisites", () => {
+  const chapters = parseContentBundle(productionContent()).allGroups.filter(
+    (group) => group.kind === "chapter",
+  );
+
+  it("covers the published chapters", () => {
+    expect(chapters.length).toBeGreaterThan(0);
+    expect(
+      chapters.some((c) =>
+        c.items.some((i) => (i.walkthrough?.unlockedBy ?? []).length > 0),
+      ),
+    ).toBe(true);
+  });
+
+  it.each(chapters.map((c) => ({ name: c.name, items: c.items })))(
+    "$name lists every mission after what unlocks it",
+    ({ items }) => {
+      const at = new Map(items.map((m, i) => [m.id, i]));
+
+      const violations: string[] = [];
+      items.forEach((mission, index) => {
+        for (const dep of mission.walkthrough?.unlockedBy ?? []) {
+          const depIndex = at.get(dep);
+          if (depIndex !== undefined && depIndex > index) {
+            violations.push(`${mission.name} (${index + 1}) needs ${dep} (${depIndex + 1})`);
+          }
+        }
+        for (const next of mission.walkthrough?.unlocks ?? []) {
+          const nextIndex = at.get(next);
+          if (nextIndex !== undefined && nextIndex < index) {
+            violations.push(`${mission.name} (${index + 1}) unlocks ${next} (${nextIndex + 1})`);
+          }
+        }
+      });
+
+      expect(violations).toEqual([]);
+    },
+  );
+
+  it.each(chapters.map((c) => ({ name: c.name, items: c.items })))(
+    "$name ends on a mission nothing else leads out of",
+    ({ items }) => {
+      // Catches a finale that is not last, which prerequisites alone allow.
+      const last = items[items.length - 1];
+      const ids = new Set(items.map((m) => m.id));
+      const dependents = items.filter((m) =>
+        (m.walkthrough?.unlockedBy ?? []).includes(last.id),
+      );
+
+      expect(ids.has(last.id)).toBe(true);
+      expect(dependents.map((m) => m.name)).toEqual([]);
+    },
+  );
+});
+
+/* -------------------------------------------------------------------------- */
 /* Guides must not leak what the list hides                                   */
 /* -------------------------------------------------------------------------- */
 

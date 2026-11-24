@@ -124,6 +124,11 @@
       "contentVersion": 25,
       "date": "2026-11-24",
       "summary": "Every story mission in the game now has a walkthrough - all one hundred and one. Chapter 5's nine are the last, and writing them turned up something the chapter guide badly needed: before the point of no return you are asked for a fee of $150,000, paid through BuckMe, and nothing earlier in the chapter warns you about the figure. The guide now tells you to arrive with it while the map is still open, because by the time you are asked, paying is the only thing left to do. Meet Karim also finally has a walkthrough. It was held back last time because guides could not agree on what it was; a second pass settled it, and the majority read it as the Jason-side marker that starts Crosstown Traffic - Lucia's is in Stockyard, Jason's in La Perle, and both launch the same job. Chapter 5's pages lean on hidden steps rather than open ones, so the practical advice is visible and the story is not: save twice and keep both saves, gear up with armour and grenades before the last mission, do not let the dog drown, wait for the charge indicator to turn bright green, and sparing Méndez is the route to the alternate ending. Our list order for this chapter does not match the guides either, and the affected missions say so."
+    },
+    {
+      "contentVersion": 26,
+      "date": "2026-11-24",
+      "summary": "The mission lists are now in the right order. Fifty-seven missions across Chapters 3, 4 and 5 were listed out of sequence - Chapter 4's finale sat five places from the end, Chapter 5 put its point of no return before the two missions that lead into it, and three missions appeared above the ones that unlock them. The new order is not hand-written: every mission records what unlocks it, sourced from the guides, so the order is derived from those prerequisites, with each chapter's closing run pinned to the end. Chapters 1 and 2 were already correct and did not move. Nothing about your saved progress or your share links changes - progress is stored as a set of ticked items rather than positions, and share links encode a separate list that this does not touch. The one visible difference is that spoiler-hidden missions are now numbered in true play order. A test now checks every chapter against its own prerequisites, so this cannot drift back."
     }
   ]
 }

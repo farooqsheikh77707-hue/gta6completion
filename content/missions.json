@@ -3007,173 +3007,6 @@
           }
         },
         {
-          "id": "m-meet-the-heders",
-          "status": "active",
-          "name": "Meet the Heders",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "character": null,
-          "giver": "Brian Heder",
-          "region": "Vice City",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Start from the bag of clothes",
-                "text": "Interact with the bag of clothes in the Bayside apartment bedroom once Brian has called, a day or two after Cal looks at the hard drive.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Dinner at the rooftop bar",
-                "text": "Drive to the restaurant on the east side and take the lift up. Brian and Lori are at the bar. Ordering the surf and turf for Lucia is an optional relationship boost.",
-                "spoiler": false,
-                "optional": true,
-                "choice": null
-              },
-              {
-                "heading": "Switch to Lucia at the railing",
-                "text": "After the women leave, talk to Brian at the railing, then switch when prompted — hold D-pad Right and press R1 or RB.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Get the disguise from the white van",
-                "text": "Cross the bridge to the white van in the car park and open its rear doors for a disguise before going near the dockyard.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Cut the lock on the middle stack",
-                "text": "At the dockyard, the yellow SCOOP containers are the target and the one you want is on top of the middle stack. Use the new cut-off tool and keep the moving bar inside the marked section to cut faster.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Board the truck, then stay on the highway",
-                "text": "Catch the moving truck, get aboard and reverse the car out. Lose the police — the highway is the reliable way — then drive to the lockup to finish.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-encrypted-hard-drive"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "The cut-off tool, which you keep"
-            ],
-            "evidence": {
-              "sources": [
-                "sportskeeda-meet-the-heders",
-                "magicgameworld-meet-the-heders",
-                "theclick-meet-the-heders",
-                "egamers-company-property"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides place the van and the lockup differently — a lot on the right in one, the northwest corner in another."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-dubious-provenance",
-          "status": "active",
-          "name": "Dubious Provenance",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "character": null,
-          "giver": "Benedict Halifax",
-          "region": "Capri",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Start from the bag in the apartment closet",
-                "text": "The statue from Chapter 2 is in the Bayside apartment closet. Take it to Evelyn Andrews Antiques in Capri.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Hand the statue over to continue",
-                "text": "Evelyn will not appraise it. Halifax offers a private appraisal and leaves his watch as collateral. Giving him the statue is what keeps the mission moving.",
-                "spoiler": false,
-                "optional": false,
-                "choice": "Give Halifax the statue, or refuse"
-              },
-              {
-                "heading": "If you refuse, ring him back before the chapter ends",
-                "text": "Declining pauses the mission and leaves you an optional call objective. That objective dies with Chapter 3, and parts two and three go with it. This is the only permanently losable thing in the strand.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Part two is at the Sweet Bay Inn",
-                "text": "Halifax is in a motel room. Trusting him pauses the mission again until you return to the antique store later; not trusting him takes you there with him, where he knocks Evelyn out and runs.",
-                "spoiler": true,
-                "optional": false,
-                "choice": "Trust Halifax, or don't"
-              },
-              {
-                "heading": "The chase is the best part",
-                "text": "You pursue him by Seashark, on foot and by bike. Stop him as Lucia and call Jason, then choose whether to shoot or spare him — which only moves your Criminal Profile either way.",
-                "spoiler": true,
-                "optional": false,
-                "choice": "Shoot Halifax, or spare him"
-              }
-            ],
-            "unlockedBy": [
-              "m-welcome-to-vice-city"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "The Crowex Octane \"Bobby Ambrose\" watch, as collateral"
-            ],
-            "evidence": {
-              "sources": [
-                "vgc-dubious-provenance",
-                "game8-dubious-provenance",
-                "metaforge-dubious-provenance",
-                "metaforge-ch3-missables"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides put Halifax in room 111 of the Sweet Bay Inn or room 110. The shoot-or-spare decision at the end is reported to affect only your Criminal Profile."
-              ]
-            }
-          }
-        },
-        {
           "id": "m-mami-knows-best",
           "status": "active",
           "name": "Mami Knows Best",
@@ -3332,6 +3165,245 @@
           }
         },
         {
+          "id": "m-dubious-provenance",
+          "status": "active",
+          "name": "Dubious Provenance",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "character": null,
+          "giver": "Benedict Halifax",
+          "region": "Capri",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start from the bag in the apartment closet",
+                "text": "The statue from Chapter 2 is in the Bayside apartment closet. Take it to Evelyn Andrews Antiques in Capri.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hand the statue over to continue",
+                "text": "Evelyn will not appraise it. Halifax offers a private appraisal and leaves his watch as collateral. Giving him the statue is what keeps the mission moving.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Give Halifax the statue, or refuse"
+              },
+              {
+                "heading": "If you refuse, ring him back before the chapter ends",
+                "text": "Declining pauses the mission and leaves you an optional call objective. That objective dies with Chapter 3, and parts two and three go with it. This is the only permanently losable thing in the strand.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Part two is at the Sweet Bay Inn",
+                "text": "Halifax is in a motel room. Trusting him pauses the mission again until you return to the antique store later; not trusting him takes you there with him, where he knocks Evelyn out and runs.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Trust Halifax, or don't"
+              },
+              {
+                "heading": "The chase is the best part",
+                "text": "You pursue him by Seashark, on foot and by bike. Stop him as Lucia and call Jason, then choose whether to shoot or spare him — which only moves your Criminal Profile either way.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Shoot Halifax, or spare him"
+              }
+            ],
+            "unlockedBy": [
+              "m-welcome-to-vice-city"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "The Crowex Octane \"Bobby Ambrose\" watch, as collateral"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-dubious-provenance",
+                "game8-dubious-provenance",
+                "metaforge-dubious-provenance",
+                "metaforge-ch3-missables"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides put Halifax in room 111 of the Sweet Bay Inn or room 110. The shoot-or-spare decision at the end is reported to affect only your Criminal Profile."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-boobie-time",
+          "status": "active",
+          "name": "Boobie Time",
+          "character": "jason",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "giver": "Boobie Ike",
+          "region": "Crosstown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Jason only — talk to Boobie at the Jack of Hearts",
+                "text": "Needs the first part of Dubious Provenance done. You are driving Boobie on his pick-up rounds.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Two stops, and you wait in the car",
+                "text": "The first is a few blocks south, where he talks to men in a car park. The second is a short drive southwest — honk and wait while he speaks to a man on the stairs.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Chase the bag on a Seashark",
+                "text": "His cash bag is snatched and the thieves run along the river. Steer the Seashark over the bag's marker and hit the pickup prompt. How you handle the thieves moves your Criminal Profile.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ride back and get in the car",
+                "text": "Return up the river, get off, and climb back into Boobie's car.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Meet Yasmani at the smoke shop",
+                "text": "Drive Boobie across the river. Yasmani is the contact who buys stolen goods from then on, which is the real reward here.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-dubious-provenance"
+            ],
+            "unlocks": [
+              "m-yasmanis-jewelry-jobs"
+            ],
+            "rewards": [
+              "Yasmani unlocked, for selling stolen goods"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-boobie-time",
+                "magicgameworld-boobie-time",
+                "theclick-boobie-time"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The smoke shop is placed in Little Cuba by some guides and called Tropik Haze by another. The mission is reported to be fussy about whether you are controlling Jason when you start it."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-bricked-up",
+          "status": "active",
+          "name": "Bricked Up",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "character": null,
+          "giver": "Boobie Ike",
+          "region": "Vice City",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Park outside the red zone",
+                "text": "The map marks a red area. Leave your car outside it — parking out front gets it impounded during the mission.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ask for Raymond, then knock on the slotted door",
+                "text": "Ask in the lobby, then go up and knock on the red door with a slot in the middle.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the red bag before you leave the room",
+                "text": "This is the one thing to get right. The bag is in the first room, near the far end of the table. Taking it is what pays the $3,500 and earns the Professional bonus. Leave without it and the story carries on but the money does not arrive, and the police raid makes it easy to forget.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pick up police long arms on the way out",
+                "text": "You start with pistols only. Take rifles off the officers who drop them rather than fighting the raid with a handgun.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Finish at the Jack of Hearts",
+                "text": "Get there to end the mission.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-boobie-time"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$3,500, but only if you take the red bag"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-bricked-up",
+                "egamers-bricked-up",
+                "theclick-bricked-up",
+                "metaforge-ch3-missables"
+              ],
+              "agreement": 3,
+              "conflicts": []
+            }
+          }
+        },
+        {
           "id": "m-tyrone",
           "status": "active",
           "name": "Tyrone",
@@ -3475,6 +3547,240 @@
               "agreement": 3,
               "conflicts": [
                 "How Charles is stopped differs between guides — a jump from the top level in some, climbing over a wall in others. Either way you search his body for the bag."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-kitty-litter-labs",
+          "status": "active",
+          "name": "Kitty Litter Labs",
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "space4games"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": "jason",
+          "giver": "Tyrone",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "They do not exist before Here, Kitty Kitty",
+                "text": "There is no point hunting for labs earlier — the activity is not in the game until that mission is done. The first one is a trailer in the southern central block.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Look for pink smoke in a purple search area",
+                "text": "Each lab shows as a purple area on the map. Inside it, the building you want is the one leaking pink smoke.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Burn the equipment, do not shoot it piece by piece",
+                "text": "Deal with the cooks, then destroy the production setup. A propane or gas canister works, and so does a Molotov.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The Balsero lab has a keypad",
+                "text": "The code is reported as 1999, and the number is on the billboard next to it — so you can check it yourself rather than taking our word for it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Spin On This closes the strand",
+                "text": "The last job pays $10,000. Bring body armour and a long gun and meet Tyrone at the diner outside Grayson. It ends with a chase down a tunnel, and a headshot finishes it fastest.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-here-kitty-kitty"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$2,000 to $2,500 per lab, paid by Tyrone through BuckMe",
+              "$10,000 for the final job"
+            ],
+            "evidence": {
+              "sources": [
+                "egamers-kitty-litter-labs",
+                "theclick-kitty-litter-labs",
+                "gtabase-kitty-litter"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "How many labs exist is unsettled: 14 in one guide, 13 mapped of 14 in another. GTABase files this under strangers rather than story missions, while our chapter list has it as one. The Balsero keypad code comes from a single guide."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-encrypted-hard-drive",
+          "status": "active",
+          "name": "Encrypted Hard Drive",
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "technerdiness"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Bayside",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "There is no marker, and that is correct",
+                "text": "This mission has one objective: wait for Brian to call. There is nowhere to drive to, so do not go looking for a destination — people waste a lot of time on this one.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "It starts with Cal at the apartment",
+                "text": "A scene with Cal at the Bayside apartment when you come home after the chapter's first missions.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Play something else for about a day",
+                "text": "Brian rings after roughly one in-game day and the mission completes itself. Go and do collectibles or side work rather than sleeping repeatedly.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-dealers-choice"
+            ],
+            "unlocks": [
+              "m-meet-the-heders"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-encrypted-hard-drive",
+                "games-gg-encrypted-hard-drive",
+                "outputlag-ch3"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on whether the Effluvia meeting with Brian and Lori belongs to this mission or to Meet the Heders."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-meet-the-heders",
+          "status": "active",
+          "name": "Meet the Heders",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "character": null,
+          "giver": "Brian Heder",
+          "region": "Vice City",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start from the bag of clothes",
+                "text": "Interact with the bag of clothes in the Bayside apartment bedroom once Brian has called, a day or two after Cal looks at the hard drive.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Dinner at the rooftop bar",
+                "text": "Drive to the restaurant on the east side and take the lift up. Brian and Lori are at the bar. Ordering the surf and turf for Lucia is an optional relationship boost.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Switch to Lucia at the railing",
+                "text": "After the women leave, talk to Brian at the railing, then switch when prompted — hold D-pad Right and press R1 or RB.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Get the disguise from the white van",
+                "text": "Cross the bridge to the white van in the car park and open its rear doors for a disguise before going near the dockyard.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Cut the lock on the middle stack",
+                "text": "At the dockyard, the yellow SCOOP containers are the target and the one you want is on top of the middle stack. Use the new cut-off tool and keep the moving bar inside the marked section to cut faster.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Board the truck, then stay on the highway",
+                "text": "Catch the moving truck, get aboard and reverse the car out. Lose the police — the highway is the reliable way — then drive to the lockup to finish.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-encrypted-hard-drive"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "The cut-off tool, which you keep"
+            ],
+            "evidence": {
+              "sources": [
+                "sportskeeda-meet-the-heders",
+                "magicgameworld-meet-the-heders",
+                "theclick-meet-the-heders",
+                "egamers-company-property"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides place the van and the lockup differently — a lot on the right in one, the northwest corner in another."
               ]
             }
           }
@@ -3644,87 +3950,6 @@
           }
         },
         {
-          "id": "m-boobie-time",
-          "status": "active",
-          "name": "Boobie Time",
-          "character": "jason",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "giver": "Boobie Ike",
-          "region": "Crosstown",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Jason only — talk to Boobie at the Jack of Hearts",
-                "text": "Needs the first part of Dubious Provenance done. You are driving Boobie on his pick-up rounds.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Two stops, and you wait in the car",
-                "text": "The first is a few blocks south, where he talks to men in a car park. The second is a short drive southwest — honk and wait while he speaks to a man on the stairs.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Chase the bag on a Seashark",
-                "text": "His cash bag is snatched and the thieves run along the river. Steer the Seashark over the bag's marker and hit the pickup prompt. How you handle the thieves moves your Criminal Profile.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Ride back and get in the car",
-                "text": "Return up the river, get off, and climb back into Boobie's car.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Meet Yasmani at the smoke shop",
-                "text": "Drive Boobie across the river. Yasmani is the contact who buys stolen goods from then on, which is the real reward here.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-dubious-provenance"
-            ],
-            "unlocks": [
-              "m-yasmanis-jewelry-jobs"
-            ],
-            "rewards": [
-              "Yasmani unlocked, for selling stolen goods"
-            ],
-            "evidence": {
-              "sources": [
-                "game8-boobie-time",
-                "magicgameworld-boobie-time",
-                "theclick-boobie-time"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "The smoke shop is placed in Little Cuba by some guides and called Tropik Haze by another. The mission is reported to be fussy about whether you are controlling Jason when you start it."
-              ]
-            }
-          }
-        },
-        {
           "id": "m-first-impressions",
           "status": "active",
           "name": "First Impressions",
@@ -3866,6 +4091,158 @@
               "agreement": 3,
               "conflicts": [
                 "Where this sits in the chapter varies a lot between guides — before Crosstown Traffic in one, after Security Expert in another. The locker number comes from a single guide."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-yasmanis-jewelry-jobs",
+          "status": "active",
+          "name": "Yasmani's Jewelry Jobs",
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "technerdiness"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": null,
+          "giver": "Yasmani",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start at Casa de Empeño",
+                "text": "The jobs open after Boobie Time. You can take the three stores in any order, but start here, because taking its chain back to Yasmani is what gets you the Snap Gun for the other two.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "All three safe codes",
+                "text": "Casa de Empeño is 1680, Richardson Jewelry is 6815, and Donovan Banks & Co. is 0104. The leading zero on the Donovan code matters.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Kill the footage at Casa de Empeño",
+                "text": "There is a security box to the left of the safe. Destroying it takes out the video of you.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Targets to look for",
+                "text": "A buffalo skull chain at Casa de Empeño and a diamond ring at Richardson. Donovan Banks' rear door is what the Snap Gun is for.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "ATM jobs come next",
+                "text": "Finishing these opens Yasmani's ATM jobs. A tow truck does the work, or fit a winch to a pickup at a mod shop.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-boobie-time"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "The Snap Gun",
+              "Payouts reported from $6,300 up to $20,000 across the three jobs"
+            ],
+            "evidence": {
+              "sources": [
+                "magicgameworld-yasmani",
+                "theclick-yasmani",
+                "gtabase-yasmani",
+                "sportskeeda-yasmani"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Payout figures do not reconcile between guides. GTABase files this under strangers rather than story missions, while our chapter list has it as one."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-meet-karim",
+          "status": "active",
+          "name": "Meet Karim",
+          "character": "jason",
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "gta6heists-meet-karim",
+              "rarethief-crosstown-traffic",
+              "readdork-walkthrough"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Guides do not agree on what this mission is. Two treat it as the alternate map marker that starts Crosstown Traffic, one describes a standalone Jason mission at the Ship Shapes boatyard, and another conflates it with Close Surveillance in Chapter 4. We publish a walkthrough once sources agree on the steps, so this one is waiting."
+            ]
+          },
+          "notes": null,
+          "giver": "Karim",
+          "region": "La Perle",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "This is Jason's way into Crosstown Traffic",
+                "text": "The map shows Meet Raul and Meet Karim as two markers. They start the same mission: Lucia's is in Stockyard, Jason's is in La Perle. Taking this one does not give you a different job, so there is nothing to miss by using the other.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Park by the Ship Shapes shed",
+                "text": "Follow the GPS to the boatyard behind Calypso's Crab House and park by the marked shed, then walk out to Karim at the docks for the cutscene.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "From here it is the boat hijack",
+                "text": "Karim gives directions on the river, and the chase ends when he drops shipping containers from a bridge to block the pursuit. The rest is written up on Crosstown Traffic.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-car-service"
+            ],
+            "unlocks": [
+              "m-crosstown-traffic"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "readdork-walkthrough",
+                "rarethief-crosstown-traffic",
+                "gta6heists-meet-karim",
+                "powerpyx-crosstown-traffic"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide treats this as a standalone Jason mission rather than an entry point. The majority read it as the Jason side of Crosstown Traffic, and we have followed those — if your game shows it as its own mission, that guide is the one describing what you are seeing."
               ]
             }
           }
@@ -4038,90 +4415,6 @@
           }
         },
         {
-          "id": "m-steal-the-zorrusso-for-randy",
-          "status": "active",
-          "name": "Steal the Zorrusso for Randy",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3,
-            "conflicts": [
-              "Sources spell the car \"Zorrusso\" and \"Zorruso\". One source gives the mission a different title entirely and suggests it may be the same job under its in-game name."
-            ]
-          },
-          "character": null,
-          "giver": "Randy",
-          "region": "Ocean Beach",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Climb the garage wall at Hathaway Apartments",
-                "text": "Randy calls about a Zorrusso in a walled garage in Ocean Beach. Get over the wall and he rings automatically.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "The key cloner installs on both phones",
-                "text": "He sends you the app, and it stays on Jason's and Lucia's phones afterwards — this is how you take keyless cars from here on.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Ground floor, east side",
-                "text": "Find the Zorrusso, use the cloner, and push in the direction shown when the indicator turns pink.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Do not drive slowly — the tracker fills",
-                "text": "The car has an advanced tracker and a bar that fills while you crawl. Let it fill and the police are called. The tracker goes dead near the showroom, when its icon greys out.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Deliver, then read Randy's board",
-                "text": "At the showroom, follow him to the board listing the high-end cars he wants. That list is the ongoing job.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-crosstown-traffic"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "About $21,250, plus $10,000 for an undamaged car",
-              "The Key Cloner app",
-              "Randy's wish list"
-            ],
-            "evidence": {
-              "sources": [
-                "game8-zorrusso",
-                "powerpyx-zorrusso",
-                "egamers-zorrusso"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Payout is given as roughly $21,250 plus a bonus in most guides and $19,240 in one. The mission is also titled Clonin' Keys, Makin' Gs, and the car is spelled Zorrusso or Zorruso."
-              ]
-            }
-          }
-        },
-        {
           "id": "m-sinfrontera-national-bank",
           "status": "active",
           "name": "Sinfrontera National Bank",
@@ -4266,80 +4559,6 @@
           }
         },
         {
-          "id": "m-ride-or-die",
-          "status": "active",
-          "name": "Ride or Die",
-          "character": "jason",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "giver": "Dre'Quan Priest",
-          "region": "Crosstown",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Jason alone — Lucia stays out of it",
-                "text": "About a day after Credit Check, Dre'Quan texts. Go to the Jack of Hearts in Crosstown as Jason.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Get the sneakers free with a basketball",
-                "text": "The shoes cost $1,580 from a man upstairs and haggling does not work. There is a basketball stand outside: hit him with a ball and he drops the bag, which saves you the money.",
-                "spoiler": false,
-                "optional": false,
-                "choice": "Pay $1,580, or knock the bag out of his hands"
-              },
-              {
-                "heading": "Take the keys while he signs",
-                "text": "Hand the sneakers over for an autograph in the Eris store's VIP lounge, and lift his car keys while he is signing.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Find the car by its horn",
-                "text": "Use the horn to locate it, then drive to the Stockyard Speedshop. Cash City gang members and DWNPLY's bodyguard chase you the whole way.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-credit-check"
-            ],
-            "unlocks": [
-              "m-cooties"
-            ],
-            "rewards": [
-              "A pair of DWNPLY sneakers"
-            ],
-            "evidence": {
-              "sources": [
-                "outputlag-ride-or-die",
-                "theclick-ride-or-die",
-                "games-gg-ride-or-die"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides place this between Security Expert and Company Property or straight after Credit Check."
-              ]
-            }
-          }
-        },
-        {
           "id": "m-company-property",
           "status": "active",
           "name": "Company Property",
@@ -4428,87 +4647,6 @@
               "agreement": 3,
               "conflicts": [
                 "Guides suggest different landing spots for the damaged plane, and are inconsistent about who controls which segment."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-the-missing-link",
-          "status": "active",
-          "name": "The Missing Link",
-          "character": "lucia",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "giver": "Andrea",
-          "region": "Watson Bay",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Lucia goes alone to Sloppy Molly's",
-                "text": "In Watson Bay. Only Lucia can start it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Clear the warehouse across the street",
-                "text": "Follow Andrea in and fight through. When everyone inside is down, the two of them put Monty in a car automatically.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Drive Monty to Vice City",
-                "text": "Head for the marker, then switch to Jason.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Walk him to the backyard at gunpoint",
-                "text": "Meet Lucia and Andrea at the front, pull Monty out of the trunk and march him round the back.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Do not kill him — get every answer first",
-                "text": "Jason interrogates him over a pool with alligators in it. Putting him back on land and dropping him in both complete the mission, but the Professional bonus is for getting every answer without killing him.",
-                "spoiler": true,
-                "optional": false,
-                "choice": "Put Monty back on land, or drop him in the pool"
-              }
-            ],
-            "unlockedBy": [
-              "m-safe-word"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "Monty's 1922 pistol, if you pick it up",
-              "The bank contact and two lock box numbers"
-            ],
-            "evidence": {
-              "sources": [
-                "game8-missing-link",
-                "rarethief-missing-link",
-                "powerpyx-missing-link",
-                "egamers-safe-word"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides unlock this after Company Property or after Safe Word. The pistol's year is given as 1922 in most and 1992 in one."
               ]
             }
           }
@@ -4603,6 +4741,245 @@
           }
         },
         {
+          "id": "m-the-missing-link",
+          "status": "active",
+          "name": "The Missing Link",
+          "character": "lucia",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "giver": "Andrea",
+          "region": "Watson Bay",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Lucia goes alone to Sloppy Molly's",
+                "text": "In Watson Bay. Only Lucia can start it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Clear the warehouse across the street",
+                "text": "Follow Andrea in and fight through. When everyone inside is down, the two of them put Monty in a car automatically.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive Monty to Vice City",
+                "text": "Head for the marker, then switch to Jason.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Walk him to the backyard at gunpoint",
+                "text": "Meet Lucia and Andrea at the front, pull Monty out of the trunk and march him round the back.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do not kill him — get every answer first",
+                "text": "Jason interrogates him over a pool with alligators in it. Putting him back on land and dropping him in both complete the mission, but the Professional bonus is for getting every answer without killing him.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Put Monty back on land, or drop him in the pool"
+              }
+            ],
+            "unlockedBy": [
+              "m-safe-word"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "Monty's 1922 pistol, if you pick it up",
+              "The bank contact and two lock box numbers"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-missing-link",
+                "rarethief-missing-link",
+                "powerpyx-missing-link",
+                "egamers-safe-word"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides unlock this after Company Property or after Safe Word. The pistol's year is given as 1922 in most and 1992 in one."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-steal-the-zorrusso-for-randy",
+          "status": "active",
+          "name": "Steal the Zorrusso for Randy",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3,
+            "conflicts": [
+              "Sources spell the car \"Zorrusso\" and \"Zorruso\". One source gives the mission a different title entirely and suggests it may be the same job under its in-game name."
+            ]
+          },
+          "character": null,
+          "giver": "Randy",
+          "region": "Ocean Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Climb the garage wall at Hathaway Apartments",
+                "text": "Randy calls about a Zorrusso in a walled garage in Ocean Beach. Get over the wall and he rings automatically.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The key cloner installs on both phones",
+                "text": "He sends you the app, and it stays on Jason's and Lucia's phones afterwards — this is how you take keyless cars from here on.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ground floor, east side",
+                "text": "Find the Zorrusso, use the cloner, and push in the direction shown when the indicator turns pink.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do not drive slowly — the tracker fills",
+                "text": "The car has an advanced tracker and a bar that fills while you crawl. Let it fill and the police are called. The tracker goes dead near the showroom, when its icon greys out.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Deliver, then read Randy's board",
+                "text": "At the showroom, follow him to the board listing the high-end cars he wants. That list is the ongoing job.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-crosstown-traffic"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "About $21,250, plus $10,000 for an undamaged car",
+              "The Key Cloner app",
+              "Randy's wish list"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-zorrusso",
+                "powerpyx-zorrusso",
+                "egamers-zorrusso"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Payout is given as roughly $21,250 plus a bonus in most guides and $19,240 in one. The mission is also titled Clonin' Keys, Makin' Gs, and the car is spelled Zorrusso or Zorruso."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-ride-or-die",
+          "status": "active",
+          "name": "Ride or Die",
+          "character": "jason",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "giver": "Dre'Quan Priest",
+          "region": "Crosstown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Jason alone — Lucia stays out of it",
+                "text": "About a day after Credit Check, Dre'Quan texts. Go to the Jack of Hearts in Crosstown as Jason.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Get the sneakers free with a basketball",
+                "text": "The shoes cost $1,580 from a man upstairs and haggling does not work. There is a basketball stand outside: hit him with a ball and he drops the bag, which saves you the money.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Pay $1,580, or knock the bag out of his hands"
+              },
+              {
+                "heading": "Take the keys while he signs",
+                "text": "Hand the sneakers over for an autograph in the Eris store's VIP lounge, and lift his car keys while he is signing.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Find the car by its horn",
+                "text": "Use the horn to locate it, then drive to the Stockyard Speedshop. Cash City gang members and DWNPLY's bodyguard chase you the whole way.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-credit-check"
+            ],
+            "unlocks": [
+              "m-cooties"
+            ],
+            "rewards": [
+              "A pair of DWNPLY sneakers"
+            ],
+            "evidence": {
+              "sources": [
+                "outputlag-ride-or-die",
+                "theclick-ride-or-die",
+                "games-gg-ride-or-die"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides place this between Security Expert and Company Property or straight after Credit Check."
+              ]
+            }
+          }
+        },
+        {
           "id": "m-cooties",
           "status": "active",
           "name": "Cooties",
@@ -4673,84 +5050,6 @@
               "conflicts": [
                 "PowerPyx lists no reward for this mission while others name the bat. One guide describes a spray-paint step the others do not mention."
               ]
-            }
-          }
-        },
-        {
-          "id": "m-bricked-up",
-          "status": "active",
-          "name": "Bricked Up",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "character": null,
-          "giver": "Boobie Ike",
-          "region": "Vice City",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Park outside the red zone",
-                "text": "The map marks a red area. Leave your car outside it — parking out front gets it impounded during the mission.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Ask for Raymond, then knock on the slotted door",
-                "text": "Ask in the lobby, then go up and knock on the red door with a slot in the middle.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Take the red bag before you leave the room",
-                "text": "This is the one thing to get right. The bag is in the first room, near the far end of the table. Taking it is what pays the $3,500 and earns the Professional bonus. Leave without it and the story carries on but the money does not arrive, and the police raid makes it easy to forget.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Pick up police long arms on the way out",
-                "text": "You start with pistols only. Take rifles off the officers who drop them rather than fighting the raid with a handgun.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Finish at the Jack of Hearts",
-                "text": "Get there to end the mission.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-boobie-time"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "$3,500, but only if you take the red bag"
-            ],
-            "evidence": {
-              "sources": [
-                "game8-bricked-up",
-                "egamers-bricked-up",
-                "theclick-bricked-up",
-                "metaforge-ch3-missables"
-              ],
-              "agreement": 3,
-              "conflicts": []
             }
           }
         },
@@ -4926,305 +5225,6 @@
               "agreement": 3,
               "conflicts": [
                 "The payout is given as $120,000 and $150,000. The escape is described three different ways — through the lobby to a transit bus, out through the basement in a Brigade, or defending a bus on the freeway. The basement alarm sequence is reported by a single guide."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-kitty-litter-labs",
-          "status": "active",
-          "name": "Kitty Litter Labs",
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "space4games"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
-          },
-          "character": "jason",
-          "giver": "Tyrone",
-          "region": null,
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "They do not exist before Here, Kitty Kitty",
-                "text": "There is no point hunting for labs earlier — the activity is not in the game until that mission is done. The first one is a trailer in the southern central block.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Look for pink smoke in a purple search area",
-                "text": "Each lab shows as a purple area on the map. Inside it, the building you want is the one leaking pink smoke.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Burn the equipment, do not shoot it piece by piece",
-                "text": "Deal with the cooks, then destroy the production setup. A propane or gas canister works, and so does a Molotov.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "The Balsero lab has a keypad",
-                "text": "The code is reported as 1999, and the number is on the billboard next to it — so you can check it yourself rather than taking our word for it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Spin On This closes the strand",
-                "text": "The last job pays $10,000. Bring body armour and a long gun and meet Tyrone at the diner outside Grayson. It ends with a chase down a tunnel, and a headshot finishes it fastest.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-here-kitty-kitty"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "$2,000 to $2,500 per lab, paid by Tyrone through BuckMe",
-              "$10,000 for the final job"
-            ],
-            "evidence": {
-              "sources": [
-                "egamers-kitty-litter-labs",
-                "theclick-kitty-litter-labs",
-                "gtabase-kitty-litter"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "How many labs exist is unsettled: 14 in one guide, 13 mapped of 14 in another. GTABase files this under strangers rather than story missions, while our chapter list has it as one. The Balsero keypad code comes from a single guide."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-encrypted-hard-drive",
-          "status": "active",
-          "name": "Encrypted Hard Drive",
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "technerdiness"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
-          },
-          "character": null,
-          "giver": "Story",
-          "region": "Bayside",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "There is no marker, and that is correct",
-                "text": "This mission has one objective: wait for Brian to call. There is nowhere to drive to, so do not go looking for a destination — people waste a lot of time on this one.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "It starts with Cal at the apartment",
-                "text": "A scene with Cal at the Bayside apartment when you come home after the chapter's first missions.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Play something else for about a day",
-                "text": "Brian rings after roughly one in-game day and the mission completes itself. Go and do collectibles or side work rather than sleeping repeatedly.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-dealers-choice"
-            ],
-            "unlocks": [
-              "m-meet-the-heders"
-            ],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "powerpyx-encrypted-hard-drive",
-                "games-gg-encrypted-hard-drive",
-                "outputlag-ch3"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides disagree on whether the Effluvia meeting with Brian and Lori belongs to this mission or to Meet the Heders."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-yasmanis-jewelry-jobs",
-          "status": "active",
-          "name": "Yasmani's Jewelry Jobs",
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "technerdiness"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
-          },
-          "character": null,
-          "giver": "Yasmani",
-          "region": null,
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Start at Casa de Empeño",
-                "text": "The jobs open after Boobie Time. You can take the three stores in any order, but start here, because taking its chain back to Yasmani is what gets you the Snap Gun for the other two.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "All three safe codes",
-                "text": "Casa de Empeño is 1680, Richardson Jewelry is 6815, and Donovan Banks & Co. is 0104. The leading zero on the Donovan code matters.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Kill the footage at Casa de Empeño",
-                "text": "There is a security box to the left of the safe. Destroying it takes out the video of you.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Targets to look for",
-                "text": "A buffalo skull chain at Casa de Empeño and a diamond ring at Richardson. Donovan Banks' rear door is what the Snap Gun is for.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "ATM jobs come next",
-                "text": "Finishing these opens Yasmani's ATM jobs. A tow truck does the work, or fit a winch to a pickup at a mod shop.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-boobie-time"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "The Snap Gun",
-              "Payouts reported from $6,300 up to $20,000 across the three jobs"
-            ],
-            "evidence": {
-              "sources": [
-                "magicgameworld-yasmani",
-                "theclick-yasmani",
-                "gtabase-yasmani",
-                "sportskeeda-yasmani"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Payout figures do not reconcile between guides. GTABase files this under strangers rather than story missions, while our chapter list has it as one."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-meet-karim",
-          "status": "active",
-          "name": "Meet Karim",
-          "character": "jason",
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "gta6heists-meet-karim",
-              "rarethief-crosstown-traffic",
-              "readdork-walkthrough"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Guides do not agree on what this mission is. Two treat it as the alternate map marker that starts Crosstown Traffic, one describes a standalone Jason mission at the Ship Shapes boatyard, and another conflates it with Close Surveillance in Chapter 4. We publish a walkthrough once sources agree on the steps, so this one is waiting."
-            ]
-          },
-          "notes": null,
-          "giver": "Karim",
-          "region": "La Perle",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "This is Jason's way into Crosstown Traffic",
-                "text": "The map shows Meet Raul and Meet Karim as two markers. They start the same mission: Lucia's is in Stockyard, Jason's is in La Perle. Taking this one does not give you a different job, so there is nothing to miss by using the other.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Park by the Ship Shapes shed",
-                "text": "Follow the GPS to the boatyard behind Calypso's Crab House and park by the marked shed, then walk out to Karim at the docks for the cutscene.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "From here it is the boat hijack",
-                "text": "Karim gives directions on the river, and the chase ends when he drops shipping containers from a bridge to block the pursuit. The rest is written up on Crosstown Traffic.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-car-service"
-            ],
-            "unlocks": [
-              "m-crosstown-traffic"
-            ],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "readdork-walkthrough",
-                "rarethief-crosstown-traffic",
-                "gta6heists-meet-karim",
-                "powerpyx-crosstown-traffic"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "One guide treats this as a standalone Jason mission rather than an entry point. The majority read it as the Jason side of Crosstown Traffic, and we have followed those — if your game shows it as its own mission, that guide is the one describing what you are seeing."
               ]
             }
           }
@@ -5485,6 +5485,87 @@
           }
         },
         {
+          "id": "m-pool-day",
+          "status": "active",
+          "name": "Pool Day",
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "technerdiness"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": "jason",
+          "giver": "Story",
+          "region": "Vice Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Agree to the pool from the balcony",
+                "text": "It starts automatically after Another Life, back as Jason in the Y Hotel suite. Head to the balcony — if you go for the door first, Lucia calls you back.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Order a Tequila Sunrise from the bar on the right",
+                "text": "Then take it back to her.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Look at all three groups",
+                "text": "Lucia will not get up for the beach until you have looked at each of them. This is what people miss when the mission seems stuck.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Talk to Eddie Acosta at the bar",
+                "text": "He starts a conversation and texts a few in-game days later, which opens his optional party at Heathcliff Heights.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Follow her to the sand",
+                "text": "Valentina's call ends the mission and puts the next two story missions on the map.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-another-life"
+            ],
+            "unlocks": [
+              "m-company-cars",
+              "m-lawyer-up"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-pool-day",
+                "theclick-pool-day",
+                "readdork-walkthrough"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "GTABase numbers it 76 and PowerPyx 77th. Guides place it third in the chapter, which our list order does not reflect."
+              ]
+            }
+          }
+        },
+        {
           "id": "m-company-cars",
           "status": "active",
           "name": "Company Cars",
@@ -5704,6 +5785,78 @@
           }
         },
         {
+          "id": "m-photo-shoot",
+          "status": "active",
+          "name": "Photo/Shoot",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "character": null,
+          "giver": "Dre'Quan Priest",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Ride up with Dre'Quan",
+                "text": "He wants help with a music video for the Dimez. Go to the marked building in Tequesta and follow him to the roof.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Photograph the Dimez from the helicopter",
+                "text": "Once it lifts off you control Lucia. Open the phone camera and shoot them while they pose.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You cannot shoot the kidnappers' car",
+                "text": "Dre'Quan is taken from the lobby. As Jason in the helicopter, just keep the car in sight — trying to shoot it wastes the chase.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "After the second jump, the new cars can be shot",
+                "text": "More cars join in and these ones you can deal with. Take them out before they ram you, then clear the alley and reach the car at the end.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-party-hard"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$6,000"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-photo-shoot",
+                "outputlag-photo-shoot",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide notes its walkthrough was not checked in game."
+              ]
+            }
+          }
+        },
+        {
           "id": "m-heavy-lifting",
           "status": "active",
           "name": "Heavy Lifting",
@@ -5781,78 +5934,6 @@
               "agreement": 3,
               "conflicts": [
                 "Guides put Raul's base in different places — a houseboat in most, the Stockyard district in a lower-quality one."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-photo-shoot",
-          "status": "active",
-          "name": "Photo/Shoot",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "character": null,
-          "giver": "Dre'Quan Priest",
-          "region": "Tequesta",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Ride up with Dre'Quan",
-                "text": "He wants help with a music video for the Dimez. Go to the marked building in Tequesta and follow him to the roof.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Photograph the Dimez from the helicopter",
-                "text": "Once it lifts off you control Lucia. Open the phone camera and shoot them while they pose.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "You cannot shoot the kidnappers' car",
-                "text": "Dre'Quan is taken from the lobby. As Jason in the helicopter, just keep the car in sight — trying to shoot it wastes the chase.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "After the second jump, the new cars can be shot",
-                "text": "More cars join in and these ones you can deal with. Take them out before they ram you, then clear the alley and reach the car at the end.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-party-hard"
-            ],
-            "unlocks": [],
-            "rewards": [
-              "$6,000"
-            ],
-            "evidence": {
-              "sources": [
-                "powerpyx-photo-shoot",
-                "outputlag-photo-shoot",
-                "outputlag-ch4"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "One guide notes its walkthrough was not checked in game."
               ]
             }
           }
@@ -6010,10 +6091,9 @@
           }
         },
         {
-          "id": "m-cash-injections",
+          "id": "m-headliners",
           "status": "active",
-          "name": "Cash Injections",
-          "character": "lucia",
+          "name": "Headliners",
           "requiredFor100": true,
           "addedIn": 4,
           "verification": {
@@ -6026,221 +6106,70 @@
               "space4games",
               "technerdiness"
             ],
-            "agreement": 3
-          },
-          "giver": "Nate",
-          "region": "Ocean Beach",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Nate texts, or ring him yourself",
-                "text": "After Amateur Hour. You can call him rather than waiting the day out. It starts at the Muscle Beach gym on Ocean Beach.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Past the yellow awning, left, then the alley on the right",
-                "text": "Follow Nate to his car and ride to where the sale happens.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Open the trunk when he asks",
-                "text": "That is where the bag is.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "The handoff becomes a fight",
-                "text": "A third man threatens Lucia and the buyers try to take everything.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Clear the motel lot and the upper level",
-                "text": "His car is taken and the chase ends at a motel. Deal with the enemies on both levels before recovering it, and shed any wanted level before moving on.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "No Mission Passed screen",
-                "text": "Drive to the ice cream shop in northern Vice Beach. It ends without the usual banner, which is not a bug.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-amateur-hour"
-            ],
-            "unlocks": [],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "powerpyx-cash-injections",
-                "magicgameworld-cash-injections",
-                "theclick-cash-injections"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Mission numbers run 73, 83 and 88 across guides."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-amateur-hour",
-          "status": "active",
-          "name": "Amateur Hour",
-          "character": "lucia",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "giver": "Cisco",
-          "region": "Washington Island",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Cisco is at the deadlift stage on the Trauma Floor",
-                "text": "Lucia only. He wants her to lure them in by pretending she is after acting and modelling work.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Change at the locker, then leave by the back door",
-                "text": "Use Lucia's locker, and go out the back of the Trauma Floor while she is on the phone. Then follow Cisco to his car.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Park in the marked spot — both times",
-                "text": "Drive to the pick-up on Washington Island and park where marked, then sit on the bench while Cisco hides. The mission needs the parking done properly at both the pick-up and at Cisco's own space, which is where people stall.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Stop the Coochie Camper",
-                "text": "Chase it down when it arrives.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Drop Cisco behind Ajax Gym and park his car",
-                "text": "In his space. That finishes it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-blood-sweat-and-gear"
-            ],
-            "unlocks": [
-              "m-cash-injections"
-            ],
-            "rewards": [
-              "$1,000"
-            ],
-            "evidence": {
-              "sources": [
-                "powerpyx-amateur-hour",
-                "theclick-amateur-hour",
-                "games-gg-amateur-hour"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Mission numbers run 70, 84 and 87 across guides."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-dirty-work",
-          "status": "active",
-          "name": "Dirty Work",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
+            "agreement": 3,
+            "trophyCorroborated": true
           },
           "character": null,
-          "giver": "Andrea",
-          "region": "Tequesta",
+          "giver": "Dre'Quan Priest",
+          "region": "Washington Beach",
           "walkthrough": {
             "steps": [
               {
-                "heading": "Meet Andrea in the planning room",
-                "text": "Either character can start it. The plan is to plant distrust inside Kordell's crew.",
+                "heading": "Talk to Dre'Quan near the entrance of VYB",
+                "text": "In Washington Beach. Either character starts it, and it switches between both.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Shoot from the containers opposite the motel",
-                "text": "At the Velvet Palm Motel in Tequesta, the shipping containers give a clear view into the windows. Jason poses as a client while Lucia photographs Raina.",
+                "heading": "Set the lights, then test everything",
+                "text": "Position the central pyramid and the columns, pick a colour palette, and test the smoke, fireworks and lasers.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "As Jason, hold her off on the prompts",
-                "text": "Press what you are shown until the window opens for Lucia's shot.",
+                "heading": "Seat the high-follower groups",
+                "text": "Jason works the door with Royce. Every guest offers money, a follower count and a number of tables, and there are not enough tables. Choosing the big follower counts is reported to pay more later.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Which guests get the VIP tables"
+              },
+              {
+                "heading": "Fight off DWNPLY's crew",
+                "text": "He tries to take the venue over.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Regroup, then talk to Nate",
-                "text": "No reward, no choices and nothing missable in this one.",
-                "spoiler": false,
+                "heading": "Free the Dimez from the green room",
+                "text": "They are held backstage. Get them out in time for their set.",
+                "spoiler": true,
                 "optional": false,
                 "choice": null
               }
             ],
             "unlockedBy": [
-              "m-too-much-baggage",
-              "m-cash-injections"
+              "m-watch-it"
             ],
-            "unlocks": [],
-            "rewards": [],
+            "unlocks": [
+              "m-vcia-takedown"
+            ],
+            "rewards": [
+              "Up to around $50,000 depending on your table choices",
+              "Brass Knuckles",
+              "The DWNFALL trophy"
+            ],
             "evidence": {
               "sources": [
-                "powerpyx-dirty-work",
-                "egamers-dirty-work",
-                "theclick-dirty-work"
+                "powerpyx-headliners",
+                "games-gg-headliners",
+                "outputlag-ch4"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides disagree on where you meet Nate at the end — in a chair where you are, or at Ajax Gym."
+                "Payout and numbering vary between guides, and the chapter's own mission count differs by source."
               ]
             }
           }
@@ -6493,97 +6422,6 @@
           }
         },
         {
-          "id": "m-power-play",
-          "status": "active",
-          "name": "Power Play",
-          "character": "lucia",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "giver": "Kordell",
-          "region": "Salton",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Bad Driver! dies when you start this",
-                "text": "If that optional Felipe job is still open, do it first. Starting Power Play removes it, and with it the choice between $20,000 and his car.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Save first — there is no replay",
-                "text": "Guides note you cannot restart this from a menu.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Lucia gets the crew's Salton base",
-                "text": "Then control passes to Jason, who sneaks in to photograph the heist plans.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Flip the whiteboard before you photograph it",
-                "text": "This is the thing that stops people cold. It has two sides and you need the other one.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Cones out, then cover the truck job",
-                "text": "Lucia blocks the road and covers the crew during an armoured truck robbery.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Take the small car facing the open road, then first right",
-                "text": "For the highway getaway. The first right avoids a police roadblock.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-childs-play"
-            ],
-            "unlocks": [
-              "m-close-surveillance",
-              "m-delivery-method",
-              "m-team-building",
-              "m-fully-catered"
-            ],
-            "rewards": [
-              "Reported at $40,000"
-            ],
-            "evidence": {
-              "sources": [
-                "powerpyx-power-play",
-                "magicgameworld-power-play",
-                "theclick-power-play"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "One guide calls this the last mission of the chapter, which our list does not; numbering runs 17th in the chapter, 90th and 96th overall. Playable character is listed as Lucia only in one guide and both in others."
-              ]
-            }
-          }
-        },
-        {
           "id": "m-childs-play",
           "status": "active",
           "name": "Child's Play",
@@ -6674,9 +6512,10 @@
           }
         },
         {
-          "id": "m-headliners",
+          "id": "m-power-play",
           "status": "active",
-          "name": "Headliners",
+          "name": "Power Play",
+          "character": "lucia",
           "requiredFor100": true,
           "addedIn": 4,
           "verification": {
@@ -6689,70 +6528,76 @@
               "space4games",
               "technerdiness"
             ],
-            "agreement": 3,
-            "trophyCorroborated": true
+            "agreement": 3
           },
-          "character": null,
-          "giver": "Dre'Quan Priest",
-          "region": "Washington Beach",
+          "giver": "Kordell",
+          "region": "Salton",
           "walkthrough": {
             "steps": [
               {
-                "heading": "Talk to Dre'Quan near the entrance of VYB",
-                "text": "In Washington Beach. Either character starts it, and it switches between both.",
+                "heading": "Bad Driver! dies when you start this",
+                "text": "If that optional Felipe job is still open, do it first. Starting Power Play removes it, and with it the choice between $20,000 and his car.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Set the lights, then test everything",
-                "text": "Position the central pyramid and the columns, pick a colour palette, and test the smoke, fireworks and lasers.",
+                "heading": "Save first — there is no replay",
+                "text": "Guides note you cannot restart this from a menu.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Seat the high-follower groups",
-                "text": "Jason works the door with Royce. Every guest offers money, a follower count and a number of tables, and there are not enough tables. Choosing the big follower counts is reported to pay more later.",
+                "heading": "Lucia gets the crew's Salton base",
+                "text": "Then control passes to Jason, who sneaks in to photograph the heist plans.",
                 "spoiler": false,
                 "optional": false,
-                "choice": "Which guests get the VIP tables"
+                "choice": null
               },
               {
-                "heading": "Fight off DWNPLY's crew",
-                "text": "He tries to take the venue over.",
+                "heading": "Flip the whiteboard before you photograph it",
+                "text": "This is the thing that stops people cold. It has two sides and you need the other one.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Free the Dimez from the green room",
-                "text": "They are held backstage. Get them out in time for their set.",
+                "heading": "Cones out, then cover the truck job",
+                "text": "Lucia blocks the road and covers the crew during an armoured truck robbery.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the small car facing the open road, then first right",
+                "text": "For the highway getaway. The first right avoids a police roadblock.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null
               }
             ],
             "unlockedBy": [
-              "m-watch-it"
+              "m-childs-play"
             ],
             "unlocks": [
-              "m-vcia-takedown"
+              "m-close-surveillance",
+              "m-delivery-method",
+              "m-team-building",
+              "m-fully-catered"
             ],
             "rewards": [
-              "Up to around $50,000 depending on your table choices",
-              "Brass Knuckles",
-              "The DWNFALL trophy"
+              "Reported at $40,000"
             ],
             "evidence": {
               "sources": [
-                "powerpyx-headliners",
-                "games-gg-headliners",
-                "outputlag-ch4"
+                "powerpyx-power-play",
+                "magicgameworld-power-play",
+                "theclick-power-play"
               ],
               "agreement": 3,
               "conflicts": [
-                "Payout and numbering vary between guides, and the chapter's own mission count differs by source."
+                "One guide calls this the last mission of the chapter, which our list does not; numbering runs 17th in the chapter, 90th and 96th overall. Playable character is listed as Lucia only in one guide and both in others."
               ]
             }
           }
@@ -7151,178 +6996,9 @@
           }
         },
         {
-          "id": "m-sunset",
+          "id": "m-tie-up-loose-ends",
           "status": "active",
-          "name": "Sunset",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3
-          },
-          "character": null,
-          "giver": "Story",
-          "region": "Washington Beach",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Get your money out of the bank before this",
-                "text": "Read this first. Your BuckMe checking account stops working around the end of the chapter, and you find out in the mission straight after this one. Cash in hand stays yours. Spend it or withdraw it now.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Ask reception for messages",
-                "text": "It starts at the Y Hotel front desk in Washington Beach. The note points to Raul's boats at Ocean Beach Marina.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Raul is below deck at the far end of the pier",
-                "text": "Search the lower deck of the houseboat.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "You only need to reach the boat",
-                "text": "Police and NOOSE converge on the marina. Work cover to cover — you do not have to clear every officer. Grab the Duke 556 on the way and use the gun locker on board.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Shoot pilots and drivers, not vehicles",
-                "text": "In the boat chase, go for helicopter pilots or tail rotors, and police boat drivers as they pull alongside. Take the canal when they call for it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Set the autopilot and jump between the barges",
-                "text": "Lucia's plan: squeeze between the barges ahead, jump off and stay hidden so the police keep chasing an empty boat. It runs straight into the next mission.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-tie-up-loose-ends"
-            ],
-            "unlocks": [
-              "m-starting-from-zero"
-            ],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "powerpyx-sunset",
-                "magicgameworld-sunset",
-                "theclick-sunset"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides describe Raul's condition differently, and disagree on which character drives during the chase.",
-                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-starting-from-zero",
-          "status": "active",
-          "name": "Starting From Zero",
-          "spoiler": true,
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 2,
-            "redactedInSomeSources": true,
-            "conflicts": [
-              "One source redacts this mission's name as a spoiler. It is hidden here by default for the same reason."
-            ]
-          },
-          "character": null,
-          "giver": "Story",
-          "region": null,
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "This is where you learn the account is frozen",
-                "text": "Your phones come back with a BuckMe notice. If you banked your money before Sunset, this is the mission where that turns out to have been the wrong call.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Drive carefully — the city is looking for you",
-                "text": "Leave the junkyard in the car parked nearby and head for the Aqua Stadium. Police are searching everywhere, so take it slowly rather than attracting a chase.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Andrea is in the stands, not at her car",
-                "text": "Her car is in the car park but she is up in the bleachers. She hands over the hard drive.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Collect the statue from storage",
-                "text": "The Big House Storage locker holds it — the last thing of value you own.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Acai Dreams, then Giorgio's penthouse",
-                "text": "Find Mattia at Acai Dreams, then go to Giorgio Gallo's penthouse where Dardan shows you to your room. It closes at bedtime and Chapter 5 begins.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-sunset"
-            ],
-            "unlocks": [],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "powerpyx-starting-from-zero",
-                "gtabase-starting-from-zero",
-                "theclick-starting-from-zero"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "One guide calls the item a figurine rather than a statue. GTABase files this as the Chapter 4 finale, which our list order does not reflect.",
-                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-pool-day",
-          "status": "active",
-          "name": "Pool Day",
+          "name": "Tie Up Loose Ends",
           "requiredFor100": null,
           "addedIn": 4,
           "verification": {
@@ -7338,65 +7014,63 @@
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
           },
-          "character": "jason",
-          "giver": "Story",
-          "region": "Vice Beach",
+          "character": null,
+          "giver": "Raul",
+          "region": null,
           "walkthrough": {
             "steps": [
               {
-                "heading": "Agree to the pool from the balcony",
-                "text": "It starts automatically after Another Life, back as Jason in the Y Hotel suite. Head to the balcony — if you go for the door first, Lucia calls you back.",
+                "heading": "There is no marker — this is a waiting period",
+                "text": "Do not go looking for one. After VCIA Takedown, Raul has the hard drive and is meant to get in touch about selling it, so the game is just asking you to wait.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Order a Tequila Sunrise from the bar on the right",
-                "text": "Then take it back to her.",
-                "spoiler": false,
+                "heading": "Raul's call never comes",
+                "text": "Valentina rings instead with an update on the sale.",
+                "spoiler": true,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Look at all three groups",
-                "text": "Lucia will not get up for the beach until you have looked at each of them. This is what people miss when the mission seems stuck.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Talk to Eddie Acosta at the bar",
-                "text": "He starts a conversation and texts a few in-game days later, which opens his optional party at Heathcliff Heights.",
+                "heading": "Call Valentina back to speed it up",
+                "text": "Optional, and it shortens the wait considerably. Skip it and the story only moves after a much longer stretch of doing other things.",
                 "spoiler": false,
                 "optional": true,
                 "choice": null
               },
               {
-                "heading": "Follow her to the sand",
-                "text": "Valentina's call ends the mission and puts the next two story missions on the map.",
+                "heading": "Yasmani has a bank job while you wait",
+                "text": "A proper robbery with its own objectives, unlike this entry. Reported at roughly $80,000 with both bags filled.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "The note at the Y Hotel front desk ends it",
+                "text": "Picking it up completes this and starts Sunset.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               }
             ],
             "unlockedBy": [
-              "m-another-life"
+              "m-vcia-takedown"
             ],
             "unlocks": [
-              "m-company-cars",
-              "m-lawyer-up"
+              "m-sunset"
             ],
             "rewards": [],
             "evidence": {
               "sources": [
-                "powerpyx-pool-day",
-                "theclick-pool-day",
-                "readdork-walkthrough"
+                "powerpyx-tie-up-loose-ends",
+                "theclick-tie-up-loose-ends",
+                "questduo-tie-up-loose-ends"
               ],
               "agreement": 3,
               "conflicts": [
-                "GTABase numbers it 76 and PowerPyx 77th. Guides place it third in the chapter, which our list order does not reflect.",
-                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
+                "The giver is listed as Raul in one guide and the pair themselves in another; numbering runs 98, 103 and 109."
               ]
             }
           }
@@ -7534,10 +7208,11 @@
           }
         },
         {
-          "id": "m-tie-up-loose-ends",
+          "id": "m-amateur-hour",
           "status": "active",
-          "name": "Tie Up Loose Ends",
-          "requiredFor100": null,
+          "name": "Amateur Hour",
+          "character": "lucia",
+          "requiredFor100": true,
           "addedIn": 4,
           "verification": {
             "status": "community-reported",
@@ -7545,71 +7220,392 @@
           },
           "evidence": {
             "sources": [
+              "games-gg",
+              "space4games",
               "technerdiness"
             ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
+            "agreement": 3
           },
-          "character": null,
-          "giver": "Raul",
-          "region": null,
+          "giver": "Cisco",
+          "region": "Washington Island",
           "walkthrough": {
             "steps": [
               {
-                "heading": "There is no marker — this is a waiting period",
-                "text": "Do not go looking for one. After VCIA Takedown, Raul has the hard drive and is meant to get in touch about selling it, so the game is just asking you to wait.",
+                "heading": "Cisco is at the deadlift stage on the Trauma Floor",
+                "text": "Lucia only. He wants her to lure them in by pretending she is after acting and modelling work.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Raul's call never comes",
-                "text": "Valentina rings instead with an update on the sale.",
-                "spoiler": true,
+                "heading": "Change at the locker, then leave by the back door",
+                "text": "Use Lucia's locker, and go out the back of the Trauma Floor while she is on the phone. Then follow Cisco to his car.",
+                "spoiler": false,
                 "optional": false,
                 "choice": null
               },
               {
-                "heading": "Call Valentina back to speed it up",
-                "text": "Optional, and it shortens the wait considerably. Skip it and the story only moves after a much longer stretch of doing other things.",
+                "heading": "Park in the marked spot — both times",
+                "text": "Drive to the pick-up on Washington Island and park where marked, then sit on the bench while Cisco hides. The mission needs the parking done properly at both the pick-up and at Cisco's own space, which is where people stall.",
                 "spoiler": false,
-                "optional": true,
+                "optional": false,
                 "choice": null
               },
               {
-                "heading": "Yasmani has a bank job while you wait",
-                "text": "A proper robbery with its own objectives, unlike this entry. Reported at roughly $80,000 with both bags filled.",
+                "heading": "Stop the Coochie Camper",
+                "text": "Chase it down when it arrives.",
                 "spoiler": false,
-                "optional": true,
+                "optional": false,
                 "choice": null
               },
               {
-                "heading": "The note at the Y Hotel front desk ends it",
-                "text": "Picking it up completes this and starts Sunset.",
+                "heading": "Drop Cisco behind Ajax Gym and park his car",
+                "text": "In his space. That finishes it.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null
               }
             ],
             "unlockedBy": [
-              "m-vcia-takedown"
+              "m-blood-sweat-and-gear"
             ],
             "unlocks": [
-              "m-sunset"
+              "m-cash-injections"
+            ],
+            "rewards": [
+              "$1,000"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-amateur-hour",
+                "theclick-amateur-hour",
+                "games-gg-amateur-hour"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Mission numbers run 70, 84 and 87 across guides."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-cash-injections",
+          "status": "active",
+          "name": "Cash Injections",
+          "character": "lucia",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "giver": "Nate",
+          "region": "Ocean Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Nate texts, or ring him yourself",
+                "text": "After Amateur Hour. You can call him rather than waiting the day out. It starts at the Muscle Beach gym on Ocean Beach.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Past the yellow awning, left, then the alley on the right",
+                "text": "Follow Nate to his car and ride to where the sale happens.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Open the trunk when he asks",
+                "text": "That is where the bag is.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The handoff becomes a fight",
+                "text": "A third man threatens Lucia and the buyers try to take everything.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Clear the motel lot and the upper level",
+                "text": "His car is taken and the chase ends at a motel. Deal with the enemies on both levels before recovering it, and shed any wanted level before moving on.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "No Mission Passed screen",
+                "text": "Drive to the ice cream shop in northern Vice Beach. It ends without the usual banner, which is not a bug.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-amateur-hour"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-cash-injections",
+                "magicgameworld-cash-injections",
+                "theclick-cash-injections"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Mission numbers run 73, 83 and 88 across guides."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-dirty-work",
+          "status": "active",
+          "name": "Dirty Work",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "character": null,
+          "giver": "Andrea",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet Andrea in the planning room",
+                "text": "Either character can start it. The plan is to plant distrust inside Kordell's crew.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot from the containers opposite the motel",
+                "text": "At the Velvet Palm Motel in Tequesta, the shipping containers give a clear view into the windows. Jason poses as a client while Lucia photographs Raina.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "As Jason, hold her off on the prompts",
+                "text": "Press what you are shown until the window opens for Lucia's shot.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Regroup, then talk to Nate",
+                "text": "No reward, no choices and nothing missable in this one.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-too-much-baggage",
+              "m-cash-injections"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-dirty-work",
+                "egamers-dirty-work",
+                "theclick-dirty-work"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on where you meet Nate at the end — in a chair where you are, or at Ajax Gym."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-sunset",
+          "status": "active",
+          "name": "Sunset",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Washington Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Get your money out of the bank before this",
+                "text": "Read this first. Your BuckMe checking account stops working around the end of the chapter, and you find out in the mission straight after this one. Cash in hand stays yours. Spend it or withdraw it now.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ask reception for messages",
+                "text": "It starts at the Y Hotel front desk in Washington Beach. The note points to Raul's boats at Ocean Beach Marina.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Raul is below deck at the far end of the pier",
+                "text": "Search the lower deck of the houseboat.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You only need to reach the boat",
+                "text": "Police and NOOSE converge on the marina. Work cover to cover — you do not have to clear every officer. Grab the Duke 556 on the way and use the gun locker on board.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot pilots and drivers, not vehicles",
+                "text": "In the boat chase, go for helicopter pilots or tail rotors, and police boat drivers as they pull alongside. Take the canal when they call for it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Set the autopilot and jump between the barges",
+                "text": "Lucia's plan: squeeze between the barges ahead, jump off and stay hidden so the police keep chasing an empty boat. It runs straight into the next mission.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-tie-up-loose-ends"
+            ],
+            "unlocks": [
+              "m-starting-from-zero"
             ],
             "rewards": [],
             "evidence": {
               "sources": [
-                "powerpyx-tie-up-loose-ends",
-                "theclick-tie-up-loose-ends",
-                "questduo-tie-up-loose-ends"
+                "powerpyx-sunset",
+                "magicgameworld-sunset",
+                "theclick-sunset"
               ],
               "agreement": 3,
               "conflicts": [
-                "The giver is listed as Raul in one guide and the pair themselves in another; numbering runs 98, 103 and 109.",
-                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
+                "Guides describe Raul's condition differently, and disagree on which character drives during the chase."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-starting-from-zero",
+          "status": "active",
+          "name": "Starting From Zero",
+          "spoiler": true,
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 2,
+            "redactedInSomeSources": true,
+            "conflicts": [
+              "One source redacts this mission's name as a spoiler. It is hidden here by default for the same reason."
+            ]
+          },
+          "character": null,
+          "giver": "Story",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "This is where you learn the account is frozen",
+                "text": "Your phones come back with a BuckMe notice. If you banked your money before Sunset, this is the mission where that turns out to have been the wrong call.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive carefully — the city is looking for you",
+                "text": "Leave the junkyard in the car parked nearby and head for the Aqua Stadium. Police are searching everywhere, so take it slowly rather than attracting a chase.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Andrea is in the stands, not at her car",
+                "text": "Her car is in the car park but she is up in the bleachers. She hands over the hard drive.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Collect the statue from storage",
+                "text": "The Big House Storage locker holds it — the last thing of value you own.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Acai Dreams, then Giorgio's penthouse",
+                "text": "Find Mattia at Acai Dreams, then go to Giorgio Gallo's penthouse where Dardan shows you to your room. It closes at bedtime and Chapter 5 begins.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-sunset"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-starting-from-zero",
+                "gtabase-starting-from-zero",
+                "theclick-starting-from-zero"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide calls the item a figurine rather than a statue. GTABase files this as the Chapter 4 finale, which our list order does not reflect."
               ]
             }
           }
@@ -7702,7 +7698,7 @@
         },
         {
           "heading": "Save before the last mission",
-          "body": "The story has more than one ending and there is still no mission replay, so keep a manual save you are willing to go back to. Guides report the chapter closing with Sunset and then one more mission after it, so make the save before Sunset rather than before whichever mission sits last in the list below — our list order and the guides' order do not agree here.",
+          "body": "The story has more than one ending and there is still no mission replay, so keep a manual save you are willing to go back to. Guides report the chapter closing with Sunset and then one more mission after it, so make the save before Sunset, the second of the chapter's last two missions.",
           "sourceIds": [
             "game8-missables",
             "keengamer-walkthrough",
@@ -7939,8 +7935,7 @@
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides place this third or fourth in the chapter, and warn that its marker and the dog job's can be active at the same time.",
-                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+                "Guides place this third or fourth in the chapter, and warn that its marker and the dog job's can be active at the same time."
               ]
             }
           }
@@ -8011,8 +8006,7 @@
               ],
               "agreement": 3,
               "conflicts": [
-                "One guide says you cannot pick the dog up until the guards clear; another has you simply run past them.",
-                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+                "One guide says you cannot pick the dog up until the guards clear; another has you simply run past them."
               ]
             }
           }
@@ -8104,6 +8098,140 @@
           }
         },
         {
+          "id": "m-honest-abe",
+          "status": "active",
+          "name": "Honest Abe",
+          "spoiler": true,
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "technerdiness"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": null,
+          "giver": "Abe Gonzalez",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start saving money now",
+                "text": "This mission costs nothing, but the next one asks for $150,000. If you are short, this is the moment to stop and earn it rather than after you have heard the offer.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "It is one cutscene at Abe's office",
+                "text": "Starts when you first leave the penthouse after the long mission. No fight, no chase, nothing to fail — his office is Downtown.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Abe lays out the deal",
+                "text": "A full pardon, filed with the DOJ.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-operation-savage-glory"
+            ],
+            "unlocks": [
+              "m-unfinished-business"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtabase-honest-abe",
+                "powerpyx-honest-abe",
+                "games-gg-honest-abe"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide attaches the advice about filling Family Savings to this mission; the money is actually needed in the one after it. Numbering runs 104, 112 and sixth in the chapter."
+              ]
+            }
+          }
+        },
+        {
+          "id": "m-unfinished-business",
+          "status": "active",
+          "name": "Unfinished Business",
+          "spoiler": true,
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "technerdiness"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": null,
+          "giver": "Abe Gonzalez",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "You need $150,000, paid through BuckMe",
+                "text": "The fee goes to Lucreatia Law Group. Arrive with the money or you cannot proceed, and nothing earlier in the chapter tells you the figure.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is your last free-roam window",
+                "text": "Signing the deal starts the ending and there is no going back. Finish any side content, collectibles or shopping you still want, and make a manual save you are willing to return to — guides recommend using one of the fifteen slots rather than overwriting.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pay, meet Abe, then back to the penthouse",
+                "text": "A cutscene with Giorgio closes it, and the finale follows.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-honest-abe"
+            ],
+            "unlocks": [
+              "m-protective-custody"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtabase-unfinished-business",
+                "powerpyx-unfinished-business",
+                "outputlag-ch5"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "GTABase lists this as mandatory and required for 100%; another list files it as optional. Numbering runs 107 and 114."
+              ]
+            }
+          }
+        },
+        {
           "id": "m-protective-custody",
           "status": "active",
           "name": "Protective Custody",
@@ -8178,8 +8306,7 @@
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides name the giver as Abe in some and Giorgio in others. Numbering runs 93 in a chapter list, 106 and 115 overall.",
-                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+                "Guides name the giver as Abe in some and Giorgio in others. Numbering runs 93 in a chapter list, 106 and 115 overall."
               ]
             }
           }
@@ -8267,144 +8394,7 @@
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides disagree on where it starts — Brian's marina or hangar in the Keys in one, Cal's place in another. Time to the final choice is estimated anywhere from 25 to nearly 50 minutes.",
-                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-honest-abe",
-          "status": "active",
-          "name": "Honest Abe",
-          "spoiler": true,
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "technerdiness"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
-          },
-          "character": null,
-          "giver": "Abe Gonzalez",
-          "region": "Downtown",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "Start saving money now",
-                "text": "This mission costs nothing, but the next one asks for $150,000. If you are short, this is the moment to stop and earn it rather than after you have heard the offer.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "It is one cutscene at Abe's office",
-                "text": "Starts when you first leave the penthouse after the long mission. No fight, no chase, nothing to fail — his office is Downtown.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Abe lays out the deal",
-                "text": "A full pardon, filed with the DOJ.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-operation-savage-glory"
-            ],
-            "unlocks": [
-              "m-unfinished-business"
-            ],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "gtabase-honest-abe",
-                "powerpyx-honest-abe",
-                "games-gg-honest-abe"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "One guide attaches the advice about filling Family Savings to this mission; the money is actually needed in the one after it. Numbering runs 104, 112 and sixth in the chapter.",
-                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
-              ]
-            }
-          }
-        },
-        {
-          "id": "m-unfinished-business",
-          "status": "active",
-          "name": "Unfinished Business",
-          "spoiler": true,
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "technerdiness"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
-          },
-          "character": null,
-          "giver": "Abe Gonzalez",
-          "region": "Downtown",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "You need $150,000, paid through BuckMe",
-                "text": "The fee goes to Lucreatia Law Group. Arrive with the money or you cannot proceed, and nothing earlier in the chapter tells you the figure.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "This is your last free-roam window",
-                "text": "Signing the deal starts the ending and there is no going back. Finish any side content, collectibles or shopping you still want, and make a manual save you are willing to return to — guides recommend using one of the fifteen slots rather than overwriting.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
-              },
-              {
-                "heading": "Pay, meet Abe, then back to the penthouse",
-                "text": "A cutscene with Giorgio closes it, and the finale follows.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
-              }
-            ],
-            "unlockedBy": [
-              "m-honest-abe"
-            ],
-            "unlocks": [
-              "m-protective-custody"
-            ],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "gtabase-unfinished-business",
-                "powerpyx-unfinished-business",
-                "outputlag-ch5"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "GTABase lists this as mandatory and required for 100%; another list files it as optional. Numbering runs 107 and 114.",
-                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+                "Guides disagree on where it starts — Brian's marina or hangar in the Keys in one, Cal's place in another. Time to the final choice is estimated anywhere from 25 to nearly 50 minutes."
               ]
             }
           }
