@@ -5316,6 +5316,61 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Vice Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Go back to the apartment first",
+                "text": "This is the trigger people miss. Driving straight to the Y Hotel skips the thing that actually starts the mission — return to the Bayside apartment and pack up there.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Last call for Vanessa's laptop",
+                "text": "This mission is what closes the apartment for good. If the laptop puzzle and the free Growler are still outstanding, do them before you start it, not after.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Check in as Mr. and Mrs. Walker",
+                "text": "Leave the car with the valet at the Y on the Vice Beach side, check in under that name, and take the lift to suite 701. Press the seventh floor button or the lift will not move.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Bring Lucia a glass from the counter",
+                "text": "You meet Valentina and look round the suite with Lucia. It ends on the balcony: go back inside, take two glasses off the counter and bring her one.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-the-cartel-heist"
+            ],
+            "unlocks": [
+              "m-another-life"
+            ],
+            "rewards": [
+              "The Y Hotel as your safe house"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-ocean-beach",
+                "magicgameworld-ocean-beach",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides name the giver variously as Raul or the pair themselves."
+              ]
+            }
           }
         },
         {
@@ -5335,6 +5390,52 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Story",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Pick up the phone on the table",
+                "text": "Control switches to Lucia and the mission is a flashback in her house. The phone starts it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Check on Tomás and carry him through",
+                "text": "Look in on him, carry him to the living room, and put music on. Guides note that Jason and Lucia both call him Tommy.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "It ends on the dance",
+                "text": "Lucia dances with him and that is the mission. If your game keeps going into the next morning, that is the version one guide describes — not something you did wrong.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-ocean-beach"
+            ],
+            "unlocks": [
+              "m-pool-day"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-another-life",
+                "theclick-another-life",
+                "readdork-walkthrough"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Two guides end the mission with the dance; a third carries it into the next morning as Jason and ends it on a call at the beach."
+              ]
+            }
           }
         },
         {
@@ -5354,6 +5455,59 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Santino",
+          "region": "Vice City",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Talk to Santino in the Y Hotel lobby",
+                "text": "Starts after Pool Day. One guide notes you can speak to him and begin even if the lock has not cleared yet.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Follow Rob to the far side of the showroom",
+                "text": "At Status Auto Imports, the salesman leads you to the cars.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pick one for Jason, then one for Lucia",
+                "text": "They are yours to keep, upgrade or sell. For Jason, the Pfister Comet S2 has the best base stats on offer.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "One car each from the showroom"
+              },
+              {
+                "heading": "The race back does not matter",
+                "text": "Lucia challenges you to a race to the Y Hotel. Winning and losing end the mission identically, so do not reload for it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-pool-day"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "Two cars, one each for Jason and Lucia, yours to keep"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-company-cars",
+                "games-gg-company-cars",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides split on whether this or Lawyer Up comes first, and credit the cars to Santino or to Valentina."
+              ]
+            }
           }
         },
         {
@@ -5376,6 +5530,52 @@
             "conflicts": [
               "One source reports a cash payment step immediately after this mission."
             ]
+          },
+          "character": null,
+          "giver": "Valentina",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Wait for Valentina's call about a lawyer",
+                "text": "After Pool Day. The office is Abe Gonzalez's, Downtown.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Receptionist, then Sandy at the back",
+                "text": "Speak to the receptionist, then walk to the back and talk to Abe's assistant Sandy before going upstairs.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Upstairs for the scene",
+                "text": "Abe offers to help with your legal problems in return for a favour. Worth watching the part where Jason is out of the room.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-pool-day"
+            ],
+            "unlocks": [
+              "m-party-hard"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtabase-lawyer-up",
+                "games-gg-lawyer-up",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide adds a step collecting the hard drive for Raul and a security job for Abe's Mega Mundo contract; two others end the mission after the cutscene with no such step."
+              ]
+            }
           }
         },
         {
@@ -5395,6 +5595,66 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Valentina",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet Valentina at VCIA",
+                "text": "She offers security work for the Megamundo HQ opening. Either character can start it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drinks in Little Cuba, then Downtown",
+                "text": "There is a stop for a drink before the drive to the Megamundo offices.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Lucia goes in through the vent",
+                "text": "Shoot the guard at the lift, climb to the hole in the wall and crawl through until you drop onto the party floor.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Use a silencer — there are hostages",
+                "text": "Clear the floor quietly. Loud gunfire both raises the alarm and risks the people in the room.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Fly the helicopter to the HQ helipad",
+                "text": "The mission ends on the roof as Jason, flying back over to Megamundo HQ and landing on the pad.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-lawyer-up"
+            ],
+            "unlocks": [
+              "m-photo-shoot"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-party-hard",
+                "magicgameworld-party-hard",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides put this 6th, 7th or 8th in the chapter and differ on who handles the party-floor fight."
+              ]
+            }
           }
         },
         {
@@ -5416,6 +5676,67 @@
             "conflicts": [
               "Only two of the three lists include this mission."
             ]
+          },
+          "character": null,
+          "giver": "Raul",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Collect the hard drive, then find Raul",
+                "text": "Raul asks for the drive. It is in the storage locker in Crosstown; take it to his houseboat.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Go undercover at Ajax Gym",
+                "text": "At reception, talk to the employee in the blue tank top. J-Wang shows you round.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Nate is in the second tanning room on the right",
+                "text": "What you need is in WhatUp on his phone.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Trap him with the lifting strap",
+                "text": "Use it on the tanning bed to hold him, read his messages, then let him out.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Lift to the top floor, then the roof",
+                "text": "Follow the hallway out onto the roof to finish.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-lawyer-up"
+            ],
+            "unlocks": [
+              "m-making-gainz",
+              "m-its-a-date"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-heavy-lifting",
+                "magicgameworld-heavy-lifting",
+                "readdork-walkthrough"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides put Raul's base in different places — a houseboat in most, the Stockyard district in a lower-quality one."
+              ]
+            }
           }
         },
         {
@@ -5435,6 +5756,59 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Dre'Quan Priest",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Ride up with Dre'Quan",
+                "text": "He wants help with a music video for the Dimez. Go to the marked building in Tequesta and follow him to the roof.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Photograph the Dimez from the helicopter",
+                "text": "Once it lifts off you control Lucia. Open the phone camera and shoot them while they pose.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You cannot shoot the kidnappers' car",
+                "text": "Dre'Quan is taken from the lobby. As Jason in the helicopter, just keep the car in sight — trying to shoot it wastes the chase.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "After the second jump, the new cars can be shot",
+                "text": "More cars join in and these ones you can deal with. Take them out before they ram you, then clear the alley and reach the car at the end.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-party-hard"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$6,000"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-photo-shoot",
+                "outputlag-photo-shoot",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide notes its walkthrough was not checked in game."
+              ]
+            }
           }
         },
         {
@@ -5455,6 +5829,66 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Raul",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Lucia alone, a couple of days after Heavy Lifting",
+                "text": "Raul contacts her. Go to the planning room as Lucia.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is what separates Jason and Lucia",
+                "text": "Finishing it stops the pair going out together in public for a while. If you have jobs open that want both of them, clear those first.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Keep talking to Nate until he notices her",
+                "text": "Then a long montage plays — weeks of training, with scenes of Jason and Dre'Quan in between.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The steroids are the only choice, and they stick",
+                "text": "Nate offers them. Declining leaves Lucia's physique as it is; accepting changes it for the rest of the game. There is no undoing it later.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Take the steroids, or decline"
+              },
+              {
+                "heading": "Leave after the Trauma Floor tour",
+                "text": "Meet Jason outside and go back to Raul.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-heavy-lifting"
+            ],
+            "unlocks": [
+              "m-blood-sweat-and-gear",
+              "m-too-much-baggage"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-making-gainz",
+                "theclick-making-gainz",
+                "games-gg-making-gainz"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide says to start it from Lucia's marker during VCIA Takedown setup; every other source says the planning room, so we have followed those."
+              ]
+            }
           }
         },
         {
@@ -5475,6 +5909,58 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Dre'Quan Priest",
+          "region": "Vice Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet Dre'Quan at the store",
+                "text": "Comes after Making Gainz.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Leave when the police arrive",
+                "text": "The meeting with the Crowex dealers in the Cruda garage turns into a fistfight and then a gun battle. You do not have to clear every enemy — get back in the car and drive once police show up.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Either outfit is fine",
+                "text": "At the shop you pick one of two. Neither changes anything.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Either of the two outfits"
+              },
+              {
+                "heading": "It ends on the conversation with Royce",
+                "text": "Dre'Quan's next stop is the promoter Royce Jones, who runs VYB. The talk reveals what is needed to reopen the club — and there is no payment to collect here.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-making-gainz"
+            ],
+            "unlocks": [
+              "m-fresh-evidence"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "magicgameworld-watch-it",
+                "theclick-watch-it",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The starting store is placed on Washington Beach by one guide and Washington Island by another, and the outfit shop is called Nola or Doight d'Or."
+              ]
+            }
           }
         },
         {
@@ -5495,6 +5981,70 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Nate",
+          "region": "Ocean Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Nate texts, or ring him yourself",
+                "text": "After Amateur Hour. You can call him rather than waiting the day out. It starts at the Muscle Beach gym on Ocean Beach.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Past the yellow awning, left, then the alley on the right",
+                "text": "Follow Nate to his car and ride to where the sale happens.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Open the trunk when he asks",
+                "text": "That is where the bag is.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The handoff becomes a fight",
+                "text": "A third man threatens Lucia and the buyers try to take everything.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Clear the motel lot and the upper level",
+                "text": "His car is taken and the chase ends at a motel. Deal with the enemies on both levels before recovering it, and shed any wanted level before moving on.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "No Mission Passed screen",
+                "text": "Drive to the ice cream shop in northern Vice Beach. It ends without the usual banner, which is not a bug.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-amateur-hour"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-cash-injections",
+                "magicgameworld-cash-injections",
+                "theclick-cash-injections"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Mission numbers run 73, 83 and 88 across guides."
+              ]
+            }
           }
         },
         {
@@ -5515,6 +6065,67 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Cisco",
+          "region": "Washington Island",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Cisco is at the deadlift stage on the Trauma Floor",
+                "text": "Lucia only. He wants her to lure them in by pretending she is after acting and modelling work.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Change at the locker, then leave by the back door",
+                "text": "Use Lucia's locker, and go out the back of the Trauma Floor while she is on the phone. Then follow Cisco to his car.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Park in the marked spot — both times",
+                "text": "Drive to the pick-up on Washington Island and park where marked, then sit on the bench while Cisco hides. The mission needs the parking done properly at both the pick-up and at Cisco's own space, which is where people stall.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Stop the Coochie Camper",
+                "text": "Chase it down when it arrives.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drop Cisco behind Ajax Gym and park his car",
+                "text": "In his space. That finishes it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-blood-sweat-and-gear"
+            ],
+            "unlocks": [
+              "m-cash-injections"
+            ],
+            "rewards": [
+              "$1,000"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-amateur-hour",
+                "theclick-amateur-hour",
+                "games-gg-amateur-hour"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Mission numbers run 70, 84 and 87 across guides."
+              ]
+            }
           }
         },
         {
@@ -5534,6 +6145,58 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Andrea",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet Andrea in the planning room",
+                "text": "Either character can start it. The plan is to plant distrust inside Kordell's crew.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot from the containers opposite the motel",
+                "text": "At the Velvet Palm Motel in Tequesta, the shipping containers give a clear view into the windows. Jason poses as a client while Lucia photographs Raina.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "As Jason, hold her off on the prompts",
+                "text": "Press what you are shown until the window opens for Lucia's shot.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Regroup, then talk to Nate",
+                "text": "No reward, no choices and nothing missable in this one.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-too-much-baggage",
+              "m-cash-injections"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-dirty-work",
+                "egamers-dirty-work",
+                "theclick-dirty-work"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on where you meet Nate at the end — in a chair where you are, or at Ajax Gym."
+              ]
+            }
           }
         },
         {
@@ -5554,6 +6217,58 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Raul",
+          "region": "Vice City International Airport",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Andrea is in an office by the car park",
+                "text": "Raul sends Jason to scout Vice City International Airport.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ride with Omar, then back into the trailers",
+                "text": "Omar runs the baggage handling. Follow him to the carts, then hook the tug to two trailers by reversing into them, and load bags onto the trailer and the plane.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The bug goes behind the toilet",
+                "text": "Leave Omar, head to the security office, and plant the device in the restroom — behind the toilet, not at the office computers. This is the objective people get stuck on.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Tell Omar you want the job",
+                "text": "That ends it. No branching choices.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-making-gainz"
+            ],
+            "unlocks": [
+              "m-dirty-work"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-too-much-baggage",
+                "games-gg-too-much-baggage",
+                "theclick-too-much-baggage"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Numbering runs 9th in the chapter, 83rd and 85th overall."
+              ]
+            }
           }
         },
         {
@@ -5574,6 +6289,65 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Andrés de Leon",
+          "region": "Starfish Island",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Follow Paulo round the back",
+                "text": "Starts at Andrés's house on Starfish Island.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Escort him through The Vault",
+                "text": "Tasks at the nightclub include getting him a drink and a photo with his friends. Then the night turns.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Aim at tail rotors with the rifle",
+                "text": "When the enemy helicopters come, an assault rifle at their tail rotors brings them down.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Switch to the rocket launcher on the red square",
+                "text": "Fire when the target square turns red.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Out by car, then helicopter from the civic centre roof",
+                "text": "Security gets you both clear.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-party-hard"
+            ],
+            "unlocks": [
+              "m-fresh-evidence"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-babysitting",
+                "gtabase-babysitting",
+                "theclick-babysitting"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides place it 14th in the chapter, 86th and 91st overall."
+              ]
+            }
           }
         },
         {
@@ -5594,6 +6368,82 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Dre'Quan Priest",
+          "region": "Starfish Island",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet Dre'Quan at the Jack of Hearts",
+                "text": "Needs Watch It and Adventures in Babysitting done. Jason only.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Climb the wall where he stops",
+                "text": "Once it is night, go over the wall, use the boxes to reach the next level and cross the workout room.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Snap Gun the marked door, then hide the guard",
+                "text": "Deal with the guard, open the door, grab the one on the far side and carry him to the closet Dre'Quan opens.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Key card is on the side table left of the bed",
+                "text": "In the bedroom.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Get raw meat from the living room fridge",
+                "text": "There is a tiger in the house. The meat and the key card are both needed to reach the basement, so collect both before going down.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The prop you want shows a hand holding a microphone",
+                "text": "Take it, put it in the matching recess and hold Left on the D-pad. The wall opens and Dre'Quan can get into the surveillance room.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Copy the files, then leave by speedboat",
+                "text": "It finishes with a firefight and a boat escape.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-watch-it",
+              "m-adventures-in-babysitting"
+            ],
+            "unlocks": [
+              "m-childs-play"
+            ],
+            "rewards": [
+              "$10,000"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-fresh-evidence",
+                "magicgameworld-fresh-evidence",
+                "games-gg-fresh-evidence"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Numbering runs 15, 89, 94 and 109 across guides."
+              ]
+            }
           }
         },
         {
@@ -5614,6 +6464,77 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Kordell",
+          "region": "Salton",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Bad Driver! dies when you start this",
+                "text": "If that optional Felipe job is still open, do it first. Starting Power Play removes it, and with it the choice between $20,000 and his car.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Save first — there is no replay",
+                "text": "Guides note you cannot restart this from a menu.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Lucia gets the crew's Salton base",
+                "text": "Then control passes to Jason, who sneaks in to photograph the heist plans.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Flip the whiteboard before you photograph it",
+                "text": "This is the thing that stops people cold. It has two sides and you need the other one.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Cones out, then cover the truck job",
+                "text": "Lucia blocks the road and covers the crew during an armoured truck robbery.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the small car facing the open road, then first right",
+                "text": "For the highway getaway. The first right avoids a police roadblock.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-childs-play"
+            ],
+            "unlocks": [
+              "m-close-surveillance",
+              "m-delivery-method",
+              "m-team-building",
+              "m-fully-catered"
+            ],
+            "rewards": [
+              "Reported at $40,000"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-power-play",
+                "magicgameworld-power-play",
+                "theclick-power-play"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide calls this the last mission of the chapter, which our list does not; numbering runs 17th in the chapter, 90th and 96th overall. Playable character is listed as Lucia only in one guide and both in others."
+              ]
+            }
           }
         },
         {
@@ -5634,6 +6555,76 @@
             ],
             "agreement": 3,
             "trophyCorroborated": true
+          },
+          "character": null,
+          "giver": "Andrés de Leon",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Save before this one, and keep Andrés alive",
+                "text": "The mission fails if he dies. That is the single most common way to lose it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The deadline on the map is not real",
+                "text": "It looks timed, but the mission is forced before Power Play anyway if you clear your other objectives. Do not rush into it underprepared.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Scout with binoculars, then go in quietly",
+                "text": "Lucia scouts the plant, sneaks in, finds Rafa and carries him out under fire while Jason protects Andrés outside.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Use the 3D map inside the factory",
+                "text": "The walkways and floors are hard to read otherwise.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do not put Rafa down",
+                "text": "Leaving him brings up Return to Rafa, and losing him fails the mission outright.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Retry Checkpoint instead of restarting",
+                "text": "The chase goes vehicle, then dirt bike with a helicopter overhead, then on foot — press R3 to lock the camera on him. If you die, Retry Checkpoint in the pause menu puts you back at the objective rather than the start.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-fresh-evidence"
+            ],
+            "unlocks": [
+              "m-power-play"
+            ],
+            "rewards": [
+              "$30,000",
+              "The Family Matters trophy"
+            ],
+            "evidence": {
+              "sources": [
+                "gtabase-childs-play",
+                "theclick-childs-play",
+                "gta6heists-childs-play"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The giver is Andrés in some guides and Abe on a group call in another. Locations differ too — a cement factory south of the airport, or a quarry south of VCIA."
+              ]
+            }
           }
         },
         {
@@ -5654,6 +6645,70 @@
             ],
             "agreement": 3,
             "trophyCorroborated": true
+          },
+          "character": null,
+          "giver": "Dre'Quan Priest",
+          "region": "Washington Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Talk to Dre'Quan near the entrance of VYB",
+                "text": "In Washington Beach. Either character starts it, and it switches between both.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Set the lights, then test everything",
+                "text": "Position the central pyramid and the columns, pick a colour palette, and test the smoke, fireworks and lasers.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Seat the high-follower groups",
+                "text": "Jason works the door with Royce. Every guest offers money, a follower count and a number of tables, and there are not enough tables. Choosing the big follower counts is reported to pay more later.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Which guests get the VIP tables"
+              },
+              {
+                "heading": "Fight off DWNPLY's crew",
+                "text": "He tries to take the venue over.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Free the Dimez from the green room",
+                "text": "They are held backstage. Get them out in time for their set.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-watch-it"
+            ],
+            "unlocks": [
+              "m-vcia-takedown"
+            ],
+            "rewards": [
+              "Up to around $50,000 depending on your table choices",
+              "Brass Knuckles",
+              "The DWNFALL trophy"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-headliners",
+                "games-gg-headliners",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Payout and numbering vary between guides, and the chapter's own mission count differs by source."
+              ]
+            }
           }
         },
         {
@@ -5674,6 +6729,72 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Karim",
+          "region": "Ocean Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Fly Karim's drone from the van",
+                "text": "Jason stays in the van at Ocean Beach. The targets are Nate and Francisco at The Calique rooftop bar.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Get close to the white boxes to register them",
+                "text": "The listening bar fills as you get near enough to hear them.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Keep the bar green while tailing the car",
+                "text": "Follow Cisco's car to apartment 405.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Go in by the open door on the third balcony",
+                "text": "Karim points it out. Omar is inside.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hide the drone when Omar comes near",
+                "text": "Watch his awareness indicator rather than the cameras.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Fly it back to the van",
+                "text": "Karim broadcasts through the drone by accident and the men start looking for it. Returning it earns the Professional bonus rather than just ending the mission.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-power-play"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "A Professional bonus for bringing the drone home"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-close-surveillance",
+                "theclick-close-surveillance",
+                "gtabase-close-surveillance"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The giver is listed as Karim or Raul, and the camera count and placement differ between guides — follow your own prompts. Numbering runs 19, 79, 91, 96 and 132."
+              ]
+            }
           }
         },
         {
@@ -5694,6 +6815,63 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Andrea",
+          "region": "Vice City International Airport",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet Andrea in the planning room as Jason",
+                "text": "She sends him into the Transport Security Services office at the airport, dressed as a food delivery rider, to get Lucia's credentials into the system.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Through the security gate on the bike",
+                "text": "Then hack the reception computer while the receptionist is away.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pull the fire alarm and wait for the building to empty",
+                "text": "The upstairs database hack only works once everyone has left. Trying it with people around is the usual mistake.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hack the database in the back left office",
+                "text": "Upstairs, in the Airport Security Department.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Leave the airport",
+                "text": "That finishes it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-power-play"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-delivery-method",
+                "games-gg-delivery-method",
+                "theclick-delivery-method"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides say this and Close Surveillance can swap order. One says the first hack is meant to fail and Jason reports back before continuing."
+              ]
+            }
           }
         },
         {
@@ -5714,6 +6892,58 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Kordell",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Kordell calls Lucia to Ajax Gym",
+                "text": "Lucia only, after Power Play. He drives her to a warehouse.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Round the left side and in through the doorway",
+                "text": "That is the way in.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Win the cage fight",
+                "text": "You are pulled into an underground fight and have to knock out two opponents. Kordell is suspicious of Lucia but gets her out of it.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Push back on Raul's 20 per cent",
+                "text": "He offers twenty. Pushing gets it to thirty, with ten paid on completion and the rest once Valentina has cleaned it. There is no downside to pushing.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Accept 20 per cent, or push for more"
+              }
+            ],
+            "unlockedBy": [
+              "m-power-play"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "A negotiated cut, reported to settle at 30 per cent"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-team-building",
+                "outputlag-team-building",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The warehouse route and the steps after the fight differ between guides."
+              ]
+            }
           }
         },
         {
@@ -5733,6 +6963,52 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Raul",
+          "region": "Vice City International Airport",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Take the roof route at the airport",
+                "text": "Either character. Climb the lower section and cross the roof to the parked catering trucks.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Steal the Plane & Simple truck",
+                "text": "This is the hard part: lot security tries to detain you and calls for police backup.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Deliver it, then fill the bags with fake cash",
+                "text": "At Raul's base he explains the swap and hands over the new passports.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-power-play"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "New passports from Abe"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-fully-catered",
+                "theclick-fully-catered",
+                "outputlag-ch4"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The drop-off is Rockridge in one guide and the Vanaro Shipping Terminal in another. Numbering runs 21, 22, 81 and 110."
+              ]
+            }
           }
         },
         {
@@ -5753,6 +7029,79 @@
             ],
             "agreement": 3,
             "trophyCorroborated": true
+          },
+          "character": null,
+          "giver": "Raul",
+          "region": "Vice City International Airport",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "All the airport prep and Headliners first",
+                "text": "It starts in the planning room in Stockyard as either character, and it will not open until the setup jobs and Dre'Quan's Headliners are done.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Knock Janice out in the restroom",
+                "text": "Lucia follows Nate through the terminal. When Janice goes into the women's restroom, follow Nate to the door, go in and take her from behind on the prompt. Lucia takes her outfit.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Jason's rooftop run is five minutes, and stealth only",
+                "text": "Get to the network terminal inside the timer. Guards patrol, some on raised platforms. Use the silenced pistol or knock them out — being spotted fails the mission outright, so this is the section to go slowly in.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Two buttons open the vault gates",
+                "text": "Lucia follows the vault manager and the crew presses both.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hide Omar in a baggage container",
+                "text": "Jason knocks him out and stows him, then the bags go to the plane by cart.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Stop the truck for the Professional bonus",
+                "text": "It goes loud from here — police, a plane chase, a truck chase and Raina at the end. Stopping the truck is what the bonus is for, and Francisco's LMG-6 is worth picking up.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-fully-catered",
+              "m-headliners",
+              "m-delivery-method",
+              "m-close-surveillance"
+            ],
+            "unlocks": [
+              "m-tie-up-loose-ends"
+            ],
+            "rewards": [
+              "$250,000",
+              "The Hi-Jacked trophy"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-vcia-takedown",
+                "games-gg-vcia-takedown",
+                "theclick-vcia-takedown"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides differ on who drives the baggage cart to the plane."
+              ]
+            }
           }
         },
         {
@@ -5772,6 +7121,74 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Washington Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Get your money out of the bank before this",
+                "text": "Read this first. Your BuckMe checking account stops working around the end of the chapter, and you find out in the mission straight after this one. Cash in hand stays yours. Spend it or withdraw it now.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ask reception for messages",
+                "text": "It starts at the Y Hotel front desk in Washington Beach. The note points to Raul's boats at Ocean Beach Marina.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Raul is below deck at the far end of the pier",
+                "text": "Search the lower deck of the houseboat.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You only need to reach the boat",
+                "text": "Police and NOOSE converge on the marina. Work cover to cover — you do not have to clear every officer. Grab the Duke 556 on the way and use the gun locker on board.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot pilots and drivers, not vehicles",
+                "text": "In the boat chase, go for helicopter pilots or tail rotors, and police boat drivers as they pull alongside. Take the canal when they call for it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Set the autopilot and jump between the barges",
+                "text": "Lucia's plan: squeeze between the barges ahead, jump off and stay hidden so the police keep chasing an empty boat. It runs straight into the next mission.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-tie-up-loose-ends"
+            ],
+            "unlocks": [
+              "m-starting-from-zero"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-sunset",
+                "magicgameworld-sunset",
+                "theclick-sunset"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides describe Raul's condition differently, and disagree on which character drives during the chase.",
+                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -5795,6 +7212,65 @@
             "conflicts": [
               "One source redacts this mission's name as a spoiler. It is hidden here by default for the same reason."
             ]
+          },
+          "character": null,
+          "giver": "Story",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "This is where you learn the account is frozen",
+                "text": "Your phones come back with a BuckMe notice. If you banked your money before Sunset, this is the mission where that turns out to have been the wrong call.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive carefully — the city is looking for you",
+                "text": "Leave the junkyard in the car parked nearby and head for the Aqua Stadium. Police are searching everywhere, so take it slowly rather than attracting a chase.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Andrea is in the stands, not at her car",
+                "text": "Her car is in the car park but she is up in the bleachers. She hands over the hard drive.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Collect the statue from storage",
+                "text": "The Big House Storage locker holds it — the last thing of value you own.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Acai Dreams, then Giorgio's penthouse",
+                "text": "Find Mattia at Acai Dreams, then go to Giorgio Gallo's penthouse where Dardan shows you to your room. It closes at bedtime and Chapter 5 begins.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-sunset"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-starting-from-zero",
+                "gtabase-starting-from-zero",
+                "theclick-starting-from-zero"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide calls the item a figurine rather than a statue. GTABase files this as the Chapter 4 finale, which our list order does not reflect.",
+                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -5815,6 +7291,68 @@
             "conflicts": [
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
+          },
+          "character": "jason",
+          "giver": "Story",
+          "region": "Vice Beach",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Agree to the pool from the balcony",
+                "text": "It starts automatically after Another Life, back as Jason in the Y Hotel suite. Head to the balcony — if you go for the door first, Lucia calls you back.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Order a Tequila Sunrise from the bar on the right",
+                "text": "Then take it back to her.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Look at all three groups",
+                "text": "Lucia will not get up for the beach until you have looked at each of them. This is what people miss when the mission seems stuck.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Talk to Eddie Acosta at the bar",
+                "text": "He starts a conversation and texts a few in-game days later, which opens his optional party at Heathcliff Heights.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Follow her to the sand",
+                "text": "Valentina's call ends the mission and puts the next two story missions on the map.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-another-life"
+            ],
+            "unlocks": [
+              "m-company-cars",
+              "m-lawyer-up"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-pool-day",
+                "theclick-pool-day",
+                "readdork-walkthrough"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "GTABase numbers it 76 and PowerPyx 77th. Guides place it third in the chapter, which our list order does not reflect.",
+                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -5835,6 +7373,52 @@
             "conflicts": [
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Stockyard",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Bring both characters",
+                "text": "The marker is at the Courtyard Bar in Stockyard, after Heavy Lifting, and it needs Jason and Lucia together to work.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Buy one drink",
+                "text": "That is the whole objective.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Then walk out of the bar area",
+                "text": "The mission does not end when you pay — it ends when the pair leave. People buy the drink, stand there, and assume it is bugged.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-heavy-lifting"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "A relationship boost between Jason and Lucia"
+            ],
+            "evidence": {
+              "sources": [
+                "egamers-its-a-date",
+                "gtabase-missions",
+                "metaforge-ch4-missables"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Whether this is required is disputed: PowerPyx marks it optional while GTABase lists it among the mandatory Chapter 4 missions needed for 100%. Doing it is cheap, so we would do it either way."
+              ]
+            }
           }
         },
         {
@@ -5856,6 +7440,51 @@
             "conflicts": [
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
+          },
+          "giver": "Nate",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Back to the Trauma Floor as Lucia",
+                "text": "After Making Gainz. Follow the marker through the gym rather than stopping in the public training area.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Change at the locker on the right",
+                "text": "That puts Lucia in workout clothes.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Talk to Nate, work out, rest, leave",
+                "text": "There is no fight to win and nothing to buy. Kordell comes over after the last lift and starts a conversation, which is what the mission is really for.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-making-gainz"
+            ],
+            "unlocks": [
+              "m-amateur-hour"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-blood-sweat-gear",
+                "theclick-blood-sweat-gear",
+                "gamespew-walkthrough"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Numbering runs 84th and 89th. One guide's full step list was still marked as coming soon when we read it, so the detail here is thinner than most."
+              ]
+            }
           }
         },
         {
@@ -5876,6 +7505,67 @@
             "conflicts": [
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
+          },
+          "character": null,
+          "giver": "Raul",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "There is no marker — this is a waiting period",
+                "text": "Do not go looking for one. After VCIA Takedown, Raul has the hard drive and is meant to get in touch about selling it, so the game is just asking you to wait.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Raul's call never comes",
+                "text": "Valentina rings instead with an update on the sale.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Call Valentina back to speed it up",
+                "text": "Optional, and it shortens the wait considerably. Skip it and the story only moves after a much longer stretch of doing other things.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Yasmani has a bank job while you wait",
+                "text": "A proper robbery with its own objectives, unlike this entry. Reported at roughly $80,000 with both bags filled.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "The note at the Y Hotel front desk ends it",
+                "text": "Picking it up completes this and starts Sunset.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-vcia-takedown"
+            ],
+            "unlocks": [
+              "m-sunset"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-tie-up-loose-ends",
+                "theclick-tie-up-loose-ends",
+                "questduo-tie-up-loose-ends"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The giver is listed as Raul in one guide and the pair themselves in another; numbering runs 98, 103 and 109.",
+                "Our list order does not match the guides here. They run VCIA Takedown, then Tie Up Loose Ends, then Sunset, then Starting From Zero as the finale, and put Pool Day third in the chapter. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         }
       ],
@@ -5966,10 +7656,12 @@
         },
         {
           "heading": "Save before the last mission",
-          "body": "The story has more than one ending and there is still no mission replay. Make a manual save before the chapter's final mission, and keep it. If you want to see how a different choice plays out, that save is the only route back.",
+          "body": "The story has more than one ending and there is still no mission replay, so keep a manual save you are willing to go back to. Guides report the chapter closing with Sunset and then one more mission after it, so make the save before Sunset rather than before whichever mission sits last in the list below — our list order and the guides' order do not agree here.",
           "sourceIds": [
             "game8-missables",
-            "keengamer-walkthrough"
+            "keengamer-walkthrough",
+            "gtabase-starting-from-zero",
+            "powerpyx-sunset"
           ],
           "conflict": null
         },
