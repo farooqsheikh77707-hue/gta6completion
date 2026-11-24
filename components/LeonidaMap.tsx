@@ -3,7 +3,10 @@
 import "leaflet/dist/leaflet.css";
 
 import type { Map as LeafletMap } from "leaflet";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import boxes from "@/lib/region-boxes.json";
+import regionsData from "@/lib/regions-data.json";
 
 /**
  * The map of Leonida.
@@ -34,9 +37,44 @@ const MAX_ZOOM = 4;
 const WIDTH = GRID_W * TILE_SIZE; // 768
 const HEIGHT = GRID_H * TILE_SIZE; // 1024
 
+/**
+ * Region zones drawn over the tiles.
+ *
+ * The map used to be the island and nothing else: you could pan and zoom it,
+ * and it told you nothing. The rival Chinese atlas marks every collectible by
+ * category, which we cannot match because no item in our content has a
+ * location yet — the marker pipeline exists and is empty.
+ *
+ * What we do have is real geography: 28 region boxes derived from the gtadb
+ * landmark coordinates, several thousand landmarks between them. Its own data
+ * note is the constraint to respect — "these are areas, never precise points"
+ * — so they are drawn as zones you can click into, not as pins pretending to
+ * mark a spot.
+ *
+ * This is also deliberately not the earlier region map, which drew one small
+ * outlined square over the whole state at zoom 0 and was removed for being
+ * useless. The difference is that these are all of the regions at once, named,
+ * clickable, and on a map you can zoom into.
+ */
+type Box = { landmarks: number; x1: number; x2: number; y1: number; y2: number };
+
+const REGION_BOXES = boxes.regions as Record<string, Box>;
+const REGION_PAGES = new Set(Object.keys(regionsData.regions));
+
+/** Our region pages are slugs; the boxes are keyed by display name. */
+function regionSlug(name: string): string | null {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return REGION_PAGES.has(slug) ? slug : null;
+}
+
 export function LeonidaMap() {
   const holder = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
+  const [showRegions, setShowRegions] = useState(true);
+  const layer = useRef<unknown>(null);
 
   useEffect(() => {
     const node = holder.current;
@@ -81,6 +119,54 @@ export function LeonidaMap() {
           '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a> — zoom levels 0–4 only',
       }).addTo(instance);
 
+      /*
+       * One rectangle per region, labelled, with a tooltip that stays on the
+       * map so the atlas reads as an atlas rather than as a blank island.
+       * Regions with a page of their own get a link; the rest still get their
+       * name and landmark count, which is more than they had.
+       */
+      const zones = L.layerGroup();
+      const entries = Object.entries(REGION_BOXES).sort(
+        (a, b) => b[1].landmarks - a[1].landmarks,
+      );
+
+      for (const [name, box] of entries) {
+        // Boxes are normalised 0-1 against the landmark extent; the tile space
+        // is 768x1024 with y negative downward under CRS.Simple.
+        const rect = L.rectangle(
+          L.latLngBounds(
+            L.latLng(-box.y2 * HEIGHT, box.x1 * WIDTH),
+            L.latLng(-box.y1 * HEIGHT, box.x2 * WIDTH),
+          ),
+          {
+            color: "#42D6CE",
+            weight: 1,
+            fillColor: "#42D6CE",
+            fillOpacity: 0.06,
+            interactive: true,
+          },
+        );
+
+        const slug = regionSlug(name);
+        const count = `${box.landmarks.toLocaleString("en-GB")} landmark${box.landmarks === 1 ? "" : "s"}`;
+        rect.bindTooltip(name, {
+          permanent: true,
+          direction: "center",
+          className: "atlas-zone-label",
+        });
+        rect.bindPopup(
+          slug
+            ? `<strong>${name}</strong><br>${count}<br><a href="/regions/${slug}">Open ${name} →</a>`
+            : `<strong>${name}</strong><br>${count}<br><span>No region page yet.</span>`,
+        );
+        rect.on("mouseover", () => rect.setStyle({ fillOpacity: 0.18 }));
+        rect.on("mouseout", () => rect.setStyle({ fillOpacity: 0.06 }));
+        zones.addLayer(rect);
+      }
+
+      zones.addTo(instance);
+      layer.current = zones;
+
       map.current = instance;
     });
 
@@ -91,14 +177,51 @@ export function LeonidaMap() {
     };
   }, []);
 
+  /* Toggling is separate from building, so flipping it does not rebuild the map. */
+  useEffect(() => {
+    const instance = map.current;
+    const zones = layer.current as { addTo: (m: LeafletMap) => void } | null;
+    if (!instance || !zones) return;
+
+    if (showRegions) zones.addTo(instance);
+    else instance.removeLayer(zones as never);
+  }, [showRegions]);
+
   return (
-    <div
-      ref={holder}
-      // A fixed height, because a Leaflet container with no height renders
-      // nothing at all and looks like a broken page.
-      className="h-[70vh] min-h-80 w-full overflow-hidden rounded-card border border-line bg-surface-2"
-      role="application"
-      aria-label="Map of Leonida"
-    />
+    <div>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <label className="row-tap flex cursor-pointer items-center gap-2">
+          <input
+            type="checkbox"
+            checked={showRegions}
+            onChange={(event) => setShowRegions(event.target.checked)}
+            style={{ accentColor: "var(--accent)" }}
+            className="size-4 cursor-pointer"
+          />
+          Show the {Object.keys(REGION_BOXES).length} regions
+        </label>
+        <span className="text-xs text-muted">
+          Click a region to open it. Scroll or pinch to zoom.
+        </span>
+      </div>
+
+      <div
+        ref={holder}
+        // A fixed height, because a Leaflet container with no height renders
+        // nothing at all and looks like a broken page.
+        className="h-[70vh] min-h-80 w-full overflow-hidden rounded-card border border-line bg-surface-2"
+        role="application"
+        aria-label="Map of Leonida"
+      />
+
+      {/* The honest limit, stated where someone is looking at the thing it
+          applies to rather than buried in a methodology page. */}
+      <p className="mt-2 text-xs text-muted">
+        Region areas are derived from landmark coordinates, so they show roughly
+        where a region sits — they are areas, not exact outlines. Individual
+        collectibles are not plotted: we do not publish a location we cannot
+        source.
+      </p>
+    </div>
   );
 }

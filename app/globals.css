@@ -192,3 +192,40 @@ h6 {
   white-space: nowrap;
   border-width: 0;
 }
+
+/*
+ * Region labels on the atlas.
+ *
+ * Leaflet's default tooltip is a white box with a border and a drop shadow,
+ * which over a dark map reads as 28 sticky notes. These are labels, so they
+ * are drawn as text with a shadow for legibility and nothing else.
+ */
+.atlas-zone-label {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0;
+  text-shadow:
+    0 1px 3px var(--bg),
+    0 0 6px var(--bg);
+  white-space: nowrap;
+}
+
+.atlas-zone-label::before {
+  display: none;
+}
+
+/* Leaflet popups default to light; match the surface so the atlas is one piece. */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.leaflet-popup-content a {
+  color: var(--accent);
+}

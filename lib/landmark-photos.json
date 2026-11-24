@@ -230,5 +230,18 @@
       "district": null,
       "bytes": 186492
     }
+  },
+  "districtNote": "Districts that have no in-game photo of their own, mapped to the region whose photo stands in for them. Only districts a source places explicitly are listed; Waxman Island, Peacock Estates and Washington Island are deliberately absent because the sources we read do not agree on where they sit. The caption wording already distinguishes a photo of the exact place from a photo of the surrounding area, so a stand-in does not overstate what it shows.",
+  "districts": {
+    "Crosstown": "Vice City",
+    "La Perle": "Vice City",
+    "Bayside": "Vice City",
+    "Salton": "Vice City",
+    "Stockyard": "Vice City",
+    "Tequesta": "Vice City",
+    "Downtown": "Vice City",
+    "Starfish Island": "Vice City",
+    "Ocean Beach": "Vice Beach",
+    "Washington Beach": "Vice Beach"
   }
 }

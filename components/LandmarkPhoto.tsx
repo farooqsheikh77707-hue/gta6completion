@@ -46,6 +46,24 @@ const PHOTOS = manifest.photos as Record<string, Photo>;
  */
 const PLACES = manifest.places as Record<string, Photo>;
 
+/**
+ * Districts with no photo of their own, mapped to the region that stands in.
+ *
+ * Most of our Vice City missions are tagged with a district — Crosstown,
+ * Stockyard, Tequesta — and the photo set is keyed by region, so forty-five of
+ * a hundred and one mission pages had a photo and the rest had nothing. The
+ * district photographs do exist in the source set, but its data endpoint
+ * refuses automated clients, so until that is solved the parent region is the
+ * honest stand-in: the caption already says a non-exact photo shows the area
+ * rather than the spot, and a picture of Vice City under a Crosstown mission
+ * is true, just less specific than we would like.
+ *
+ * Deliberately incomplete. Three districts our missions use — Waxman Island,
+ * Peacock Estates and Washington Island — are left out, because the sources we
+ * read disagree about which region they belong to.
+ */
+const DISTRICTS = (manifest.districts ?? {}) as Record<string, string>;
+
 /** Content and the photo set do not always spell a region identically. */
 function lookup(region: string): Photo | null {
   const direct = PHOTOS[region];
@@ -61,6 +79,11 @@ function lookup(region: string): Photo | null {
     if (n.length >= 4 && (wanted.startsWith(`${n} `) || wanted.includes(n))) {
       return photo;
     }
+  }
+
+  // Last resort: a district falls back to the region that contains it.
+  for (const [district, parent] of Object.entries(DISTRICTS)) {
+    if (district.toLowerCase() === wanted) return PHOTOS[parent] ?? null;
   }
   return null;
 }
