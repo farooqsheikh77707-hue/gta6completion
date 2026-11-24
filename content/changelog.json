@@ -154,6 +154,11 @@
       "contentVersion": 31,
       "date": "2026-11-24",
       "summary": "Three diagrams, drawn where prose was losing the point. The three missions that make up the Cartel Heist now carry a picture of the chain between them: crates saved in the first become explosive charges in the second and minutes inside the bank in the third, with the trap marked - the middle mission reports success on a single charge, so nothing tells you at the time that you have shortened the heist. The missables page now has a timeline per chapter showing how long you actually have, because a warning that says before Tourist Trap means nothing until you know Tourist Trap is the twentieth of twenty-two; it also shows the thing a list cannot, which is where two windows shut on the same mission. And the Styles page answers can I just collect the watches with two bars under a threshold line instead of three sentences of arithmetic. All three are drawn from the data rather than written in, so they cannot drift from the numbers beside them."
+    },
+    {
+      "contentVersion": 32,
+      "date": "2026-11-24",
+      "summary": "The page explaining official 100% now shows the most surprising true thing on this site as a picture rather than an aside: across the eighteen requirements that ask for a share rather than the lot, you need 1,176 of 1,645 individual things - so 469 of them can be left undone and the game still calls it 100%. That argument was already written down, but its evidence was eighteen separate figures like 200 of 277 spread across eighteen pages, which nobody can add up while reading. Each bar is split into what you have to do and what you can skip, sorted by how generous the margin is, with the ten requirements that demand every single one noted underneath. The figures are read from the requirements themselves, so the chart cannot disagree with the pages it summarises."
     }
   ]
 }

@@ -11,6 +11,7 @@ import {
 } from "@/lib/data";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/Container";
+import { RequirementMarginChart } from "@/components/RequirementMarginChart";
 
 const TITLE = "GTA 6 Official 100% vs True Completion";
 const DESCRIPTION =
@@ -111,6 +112,38 @@ export default function TrueCompletionPage() {
           That is why every requirement page here shows the gap. Knowing you
           can skip 77 vehicles is more useful than knowing there are 277.
         </p>
+
+        {/*
+         * The paragraph above is the most surprising true thing on the site and
+         * it reads as an aside, because its evidence is eighteen separate
+         * "200 of 277" figures spread across eighteen pages. Summed on one
+         * axis it becomes the point of the page.
+         *
+         * Figures come from the requirements themselves, so the chart cannot
+         * disagree with the pages it is summarising.
+         */}
+        <RequirementMarginChart
+          requirements={requirements
+            .filter(
+              (entry): entry is typeof entry & { required: number; totalAvailable: number } =>
+                typeof entry.required === "number" &&
+                typeof entry.totalAvailable === "number",
+            )
+            .map((entry) => ({
+              id: entry.id,
+              name: entry.name,
+              required: entry.required,
+              totalAvailable: entry.totalAvailable,
+            }))}
+          noMarginCount={
+            requirements.filter(
+              (entry) =>
+                typeof entry.required === "number" &&
+                typeof entry.totalAvailable === "number" &&
+                entry.required === entry.totalAvailable,
+            ).length
+          }
+        />
       </section>
 
       <section className="mt-8 text-sm">
