@@ -5181,7 +5181,53 @@
               "Guides do not agree on what this mission is. Two treat it as the alternate map marker that starts Crosstown Traffic, one describes a standalone Jason mission at the Ship Shapes boatyard, and another conflates it with Close Surveillance in Chapter 4. We publish a walkthrough once sources agree on the steps, so this one is waiting."
             ]
           },
-          "notes": "Guides do not agree on what this mission is. Two treat it as the alternate map marker that starts Crosstown Traffic, one describes a standalone Jason mission at the Ship Shapes boatyard, and another conflates it with Close Surveillance in Chapter 4. We publish a walkthrough once sources agree on the steps, so this one is waiting."
+          "notes": null,
+          "giver": "Karim",
+          "region": "La Perle",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "This is Jason's way into Crosstown Traffic",
+                "text": "The map shows Meet Raul and Meet Karim as two markers. They start the same mission: Lucia's is in Stockyard, Jason's is in La Perle. Taking this one does not give you a different job, so there is nothing to miss by using the other.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Park by the Ship Shapes shed",
+                "text": "Follow the GPS to the boatyard behind Calypso's Crab House and park by the marked shed, then walk out to Karim at the docks for the cutscene.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "From here it is the boat hijack",
+                "text": "Karim gives directions on the river, and the chase ends when he drops shipping containers from a bridge to block the pursuit. The rest is written up on Crosstown Traffic.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-car-service"
+            ],
+            "unlocks": [
+              "m-crosstown-traffic"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "readdork-walkthrough",
+                "rarethief-crosstown-traffic",
+                "gta6heists-meet-karim",
+                "powerpyx-crosstown-traffic"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide treats this as a standalone Jason mission rather than an entry point. The majority read it as the Jason side of Crosstown Traffic, and we have followed those — if your game shows it as its own mission, that guide is the one describing what you are seeing."
+              ]
+            }
+          }
         }
       ],
       "guide": [
@@ -7703,6 +7749,61 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Giorgio Gallo",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Get dressed and meet Giorgio in the gym",
+                "text": "Chapter 5 opens the morning after the last Chapter 4 mission. He is in the gym near the lifts in the penthouse, and he introduces the ex-Navy crew before you head for the helicopter.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Scout the targets from the air as Lucia",
+                "text": "Mark the guards at the open garage, the ones on the right by the water and the pallets, and the ones on the left near the dog. The drawbridge on the right and the boat in the dock corner come once the helicopter moves.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the truck on the left across the base",
+                "text": "Jason parachutes to a boat for the night raid on Mile Zero Air Station. Once you are on the ground, the truck is the quickest way across rather than working round the edge.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Stay undetected as far as the hangar hatch",
+                "text": "The Professional bonus is for arriving at the roof hatch without being spotted, so this is worth doing quietly even though the fight starts right after.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-starting-from-zero"
+            ],
+            "unlocks": [
+              "m-taking-liberties"
+            ],
+            "rewards": [
+              "A Professional bonus for reaching the hangar hatch undetected"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-bird-in-the-hand",
+                "magicgameworld-bird-in-the-hand",
+                "theclick-bird-in-the-hand"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on who controls the jets at the end, and on whether the mission pays anything at all beyond the Professional bonus."
+              ]
+            }
           }
         },
         {
@@ -7723,6 +7824,53 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Giorgio Gallo",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Nothing here can be failed",
+                "text": "A short mission that starts by itself when you go back to the penthouse. Either character works, and it is almost entirely a cutscene — about seven minutes of it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Giorgio is in the spa, on the gym floor",
+                "text": "Find him there, then follow him to his office.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Two markers appear afterwards",
+                "text": "When this ends you will have two jobs available at once. Talking to Vinny on the balcony by the pool starts one; talking to Mattia in the apartment starts the other. People start the wrong one by accident here.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-bird-in-the-hand"
+            ],
+            "unlocks": [
+              "m-doggie-bag",
+              "m-vc-baby"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-taking-liberties",
+                "games-gg-taking-liberties",
+                "outputlag-taking-liberties"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Numbering runs 88, 109 and 114 across guides."
+              ]
+            }
           }
         },
         {
@@ -7743,6 +7891,58 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Mattia",
+          "region": "Tequesta",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Talk to Mattia in the apartment to start this one",
+                "text": "Not Vinny on the balcony — that begins the other job.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Helping or refusing leads to the same next mission",
+                "text": "This is the chapter's one real choice and it is smaller than it looks. Refusing ends the mission quickly; helping adds several minutes. Nothing downstream changes either way.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Help Mattia, or refuse"
+              },
+              {
+                "heading": "Lucia distracts Dardan while Jason lifts the fob",
+                "text": "If you help: follow Mattia, wait for Lucia to draw Dardan off, take the key fob, and go back to Mattia.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Find a vehicle and drive him to hospital",
+                "text": "That closes it out.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-taking-liberties"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-vc-baby",
+                "outputlag-vc-baby",
+                "game8-ch5"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides place this third or fourth in the chapter, and warn that its marker and the dog job's can be active at the same time.",
+                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -7763,6 +7963,58 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Vinny",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Talk to Vinny on the balcony by the pool",
+                "text": "That starts this one. Talking to Mattia instead starts the other job.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the drugged treat, and the nonlethal rounds as backup",
+                "text": "Vinny gives you a beef treat laced with ketamine for the dog. The nonlethal ammo is there in case you cannot get close enough to use it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Into the open garage, then the hallway left",
+                "text": "Lucia sneaks onto the cruise ship while the Coast Guard searches it. Find a lift and take it to the top deck — Rocco is near the running track and pool, with guards around him.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do not let him drown on the way out",
+                "text": "Carry him to the landing zone at the back of the ship where the helicopter waits. Being careless with him in the water sends you back to an earlier checkpoint, which is the usual way this mission is lost.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-taking-liberties"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "outputlag-doggie-bag",
+                "games-gg-doggie-bag",
+                "theclick-doggie-bag"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide says you cannot pick the dog up until the guards clear; another has you simply run past them.",
+                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -7784,6 +8036,71 @@
             ],
             "agreement": 3,
             "trophyCorroborated": true
+          },
+          "character": null,
+          "giver": "Vinny",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Save first — this is the longest mission in the game",
+                "text": "Reported at close to fifty minutes. Make a manual save before you start rather than partway through.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Wait for bright green before setting each charge",
+                "text": "Lucia runs the boat to the bridge. Pull alongside the pier, climb on, hold the charge against the pillar and move it until the indicator turns bright green. Both sides of the pillar need one.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Follow Rocco through the containers",
+                "text": "The mission moves to the cargo ship.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Expect to swap between both characters constantly",
+                "text": "The Coast Guard section alternates sniping, explosives, underwater work and defending an airlift. The getaway has Lucia hanging below a helicopter in a cargo net.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take a lift out of the penthouse to finish",
+                "text": "The mission ends back where it started, and the next one begins immediately.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-doggie-bag",
+              "m-vc-baby"
+            ],
+            "unlocks": [
+              "m-honest-abe"
+            ],
+            "rewards": [
+              "$50,000",
+              "The Snow Storm trophy"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-savage-glory",
+                "magicgameworld-savage-glory",
+                "theclick-savage-glory",
+                "game8-ch5"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides describe the Coast Guard infiltration and the helicopter sequences in very different levels of detail."
+              ]
+            }
           }
         },
         {
@@ -7804,6 +8121,67 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Abe Gonzalez",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "This is the point of no return, and the game asks first",
+                "text": "A confirmation prompt appears before you walk into the office. Starting this commits you to the last two missions. After the credits you are returned to the moment before it, which is where your post-story free roam happens.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Save here, and again before the last mission",
+                "text": "There is no mission replay. Two saves, in slots you will not overwrite.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Mash out of the transport hold",
+                "text": "Hold L2 and R2 on PlayStation, or LT and RT on Xbox, and press Cross or A repeatedly to break free.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot the two who open the doors, then take a gun",
+                "text": "At the precinct, those two are your weapon supply — grab what they drop.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do not shoot Méndez",
+                "text": "The final confrontation has a choice. Sparing him is the route to the alternate ending; shooting leads to the worse one. Decide before you get there rather than in the moment.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Shoot Méndez, or spare him"
+              }
+            ],
+            "unlockedBy": [
+              "m-unfinished-business"
+            ],
+            "unlocks": [
+              "m-the-end-of-the-road"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-protective-custody",
+                "games-gg-protective-custody",
+                "magicgameworld-protective-custody"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides name the giver as Abe in some and Giorgio in others. Numbering runs 93 in a chapter list, 106 and 115 overall.",
+                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -7827,6 +8205,72 @@
             "conflicts": [
               "One source redacts this mission's name as a spoiler. It is hidden here by default for the same reason."
             ]
+          },
+          "character": null,
+          "giver": "Story",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Gear up before you start",
+                "text": "Body armour and grenades. The start point has weapons you can pick up, and this is the last mission, so there is no reason to save anything.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Save, and keep the save",
+                "text": "Still no mission replay. This is the one that decides your ending, so the save before it is the only way to see another.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Storm the penthouse and take the hard drive",
+                "text": "Reach the office.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The crane jump is how you get back inside",
+                "text": "Used to escape the helicopter.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Jason's first line tells you which ending you are on",
+                "text": "In the conversation before the bridge, his opening line is reported to indicate whether your playthrough qualifies for the good ending. By then it is already decided — it reflects the whole save, not this choice.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Swim for It, or No Surrender",
+                "text": "The drive ends at a police roadblock on a bridge and that is the final choice.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Swim for It, or No Surrender"
+              }
+            ],
+            "unlockedBy": [
+              "m-protective-custody"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtabase-end-of-the-road",
+                "powerpyx-end-of-the-road",
+                "theclick-end-of-the-road"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on where it starts — Brian's marina or hangar in the Keys in one, Cal's place in another. Time to the final choice is estimated anywhere from 25 to nearly 50 minutes.",
+                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -7848,6 +8292,53 @@
             "conflicts": [
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
+          },
+          "character": null,
+          "giver": "Abe Gonzalez",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start saving money now",
+                "text": "This mission costs nothing, but the next one asks for $150,000. If you are short, this is the moment to stop and earn it rather than after you have heard the offer.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "It is one cutscene at Abe's office",
+                "text": "Starts when you first leave the penthouse after the long mission. No fight, no chase, nothing to fail — his office is Downtown.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Abe lays out the deal",
+                "text": "A full pardon, filed with the DOJ.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-operation-savage-glory"
+            ],
+            "unlocks": [
+              "m-unfinished-business"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtabase-honest-abe",
+                "powerpyx-honest-abe",
+                "games-gg-honest-abe"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide attaches the advice about filling Family Savings to this mission; the money is actually needed in the one after it. Numbering runs 104, 112 and sixth in the chapter.",
+                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         },
         {
@@ -7869,6 +8360,53 @@
             "conflicts": [
               "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
             ]
+          },
+          "character": null,
+          "giver": "Abe Gonzalez",
+          "region": "Downtown",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "You need $150,000, paid through BuckMe",
+                "text": "The fee goes to Lucreatia Law Group. Arrive with the money or you cannot proceed, and nothing earlier in the chapter tells you the figure.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is your last free-roam window",
+                "text": "Signing the deal starts the ending and there is no going back. Finish any side content, collectibles or shopping you still want, and make a manual save you are willing to return to — guides recommend using one of the fifteen slots rather than overwriting.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pay, meet Abe, then back to the penthouse",
+                "text": "A cutscene with Giorgio closes it, and the finale follows.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-honest-abe"
+            ],
+            "unlocks": [
+              "m-protective-custody"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtabase-unfinished-business",
+                "powerpyx-unfinished-business",
+                "outputlag-ch5"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "GTABase lists this as mandatory and required for 100%; another list files it as optional. Numbering runs 107 and 114.",
+                "Our list order does not match the guides for this chapter. They run the two Abe missions before the point of no return and the finale, and swap the order of the dog job and Mattia's. We have not reordered the list, because item positions are what share links encode."
+              ]
+            }
           }
         }
       ],
@@ -7907,6 +8445,15 @@
           "sourceIds": [
             "happygamer-finale",
             "finalboss-ch5"
+          ],
+          "conflict": null
+        },
+        {
+          "heading": "Arrive with $150,000",
+          "body": "Before the point of no return you are asked for a fee of $150,000, paid through BuckMe. Nothing earlier in the chapter warns you about the figure, and you cannot go on without it. If your balance is thin, stop and earn it while the map is still open to you — that is much easier than finding out when the only thing left to do is pay.",
+          "sourceIds": [
+            "gtabase-unfinished-business",
+            "powerpyx-unfinished-business"
           ],
           "conflict": null
         },
