@@ -27,6 +27,11 @@ thumbnails.
 | Coming Home | 7 | 18 | 13 | — | 1 |
 | Checking Out | 5 | — | — | blocked | 1 |
 | Tourist Trap | 6 | — | — | — | 1 |
+| Hey Arnold! | — | — | 10 | — | 1 |
+| Gear Up | — | — | 6 | — | 1 |
+| Swamped | — | — | 5 | — | 1 |
+| Feng Shui | — | — | 5 | — | 1 |
+| Home Sweet Home | — | — | 4 | — | 1 |
 
 VGC returns 403 to any automated request. That is worth noting on its own: the
 sites with the most images are also the ones actively blocking automated
@@ -36,12 +41,17 @@ Our own figures across all 101 mission pages:
 
 | | Count |
 |---|---|
-| Pages with an in-game photograph | 81 of 101 |
+| Pages with an in-game photograph | 84 of 101 |
 | Pages with a diagram | 3 |
 | Pages with a video walkthrough | 1 |
-| Pages with no visual at all | 20 |
+| Pages with no visual at all | 17 |
 
-The 20 with nothing are listed at the end of this document.
+The 17 with nothing are listed at the end of this document. Every one of them
+is a mission with no single location — a smuggling flight with drops across the
+map, a night out moving between three places, a lab hunt that is map-wide by
+design. A region photograph there would mean naming one place as where the
+mission happens, and the page prints that as "Starts in". An empty space is
+better than a wrong statement of fact.
 
 ## Why we cannot simply take theirs
 
@@ -49,19 +59,38 @@ A tool was built to download images from nine competitor sites and file them
 against our page sections. Reading what those images actually are stops the
 idea:
 
-**Beebom credits every image on its mission pages to "Image Credit: Rockstar
-Games."** They are not Beebom's own captures. They are Rockstar's artwork,
-reproduced by Beebom under whatever editorial basis they rely on.
+**Beebom credits every image on its mission pages to Rockstar Games.** Measured
+across six of their mission pages:
 
-So copying from Beebom would not be taking a competitor's work — it would be
-taking **Rockstar's**, with a competitor as the middleman. Our media policy
-already classes Rockstar artwork as link-only for commercial use, which is the
-category this site falls into. Nothing about routing it through a third party
-changes that.
+| Beebom page | Body images | Credited to Rockstar |
+|---|---|---|
+| Coming Home | 13 | 13 |
+| Hey Arnold! | 10 | 10 |
+| Gear Up | 6 | 6 |
+| Swamped | 5 | 5 |
+| Feng Shui | 5 | 5 |
+| Home Sweet Home | 4 | 4 |
 
-GTABase and PowerPyx carry no credit line, which means their provenance is
-unstated rather than cleared. Taking images whose rights-holder is unknown is
-not better than taking images whose rights-holder is known.
+**43 of 43 carry a Rockstar Games credit. None credits anyone else, and none is
+uncredited.** Four to thirteen per page.
+
+One page is worth reading closely: Home Sweet Home credits "Rockstar Games
+(screenshot by Beebom)". That is the honest description of what all of these
+are — Beebom pressed the capture button, and what the capture contains is
+Rockstar's audiovisual work. The person taking a screenshot of a game does not
+thereby own the game's artwork.
+
+So copying from Beebom would not be taking a competitor's photography. It would
+be taking **Rockstar's artwork**, with a competitor as the middleman. Our media
+policy already classes that as link-only for commercial use, which is the
+category this site falls into, and routing it through a third party changes
+nothing.
+
+GTABase and PowerPyx carry no credit line at all, which means their provenance
+is unstated rather than cleared. Their images are the same kind of thing —
+captures of Rockstar's game — they simply do not say so. Taking images whose
+rights-holder is unstated is not safer than taking images whose rights-holder
+is named; it only makes the position harder to check.
 
 Two further points of fact about the tool, for completeness:
 
@@ -86,12 +115,25 @@ Measured on the same pages:
 
 ## The options
 
-**1. Finish the licensed photo set.** The gtadb.org project publishes about
-1,339 in-game photographs under CC BY 4.0, which permits commercial reuse with
-credit. We already host 80 of them and credit every one. The blocker is their
-landmark index, which returns 403 to automated clients — someone opening that
-file in a browser and saving it would let us wire specific photographs to all
-101 missions. *Cost: an hour, once the file exists. Risk: none.*
+**1. Finish the licensed photo set.** The gtadb.org project publishes in-game
+photographs under CC BY 4.0, which permits commercial reuse with credit. We
+host 80 and credit every one.
+
+How many more are actually available, measured against our own cached index
+rather than estimated: **209 landmarks carry a photograph across the 17 regions
+we have indexed, and we hold 49 of those** (plus 31 region and place files,
+making the 80). So the realistic upside is around **160 further photographs in
+the regions our missions actually use** — not the four-figure number quoted
+earlier in this project, which came from a count of the whole photo directory
+across all of Leonida and has not been re-verified.
+
+Why we only hold 49 of the 209: the first pass sampled three per region. Taking
+the rest needs the index that maps a photo id to its subject and district,
+because without it there is no way to know what a photograph shows, and an
+uncaptioned photograph placed on a guess is worse than none. That index returns
+403 to automated clients. A person opening
+`map.gtadb.org/data/landmarks.json` in a browser and saving it into the
+repository unblocks it. *Cost: an hour, once the file exists. Risk: none.*
 
 **2. Ask for permission.** Nine sites, a short email each. Two or three yeses
 would cover a lot of pages, and a credited licence is a normal thing to grant.
@@ -127,14 +169,18 @@ Rockstar's, the collection defeats deliberate blocks, and the output would be
 branded as ours. For a site whose entire argument is that it shows its sources,
 that is the one shortcut that costs more than it buys.
 
-## The 20 mission pages with no visual
+## The 17 mission pages with no visual
 
 Lab Fees · Clean Up After Donnie · Down to Earth · Day Release · Kitty Litter
-Labs · First Impressions · Yasmani's Jewelry Jobs · Safe Word · Another Life ·
-Heavy Lifting · Making Gainz · Child's Play · Team Building · Tie Up Loose Ends
-· Blood Sweat and Gear · Amateur Hour · Starting From Zero · Doggie Bag ·
-Operation Savage Glory · The End of the Road
+Labs · Yasmani's Jewelry Jobs · Another Life · Heavy Lifting · Making Gainz ·
+Child's Play · Team Building · Tie Up Loose Ends · Blood Sweat and Gear ·
+Starting From Zero · Doggie Bag · Operation Savage Glory · The End of the Road
 
-Most are missing one because the mission has no single region tagged, or sits in
-a Vice City district we have no photograph for. Option 1 fixes the majority of
-them.
+All 17 have no region recorded, because the mission has no single place. Four of
+them — Heavy Lifting, Making Gainz, Team Building and Blood Sweat and Gear —
+share Ajax Gym, so one lookup would cover four pages; guides place that gym in
+Washington Beach, in Vice Beach and in Rialto Islands, so it is left unset
+rather than settled on a majority.
+
+Option 1 would fix most of the remainder, because a photograph of the specific
+building a mission starts at does not depend on the mission having one region.
