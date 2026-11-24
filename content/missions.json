@@ -1905,6 +1905,61 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Kelly County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "It starts on its own",
+                "text": "There is nothing to travel to. Discharge Time runs straight into this, with the pair waking up in a motel room. It is a short mission and the whole thing happens indoors.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Turn the statue over and read the underside",
+                "text": "The point of the mission is a note taped to the bottom of the small statue, and it is easy to miss because you have to turn the thing over to find it. Use the left stick to rotate it, then press Square on PlayStation or X on Xbox to flip it and look underneath.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do not go looking for a computer",
+                "text": "You also examine a hard drive, and it cannot be used here. People waste time hunting Port Gellhorn for somewhere to plug it in — there is nothing to find yet, so just inspect it and move on.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Finish, then leave the room",
+                "text": "Completing the interaction ends the mission, and it is stepping out of the motel room afterwards that opens up the rest of the chapter. The Paradise Lost trophy lands here too, for completing Chapter 1.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-discharge-time"
+            ],
+            "unlocks": [
+              "m-ambulance-chaser"
+            ],
+            "rewards": [
+              "The Paradise Lost trophy, for finishing Chapter 1"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-whats-in-the-bag",
+                "gtaboom-whats-in-the-bag",
+                "theclick-whats-in-the-bag"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide mentions a stash under the bathtub that can also be inspected; the others do not. Guides also disagree on whether this counts as the first mission of Chapter 2 or the tail of Chapter 1."
+              ]
+            }
           }
         },
         {
@@ -1924,6 +1979,57 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Kelly County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Leave the motel room to start it",
+                "text": "The marker appears the first time you walk out of the room after What's in the Bag? The ambulance you escaped in is parked in a barn a little east of the Starlet Motel.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Chase it down — it stops by itself",
+                "text": "Addicts find the ambulance and drive off in it. Take the vehicle left at the barn and follow. You do not need to ram it or shoot the driver: the ambulance hits a tree further south and stops on its own.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot the oxygen tanks instead of using the gas can",
+                "text": "There is a red gas can behind the ambulance, and most guides have you pour it and use the Ignite prompt. Faster: the oxygen tanks in the back will do the job in one shot. Either works.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Pour the gas can and ignite it, or shoot the oxygen tanks"
+              },
+              {
+                "heading": "Leave immediately after the explosion",
+                "text": "The blast brings the police. Do not stand around watching it burn — get clear of the area as soon as it goes up.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-whats-in-the-bag"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-ambulance-chaser",
+                "game8-ambulance-chaser",
+                "magicgameworld-ambulance-chaser"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on which vehicle to take: a quad bike from the barn in two of them, a Street Blazer the addicts leave behind in another. One guide describes ending the mission by sinking the ambulance in water instead of burning it, which nothing else supports."
+              ]
+            }
           }
         },
         {
@@ -1943,6 +2049,61 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Story",
+          "region": "Kelly County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Shop at the Alpha across from the motel",
+                "text": "Lucia has a list of eight supplies and they are all in the Alpha convenience store directly across from the Starlet Motel. Each one is marked, so you are following prompts rather than searching shelves.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You do not need to queue up and pay",
+                "text": "Items are charged as you pick them up — there is no checkout to find. The whole list runs to about $55.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Carry them back to the room",
+                "text": "Return to your motel room with the supplies and that completes it. There are no choices in this mission and nothing in it can be missed.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Get Lucia's necklace back from Linda before the chapter ends",
+                "text": "Separate from this mission but tied to the same motel: Linda the manager takes Lucia's necklace as collateral. That necklace is one of the errands you could run back in Chapter 1, and it is reported to be lost once you leave the motel for good at the end of this chapter. Settle up with Linda before Checking Out.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-whats-in-the-bag"
+            ],
+            "unlocks": [
+              "m-girls-trip"
+            ],
+            "rewards": [
+              "A relationship boost with Jason"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-just-moved-in",
+                "metaforge-just-moved-in",
+                "gamingpromax-just-moved-in"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The eight items are listed slightly differently by each guide, and the total comes to $55 or $57 depending on which soda you pick."
+              ]
+            }
           }
         },
         {
@@ -1963,6 +2124,67 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "giver": "Story",
+          "region": "Port Gellhorn",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Ask Zach where to find pills",
+                "text": "A search area appears at the Starlet Motel. Zach is between the room and reception, and he points Lucia to Vicki in Room 10.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Go back to Vicki when the pills turn out to be fake",
+                "text": "Jason works out that what Vicki sold is ordinary over-the-counter medicine. Return to Room 10. She agrees to help find the real thing from someone she knows.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive Vicki to Delights in Port Gellhorn",
+                "text": "Take her car west into Port Gellhorn and stop at the Delights strip club, where she works. She collects her pay from Frankie Delight while you are there.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Defuse or provoke the Kolts at the car wash",
+                "text": "The trail leads to Dunk, who has no pills on him, and then to the Kolts at a car wash. You choose: Defuse has Lucia promise it will not happen again and the Kolts back off, Provoke has her settle it with her fists. Neither spoils the mission or closes anything off.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Defuse, or provoke them"
+              },
+              {
+                "heading": "Vicki points you at Moses",
+                "text": "It ends with Vicki recommending Moses Watkins and driving off, leaving Lucia on foot in town. Your $50 comes back through BuckMe.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-just-moved-in"
+            ],
+            "unlocks": [
+              "m-moses"
+            ],
+            "rewards": [
+              "A $50 refund, paid through BuckMe"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-girls-trip",
+                "sportskeeda-girls-trip",
+                "egamers-girls-trip"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Accounts of how Lucia handles Vicki differ — some have her talking her round, others have her using force. One guide also lists a side task called Overnight Charges as a prerequisite, which we do not catalogue."
+              ]
+            }
           }
         },
         {
@@ -1982,6 +2204,68 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Moses Watkins",
+          "region": "Port Gellhorn",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Bring any car that has no tracker",
+                "text": "Drive a car into Moses' garage. If it is clean you can register it as Lucia's at the end; if it has a tracker fitted he sends you to find another, so this is worth getting right first time.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Scan the three cars in the yard with WAiNK",
+                "text": "Follow him round the back to the yard. Hold the button for the WAiNK app and scan each of the three vehicles — tracker status shows in the corner of the screen. This is the same app you use for collectibles, doing a different job.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Use the Slim Jim on the Montagne XL",
+                "text": "Pick up the Slim Jim next to Moses and try it on the Montagne XL. Interact with the door and tilt the right stick until the bar turns from white to pink.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Respray, then register for free",
+                "text": "Back inside, respray your car and choose Register. The fee is waived this once as a goodwill gesture, so bring something you actually want to keep rather than the first car you found.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is your best earner for the $15,000",
+                "text": "Worth knowing now: selling Moses untracked stolen cars is reported to be the best money in the chapter, and the chapter will not let you finish until you have banked $15,000. One catch — he will not take cars stolen too close to his own garage, so range out a little before you lift one.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-girls-trip"
+            ],
+            "unlocks": [
+              "m-daily-driver"
+            ],
+            "rewards": [
+              "One free vehicle registration, as goodwill from Moses"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-moses",
+                "game8-moses",
+                "outputlag-moses"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree about where the mission starts — a map task called Take a Vehicle to Moses in most of them, at the garage itself in one. The cooldown on selling him cars is also reported differently."
+              ]
+            }
           }
         },
         {
@@ -2001,6 +2285,68 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Moses Watkins",
+          "region": "Port Gellhorn",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Find the white '82 Crawler by the Trader's Union building",
+                "text": "Moses texts Lucia a photo. The car is a white Canis Crawler parked near the old Trader's Union building in Port Gellhorn — the white jeep in the middle of the search area.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Come in from the water-tower side",
+                "text": "There are a few men around the lot. You can fight them, but approaching from the back on the water-tower side, getting over the fence and crouching behind the crates gets you to the car without starting anything.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Expect to be spotted while you hotwire it",
+                "text": "The Slim Jim takes long enough that someone usually notices. That is fine — once the engine catches, drive straight out through the main gate rather than stopping to fight.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Deliver it undamaged for the bonus",
+                "text": "Take it to Moses' garage. The job pays $1,250, and bringing the Crawler in without damage adds $500 on top. Driving carefully through the escape is worth real money here.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Moses gives you a garage afterwards",
+                "text": "Shortly after this he messages you again and hands over the Port Gellhorn Garage for storing vehicles, which also unlocks the Vice City Real Estate app so you can buy more. Bought garages are not reported to be lost at the end of the chapter.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-moses"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$1,250, plus a $500 bonus if the Crawler is undamaged",
+              "The Port Gellhorn Garage, and the Vice City Real Estate app for buying more"
+            ],
+            "evidence": {
+              "sources": [
+                "gtaboom-daily-driver",
+                "egamers-daily-driver",
+                "gamingpromax-daily-driver",
+                "readdork-walkthrough"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Total payouts are quoted as $1,375, $1,750 and $1,250 plus $500 across guides. The $1,250 with a $500 bonus is the version most of them agree on."
+              ]
+            }
           }
         },
         {
@@ -2020,6 +2366,77 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Dunk",
+          "region": "Port Gellhorn",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Call Dunk yourself if no marker appears",
+                "text": "Dunk is supposed to ring twice once the chapter's other main jobs are done, putting a marker on his trailer in Port Gellhorn. If it never shows up, phone him instead of waiting — this is the most common place people get stuck in the chapter. Travel there as Lucia.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Wait with Dunk behind the dumpster",
+                "text": "Follow him on foot to Sarena's Bargain Store, where Dr. Bill shops. Dunk's plan is to wait behind a dumpster across the street. Stand next to him and let it play out rather than approaching the store.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive Bill's car to the docks",
+                "text": "With Dunk along, take Bill's car down to the water.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Survive the fight and find Dunk",
+                "text": "There is a shootout at the meeting, and Dunk ends up somewhere inside the building — a back room in some accounts, the main building in others. Clear the fight, then go and get him.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take him home, then the pills to Jason",
+                "text": "Drive Dunk back to his trailer and deliver the painkillers to Jason at the motel.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "He pays you the next day and becomes a fence",
+                "text": "No payout screen appears. $1,700 arrives the following day, and Dunk is unlocked as a fence from then on, which matters more than the cash if you are selling stolen goods.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-girls-trip"
+            ],
+            "unlocks": [
+              "m-breakfast-run"
+            ],
+            "rewards": [
+              "$1,700, sent the following day",
+              "Dunk unlocked as a fence"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-slam-dunk",
+                "rarethief-slam-dunk",
+                "magicgameworld-slam-dunk",
+                "bo3gg-slam-dunk"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "The middle of this mission is described differently by almost every guide — a Kolts compound at the docks in some, Wild Hog Point in another, Brooks Boatworks and then an airstrip in a third. Follow your on-screen markers rather than any one account."
+              ]
+            }
           }
         },
         {
@@ -2040,6 +2457,69 @@
             ],
             "agreement": 3,
             "trophyCorroborated": true
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Kelly County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Wait about half a day for Jason's call",
+                "text": "Finish Slam Dunk and nothing happens straight away. Jason rings after roughly half an in-game day, and the motel icon turns pink. Go to the room to start.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hold up Hank's Waffles",
+                "text": "The first stop is the diner. Draw your weapon, threaten the staff, take the cash off the counter. A one-minute timer appears bottom right, which is far more than you need.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Repeat at each stop",
+                "text": "The rest is the same routine at a liquor store, a thrift store and a couple more places — a gas station and a second liquor store in one account. Expect to switch characters often during the run.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Escape two stars on the back trails",
+                "text": "You come out of it with a two-star wanted level. The small off-road trails nearby lose the police far more reliably than the main roads.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is where Jason comes back",
+                "text": "Completing it earns the Trust trophy and makes Jason playable again after a stretch of Lucia-only work. Coffee Break follows.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-slam-dunk"
+            ],
+            "unlocks": [
+              "m-coffee-break"
+            ],
+            "rewards": [
+              "The Trust trophy",
+              "Jason playable again"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-breakfast-run",
+                "egamers-breakfast-run",
+                "metaforge-breakfast-coffee"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides count the robberies as four or five stops and disagree on whether cashiers hand the money over on their own or have to be threatened."
+              ]
+            }
           }
         },
         {
@@ -2059,6 +2539,61 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Kelly County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Buy Lucia a $2 coffee",
+                "text": "Straight after Breakfast Run, head to the motel kitchen with Lucia and get a coffee from the machine. It costs $2. A cutscene follows.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is the mission that sets the $15,000",
+                "text": "The pair plan the move to Vice City and work out they need about $15,000. That becomes a Prepare for Vice City objective — so if you have read that the chapter gates its finale on $15,000, this is where the number comes from rather than it being a hidden requirement.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pick any of Lucia's four jobs",
+                "text": "She suggests four ways to raise it: the impound, the bowling alley, the pawn shop or the mud club. Guides agree the order does not affect the story or what you unlock, so take whichever appeals.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Impound, bowling alley, pawn shop, or mud club"
+              },
+              {
+                "heading": "You can switch characters freely now",
+                "text": "The useful unlock is character switching on demand: hold D-pad Right and press R1 or RB. Everything after this is easier if you remember you have it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-breakfast-run"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "Free switching between Jason and Lucia",
+              "The Prepare for Vice City objective, which is the $15,000 the chapter ends on"
+            ],
+            "evidence": {
+              "sources": [
+                "game8-coffee-break",
+                "egamers-coffee-break",
+                "games-gg-coffee-break",
+                "metaforge-breakfast-coffee"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Where the four optional jobs lead is not confirmed. Guides also differ on whether a drive to the impound is part of this mission or the job that follows it."
+              ]
+            }
           }
         },
         {
@@ -2078,6 +2613,66 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Vicki",
+          "region": "Port Gellhorn",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Wait for Vicki's call after Breakfast Run",
+                "text": "She sets the job up and asks the pair to meet her at Delights in Port Gellhorn.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Lucia walks in; Jason has to climb the fence",
+                "text": "Lucia can use the front door. Jason cannot. Go round the building, wait for the two bouncers to move away from the fence, and climb over. Guides disagree about which side the fence is on, so check both.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The safe code is 2008",
+                "text": "Vicki sends it through as a note. Every guide we read gives the same code, so you do not need to hunt for it in the building.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Help with the dance, or don't",
+                "text": "Backstage Jason is asked to fill in for a dancer. Help and he dances while Lucia goes for the safe and gets caught, so he has to go and get her out. Don't Help and it moves straight to the robbery and the shootout. Both paths end the same way, so pick on taste.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Help with the dance, or refuse"
+              },
+              {
+                "heading": "No payout screen — check BuckMe tomorrow",
+                "text": "Nothing appears when the mission ends. Your $10,000 cut comes through BuckMe the following day, which is a large chunk of the $15,000 the chapter wants.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-breakfast-run"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$10,000, sent through BuckMe the next day"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-afternoon-delight",
+                "sportskeeda-afternoon-delight",
+                "outputlag-afternoon-delight"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides put the fence on different sides of the building, and place the safe in the manager's office or in Frankie's office. Some mention a biker chase and a fight at the door that can fail the mission; others do not."
+              ]
+            }
           }
         },
         {
@@ -2100,6 +2695,87 @@
             "conflicts": [
               "One source reports this mission needs the rest of the chapter done and a cash threshold met before it unlocks."
             ]
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Kelly County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Empty the motel first — this is the point of no return",
+                "text": "Starting this mission ends Chapter 2 and the Starlet Motel stops being your home permanently. Before you touch the marker: collect the cards inside the building, pick up the magazines, take any outfits or stored items you want, settle Lucia's necklace with Linda, and save into a slot you are not going to overwrite.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You need $15,000 and the other main jobs done",
+                "text": "The mission will not start otherwise. If the motel is not marked yet, that is why — check the Prepare for Vice City objective rather than looking for a trigger somewhere else.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Interact with the bathroom door",
+                "text": "Go back to the room and use the bathroom door to begin.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the shotgun off the bed as Jason",
+                "text": "Grab the shotgun immediately and shoot the first man through the door. Then fight your way to the cafeteria to reach Lucia, using the parked cars outside for cover rather than crossing open ground.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hold out as Lucia while the police arrive",
+                "text": "She defends her position as more gunmen come in and the police start showing up.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Jump from the bike to Jason's car",
+                "text": "Jason takes a car from the road. Lucia shoots the biker coming at her, takes his bike and follows. Ride up close to the car and hold Square on PlayStation or B on Xbox to jump across.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Restart from the pause menu if the escape bugs out",
+                "text": "If the jump fails and the police search will not clear, restart the mission from the pause menu rather than driving around waiting. Dying during the motorcycle section is also reported to cause a progression bug occasionally, and a restart is the fix.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Chapter 3 begins immediately",
+                "text": "It leads straight into Welcome to Vice City, so there is no quiet moment on the other side of this. That is the other reason for the save.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-coffee-break",
+              "m-afternoon-delight"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-checking-out",
+                "ibtimes-checking-out",
+                "magicgameworld-checking-out",
+                "thegameswiki-missables"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "How many collectible cards sit inside the motel is unsettled: one missables listing names a single card in the office bathroom, while a Checking Out guide says there are two cards in the motel. Sweep the whole building rather than trusting either number. Guides also differ on whether Lucia holds the cafeteria or the kitchen."
+              ]
+            }
           }
         }
       ],
@@ -2124,10 +2800,13 @@
         },
         {
           "heading": "Bank at least $15,000 first",
-          "body": "Guides agree you need a minimum balance before Checking Out will start, and put the figure at $15,000. It is also what sets you up for Vice City, so there is no reason to arrive with less.",
+          "body": "Guides agree you need a minimum balance before Checking Out will start, and put the figure at $15,000. It is also what sets you up for Vice City, so there is no reason to arrive with less. The game sets this as a Prepare for Vice City objective during Coffee Break, so it is a stated goal rather than a hidden gate. The quickest ways to it are Vicki's $10,000 from Afternoon Delight and selling Moses untracked stolen cars.",
           "sourceIds": [
             "gamingpromax-ch2",
-            "keengamer-walkthrough"
+            "keengamer-walkthrough",
+            "game8-coffee-break",
+            "vgc-afternoon-delight",
+            "outputlag-moses"
           ],
           "conflict": null
         },
@@ -2135,9 +2814,10 @@
           "heading": "The Vicki card in the motel is gone for good",
           "body": "There is a collectible card in the motel office bathroom, and no other location for it has been reported anywhere. If you leave without it, that set cannot be completed. The 100% requirement wants fifteen complete sets out of eighteen, so losing one card is not fatal on its own — but it removes a set from the fifteen you can choose.",
           "sourceIds": [
-            "thegameswiki-missables"
+            "thegameswiki-missables",
+            "vgc-checking-out"
           ],
-          "conflict": "Reported by one missables listing, and that wiki's own revisions differ on the detail. The card takes seconds to pick up, so it is worth doing whether or not the warning turns out to be exact."
+          "conflict": "Reported by one missables listing, and that wiki's own revisions differ on the detail. The card takes seconds to pick up, so it is worth doing whether or not the warning turns out to be exact. A Checking Out walkthrough separately says there are two cards inside the motel rather than one, so sweep the whole building instead of only the office bathroom."
         },
         {
           "heading": "Two magazines in the motel, recoverable elsewhere",
@@ -2149,10 +2829,12 @@
         },
         {
           "heading": "The motel stops being your home",
-          "body": "Checking Out ends your use of the Starlet Motel as a base for the rest of the game. Garages, on the other hand, are safe: they become purchasable from Daily Driver onward and no guide reports losing one you have bought.",
+          "body": "Checking Out ends your use of the Starlet Motel as a base for the rest of the game. Garages, on the other hand, are safe: they become purchasable from Daily Driver onward and no guide reports losing one you have bought. One more thing goes with it: Linda the manager holds Lucia's necklace as collateral, and that is the necklace from the Chapter 1 errands. Settle up with her before you start Checking Out.",
           "sourceIds": [
             "gamingpromax-ch2",
-            "thegameswiki-missables"
+            "thegameswiki-missables",
+            "metaforge-just-moved-in",
+            "game8-just-moved-in"
           ],
           "conflict": null
         }
