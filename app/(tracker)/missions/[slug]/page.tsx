@@ -10,7 +10,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { MissionWalkthrough } from "@/components/MissionWalkthrough";
-import { getManifest, getMissionGroups } from "@/lib/content";
+import { getManifest, getMissionGroups, getTrophies } from "@/lib/content";
 import {
   findMission,
   missionPageIsIndexable,
@@ -21,6 +21,7 @@ import {
   nextInChapter,
 } from "@/lib/missions";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { cx } from "@/lib/cx";
 
 type RouteParams = { slug: string };
 
@@ -68,6 +69,36 @@ export default async function MissionPage({
   const walkthrough = mission.walkthrough;
   const video = missionVideo(mission.id);
 
+  /*
+   * The mission immediately before this one, and what has to be done first.
+   *
+   * Benchmarking: PowerPyx carries prev/next links and a "Requirement: finish
+   * X" line; GTABase carries neither, and its related-articles block is not
+   * story order at all. We have the prerequisite edges, and since the lists
+   * are now sorted by them, prev/next here is genuinely the play order rather
+   * than a guess.
+   */
+  const index = chapter.items.findIndex((item) => item.id === mission.id);
+  const previous = index > 0 ? chapter.items[index - 1] : null;
+  const needsFirst = (walkthrough?.unlockedBy ?? [])
+    .map((id) => chapter.items.find((item) => item.id === id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  /*
+   * The trophy this mission earns, matched off the trophy's own requirement.
+   *
+   * Worth doing because GTABase's table of contents links to a #trophies
+   * section that does not exist on the page, and PowerPyx lists "Reward: None"
+   * with no trophy field at all. Both promise this and neither delivers it.
+   */
+  const trophies = getTrophies().filter(
+    (trophy) =>
+      trophy.status === "active" &&
+      (trophy.requirement ?? "")
+        .toLowerCase()
+        .includes(mission.name.toLowerCase()),
+  );
+
   return (
     <Container width="reading">
       <nav className="pt-6 text-xs text-muted">
@@ -100,7 +131,80 @@ export default async function MissionPage({
         {mission.character ? (
           <Fact label="Character">{mission.character}</Fact>
         ) : null}
+        {mission.requiredFor100 !== null ? (
+          <Fact label="Needed for 100%">
+            {mission.requiredFor100 ? "Yes" : "No"}
+          </Fact>
+        ) : null}
+        {needsFirst.length > 0 ? (
+          <Fact label="Do first">
+            {needsFirst.map((item, i) => (
+              <span key={item.id}>
+                {i > 0 ? " and " : ""}
+                <Link
+                  href={`/missions/${missionSlug(item.id)}`}
+                  className="text-accent hover:underline"
+                >
+                  {item.name}
+                </Link>
+              </span>
+            ))}
+          </Fact>
+        ) : null}
+        {trophies.length > 0 ? (
+          <Fact label="Trophy">
+            {trophies.map((trophy, i) => (
+              <span key={trophy.id}>
+                {i > 0 ? ", " : ""}
+                {trophy.name} ({trophy.tier})
+              </span>
+            ))}
+          </Fact>
+        ) : null}
       </dl>
+
+      {/*
+       * The one thing on this page a reader cannot afford to scroll past.
+       *
+       * It was already in the data and rendered on the checklist and the
+       * missables page, but not here — which is the page someone opens when
+       * they are about to play the mission. GTABase puts its point-of-no-return
+       * warning above the walkthrough and that is the right place for it.
+       */}
+      {mission.missable ? (
+        <aside
+          className={cx(
+            "mt-5 rounded-card border-l-4 p-4 text-sm",
+            mission.missable.permanent === true
+              ? "border-danger bg-danger/5"
+              : "border-warn bg-warn/5",
+          )}
+        >
+          <h2 className="font-semibold">
+            {mission.missable.permanent === true
+              ? "Do this before you start — it cannot be undone"
+              : mission.missable.permanent === null
+                ? "Do this before you start — guides disagree on how final it is"
+                : "Worth doing before you start"}
+          </h2>
+          <p className="mt-1.5">{mission.missable.doBefore}</p>
+          <p className="mt-2 text-muted">
+            Closes with{" "}
+            <strong className="text-ink">
+              {mission.missable.lockedAfterLabel ?? mission.missable.lockedAfter}
+            </strong>
+            .
+            {mission.missable.alternative
+              ? ` ${mission.missable.alternative}`
+              : ""}
+          </p>
+          {mission.missable.dispute ? (
+            <p className="mt-2 border-l-2 border-disputed pl-3 text-muted">
+              {mission.missable.dispute}
+            </p>
+          ) : null}
+        </aside>
+      ) : null}
 
       {mission.hint ? (
         <p className="mt-4 text-sm text-muted">{mission.hint}</p>
@@ -180,15 +284,29 @@ export default async function MissionPage({
         </section>
       ) : null}
 
-      {next ? (
-        <p className="mt-8 text-sm">
-          <Link
-            href={`/missions/${missionSlug(next.id)}`}
-            className="font-medium text-accent hover:underline"
-          >
-            Next in {chapter.name}: {next.name} →
-          </Link>
-        </p>
+      {/* Both directions, because a reader who lands here from search is as
+          likely to want the mission before as the one after. */}
+      {previous || next ? (
+        <nav className="mt-8 flex flex-wrap justify-between gap-3 border-t border-line pt-4 text-sm">
+          {previous ? (
+            <Link
+              href={`/missions/${missionSlug(previous.id)}`}
+              className="font-medium text-accent hover:underline"
+            >
+              ← {previous.name}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link
+              href={`/missions/${missionSlug(next.id)}`}
+              className="text-right font-medium text-accent hover:underline"
+            >
+              {next.name} →
+            </Link>
+          ) : null}
+        </nav>
       ) : null}
 
       {/* Benchmarking found the ranking pages carry FAQPage here and we did

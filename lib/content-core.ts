@@ -283,6 +283,39 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
 
   const allGroups = [...missions, ...collectibles, ...activities, ...catalogue];
 
+  /*
+   * Resolve each missable deadline to something a reader can read.
+   *
+   * `lockedAfter` is authored as an id, so the validator can prove the
+   * deadline points at something that exists. Most of these deadlines are a
+   * specific mission rather than the end of a chapter — Tourist Trap closes
+   * Jason's house well before Chapter 1 ends — and naming the chapter would
+   * tell a player they have longer than they do.
+   *
+   * The label is computed once here rather than in each component, because
+   * three of them render it and one interpolates it into a sentence.
+   */
+  const labels = new Map<string, string>();
+  for (const group of allGroups) {
+    labels.set(group.id, group.name);
+    for (const item of group.items) labels.set(item.id, item.name);
+  }
+  for (const trophy of trophiesFile.trophies) labels.set(trophy.id, trophy.name);
+
+  const label = (id: string) => labels.get(id) ?? id;
+  for (const group of allGroups) {
+    for (const item of group.items) {
+      if (item.missable) {
+        item.missable.lockedAfterLabel = label(item.missable.lockedAfter);
+      }
+    }
+  }
+  for (const trophy of trophiesFile.trophies) {
+    if (trophy.missable) {
+      trophy.missable.lockedAfterLabel = label(trophy.missable.lockedAfter);
+    }
+  }
+
   return {
     manifest,
     missions,
@@ -347,6 +380,22 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
       issues.push(`duplicate group id "${group.id}"`);
     }
     groupIds.add(group.id);
+  }
+
+  /*
+   * What a missable deadline may point at: a group, or an active item.
+   *
+   * Groups alone were too coarse. Most deadlines are a specific mission, and
+   * naming the chapter instead would tell a player the window closes at the
+   * end of it when in fact it shuts partway through. The rule this check
+   * exists to enforce — a deadline must be something the reader can find —
+   * holds either way.
+   */
+  const deadlineIds = new Set<string>(groupIds);
+  for (const group of bundle.allGroups) {
+    for (const item of group.items) {
+      if (item.status === "active") deadlineIds.add(item.id);
+    }
   }
 
   const knownSources = new Set(bundle.sources.map((source) => source.id));
@@ -487,9 +536,9 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
         }
       }
 
-      if (item.missable && !groupIds.has(item.missable.lockedAfter)) {
+      if (item.missable && !deadlineIds.has(item.missable.lockedAfter)) {
         issues.push(
-          `item "${item.id}" is missable after unknown group "${item.missable.lockedAfter}"`,
+          `item "${item.id}" is missable after unknown group or item "${item.missable.lockedAfter}"`,
         );
       }
     }
@@ -501,9 +550,9 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
   for (const trophy of bundle.trophies) {
     if (trophy.status !== "active" || !trophy.missable) continue;
 
-    if (!groupIds.has(trophy.missable.lockedAfter)) {
+    if (!deadlineIds.has(trophy.missable.lockedAfter)) {
       issues.push(
-        `trophy "${trophy.id}" is missable after unknown group "${trophy.missable.lockedAfter}"`,
+        `trophy "${trophy.id}" is missable after unknown group or item "${trophy.missable.lockedAfter}"`,
       );
     }
 

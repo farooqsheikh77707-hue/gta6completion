@@ -96,7 +96,9 @@ export function MissableList({ claims }: { claims: MissableClaim[] }) {
 
             <dl className="space-y-1.5 px-3 py-2.5 text-sm">
               <Row label="Do this first">{claim.missable.doBefore}</Row>
-              <Row label="Locks after">{claim.missable.lockedAfter}</Row>
+              <Row label="Locks after">
+                {claim.missable.lockedAfterLabel ?? claim.missable.lockedAfter}
+              </Row>
 
               <Row label="Gone for good?">
                 {claim.missable.permanent === null ? (

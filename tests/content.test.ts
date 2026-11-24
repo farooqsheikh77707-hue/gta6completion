@@ -560,7 +560,7 @@ describe("validation", () => {
     );
 
     expect(collectContentIssues(bundle).join(" ")).toMatch(
-      /missable after unknown group "ch-nope"/,
+      /missable after unknown group or item "ch-nope"/,
     );
   });
 

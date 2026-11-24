@@ -261,7 +261,9 @@ function MissablePanel({
 
       <dl className="mt-1 space-y-1.5 pb-1 text-xs text-muted">
         <Row label="Do this first">{missable.doBefore}</Row>
-        <Row label="Locks after">{missable.lockedAfter}</Row>
+        <Row label="Locks after">
+          {missable.lockedAfterLabel ?? missable.lockedAfter}
+        </Row>
         <Row label="Permanent">
           {missable.permanent ? (
             <span className="text-danger">

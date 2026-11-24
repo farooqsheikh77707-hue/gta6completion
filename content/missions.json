@@ -918,6 +918,21 @@
                 "Guides list the five errands under different names, so treat the list as the shape of it rather than exact wording. One guide also says Lucia becomes playable during this mission and the others do not mention it."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-coming-home",
+            "permanent": false,
+            "doBefore": "Run the five errands while you wait for Lucia's call, especially the necklace — it comes back in Chapter 2, where the motel manager holds it as collateral.",
+            "alternative": "The errands only improve your relationship, so skipping them costs nothing toward 100%.",
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "powerpyx-coming-home",
+                "metaforge-just-moved-in"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -1150,6 +1165,20 @@
               "conflicts": [
                 "The balcony meditation is reported by one chapter guide as being needed for the Positive Mental Attitude trophy and unavailable after Chapter 1. We have not found a second source confirming either half, so treat it as cheap insurance rather than a settled fact — it costs a minute to do and cannot be gone back for."
               ]
+            }
+          },
+          "missable": {
+            "lockedAfter": "ch01",
+            "permanent": null,
+            "doBefore": "The next morning, take Lucia's invitation to meditate on the balcony at Jason's house.",
+            "alternative": null,
+            "dispute": "One guide says this counts toward the Positive Mental Attitude trophy and expires with the chapter. Neither half is corroborated anywhere else. It takes a minute, so it is cheap insurance rather than a settled requirement.",
+            "evidence": {
+              "sources": [
+                "keengamer-walkthrough"
+              ],
+              "agreement": 1,
+              "conflicts": []
             }
           }
         },
@@ -1583,6 +1612,21 @@
                 "One guide lists a second prerequisite, a side job about Donnie's lost drugs, which we do not catalogue separately."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-tourist-trap",
+            "permanent": true,
+            "doBefore": "Finish anything you still want in the Leonida Keys. This is the last quiet free-roam window before the chapter closes the islands.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "magicgameworld-recalibration",
+                "theclick-recalibration"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -1660,6 +1704,21 @@
               "conflicts": [
                 "The advice to bank at least $5,000 beforehand comes from a single chapter guide. The underlying warning — that pocket cash is lost and access to Jason's house ends — is the part worth acting on, and banking money before a story mission costs nothing if the guide turns out to be wrong."
               ]
+            }
+          },
+          "missable": {
+            "lockedAfter": "m-tourist-trap",
+            "permanent": true,
+            "doBefore": "Move your cash into Family Savings and make a manual save in a slot you will not overwrite. Family Savings only exists once Buck Me is done, so do that mission first.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "keengamer-walkthrough",
+                "vgc-buck-me"
+              ],
+              "agreement": 2,
+              "conflicts": []
             }
           }
         },
@@ -2776,6 +2835,22 @@
                 "How many collectible cards sit inside the motel is unsettled: one missables listing names a single card in the office bathroom, while a Checking Out guide says there are two cards in the motel. Sweep the whole building rather than trusting either number. Guides also differ on whether Lucia holds the cafeteria or the kitchen."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-checking-out",
+            "permanent": true,
+            "doBefore": "Sweep the whole motel for collectible cards and magazines, take any outfits or stored items you want, settle Lucia's necklace with Linda the manager, and save into a spare slot. You also need $15,000 banked before it will start.",
+            "alternative": "The magazines inside the motel are reported to appear elsewhere later. The cards are not.",
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "vgc-checking-out",
+                "ibtimes-checking-out",
+                "thegameswiki-missables"
+              ],
+              "agreement": 3,
+              "conflicts": []
+            }
           }
         }
       ],
@@ -3242,6 +3317,21 @@
                 "Guides put Halifax in room 111 of the Sweet Bay Inn or room 110. The shoot-or-spare decision at the end is reported to affect only your Criminal Profile."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "ch03",
+            "permanent": true,
+            "doBefore": "If you turn Halifax down, ring him back. The call objective stays open for the rest of the chapter, and parts two and three of the job go with it.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "metaforge-ch3-missables",
+                "everyblip-missables"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -3399,6 +3489,21 @@
                 "metaforge-ch3-missables"
               ],
               "agreement": 3,
+              "conflicts": []
+            }
+          },
+          "missable": {
+            "lockedAfter": "m-bricked-up",
+            "permanent": true,
+            "doBefore": "Pick up the red bag of drugs in the first room before you leave it. The $3,500 payment depends on having it.",
+            "alternative": "The story carries on either way — what you lose is the money and the Professional bonus, not progress.",
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "egamers-bricked-up",
+                "metaforge-ch3-missables"
+              ],
+              "agreement": 2,
               "conflicts": []
             }
           }
@@ -4649,6 +4754,21 @@
                 "Guides suggest different landing spots for the damaged plane, and are inconsistent about who controls which segment."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-company-property",
+            "permanent": true,
+            "doBefore": "Protect every weapons crate. Each one lost is one explosive charge fewer in Hidden Charges, which decides how long you get inside the bank during The Cartel Heist.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "egamers-company-property",
+                "magicgameworld-company-property"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -5131,6 +5251,22 @@
                 "Most guides have you climbing the towers; one says the charge goes in a red call box at the base of each. That guide's text is garbled, so we have followed the majority."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-hidden-charges",
+            "permanent": true,
+            "doBefore": "Plant a charge on all three cell towers, not just one. One charge completes the mission, which is how people end up short on time at the bank.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "powerpyx-hidden-charges",
+                "game8-hidden-charges",
+                "egamers-cartel-heist"
+              ],
+              "agreement": 3,
+              "conflicts": []
+            }
           }
         },
         {
@@ -5416,6 +5552,22 @@
               "conflicts": [
                 "Guides name the giver variously as Raul or the pair themselves."
               ]
+            }
+          },
+          "missable": {
+            "lockedAfter": "m-ocean-beach",
+            "permanent": true,
+            "doBefore": "Crack Vanessa's laptop and collect the Growler from the La Perle garage. The apartment closes during this mission, not at the end of Chapter 3.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "metaforge-ch4-missables",
+                "game8-missables",
+                "gamerant-laptop"
+              ],
+              "agreement": 3,
+              "conflicts": []
             }
           }
         },
@@ -6016,6 +6168,21 @@
                 "One guide says to start it from Lucia's marker during VCIA Takedown setup; every other source says the planning room, so we have followed those."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-making-gainz",
+            "permanent": true,
+            "doBefore": "Decide about the steroids before you accept. Taking them changes Lucia's physique for the rest of the game.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "theclick-making-gainz",
+                "games-gg-making-gainz"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -6509,6 +6676,21 @@
                 "The giver is Andrés in some guides and Abe on a group call in another. Locations differ too — a cement factory south of the airport, or a quarry south of VCIA."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-childs-play",
+            "permanent": false,
+            "doBefore": "Save first. The mission fails outright if Andrés dies or if you lose Rafa, and there is no mission replay.",
+            "alternative": "Retry Checkpoint in the pause menu puts you back at the objective rather than the start.",
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "gtabase-childs-play",
+                "theclick-childs-play"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -6599,6 +6781,22 @@
               "conflicts": [
                 "One guide calls this the last mission of the chapter, which our list does not; numbering runs 17th in the chapter, 90th and 96th overall. Playable character is listed as Lucia only in one guide and both in others."
               ]
+            }
+          },
+          "missable": {
+            "lockedAfter": "m-power-play",
+            "permanent": true,
+            "doBefore": "Finish the optional job Bad Driver! first. It disappears the moment Power Play starts, and with it the choice between $20,000 for killing Felipe and collecting his car later.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "metaforge-ch4-missables",
+                "theclick-power-play",
+                "game8-missables"
+              ],
+              "agreement": 3,
+              "conflicts": []
             }
           }
         },
@@ -7527,6 +7725,21 @@
                 "Guides describe Raul's condition differently, and disagree on which character drives during the chase."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-sunset",
+            "permanent": true,
+            "doBefore": "Spend or withdraw the money in your BuckMe checking account. Cash in hand stays yours; the account is frozen around the end of the chapter and you find out in the mission after this one.",
+            "alternative": null,
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "metaforge-ch4-missables",
+                "game8-missables"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -8229,6 +8442,21 @@
                 "GTABase lists this as mandatory and required for 100%; another list files it as optional. Numbering runs 107 and 114."
               ]
             }
+          },
+          "missable": {
+            "lockedAfter": "m-unfinished-business",
+            "permanent": true,
+            "doBefore": "Arrive with $150,000 for Abe's fee, and finish any side content, collectibles or shopping you still want. Signing the deal starts the ending.",
+            "alternative": "Post-story free roam returns you to just before the point of no return, so the checklist itself is not lost — but this chapter's own window is.",
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "gtabase-unfinished-business",
+                "powerpyx-unfinished-business"
+              ],
+              "agreement": 2,
+              "conflicts": []
+            }
           }
         },
         {
@@ -8308,6 +8536,22 @@
               "conflicts": [
                 "Guides name the giver as Abe in some and Giorgio in others. Numbering runs 93 in a chapter list, 106 and 115 overall."
               ]
+            }
+          },
+          "missable": {
+            "lockedAfter": "m-protective-custody",
+            "permanent": false,
+            "doBefore": "Make a manual save and keep it. The game asks for confirmation before this starts, and you can decline and go back to free roam if you are not ready.",
+            "alternative": "After the credits the game puts you back just before this mission, with the completion checklist still there to finish.",
+            "dispute": null,
+            "evidence": {
+              "sources": [
+                "powerpyx-protective-custody",
+                "games-gg-protective-custody",
+                "gamesradar-after-credits"
+              ],
+              "agreement": 3,
+              "conflicts": []
             }
           }
         },
@@ -8396,6 +8640,22 @@
               "conflicts": [
                 "Guides disagree on where it starts — Brian's marina or hangar in the Keys in one, Cal's place in another. Time to the final choice is estimated anywhere from 25 to nearly 50 minutes."
               ]
+            }
+          },
+          "missable": {
+            "lockedAfter": "m-the-end-of-the-road",
+            "permanent": null,
+            "doBefore": "Keep a separate save. This mission decides your ending, there is no mission replay, and guides disagree about whether the finale can be restarted from the map.",
+            "alternative": null,
+            "dispute": "One outlet says the finale can be restarted from the map afterwards, another says story missions cannot be replayed at all, and a third calls it unconfirmed. Your own save is the only route back that everyone agrees on.",
+            "evidence": {
+              "sources": [
+                "gamesradar-after-credits",
+                "games-gg-after-story",
+                "powerpyx-end-of-the-road"
+              ],
+              "agreement": 3,
+              "conflicts": []
             }
           }
         }

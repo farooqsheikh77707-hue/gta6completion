@@ -180,7 +180,10 @@ export const sourcesFileSchema = strict({
  * with different support.
  */
 export const missableSchema = strict({
+  /** Group or item id. Validated against real ids by collectContentIssues. */
   lockedAfter: z.string().min(1),
+  /** Derived from `lockedAfter` at parse time, never authored. */
+  lockedAfterLabel: z.string().min(1).optional(),
   permanent: z.boolean().nullable(),
   doBefore: z.string().min(1),
   alternative: z.string().min(1).nullable(),

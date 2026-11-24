@@ -129,6 +129,11 @@
       "contentVersion": 26,
       "date": "2026-11-24",
       "summary": "The mission lists are now in the right order. Fifty-seven missions across Chapters 3, 4 and 5 were listed out of sequence - Chapter 4's finale sat five places from the end, Chapter 5 put its point of no return before the two missions that lead into it, and three missions appeared above the ones that unlock them. The new order is not hand-written: every mission records what unlocks it, sourced from the guides, so the order is derived from those prerequisites, with each chapter's closing run pinned to the end. Chapters 1 and 2 were already correct and did not move. Nothing about your saved progress or your share links changes - progress is stored as a set of ticked items rather than positions, and share links encode a separate list that this does not touch. The one visible difference is that spoiler-hidden missions are now numbered in true play order. A test now checks every chapter against its own prerequisites, so this cannot drift back."
+    },
+    {
+      "contentVersion": 27,
+      "date": "2026-11-24",
+      "summary": "Seventeen missions now carry a warning about what they take away from you, shown as a callout above the walkthrough rather than buried in the text. Twelve of those losses are permanent. All of it was already researched and written as prose inside the chapter guides, but none of it was structured, so the warning panel the checklist already had never appeared for a single mission and the missables page was nearly empty - it has now doubled in size. The deadline on each warning names the exact mission that closes the window rather than the chapter, because several of these shut partway through a chapter and naming the chapter would suggest you have longer than you do. Mission pages also gained the things the ranking guides do and we did not: the trophy a mission earns, what has to be done first as a link, whether it is needed for 100%, and navigation to both the previous and next mission. Because the lists are now sorted by prerequisite, that navigation is genuine play order."
     }
   ]
 }

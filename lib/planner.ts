@@ -99,24 +99,50 @@ const MAX_SUGGESTIONS = 12;
  * ones — a player should act on "this is gone after Chapter 1" before
  * "guides disagree about whether this is gone".
  */
+/**
+ * How many missables the planner will raise at once.
+ *
+ * Needed as soon as real missable data existed. With seventeen published
+ * warnings and a twelve-slot list, this tier filled the whole plan and pushed
+ * out the story and requirement suggestions entirely — the page stopped
+ * answering "what next" and became a wall of warnings. Each tier caps itself
+ * for the same reason story missions do.
+ */
+const MAX_MISSABLES = 4;
+
+/** Act on a settled loss before a disputed one, and on a loss before a delay. */
+const CONFIDENCE_ORDER = { permanent: 0, disputed: 1, recoverable: 2 } as const;
+
 function missableSuggestions(input: PlannerInput): Suggestion[] {
   return input.missables
     .filter((claim) => !input.checked.has(claim.entityId))
-    .map((claim) => ({
+    .slice()
+    .sort(
+      (a, b) =>
+        (CONFIDENCE_ORDER[a.confidence] ?? 3) -
+          (CONFIDENCE_ORDER[b.confidence] ?? 3) ||
+        a.entityName.localeCompare(b.entityName),
+    )
+    .slice(0, MAX_MISSABLES)
+    .map((claim) => {
+      // The authored value is an id; the label is what reads in a sentence.
+      const after = claim.missable.lockedAfterLabel ?? claim.missable.lockedAfter;
+      return {
       id: claim.entityId,
       title: claim.entityName,
       kind: "missable" as const,
       reason:
         claim.confidence === "disputed"
-          ? `Sources disagree about whether this can be missed after ${claim.missable.lockedAfter}. The safe option costs nothing, so it is worth doing now.`
+          ? `Sources disagree about whether this can be missed after ${after}. The safe option costs nothing, so it is worth doing now.`
           : claim.confidence === "permanent"
-            ? `Reported to be gone for good after ${claim.missable.lockedAfter}.`
-            : `Missable after ${claim.missable.lockedAfter}, though recoverable later.`,
+            ? `Reported to be gone for good after ${after}.`
+            : `Missable after ${after}, though recoverable later.`,
       href: claim.href,
       tier: TIER.missable + (claim.confidence === "disputed" ? 0.5 : 0),
       gap: null,
       spoiler: claim.spoiler,
-    }));
+      };
+    });
 }
 
 /* -------------------------------------------------------------------------- */

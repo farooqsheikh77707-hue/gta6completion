@@ -183,11 +183,30 @@ describe("published missable claims", () => {
     expect(collectContentIssues(bundle)).toEqual([]);
   });
 
-  it("point at chapters that exist", () => {
-    const groupIds = new Set(bundle.allGroups.map((group) => group.id));
+  /*
+   * A deadline must point at something the reader can go and find. It used to
+   * have to be a chapter; most real deadlines turned out to be a specific
+   * mission, and naming the chapter instead would tell a player the window
+   * closes at the end of it when it shuts partway through.
+   */
+  it("point at a group or an active item that exists", () => {
+    const deadlineIds = new Set(bundle.allGroups.map((group) => group.id));
+    for (const group of bundle.allGroups) {
+      for (const item of group.items) {
+        if (item.status === "active") deadlineIds.add(item.id);
+      }
+    }
 
     for (const claim of claims) {
-      expect(groupIds.has(claim.missable.lockedAfter)).toBe(true);
+      expect(deadlineIds.has(claim.missable.lockedAfter)).toBe(true);
+    }
+  });
+
+  /* The id is for checking; the label is what a reader actually sees. */
+  it("resolve their deadline to a readable name", () => {
+    for (const claim of claims) {
+      expect(claim.missable.lockedAfterLabel).toBeTruthy();
+      expect(claim.missable.lockedAfterLabel).not.toMatch(/^(m|ch|a|r|t)-/);
     }
   });
 

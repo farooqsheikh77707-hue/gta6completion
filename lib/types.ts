@@ -227,7 +227,14 @@ export type Walkthrough = {
  * case is representable rather than rounded up to `true`.
  */
 export type Missable = {
+  /**
+   * The id of the group or item that closes the window — a mission in most
+   * cases, since a mid-chapter deadline is the common one. Authored as an id
+   * so the validator can prove it points at something that exists.
+   */
   lockedAfter: string;
+  /** That id resolved to its name, filled in when the bundle is parsed. */
+  lockedAfterLabel?: string;
   permanent: boolean | null;
   doBefore: string;
   alternative: string | null;
