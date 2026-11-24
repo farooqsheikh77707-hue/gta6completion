@@ -139,6 +139,31 @@ export function Tracker({
 
   const activeGroup = activeGroupId ? byId.get(activeGroupId) : undefined;
 
+  /*
+   * Totals for the list actually on screen.
+   *
+   * `overall` covers the whole site, which is right for the percentage and
+   * the badge, and wrong for the line underneath, which names what the page is
+   * tracking. On the missions page that line reported sixteen Strangers and
+   * Freaks strands as optional missions; on the activities page it reported
+   * the ninety-one story missions as activities. Summed from the per-group
+   * breakdown `overall` already carries, so nothing is recomputed.
+   */
+  const scoped = useMemo(() => {
+    const shown = new Set(displayGroups.map((group) => group.id));
+    const rows = overall.groups.filter((group) => shown.has(group.groupId));
+    const sum = (pick: (row: GroupCompletion) => number) =>
+      rows.reduce((total, row) => total + pick(row), 0);
+
+    return {
+      requiredCompleted: sum((row) => row.requiredCompleted),
+      requiredTotal: sum((row) => row.requiredEffectiveTotal),
+      optionalCompleted: sum((row) => row.optionalCompleted),
+      optionalTotal: sum((row) => row.optionalEffectiveTotal),
+      unclear: sum((row) => row.unclearCount),
+    };
+  }, [displayGroups, overall.groups]);
+
   return (
     <>
       <StickyHeader
@@ -152,6 +177,7 @@ export function Tracker({
         characters={characters}
         search={search}
         onSearchChange={setSearch}
+        scoped={scoped}
       />
 
       <div className="space-y-6">
@@ -338,10 +364,19 @@ function StickyHeader({
   characters,
   search,
   onSearchChange,
+  scoped,
 }: {
   overall: ReturnType<typeof computeCompletion>;
   /** What is being tracked here: missions, collectibles, activities. */
   noun: string;
+  /** Totals for the list on screen, so the noun and the numbers agree. */
+  scoped: {
+    requiredCompleted: number;
+    requiredTotal: number;
+    optionalCompleted: number;
+    optionalTotal: number;
+    unclear: number;
+  };
   activeGroup?: GroupCompletion;
   filter: ItemFilter;
   onFilterChange: (next: ItemFilter) => void;
@@ -387,21 +422,42 @@ function StickyHeader({
           </div>
 
           {/*
-           * "known required items" was wrong on a missions page in two ways:
-           * they are missions, not items, and "required" borrowed the
-           * vocabulary of the official 100% checklist, which this is not.
-           * The noun now follows whatever is being tracked, and the number
-           * is described as what it is — the entries whose status is
-           * confirmed, with the unconfirmed ones left out rather than
-           * silently counted.
+           * The noun follows whatever is being tracked, and the numbers are
+           * now scoped to match it. Two counting bugs lived here.
+           *
+           * The ten missions whose classification is disputed were computed
+           * and then never shown, so this line said 91 while the list below it
+           * held 101 rows. Numbers that do not add up on a completion site
+           * read as a broken site, and the reason — ten entries guides
+           * disagree about — is more interesting than the arithmetic.
+           *
+           * And these figures were site-wide while the noun was page-scoped,
+           * so the missions page reported sixteen Strangers and Freaks strands
+           * as optional missions, and the activities page reported the
+           * ninety-one story missions as activities. The percentage and the
+           * badge above stay site-wide, which is what they are for.
            */}
           <p className="mt-1 truncate text-xs text-muted">
-            {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-            confirmed {noun}
-            {overall.optionalEffectiveTotal > 0 ? (
+            {scoped.requiredTotal > 0 ? (
               <>
-                {" · "}Optional: {overall.optionalCompleted} of{" "}
-                {overall.optionalEffectiveTotal}
+                {scoped.requiredCompleted} of {scoped.requiredTotal} counted{" "}
+                {noun}
+              </>
+            ) : (
+              <>No {noun} here count toward 100%</>
+            )}
+            {scoped.unclear > 0 ? (
+              <>
+                {" · "}
+                <span title="Guides disagree about whether these count toward 100%, so they are listed and tickable but left out of the percentage.">
+                  {scoped.unclear} disputed
+                </span>
+              </>
+            ) : null}
+            {scoped.optionalTotal > 0 ? (
+              <>
+                {" · "}Optional: {scoped.optionalCompleted} of{" "}
+                {scoped.optionalTotal}
               </>
             ) : null}
           </p>

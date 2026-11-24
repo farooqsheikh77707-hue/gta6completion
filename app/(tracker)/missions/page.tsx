@@ -49,9 +49,39 @@ export default function MissionsPage() {
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
         GTA 6 Mission List &amp; Progress Tracker
       </h1>
-      <p className="mt-2 mb-5 text-sm text-muted">
+      <p className="mt-2 text-sm text-muted">
         Story missions grouped by chapter. Spoiler-free mode hides names until
         you check a mission off or reveal it yourself.
+      </p>
+
+      {/*
+       * Why two numbers appear on this page.
+       *
+       * The list holds 101 missions and the counter says 91, because ten are
+       * classified differently by different guides and are deliberately left
+       * out of the percentage rather than quietly counted. Both figures are
+       * right; without a line saying so they look like an error, which on a
+       * completion site is the fastest way to lose a reader.
+       */}
+      <p className="mt-2 mb-5 text-sm text-muted">
+        <strong className="text-ink">
+          {missions.flatMap((chapter) => chapter.items).length} missions listed,{" "}
+          {
+            missions
+              .flatMap((chapter) => chapter.items)
+              .filter((m) => m.requiredFor100 === true).length
+          }{" "}
+          counted toward 100%.
+        </strong>{" "}
+        The difference is{" "}
+        {
+          missions
+            .flatMap((chapter) => chapter.items)
+            .filter((m) => m.requiredFor100 === null).length
+        }{" "}
+        missions that guides classify differently — some call them story
+        missions, others side jobs. They are listed and tickable, but left out
+        of the percentage instead of being counted on a guess.
       </p>
 
       {/* Walkthroughs first. Someone searching for a mission by name wants

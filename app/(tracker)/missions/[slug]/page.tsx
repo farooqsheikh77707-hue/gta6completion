@@ -203,8 +203,23 @@ export default async function MissionPage({
               {mission.missable.dispute}
             </p>
           ) : null}
+          <Link
+            href="/missables"
+            className="mt-2 inline-block font-medium text-accent hover:underline"
+          >
+            Everything you can miss, and how well established each warning is →
+          </Link>
         </aside>
-      ) : null}
+      ) : (
+        /* Nothing is lost at this mission, which is worth saying rather than
+           leaving the reader to wonder — and the full list is one click away. */
+        <p className="mt-5 text-sm text-muted">
+          Nothing is reported to be permanently lost at this mission.{" "}
+          <Link href="/missables" className="font-medium text-accent hover:underline">
+            See what can be missed elsewhere →
+          </Link>
+        </p>
+      )}
 
       {mission.hint ? (
         <p className="mt-4 text-sm text-muted">{mission.hint}</p>
