@@ -159,6 +159,11 @@
       "contentVersion": 32,
       "date": "2026-11-24",
       "summary": "The page explaining official 100% now shows the most surprising true thing on this site as a picture rather than an aside: across the eighteen requirements that ask for a share rather than the lot, you need 1,176 of 1,645 individual things - so 469 of them can be left undone and the game still calls it 100%. That argument was already written down, but its evidence was eighteen separate figures like 200 of 277 spread across eighteen pages, which nobody can add up while reading. Each bar is split into what you have to do and what you can skip, sorted by how generous the margin is, with the ten requirements that demand every single one noted underneath. The figures are read from the requirements themselves, so the chart cannot disagree with the pages it summarises."
+    },
+    {
+      "contentVersion": 33,
+      "date": "2026-11-25",
+      "summary": "Three more mission pages now show an in-game photograph, taking the count to 84 of 101. Waxman Island, Washington Island and Peacock Estates were the last three districts our missions use that had no photograph mapped to them, because earlier searches disagreed about which part of Leonida they sit in; they are now placed, with the note recording that Peacock Estates rests on weaker evidence than the other two. The seventeen pages still without a visual are missions that genuinely have no single location - a smuggling flight with drops across the map, a night out that moves between three places, a lab hunt that is map-wide by design. Giving those a photograph would mean naming one place as where the mission happens, which would be worse than leaving the space empty. Four of them share a gym whose district three guides place differently, so that stays unsettled rather than guessed."
     }
   ]
 }
