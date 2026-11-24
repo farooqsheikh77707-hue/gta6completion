@@ -844,6 +844,80 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Lucia",
+          "region": "Hamlet Correctional",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Sleep at Jason's house until Lucia calls",
+                "text": "Finish Feng Shui and this becomes available, but not straight away. Go to bed at Jason's house and sleep through to the next morning. The prison marker will not appear on your map until Lucia's call comes in, so if you are looking for somewhere to drive, that is why there is nothing there yet.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Do the five errands before you set off",
+                "text": "While you wait there are five optional jobs: groceries, flowers, a necklace, a haircut and clothes for Lucia. Each one improves your relationship with her, and the necklace is reported to come up again in Chapter 2, which makes it the one worth doing even if you skip the rest. None of them is required to finish the mission.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Talk to the guard at reception",
+                "text": "Drive to Hamlet Correctional and speak to the guard at the desk. A flashback plays here covering the day Jason and Lucia split up — you do not control anything during it.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Walk Lucia to the car",
+                "text": "She comes out through the gate. Lead her back to your vehicle; there is no time pressure and nothing to get wrong.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Buy two beers at the Rusty Anchor",
+                "text": "At the bar, pay the bartender $6 for two Pindayho beers and carry both out to Lucia. Then dance with her. Kat and Mattia turn up partway through this.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Follow Lucia to the beach when the police arrive",
+                "text": "The police show up and Lucia cannot be caught on her first night out of prison. Follow her toward the beach rather than trying to fight or drive your way clear.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Head home to finish",
+                "text": "The mission closes with the pair heading home for the night, and Clean Up After Donnie opens up next.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-feng-shui"
+            ],
+            "unlocks": [
+              "m-clean-up-after-donnie"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-coming-home",
+                "gtaboom-coming-home",
+                "game8-coming-home"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides list the five errands under different names, so treat the list as the shape of it rather than exact wording. One guide also says Lucia becomes playable during this mission and the others do not mention it."
+              ]
+            }
           }
         },
         {
@@ -863,6 +937,68 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Story",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Look for Set Up Bank Account on the map",
+                "text": "The marker is not named after the mission. It shows as Set Up Bank Account, at the Fleeca bank in Key Lento, which is why people hunt for a Buck Me marker and do not find one.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Talk to the teller, then the manager",
+                "text": "Speak to the teller first, then go through to the manager's office. Lucia joins you in there.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Mention Jason's stashed cash",
+                "text": "The manager asks about savings and you can either bring up the money Jason has put aside or say nothing. Mentioning it improves his relationship with Lucia. It does not change the bank's answer — they refuse the account either way, because of the pair's credit — so take the relationship.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Mention the stashed cash, or say nothing"
+              },
+              {
+                "heading": "Set up BuckMe at home",
+                "text": "The refusal is the point: the manager points you at the BuckMe app instead, and that is the real reward. Back at the house you get a $100 welcome bonus. Open BuckMe, pick the checking account, and choose Buck Yourself to move the $100 across into Family Savings.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "This is the mission that makes banking possible",
+                "text": "Worth knowing if you are playing for completion. Family Savings is what you use to protect your money before Tourist Trap takes the cash out of your pockets. Until you have finished this mission there is nowhere safe to put it, so do not leave Buck Me until last.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-coming-home"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "A BuckMe account with a $100 welcome bonus",
+              "Family Savings, which is where you can protect cash from story events later"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-buck-me",
+                "rarethief-buck-me",
+                "game8-buck-me",
+                "gamesradar-ch1"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides disagree on what unlocks it: one says it opens after Coming Home, another after Clean Up After Donnie. They also differ on how many times you select Buck Yourself — once in one account, twice in another."
+              ]
+            }
           }
         },
         {
@@ -882,6 +1018,73 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Donnie",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Take Donnie's call about the lost package",
+                "text": "After Coming Home, Donnie rings about a signal coming from a package he lost in a botched drop. The search area is out in the swamps southwest of Hamlet, near a fishing spot.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Ask the fisherman on the docks",
+                "text": "Rather than sweeping the area yourself, talk to the fisherman standing on the docks. He points you to the package, which is on the shore under a roof. It has already been opened, and he tells you a gang carried the contents off to a shack downriver.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Boat down to the shack and clear it",
+                "text": "Use the boat moored next to the package and head to the shack marked a little further south. Three Kingfishers are guarding it. Deal with them and take the cocaine.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Grab the sniper rifle before the boats arrive",
+                "text": "More Kingfishers come in by boat once you have the drugs. There is a sniper rifle inside the shack, and picking it up first makes that second wave much easier than fighting it at close range.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Leave the drugs in the toolbox behind Donnie's trailer",
+                "text": "Head to Donnie's trailer in Key Lento. He tells Jason to put the package in an old toolbox round the back rather than hand it over. Dropping it in there ends the mission.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Check the mailbox later for the $600",
+                "text": "You are not paid on the spot. The $600 turns up afterwards in the mailbox at Jason's house, so do not go looking for it at the trailer.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-coming-home"
+            ],
+            "unlocks": [],
+            "rewards": [
+              "$600, which arrives later in the mailbox at Jason's house"
+            ],
+            "evidence": {
+              "sources": [
+                "vgc-clean-up-donnie",
+                "sportskeeda-clean-up-donnie",
+                "gamingpromax-clean-up-donnie"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides describe the opening differently — some say the package carries a tracker that leads you to the fisherman. They also split on the trip back: some take the boat all the way to Donnie's trailer, others return to the car first."
+              ]
+            }
           }
         },
         {
@@ -967,6 +1170,64 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": null,
+          "region": "Mariana County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start at Southwind Boatworks",
+                "text": "Finish Down to Earth first. The mission begins at Southwind Boatworks in Mariana County.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Fly directly above Pilot Pete's plane",
+                "text": "Take off from the water and fly to the intercept point. The job is to sit directly above Pete's plane, which hides its radar signature. Drifting off him is one of the two usual ways to fail this, so hold the position rather than flying alongside for a better view.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Find Donnie inside the building at the airstrip",
+                "text": "At the second airstrip there is a fight. Donnie is inside the building past it. Untie him and follow him out.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Hold the attackers off while the plane is prepared",
+                "text": "Donnie needs time to get ready for takeoff and you have to buy it. This is the other common failure: if he dies here the mission is over, so prioritise anything shooting at him over anything shooting at you.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take a bike and catch the plane",
+                "text": "Once it is moving, get on one of the bikes nearby and chase the plane down to finish.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-down-to-earth"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "bo3gg-clear-skies",
+                "outputlag-clear-skies",
+                "sportskeeda-clear-skies"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Accounts differ on where Brian is during this and on exactly how the plane's takeoff plays out."
+              ]
+            }
           }
         },
         {
@@ -986,6 +1247,76 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": null,
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Meet at the Rusty Anchor and lose the ankle monitor",
+                "text": "The mission opens at the Rusty Anchor, where Burim takes Lucia's ankle monitor off.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "You play as Lucia from here",
+                "text": "Control switches from Jason to Lucia for the rest of the mission. If you have been playing Jason all chapter, the loadout and feel will not be what you expect.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Race the jet skis back to the yacht",
+                "text": "The party moves out to Mattia's yacht and onto jet skis, and Mattia challenges you to race back. Winning changes a line of dialogue afterwards and nothing else, so there is no reason to reload if you lose.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot the champagne bottles with focus mode",
+                "text": "A short shooting section follows. Use focus mode. As with the race, how well you do does not affect anything that comes after.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive to the Huxley Motel and find Jason",
+                "text": "The night moves on to Vice City, with a driving stretch out to the Huxley Motel and a search for Jason at the end of it.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "The police turning up does not fail you",
+                "text": "Officers arrive and break up the party. This is part of the mission rather than a mistake you made, so do not restart when it happens.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the job offer",
+                "text": "It ends on an offer of work. This is what sets up Mattia's $10,000 job during Tourist Trap, so it is worth remembering where that came from.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-day-release",
+                "game8-day-release",
+                "outputlag-day-release"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides number this mission differently, and they disagree on whether the small choices here matter — some say the handshake and the jet ski ride change nothing, others say riding with Jason raises your relationship."
+              ]
+            }
           }
         },
         {
@@ -1005,6 +1336,75 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Brian Heder",
+          "region": "Mariana County",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Start in the back room of Brian's marina",
+                "text": "You need Day Release and Clear Skies finished. Go into the back room at Brian's marina to begin, then get into his truck.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive Brian to the Kingfishers camp",
+                "text": "The camp is in the northwest of Mariana County. Brian rides along, so this is a drive rather than a chase.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Inspect the pig pen",
+                "text": "Walk up to the pen and inspect it — hold L2 and press Triangle on PlayStation, or hold LT and press Y on Xbox. What you find there is what starts the fight, and it is the reason this mission is not a quiet one.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Clear the camp alongside Brian",
+                "text": "Work through the camp toward Lori. You will not reach her in time — the gang takes her out on a boat regardless of how fast you are, so this is not a section to replay.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the helicopter after the boat",
+                "text": "Use the helicopter and shoot the Kingfishers around the boat. One account has you stopping a red truck before they can get her inside it.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "End the chase your way",
+                "text": "To finish, match the other airboat's speed and jump across to it, or simply shoot its driver. Both work, so take whichever you trust more under pressure.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Jump across to the boat, or shoot the driver"
+              }
+            ],
+            "unlockedBy": [
+              "m-day-release",
+              "m-clear-skies"
+            ],
+            "unlocks": [
+              "m-don-gone"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "gtaboom-swamped",
+                "beebom-swamped",
+                "outputlag-swamped",
+                "gamesradar-ch1"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Mission numbers for this one range from 17th to 22nd across guides. One also lists a third prerequisite, a side job called Building a Life, which we do not catalogue."
+              ]
+            }
           }
         },
         {
@@ -1028,6 +1428,74 @@
             "conflicts": [
               "One source redacts this mission's name as a spoiler. It is hidden here by default for the same reason."
             ]
+          },
+          "character": "jason",
+          "giver": "Brian Heder",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Make it look like Donnie left town",
+                "text": "Brian sends Jason to Donnie's trailer in Key Lento. The job is to empty it and get rid of his car so it reads as a man who packed up and went.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Pack the bag on the bed",
+                "text": "Pick up the bag from the bed, then collect the things that would go with someone leaving: the photo, the flight schedule, clothes, his ID and a map.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the sunglasses and the revolver",
+                "text": "Two items here are easy to walk past and are not required: a pair of Aviator sunglasses, and an H&L .38 Revolver in the trunk of the car. Neither blocks anything, but they are gone once the trailer is cleared.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Fight the three Aviators outside",
+                "text": "The men from the bar are waiting when you come out. Three of them, and fists are enough — there is a bat available if you would rather not take the hits.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive the Blista out and burn it",
+                "text": "Take Donnie's Blista well clear of Key Lento, somewhere out of the way, and destroy it. There is a fuel can stowed in the car for exactly this.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Call Brian once you are clear",
+                "text": "When you are far enough from the wreck, Jason phones Brian and the mission ends.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-swamped"
+            ],
+            "unlocks": [
+              "m-recalibration"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "game8-don-gone",
+                "gtaboss-don-gone",
+                "nerdschalk-don-gone",
+                "gamesradar-ch1"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides count the items to pack differently, some listing four and some five. The two optional pickups are named consistently."
+              ]
+            }
           }
         },
         {
@@ -1047,6 +1515,74 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "jason",
+          "giver": "Lucia",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Make a save before you start this one",
+                "text": "Read this first. Recalibration runs into Tourist Trap, and Tourist Trap is the sequence that ends your access to the Keys and takes the cash out of your pockets. This is the last quiet free-roam window in the chapter, so make a separate manual save here and move your money into Family Savings if you have not already.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Answer Lucia at Jason's house",
+                "text": "Lucia calls around the time you finish Don Gone and the marker appears at Jason's house in Key Lento.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Buy a six-pack on the way to Cal's",
+                "text": "A liquor store is marked on the route. Any six-pack from the fridge will do and you pay as you pick it up, so there is nothing to choose between.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Fish from Cal's boat",
+                "text": "Take Cal's boat out to the fishing spot. On PlayStation: L2 to grip the rod, R2 to cast, the right stick to work the lure, R2 again when a fish bites, then push the left stick against whichever way it pulls.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Grill three pieces of fish",
+                "text": "Cook three pieces, flipping each one so both sides are done. Cal takes them off the grill as they come up, so you are not managing all three at once.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Drive Lucia home",
+                "text": "Take her back to finish the mission and trigger the closing scene. Tourist Trap is next, so if you skipped the save at the top of this list, now is the moment.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-don-gone"
+            ],
+            "unlocks": [
+              "m-tourist-trap"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-recalibration",
+                "magicgameworld-recalibration",
+                "theclick-recalibration",
+                "game8-coming-home"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "One guide lists a second prerequisite, a side job about Donnie's lost drugs, which we do not catalogue separately."
+              ]
+            }
           }
         },
         {
@@ -1144,6 +1680,74 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": "lucia",
+          "giver": "Story",
+          "region": "Key Lento",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "You play as Lucia",
+                "text": "Following Tourist Trap, Lucia goes back to Jason's house to collect his things. Control is hers for the whole mission.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Deal with the two intruders",
+                "text": "There are two people already inside. The visit turns into a fight, and then into a fire.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Take the photo of Tomás by the door",
+                "text": "On your way out there is a small shelf just to the left of the front door with a photo of Tomás on it. Worth the two seconds.",
+                "spoiler": true,
+                "optional": true,
+                "choice": null
+              },
+              {
+                "heading": "Sprint for the door — the cash runs out of time",
+                "text": "Do not try to clear the house. The money inside becomes unreachable once the timer is up, and staying for it means being in the building when it goes. Head for the front door.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Stay crouched through the police search",
+                "text": "Outside, the area is being searched. Keep low and move through the dark toward the main road rather than running in the open, then take a car or carry on by foot.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Phone Andy for a lift",
+                "text": "One guide has you ringing Andy and reaching her car without being spotted by any officer, which is reported to unlock a jacket. Another says the mission just ends when you are clear. Try it if you like — being spotted only puts you back in the search, and the mission ends either way once you escape.",
+                "spoiler": true,
+                "optional": true,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-tourist-trap"
+            ],
+            "unlocks": [
+              "m-discharge-time"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "beebom-home-sweet-home",
+                "theclick-home-sweet-home",
+                "gtaboss-home-sweet-home",
+                "questduo-home-sweet-home"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Two guides disagree about the end of this mission. One says phoning Andy and reaching her car unseen unlocks a jacket; another says the mission simply ends when you clear the search area and mentions no jacket. We have marked that step optional and unconfirmed rather than promising a reward."
+              ]
+            }
           }
         },
         {
@@ -1163,6 +1767,71 @@
               "technerdiness"
             ],
             "agreement": 3
+          },
+          "character": null,
+          "giver": "Story",
+          "region": "Vice City",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "Save before you start — this runs straight into Chapter 2",
+                "text": "This is the last mission of Chapter 1 and it does not stop at the end. It carries on into Chapter 2 without giving you a break, so make your manual save now rather than planning to make one afterwards.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Follow the pink line to room 203",
+                "text": "You begin in Vice City Hospital. Go up to the second floor and follow the pink line on the floor to room 203. You can ask the receptionist instead if you would rather not track the line.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Shoot from the wheelchair as Jason",
+                "text": "Lucia gets Jason into a wheelchair and control passes to him. He fights most of the way out from the chair on very little health, so use focus mode and take cover properly — this is where people die.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Crawl to the weapon",
+                "text": "Lucia goes to find a vehicle. Jason is knocked to the floor and has to crawl to a gun. Keep going; Lucia arrives and clears the way with an ambulance.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Defend the ambulance on the way out",
+                "text": "The last stretch puts you in the back of the ambulance shooting at pursuers. Aim at tyres and drivers rather than bodywork — shooting the car itself achieves very little.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              },
+              {
+                "heading": "Chapter 1 ends here",
+                "text": "A closing scene takes the pair west into Kelly County and the next morning at a motel. That completes Chapter 1 and Chapter 2 begins immediately with What's in the Bag?",
+                "spoiler": true,
+                "optional": false,
+                "choice": null
+              }
+            ],
+            "unlockedBy": [
+              "m-home-sweet-home"
+            ],
+            "unlocks": [],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "vgc-discharge-time",
+                "gtaboom-discharge-time",
+                "game8-discharge-time"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Mission numbers differ between guides, and some describe gang members at the hospital reception that others do not mention. The room number and the order of events are the same everywhere."
+              ]
+            }
           }
         }
       ],
@@ -1178,9 +1847,10 @@
         },
         {
           "heading": "Do this before Tourist Trap — it is the one that costs you",
-          "body": "Tourist Trap starts a sequence that takes away access to Jason's original house, and cash in your pockets is lost during the story events that follow. Move your money into Family Savings first, and make a manual save you are happy to go back to. This is the single most expensive thing to get wrong in the chapter, and you cannot fix it afterwards.",
+          "body": "Tourist Trap starts a sequence that takes away access to Jason's original house, and cash in your pockets is lost during the story events that follow. Move your money into Family Savings first, and make a manual save you are happy to go back to. Family Savings only exists once you have finished Buck Me, so do that mission before you need it rather than leaving it to the end. This is the single most expensive thing to get wrong in the chapter, and you cannot fix it afterwards.",
           "sourceIds": [
-            "keengamer-walkthrough"
+            "keengamer-walkthrough",
+            "vgc-buck-me"
           ],
           "conflict": "The figure of at least $5,000 comes from one chapter guide. The underlying warning — pocket cash lost, house access gone — is the part worth acting on, and banking money before a story mission costs nothing if the number turns out to be wrong."
         },

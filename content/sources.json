@@ -583,6 +583,232 @@
       "url": "https://vifieldguide.com/guides/after-the-story/",
       "accessedAt": "2026-11-24",
       "publishedAt": null
+    },
+    {
+      "id": "gamesradar-ch1",
+      "name": "GamesRadar — GTA 6 Chapter 1 Walkthrough",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-chapter-1-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null,
+      "independentOrigin": "established",
+      "independenceNote": "Mainstream outlet working through the chapter mission by mission from its own playthrough."
+    },
+    {
+      "id": "powerpyx-coming-home",
+      "name": "PowerPyx — GTA 6 Coming Home (Lucia's Release) Walkthrough",
+      "url": "https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gtaboom-coming-home",
+      "name": "GTA BOOM — GTA 6 Coming Home Walkthrough",
+      "url": "https://www.gtaboom.com/gta-6-coming-home-walkthrough-bb69",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "game8-coming-home",
+      "name": "Game8 — GTA 6 Coming Home Walkthrough",
+      "url": "https://game8.co/games/GTA-6/archives/638632",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-buck-me",
+      "name": "VideoGamesChronicle — GTA 6 Buck Me Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-buck-me-mission-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "rarethief-buck-me",
+      "name": "Rare Thief — GTA VI Buck Me Walkthrough",
+      "url": "https://rarethief.com/gta-vi-buck-me-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "game8-buck-me",
+      "name": "Game8 — GTA 6 Buck Me Walkthrough",
+      "url": "https://game8.co/games/GTA-6/archives/638694",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-clean-up-donnie",
+      "name": "VideoGamesChronicle — GTA 6 Clean Up After Donnie Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-clean-up-after-donnie-mission-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "sportskeeda-clean-up-donnie",
+      "name": "Sportskeeda — GTA 6 Clean Up After Donnie Walkthrough",
+      "url": "https://www.sportskeeda.com/gta/gta-6-walkthrough-how-complete-clean-up-after-donnie-mission",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gamingpromax-clean-up-donnie",
+      "name": "GamingProMax — GTA 6 Clean Up After Donnie Walkthrough",
+      "url": "https://gamingpromax.com/gta-6-clean-up-after-donnie-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "bo3gg-clear-skies",
+      "name": "bo3.gg — GTA 6 Clear Skies Mission Walkthrough",
+      "url": "https://bo3.gg/games/articles/gta-6-clear-skies-mission-walkthrough-pilot-pete-escort-donnie-rescue-and-the-bike-jump",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "outputlag-clear-skies",
+      "name": "OutputLag — GTA 6 Clear Skies: Escort Pete, Save Donnie",
+      "url": "https://outputlag.com/guides/gta-6-clear-skies-mission/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "sportskeeda-clear-skies",
+      "name": "Sportskeeda — GTA 6 Clear Skies Walkthrough",
+      "url": "https://www.sportskeeda.com/gta/gta-6-walkthrough-how-complete-clear-skies-mission",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-day-release",
+      "name": "VideoGamesChronicle — GTA 6 Day Release Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-day-release-mission-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "game8-day-release",
+      "name": "Game8 — GTA 6 Day Release Walkthrough",
+      "url": "https://game8.co/games/GTA-6/archives/638693",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "outputlag-day-release",
+      "name": "OutputLag — GTA 6 Day Release: Yacht Mission Walkthrough",
+      "url": "https://outputlag.com/guides/gta-6-day-release-yacht-mission/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gtaboom-swamped",
+      "name": "GTA BOOM — GTA 6 Swamped Walkthrough",
+      "url": "https://www.gtaboom.com/gta-6-swamped-walkthrough-bb6b",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "beebom-swamped",
+      "name": "Beebom — GTA 6 Swamped Mission Guide",
+      "url": "https://beebom.com/gta-6-swamped-mission/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "outputlag-swamped",
+      "name": "OutputLag — GTA 6 Swamped Walkthrough: Rescue Lori",
+      "url": "https://outputlag.com/guides/gta-6-swamped-mission/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "game8-don-gone",
+      "name": "Game8 — GTA 6 Don Gone Walkthrough",
+      "url": "https://game8.co/games/GTA-6/archives/638755",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gtaboss-don-gone",
+      "name": "GTA Boss — GTA 6 Don Gone Walkthrough",
+      "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-mission-don-gone",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "nerdschalk-don-gone",
+      "name": "NerdsChalk — Don Gone Mission Walkthrough",
+      "url": "https://nerdschalk.com/don-gone-mission-walkthrough-first-part",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-recalibration",
+      "name": "VideoGamesChronicle — GTA 6 Recalibration Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-recalibration-mission-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "magicgameworld-recalibration",
+      "name": "Magic Game World — GTA 6 Recalibration Walkthrough",
+      "url": "https://www.magicgameworld.com/gta-6-recalibration-walkthrough-catch-fish-with-cal-before-chapter-1-ends/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "theclick-recalibration",
+      "name": "The Click — GTA 6 Recalibration Walkthrough",
+      "url": "https://www.theclick.gg/gta-6-recalibration-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "beebom-home-sweet-home",
+      "name": "Beebom — GTA 6 Home Sweet Home Mission Guide",
+      "url": "https://beebom.com/gta-6-home-sweet-home-mission/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "theclick-home-sweet-home",
+      "name": "The Click — GTA 6 Home Sweet Home Walkthrough",
+      "url": "https://www.theclick.gg/gta-6-home-sweet-home-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gtaboss-home-sweet-home",
+      "name": "GTA Boss — GTA 6 Home Sweet Home Mission Walkthrough",
+      "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-mission-home-sweet-home",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "questduo-home-sweet-home",
+      "name": "QuestDuo — GTA 6 Home Sweet Home Walkthrough",
+      "url": "https://questduo.com/grand-theft-auto-6/missions/home-sweet-home/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-discharge-time",
+      "name": "VideoGamesChronicle — GTA 6 Discharge Time Mission Walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-discharge-time-mission-walkthrough/",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "gtaboom-discharge-time",
+      "name": "GTA BOOM — GTA 6 Discharge Time Walkthrough",
+      "url": "https://www.gtaboom.com/gta-6-discharge-time-walkthrough-05d7",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
+    },
+    {
+      "id": "game8-discharge-time",
+      "name": "Game8 — GTA 6 Discharge Time Walkthrough",
+      "url": "https://game8.co/games/GTA-6/archives/638765",
+      "accessedAt": "2026-11-24",
+      "publishedAt": null
     }
   ]
 }
