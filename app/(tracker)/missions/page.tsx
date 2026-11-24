@@ -104,6 +104,77 @@ export default function MissionsPage() {
       ) : null}
 
       <RelatedCategories categories={getCollectibleGroups()} />
+
+      {/*
+       * Why this is here at all.
+       *
+       * Researching player discussion in English, Russian and Chinese, the
+       * dominant problem was not strategy — it was missions that will not
+       * start or will not progress. Not one competitor mission guide addresses
+       * it, and none of them names a game version anywhere on the page.
+       *
+       * We already document the waiting mechanics mission by mission, so this
+       * is the part that joins them up: most "stuck" missions are a mission
+       * waiting for a phone call or for in-game time to pass, and the rest
+       * have known fixes.
+       */}
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">
+          A mission will not start, or will not progress
+        </h2>
+        <p className="mt-2 text-muted">
+          Usually nothing is broken. Several missions do not begin until a
+          contact rings you, and a few need in-game time to pass first — so
+          there is no marker to drive to yet. Sleeping advances the clock, and
+          you can often phone the contact yourself instead of waiting.
+        </p>
+        <dl className="mt-3 space-y-2 text-muted">
+          <div>
+            <dt className="font-medium text-ink">Update the game first</dt>
+            <dd>
+              Rockstar&rsquo;s 01.002.002 on PS5 and 1.0.2.2 on Xbox Series X|S
+              fixes a bug that left players waiting on a story phone call that
+              never arrived. If a call never came, install it before loading
+              your save again.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-ink">
+              Restart the console fully, not rest mode
+            </dt>
+            <dd>
+              Rest mode and Quick Resume can restore the broken state along with
+              everything else. Close the game and restart the machine.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-ink">
+              Load a manual save, not the autosave
+            </dt>
+            <dd>
+              An autosave can carry a stuck state forward, so go back to a
+              manual save from before the previous mission. This is the reason
+              to keep one per chapter.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-ink">Check your phone</dt>
+            <dd>
+              A mission may be waiting on a call, a message or a payment landing
+              rather than on anything you do in the world.
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-3 text-muted">
+          Reported softlocks with no fix yet: an early Lucia bank mission that
+          will not progress after you leave the bank, control staying on Lucia
+          in Chapter 3 after the Kelly County missing-persons case, and Lucia
+          remaining handcuffed after an arrest when the pair have split onto
+          separate bikes. If none of the above clears it, Rockstar Support wants
+          the mission name, your platform and the exact point it stops.
+        </p>
+      </section>
+
       <section className="mt-8 text-sm">
         <h2 className="text-base font-semibold">Missions cannot be replayed</h2>
         <p className="mt-2 text-muted">
