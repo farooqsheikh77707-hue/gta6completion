@@ -121,7 +121,8 @@
           },
           "character": "lucia",
           "giver": "Story",
-          "region": "Hamlet Correctional"
+          "region": "Hamlet Correctional",
+          "hint": "The tutorial. Movement, cover and your first shootout at a gentle pace; nothing here can be missed."
         },
         {
           "id": "m-gone-fishing",
@@ -218,7 +219,8 @@
                 "Guides disagree on how many packages there are: one says three, another just says several. Follow the plane until the objective clears rather than counting."
               ]
             }
-          }
+          },
+          "hint": "A boat run after a plane, collecting packages out of the water. Mostly travel, with one short fight."
         },
         {
           "id": "m-gear-up",
@@ -297,7 +299,8 @@
                 "Guides disagree on what follows Gear Up: some say Lab Fees, others Just a Scratch. Our own mission order lists Just a Scratch next."
               ]
             }
-          }
+          },
+          "hint": "A shop trip that turns into an ambush on the way out. Dying here does not fail it."
         },
         {
           "id": "m-just-a-scratch",
@@ -370,7 +373,8 @@
               ]
             }
           },
-          "region": "Key Lento"
+          "region": "Key Lento",
+          "hint": "Pure errand: drive a car to a garage and pay for the work. No combat and no timer."
         },
         {
           "id": "m-lab-fees",
@@ -447,7 +451,8 @@
                 "Keypad codes are published by some guides but we found no second source confirming them, so they are not repeated here."
               ]
             }
-          }
+          },
+          "hint": "A rent collection that becomes a walk through an acid lab, with keypad doors to get past."
         },
         {
           "id": "m-unwanted-attention",
@@ -538,7 +543,8 @@
                 "Guides give different starting points: one says to meet Cal on the north beach of Key Lento, another points to a marker at Corsair Keys."
               ]
             }
-          }
+          },
+          "hint": "A police impound theft. The hard part is shedding the heat afterwards, not taking the car."
         },
         {
           "id": "m-pipework",
@@ -601,7 +607,8 @@
                 "Guides number this sixth or seventh in the chapter depending on how they count the Prologue."
               ]
             }
-          }
+          },
+          "hint": "The shortest job in the chapter. Unblock a sink; there is nothing to fight and nothing to fail."
         },
         {
           "id": "m-hey-arnold",
@@ -682,7 +689,8 @@
                 "The consequences of sparing Arnold are described only in general terms — guides agree it touches your criminal profile, and none states precisely what that changes."
               ]
             }
-          }
+          },
+          "hint": "Drinks, a drive out to a radar station, then a chase on foot. Ends on a choice that unlocks nothing either way."
         },
         {
           "id": "m-island-dreams",
@@ -755,7 +763,8 @@
                 "Guides place this anywhere from eighth to tenth in the chapter."
               ]
             }
-          }
+          },
+          "hint": "A dive with a bachelor party, and where the game teaches the diving controls you need later."
         },
         {
           "id": "m-feng-shui",
@@ -825,7 +834,8 @@
                 "Guides number this anywhere from seventh to twelfth in the chapter, depending on whether they count optional errands. Taking it as the mission after Island Dreams is more reliable than any number."
               ]
             }
-          }
+          },
+          "hint": "Furniture and two in-game games at Jason's house. No timer, no combat, no fail state."
         },
         {
           "id": "m-coming-home",
@@ -933,7 +943,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A prison pickup and a night at a bar. The five optional errands beforehand are worth the detour."
         },
         {
           "id": "m-buck-me",
@@ -1014,7 +1025,8 @@
                 "Guides disagree on what unlocks it: one says it opens after Coming Home, another after Clean Up After Donnie. They also differ on how many times you select Buck Yourself — once in one account, twice in another."
               ]
             }
-          }
+          },
+          "hint": "A bank visit that unlocks Family Savings. The marker reads Set Up Bank Account, not the mission name."
         },
         {
           "id": "m-clean-up-after-donnie",
@@ -1100,7 +1112,8 @@
                 "Guides describe the opening differently — some say the package carries a tracker that leads you to the fisherman. They also split on the trip back: some take the boat all the way to Donnie's trailer, others return to the car first."
               ]
             }
-          }
+          },
+          "hint": "A boat trip into the swamps, a shack to clear and a delivery. Take the sniper rifle inside."
         },
         {
           "id": "m-down-to-earth",
@@ -1180,7 +1193,8 @@
               "agreement": 1,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A smuggling flight with a water landing at each drop. Say yes to the balcony invitation next morning."
         },
         {
           "id": "m-clear-skies",
@@ -1257,7 +1271,8 @@
                 "Accounts differ on where Brian is during this and on exactly how the plane's takeoff plays out."
               ]
             }
-          }
+          },
+          "hint": "An escort flight, then a rescue at an airstrip and a bike chase. Two clear ways to fail it."
         },
         {
           "id": "m-day-release",
@@ -1346,7 +1361,8 @@
                 "Guides number this mission differently, and they disagree on whether the small choices here matter — some say the handshake and the jet ski ride change nothing, others say riding with Jason raises your relationship."
               ]
             }
-          }
+          },
+          "hint": "Lucia takes over for a night out: jet skis, shooting bottles and a drive into the city."
         },
         {
           "id": "m-swamped",
@@ -1434,7 +1450,8 @@
                 "Mission numbers for this one range from 17th to 22nd across guides. One also lists a third prerequisite, a side job called Building a Life, which we do not catalogue."
               ]
             }
-          }
+          },
+          "hint": "A drive out to a gang camp, a fight through it, then a helicopter chase over open water."
         },
         {
           "id": "m-don-gone",
@@ -1525,7 +1542,8 @@
                 "Guides count the items to pack differently, some listing four and some five. The two optional pickups are named consistently."
               ]
             }
-          }
+          },
+          "hint": "A clean-up job at a trailer. Pack up, fight three men outside, then destroy a car well clear of town."
         },
         {
           "id": "m-recalibration",
@@ -1627,7 +1645,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "Fishing and a barbecue with Cal. Quiet — but it is the last free-roam window in the Keys."
         },
         {
           "id": "m-tourist-trap",
@@ -1720,7 +1739,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "The chapter's turning point. Bank your money first; it ends in a boat escape under fire."
         },
         {
           "id": "m-home-sweet-home",
@@ -1807,7 +1827,8 @@
                 "Two guides disagree about the end of this mission. One says phoning Andy and reaching her car unseen unlocks a jacket; another says the mission simply ends when you clear the search area and mentions no jacket. We have marked that step optional and unconfirmed rather than promising a reward."
               ]
             }
-          }
+          },
+          "hint": "Lucia alone in a house that is on fire, then a crouched escape through a police search."
         },
         {
           "id": "m-discharge-time",
@@ -1891,7 +1912,8 @@
                 "Mission numbers differ between guides, and some describe gang members at the hospital reception that others do not mention. The room number and the order of events are the same everywhere."
               ]
             }
-          }
+          },
+          "hint": "A hospital fight from a wheelchair and an ambulance shootout. Runs straight into Chapter 2."
         }
       ],
       "guide": [
@@ -2019,7 +2041,8 @@
                 "One guide mentions a stash under the bathtub that can also be inspected; the others do not. Guides also disagree on whether this counts as the first mission of Chapter 2 or the tail of Chapter 1."
               ]
             }
-          }
+          },
+          "hint": "A short indoor scene. Turn the statue over to find the note; there is nothing to fight."
         },
         {
           "id": "m-ambulance-chaser",
@@ -2089,7 +2112,8 @@
                 "Guides disagree on which vehicle to take: a quad bike from the barn in two of them, a Street Blazer the addicts leave behind in another. One guide describes ending the mission by sinking the ambulance in water instead of burning it, which nothing else supports."
               ]
             }
-          }
+          },
+          "hint": "Chase down a stolen ambulance, then destroy it. The oxygen tanks are quicker than the gas can."
         },
         {
           "id": "m-just-moved-in",
@@ -2163,7 +2187,8 @@
                 "The eight items are listed slightly differently by each guide, and the total comes to $55 or $57 depending on which soda you pick."
               ]
             }
-          }
+          },
+          "hint": "A shopping run for eight marked items. No choices, nothing missable, about five minutes."
         },
         {
           "id": "m-girls-trip",
@@ -2244,7 +2269,8 @@
                 "Accounts of how Lucia handles Vicki differ — some have her talking her round, others have her using force. One guide also lists a side task called Overnight Charges as a prerequisite, which we do not catalogue."
               ]
             }
-          }
+          },
+          "hint": "Lucia hunts for painkillers across Port Gellhorn. One choice at a car wash, which changes nothing."
         },
         {
           "id": "m-moses",
@@ -2325,7 +2351,8 @@
                 "Guides disagree about where the mission starts — a map task called Take a Vehicle to Moses in most of them, at the garage itself in one. The cooldown on selling him cars is also reported differently."
               ]
             }
-          }
+          },
+          "hint": "Meet the mechanic who registers cars. Bring one with no tracker and the registration is free."
         },
         {
           "id": "m-daily-driver",
@@ -2406,7 +2433,8 @@
                 "Total payouts are quoted as $1,375, $1,750 and $1,250 plus $500 across guides. The $1,250 with a $500 bonus is the version most of them agree on."
               ]
             }
-          }
+          },
+          "hint": "A repossession from a guarded lot. Deliver it undamaged for an extra $500."
         },
         {
           "id": "m-slam-dunk",
@@ -2496,7 +2524,8 @@
                 "The middle of this mission is described differently by almost every guide — a Kolts compound at the docks in some, Wild Hog Point in another, Brooks Boatworks and then an airstrip in a third. Follow your on-screen markers rather than any one account."
               ]
             }
-          }
+          },
+          "hint": "A long one: a stakeout, a drive to the docks and a shootout. Phone Dunk if no marker appears."
         },
         {
           "id": "m-breakfast-run",
@@ -2579,7 +2608,8 @@
                 "Guides count the robberies as four or five stops and disagree on whether cashiers hand the money over on their own or have to be threatened."
               ]
             }
-          }
+          },
+          "hint": "A string of stick-ups ending in a two-star chase. The back trails lose the police fastest."
         },
         {
           "id": "m-coffee-break",
@@ -2653,7 +2683,8 @@
                 "Where the four optional jobs lead is not confirmed. Guides also differ on whether a drive to the impound is part of this mission or the job that follows it."
               ]
             }
-          }
+          },
+          "hint": "Almost entirely a conversation. It sets the $15,000 target and unlocks character switching."
         },
         {
           "id": "m-afternoon-delight",
@@ -2732,7 +2763,8 @@
                 "Guides put the fence on different sides of the building, and place the safe in the manager's office or in Frankie's office. Some mention a biker chase and a fight at the door that can fail the mission; others do not."
               ]
             }
-          }
+          },
+          "hint": "A safe robbery at a club. The code is 2008, and the one choice reroutes the middle only."
         },
         {
           "id": "m-checking-out",
@@ -2851,7 +2883,8 @@
               "agreement": 3,
               "conflicts": []
             }
-          }
+          },
+          "hint": "The chapter's point of no return. Empty the motel and bank $15,000 before you touch it."
         }
       ],
       "guide": [
@@ -3000,7 +3033,8 @@
                 "Guides disagree on which door of the Jack of Hearts works — one says the front will not let you in and to go round the back, others use the front. Try the far side if the first one does nothing."
               ]
             }
-          }
+          },
+          "hint": "The move to Vice City. Mostly driving and a club visit — park in the covered space."
         },
         {
           "id": "m-dealers-choice",
@@ -3079,7 +3113,8 @@
                 "Whether the choice changes the payout is disputed: one guide ties money to the route, another says the $1,500 is fixed and only the encounter changes."
               ]
             }
-          }
+          },
+          "hint": "Jason's first dealing job. Your choice decides whether it ends quietly or in a police chase."
         },
         {
           "id": "m-mami-knows-best",
@@ -3158,7 +3193,8 @@
                 "Guides disagree on where the first meeting happens — Peacock Bay in most, a café in one."
               ]
             }
-          }
+          },
+          "hint": "Lucia clears a house for Mia, with an alligator and an excavator. No choices and no pay."
         },
         {
           "id": "m-south-leonida-real-estate",
@@ -3237,7 +3273,8 @@
                 "The M7 boss is named Viper in most guides and Terro in one."
               ]
             }
-          }
+          },
+          "hint": "A tail you can fail by driving too close, then a shootout you start with only a pistol."
         },
         {
           "id": "m-dubious-provenance",
@@ -3332,7 +3369,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A three-part job around an antique statue, and the only strand in the chapter you can lose for good."
         },
         {
           "id": "m-boobie-time",
@@ -3413,7 +3451,8 @@
                 "The smoke shop is placed in Little Cuba by some guides and called Tropik Haze by another. The mission is reported to be fussy about whether you are controlling Jason when you start it."
               ]
             }
-          }
+          },
+          "hint": "Driving a man on his collection rounds, with a jet-ski chase in the middle. Unlocks a goods fence."
         },
         {
           "id": "m-bricked-up",
@@ -3506,7 +3545,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "An apartment pickup that becomes a police raid. Take the red bag or the $3,500 never arrives."
         },
         {
           "id": "m-tyrone",
@@ -3573,7 +3613,8 @@
                 "Some guides fold this into Here, Kitty Kitty as one mission rather than two. Our list keeps them separate, which matches the way the markers appear."
               ]
             }
-          }
+          },
+          "hint": "A three-step conversation with no action. Give your name at the door and ask for him."
         },
         {
           "id": "m-here-kitty-kitty",
@@ -3654,7 +3695,8 @@
                 "How Charles is stopped differs between guides — a jump from the top level in some, climbing over a wall in others. Either way you search his body for the bag."
               ]
             }
-          }
+          },
+          "hint": "A manhunt across La Perle. Pay $20 or read a receipt — both lead to the same camp."
         },
         {
           "id": "m-kitty-litter-labs",
@@ -3735,7 +3777,8 @@
                 "How many labs exist is unsettled: 14 in one guide, 13 mapped of 14 in another. GTABase files this under strangers rather than story missions, while our chapter list has it as one. The Balsero keypad code comes from a single guide."
               ]
             }
-          }
+          },
+          "hint": "An ongoing hunt rather than one mission: find the labs leaking pink smoke and burn the equipment."
         },
         {
           "id": "m-encrypted-hard-drive",
@@ -3801,7 +3844,8 @@
                 "Guides disagree on whether the Effluvia meeting with Brian and Lori belongs to this mission or to Meet the Heders."
               ]
             }
-          }
+          },
+          "hint": "No marker and nothing to do. Go and play something else for a day and the call comes."
         },
         {
           "id": "m-meet-the-heders",
@@ -3888,7 +3932,8 @@
                 "Guides place the van and the lockup differently — a lot on the right in one, the northwest corner in another."
               ]
             }
-          }
+          },
+          "hint": "A dinner, then a dockyard container theft and a highway chase. You keep the cut-off tool."
         },
         {
           "id": "m-car-service",
@@ -3974,7 +4019,8 @@
                 "Guides do not say whether the guard layout in the yard changes between attempts."
               ]
             }
-          }
+          },
+          "hint": "Lucia takes one car out of a guarded yard. Open the nearby trunk first for the silenced pistol."
         },
         {
           "id": "m-top-billing",
@@ -4052,7 +4098,8 @@
                 "Guides place the house party differently, one of them near VCIA in Salton. Kaamal's name is also spelled two ways."
               ]
             }
-          }
+          },
+          "hint": "A chase that is scripted to fail, then a house party. The train is not your mistake."
         },
         {
           "id": "m-first-impressions",
@@ -4125,7 +4172,8 @@
                 "Guides order this differently against Top Billing and Crosstown Traffic. No choices and nothing missable is reported in it."
               ]
             }
-          }
+          },
+          "hint": "Both characters, two chases, and a garage code of 2404. No choices and nothing missable."
         },
         {
           "id": "m-caught-slipping",
@@ -4198,7 +4246,8 @@
                 "Where this sits in the chapter varies a lot between guides — before Crosstown Traffic in one, after Security Expert in another. The locker number comes from a single guide."
               ]
             }
-          }
+          },
+          "hint": "Two short foot chases, one each, then a drive to a storage unit. No pay and no choices."
         },
         {
           "id": "m-yasmanis-jewelry-jobs",
@@ -4280,7 +4329,8 @@
                 "Payout figures do not reconcile between guides. GTABase files this under strangers rather than story missions, while our chapter list has it as one."
               ]
             }
-          }
+          },
+          "hint": "Three store robberies in any order. All three safe codes are published on this page."
         },
         {
           "id": "m-meet-karim",
@@ -4350,7 +4400,8 @@
                 "One guide treats this as a standalone Jason mission rather than an entry point. The majority read it as the Jason side of Crosstown Traffic, and we have followed those — if your game shows it as its own mission, that guide is the one describing what you are seeing."
               ]
             }
-          }
+          },
+          "hint": "The Jason-side marker that starts Crosstown Traffic. The other marker leads to the same job."
         },
         {
           "id": "m-crosstown-traffic",
@@ -4433,7 +4484,8 @@
                 "Guides differ on which emergency stop control to use and on what happens at the bridge. The mission shows on the map as Meet Raul or Meet Karim, and both markers start the same job."
               ]
             }
-          }
+          },
+          "hint": "Lucia misses a train on purpose, then a boat run with Jason driving. Pays $3,000."
         },
         {
           "id": "m-credit-check",
@@ -4517,7 +4569,8 @@
                 "Guides disagree on the branch order and on which bank has the back safe. Raul's base is placed at the Vice Vinyl intercom in some and in Stockyard in others."
               ]
             }
-          }
+          },
+          "hint": "Three bank branches back to back. The last alarm trips early, so expect guards."
         },
         {
           "id": "m-sinfrontera-national-bank",
@@ -4582,7 +4635,8 @@
                 "One guide says you play it as Lucia; others have both characters in the branch."
               ]
             }
-          }
+          },
+          "hint": "A scouting visit with no fight and no pay. Check four security features and leave."
         },
         {
           "id": "m-security-expert",
@@ -4661,7 +4715,8 @@
                 "Guides give opposite directions through the neighbourhood, one south and one north. Follow the marker and Jason's directions rather than either."
               ]
             }
-          }
+          },
+          "hint": "A quiet break-in to collect someone. Follow a guard in through the back rather than forcing it."
         },
         {
           "id": "m-company-property",
@@ -4769,7 +4824,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A crate-loading job that quietly decides the heist: every crate lost costs you time at the bank."
         },
         {
           "id": "m-safe-word",
@@ -4858,7 +4914,8 @@
                 "Guides disagree on the consequence of the shoot: one says declining only moves the relationship, another says taking part upsets Lucia. Both agree declining is better and that the mission finishes either way."
               ]
             }
-          }
+          },
+          "hint": "Practice on a smaller safe, with a winch tow across town. One section can be skipped entirely."
         },
         {
           "id": "m-the-missing-link",
@@ -4939,7 +4996,8 @@
                 "Guides unlock this after Company Property or after Safe Word. The pistol's year is given as 1922 in most and 1992 in one."
               ]
             }
-          }
+          },
+          "hint": "Lucia alone to a bar, a warehouse fight, then an interrogation. Do not kill him before he talks."
         },
         {
           "id": "m-steal-the-zorrusso-for-randy",
@@ -5023,7 +5081,8 @@
                 "Payout is given as roughly $21,250 plus a bonus in most guides and $19,240 in one. The mission is also titled Clonin' Keys, Makin' Gs, and the car is spelled Zorrusso or Zorruso."
               ]
             }
-          }
+          },
+          "hint": "A keyless theft with a tracker that fills while you crawl. The biggest single payout so far."
         },
         {
           "id": "m-ride-or-die",
@@ -5097,7 +5156,8 @@
                 "Guides place this between Security Expert and Company Property or straight after Credit Check."
               ]
             }
-          }
+          },
+          "hint": "Jason alone. A basketball from the stand outside saves you the $1,580 the sneakers cost."
         },
         {
           "id": "m-cooties",
@@ -5171,7 +5231,8 @@
                 "PowerPyx lists no reward for this mission while others name the bat. One guide describes a spray-paint step the others do not mention."
               ]
             }
-          }
+          },
+          "hint": "A music video shoot, then an escape in a car that gives out on the way. Lucia throughout."
         },
         {
           "id": "m-hidden-charges",
@@ -5267,7 +5328,8 @@
               "agreement": 3,
               "conflicts": []
             }
-          }
+          },
+          "hint": "Three cell towers to climb. One charge finishes the mission; all three decide the heist."
         },
         {
           "id": "m-the-cartel-heist",
@@ -5363,7 +5425,8 @@
                 "The payout is given as $120,000 and $150,000. The escape is described three different ways — through the lobby to a transit bus, out through the basement in a Brigade, or defending a bus on the freeway. The basement alarm sequence is reported by a single guide."
               ]
             }
-          }
+          },
+          "hint": "The chapter finale and a full bank robbery. Your prep decides whether you get eleven minutes or less."
         }
       ],
       "guide": [
@@ -5569,7 +5632,8 @@
               "agreement": 3,
               "conflicts": []
             }
-          }
+          },
+          "hint": "The move into the Y Hotel. Go back to the apartment first or you skip the trigger entirely."
         },
         {
           "id": "m-another-life",
@@ -5634,7 +5698,8 @@
                 "Two guides end the mission with the dance; a third carries it into the next morning as Jason and ends it on a call at the beach."
               ]
             }
-          }
+          },
+          "hint": "A short flashback with no combat. Pick up the phone and follow the prompts."
         },
         {
           "id": "m-pool-day",
@@ -5715,7 +5780,8 @@
                 "GTABase numbers it 76 and PowerPyx 77th. Guides place it third in the chapter, which our list order does not reflect."
               ]
             }
-          }
+          },
+          "hint": "A quiet afternoon by the pool. Look at all three groups or Lucia will not move on."
         },
         {
           "id": "m-company-cars",
@@ -5787,7 +5853,8 @@
                 "Guides split on whether this or Lawyer Up comes first, and credit the cars to Santino or to Valentina."
               ]
             }
-          }
+          },
+          "hint": "Pick a car each at a showroom, then a race that changes nothing. Both cars are yours to keep."
         },
         {
           "id": "m-lawyer-up",
@@ -5855,7 +5922,8 @@
                 "One guide adds a step collecting the hard drive for Raul and a security job for Abe's Mega Mundo contract; two others end the mission after the cutscene with no such step."
               ]
             }
-          }
+          },
+          "hint": "An office visit and a cutscene. Nothing to fight and nothing to fail."
         },
         {
           "id": "m-party-hard",
@@ -5934,7 +6002,8 @@
                 "Guides put this 6th, 7th or 8th in the chapter and differ on who handles the party-floor fight."
               ]
             }
-          }
+          },
+          "hint": "Security work at a launch party. Use a silencer — there are hostages in the room."
         },
         {
           "id": "m-photo-shoot",
@@ -6006,7 +6075,8 @@
                 "One guide notes its walkthrough was not checked in game."
               ]
             }
-          }
+          },
+          "hint": "A rooftop photo session, then a helicopter chase you cannot shoot your way out of."
         },
         {
           "id": "m-heavy-lifting",
@@ -6088,7 +6158,8 @@
                 "Guides put Raul's base in different places — a houseboat in most, the Stockyard district in a lower-quality one."
               ]
             }
-          }
+          },
+          "hint": "A pickup, then an undercover visit to a gym. Ends up on the roof."
         },
         {
           "id": "m-making-gainz",
@@ -6183,7 +6254,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "Lucia goes undercover. The steroid choice here changes her for the rest of the game."
         },
         {
           "id": "m-watch-it",
@@ -6255,7 +6327,8 @@
                 "The starting store is placed on Washington Beach by one guide and Washington Island by another, and the outfit shop is called Nola or Doight d'Or."
               ]
             }
-          }
+          },
+          "hint": "A garage meeting that turns into a fight, an outfit choice that changes nothing, and a conversation."
         },
         {
           "id": "m-headliners",
@@ -6339,7 +6412,8 @@
                 "Payout and numbering vary between guides, and the chapter's own mission count differs by source."
               ]
             }
-          }
+          },
+          "hint": "Run a club launch — lights, VIP tables, then fighting off a takeover. Your table picks affect the payout."
         },
         {
           "id": "m-too-much-baggage",
@@ -6411,7 +6485,8 @@
                 "Numbering runs 9th in the chapter, 83rd and 85th overall."
               ]
             }
-          }
+          },
+          "hint": "An airport scouting job. The device goes behind the toilet, not at the office computers."
         },
         {
           "id": "m-adventures-in-babysitting",
@@ -6490,7 +6565,8 @@
                 "Guides place it 14th in the chapter, 86th and 91st overall."
               ]
             }
-          }
+          },
+          "hint": "Escort work at a nightclub that ends in a rooftop helicopter fight. Bring a rifle."
         },
         {
           "id": "m-fresh-evidence",
@@ -6586,7 +6662,8 @@
                 "Numbering runs 15, 89, 94 and 109 across guides."
               ]
             }
-          }
+          },
+          "hint": "A mansion break-in with a tiger, a key card and a wall puzzle. The longest Jason job in the chapter."
         },
         {
           "id": "m-childs-play",
@@ -6691,7 +6768,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A rescue that fails outright if the man you are protecting dies. Save first, and use Retry Checkpoint."
         },
         {
           "id": "m-power-play",
@@ -6798,7 +6876,8 @@
               "agreement": 3,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A break-in, a photo and an armoured truck job. Finish Bad Driver! before you start this."
         },
         {
           "id": "m-close-surveillance",
@@ -6884,7 +6963,8 @@
                 "The giver is listed as Karim or Raul, and the camera count and placement differ between guides — follow your own prompts. Numbering runs 19, 79, 91, 96 and 132."
               ]
             }
-          }
+          },
+          "hint": "Flown entirely as a drone from a parked van. Bring it home for the Professional bonus."
         },
         {
           "id": "m-delivery-method",
@@ -6961,7 +7041,8 @@
                 "Guides say this and Close Surveillance can swap order. One says the first hack is meant to fail and Jason reports back before continuing."
               ]
             }
-          }
+          },
+          "hint": "A disguised airport infiltration. Pull the fire alarm before trying the upstairs hack."
         },
         {
           "id": "m-team-building",
@@ -7033,7 +7114,8 @@
                 "The warehouse route and the steps after the fight differ between guides."
               ]
             }
-          }
+          },
+          "hint": "Lucia alone: a warehouse, a cage fight and a cut to negotiate. Push past the first offer."
         },
         {
           "id": "m-fully-catered",
@@ -7098,7 +7180,8 @@
                 "The drop-off is Rockridge in one guide and the Vanaro Shipping Terminal in another. Numbering runs 21, 22, 81 and 110."
               ]
             }
-          }
+          },
+          "hint": "Steal a catering truck off an airport lot, then fill bags back at base. No cash reward."
         },
         {
           "id": "m-vcia-takedown",
@@ -7191,7 +7274,8 @@
                 "Guides differ on who drives the baggage cart to the plane."
               ]
             }
-          }
+          },
+          "hint": "The airport heist. The five-minute rooftop run fails outright if you are spotted."
         },
         {
           "id": "m-tie-up-loose-ends",
@@ -7271,7 +7355,8 @@
                 "The giver is listed as Raul in one guide and the pair themselves in another; numbering runs 98, 103 and 109."
               ]
             }
-          }
+          },
+          "hint": "A waiting period with no marker at all. Calling Valentina back shortens it considerably."
         },
         {
           "id": "m-its-a-date",
@@ -7337,7 +7422,8 @@
                 "Whether this is required is disputed: PowerPyx marks it optional while GTABase lists it among the mandatory Chapter 4 missions needed for 100%. Doing it is cheap, so we would do it either way."
               ]
             }
-          }
+          },
+          "hint": "Buy one drink with both characters present, then walk out of the bar — paying does not end it."
         },
         {
           "id": "m-blood-sweat-and-gear",
@@ -7403,7 +7489,8 @@
                 "Numbering runs 84th and 89th. One guide's full step list was still marked as coming soon when we read it, so the detail here is thinner than most."
               ]
             }
-          }
+          },
+          "hint": "A gym session with nothing to win and nothing to buy. Short, and it opens the next job."
         },
         {
           "id": "m-amateur-hour",
@@ -7484,7 +7571,8 @@
                 "Mission numbers run 70, 84 and 87 across guides."
               ]
             }
-          }
+          },
+          "hint": "A pickup and a camper chase. Park in the marked spots, both of them, or it stalls."
         },
         {
           "id": "m-cash-injections",
@@ -7568,7 +7656,8 @@
                 "Mission numbers run 73, 83 and 88 across guides."
               ]
             }
-          }
+          },
+          "hint": "A deal that turns into a fight, then a chase to a motel lot. Ends with no Mission Passed banner."
         },
         {
           "id": "m-dirty-work",
@@ -7639,7 +7728,8 @@
                 "Guides disagree on where you meet Nate at the end — in a chair where you are, or at Ajax Gym."
               ]
             }
-          }
+          },
+          "hint": "A photography job from the shipping containers opposite a motel. No reward and nothing missable."
         },
         {
           "id": "m-sunset",
@@ -7740,7 +7830,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A marina fight and a boat chase. Get your money out of the bank before you start."
         },
         {
           "id": "m-starting-from-zero",
@@ -7821,7 +7912,8 @@
                 "One guide calls the item a figurine rather than a statue. GTABase files this as the Chapter 4 finale, which our list order does not reflect."
               ]
             }
-          }
+          },
+          "hint": "A careful drive across a city that is looking for you, then two pickups. The chapter closes here."
         }
       ],
       "guide": [
@@ -8013,7 +8105,8 @@
                 "Guides disagree on who controls the jets at the end, and on whether the mission pays anything at all beyond the Professional bonus."
               ]
             }
-          }
+          },
+          "hint": "Opens the chapter. A scouting flight, then a night infiltration — stay unseen for the bonus."
         },
         {
           "id": "m-taking-liberties",
@@ -8080,7 +8173,8 @@
                 "Numbering runs 88, 109 and 114 across guides."
               ]
             }
-          }
+          },
+          "hint": "Almost entirely a cutscene, around seven minutes, and nothing in it can be failed."
         },
         {
           "id": "m-vc-baby",
@@ -8151,7 +8245,8 @@
                 "Guides place this third or fourth in the chapter, and warn that its marker and the dog job's can be active at the same time."
               ]
             }
-          }
+          },
+          "hint": "One choice at the start decides whether this is over quickly or runs several minutes longer."
         },
         {
           "id": "m-doggie-bag",
@@ -8222,7 +8317,8 @@
                 "One guide says you cannot pick the dog up until the guards clear; another has you simply run past them."
               ]
             }
-          }
+          },
+          "hint": "A stealth job aboard a ship as Lucia. Take the drugged treat, and do not let your cargo drown."
         },
         {
           "id": "m-operation-savage-glory",
@@ -8308,7 +8404,8 @@
                 "Guides describe the Coast Guard infiltration and the helicopter sequences in very different levels of detail."
               ]
             }
-          }
+          },
+          "hint": "The longest mission in the game, close to fifty minutes. Make a save before you start."
         },
         {
           "id": "m-honest-abe",
@@ -8375,7 +8472,8 @@
                 "One guide attaches the advice about filling Family Savings to this mission; the money is actually needed in the one after it. Numbering runs 104, 112 and sixth in the chapter."
               ]
             }
-          }
+          },
+          "hint": "A single cutscene with no action. Start saving — the next mission asks for $150,000."
         },
         {
           "id": "m-unfinished-business",
@@ -8457,7 +8555,8 @@
               "agreement": 2,
               "conflicts": []
             }
-          }
+          },
+          "hint": "A payment and a meeting. $150,000, and the last free-roam window before the ending."
         },
         {
           "id": "m-protective-custody",
@@ -8553,7 +8652,8 @@
               "agreement": 3,
               "conflicts": []
             }
-          }
+          },
+          "hint": "The point of no return, with a confirmation prompt before it. Save, and keep that save."
         },
         {
           "id": "m-the-end-of-the-road",
@@ -8657,7 +8757,8 @@
               "agreement": 3,
               "conflicts": []
             }
-          }
+          },
+          "hint": "The final mission. Gear up with body armour and grenades; it ends on a choice."
         }
       ],
       "guide": [

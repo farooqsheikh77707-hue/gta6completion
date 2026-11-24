@@ -144,6 +144,11 @@
       "contentVersion": 29,
       "date": "2026-11-24",
       "summary": "The mission counter no longer contradicts the mission list. It said 91 while the list held 101 rows, because ten missions are classified differently by different guides - some call them story missions, others side jobs - and those ten were quietly left out of the percentage rather than shown. They are now counted on screen as disputed, and a line at the top of the missions page explains the difference in one sentence. A second counting fault went with it: the numbers under the progress bar were site-wide while the label named whatever page you were on, so the missions page described sixteen Strangers and Freaks strands as optional missions, and the activities page described the ninety-one story missions as activities. Both now count only what is actually on screen. Mission pages also link to the missables list, and say plainly when nothing is lost at that mission instead of leaving you to wonder."
+    },
+    {
+      "contentVersion": 30,
+      "date": "2026-11-24",
+      "summary": "Every one of the 101 missions now opens with a spoiler-free summary, and it is the first thing on the page rather than the fourth. These are written for the moment you are deciding whether you have time for a mission right now, so each one says what kind of job it is and what to expect - a drive, a stealth section, a cutscene with nothing to fail, or the fifty-minute marathon in Chapter 5 - and none of them says what happens in it. Several answer the question that actually sends people to a guide: the shortest job in the chapter is unblocking a sink, one mission has no marker and nothing to do but wait a day, and one ends when you walk out of the bar rather than when you pay. The summaries also replace the page description that search engines show, which until now said the same thing on all 101 pages. Chapter 5 is written to a stricter rule than the rest, because every mission name there is hidden: those summaries say only what the mission asks of you."
     }
   ]
 }

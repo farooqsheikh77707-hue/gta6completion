@@ -47,7 +47,15 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: `GTA 6 ${mission.name} — Walkthrough`,
-    description: `How to complete ${mission.name} in GTA 6, step by step. Part of ${chapter.name}, with what unlocks it and what it unlocks.`,
+    /*
+     * The spoiler-free summary doubles as the description, because it is
+     * written for exactly the moment a search result is read: what kind of
+     * mission is this and what am I in for. The template it replaced said the
+     * same thing on all 101 pages, which is worth nothing in a snippet.
+     */
+    description: mission.hint
+      ? `${mission.hint} Step-by-step walkthrough, sourced, with spoilers hidden until you reveal them.`
+      : `How to complete ${mission.name} in GTA 6, step by step. Part of ${chapter.name}, with what unlocks it and what it unlocks.`,
     path: `/missions/${missionSlug(mission.id)}`,
     indexable: missionPageIsIndexable(mission),
   });
@@ -112,7 +120,23 @@ export default async function MissionPage({
         GTA 6 {mission.name} walkthrough
       </h1>
 
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+      {/*
+       * The spoiler-free summary, and it sits here rather than below the facts
+       * box because of what it is for: someone deciding whether they have the
+       * time and the loadout for this mission right now. That answer should be
+       * the first thing on the page, not the fourth.
+       *
+       * It says what kind of job this is — a drive, a stealth section, a
+       * fifty-minute marathon, a cutscene with nothing to fail — and never
+       * what happens in it.
+       */}
+      {mission.hint ? (
+        <p className="mt-2 text-[15px] leading-relaxed text-ink/90">
+          {mission.hint}
+        </p>
+      ) : null}
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <VerificationBadge status={mission.verification.status} />
         {mission.character ? (
           <span className="text-xs text-muted">
@@ -220,10 +244,6 @@ export default async function MissionPage({
           </Link>
         </p>
       )}
-
-      {mission.hint ? (
-        <p className="mt-4 text-sm text-muted">{mission.hint}</p>
-      ) : null}
 
       {/* A real in-game photo of where the mission happens — the specific
           building where we have one, the region otherwise. */}
