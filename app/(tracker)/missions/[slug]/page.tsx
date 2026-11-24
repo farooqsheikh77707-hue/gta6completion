@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { VerificationBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
+import { HeistChainDiagram } from "@/components/HeistChainDiagram";
 import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { LastVerified } from "@/components/InfoSections";
 import { Faq } from "@/components/Faq";
@@ -307,6 +308,10 @@ export default async function MissionPage({
           </ul>
         </section>
       ) : null}
+
+      {/* Renders itself only on the three missions in the chain, and marks
+          which one you are reading. */}
+      <HeistChainDiagram currentId={mission.id} />
 
       {walkthrough && walkthrough.rewards.length > 0 ? (
         <section className="mt-8 text-sm">

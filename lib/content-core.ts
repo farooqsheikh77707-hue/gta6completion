@@ -296,23 +296,48 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
    * three of them render it and one interpolates it into a sentence.
    */
   const labels = new Map<string, string>();
+  /* Ids whose name is hidden until the reader reveals it. */
+  const hiddenIds = new Set<string>();
   for (const group of allGroups) {
     labels.set(group.id, group.name);
-    for (const item of group.items) labels.set(item.id, item.name);
+    for (const item of group.items) {
+      labels.set(item.id, item.name);
+      if (item.spoiler) hiddenIds.add(item.id);
+    }
   }
   for (const trophy of trophiesFile.trophies) labels.set(trophy.id, trophy.name);
 
-  const label = (id: string) => labels.get(id) ?? id;
+  /*
+   * A deadline that points at a spoiler-hidden mission does not get named.
+   *
+   * This bit me as soon as the label existed. Deadlines used to be free text,
+   * so resolving them to real names was an improvement everywhere except
+   * Chapter 5, where every mission name is hidden — and the label is rendered
+   * in three places plus an aria-label, so the names leaked onto the missables
+   * page and, worse, into the accessible description where a sighted reader
+   * was still being shielded.
+   *
+   * No exemption for naming its own deadline, which is what I tried first. On
+   * a mission's own page that would be harmless, but the missables page lists
+   * these claims with the entity name itself hidden — so a self-referencing
+   * deadline put the name straight back on screen. A hidden name is hidden
+   * everywhere or it is not hidden.
+   */
+  const labelFor = (deadlineId: string) =>
+    hiddenIds.has(deadlineId)
+      ? "a later mission"
+      : (labels.get(deadlineId) ?? deadlineId);
+
   for (const group of allGroups) {
     for (const item of group.items) {
       if (item.missable) {
-        item.missable.lockedAfterLabel = label(item.missable.lockedAfter);
+        item.missable.lockedAfterLabel = labelFor(item.missable.lockedAfter);
       }
     }
   }
   for (const trophy of trophiesFile.trophies) {
     if (trophy.missable) {
-      trophy.missable.lockedAfterLabel = label(trophy.missable.lockedAfter);
+      trophy.missable.lockedAfterLabel = labelFor(trophy.missable.lockedAfter);
     }
   }
 

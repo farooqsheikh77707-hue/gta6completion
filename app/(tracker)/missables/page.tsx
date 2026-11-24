@@ -5,9 +5,10 @@ import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { MissableList } from "@/components/MissableList";
+import { MissableTimeline } from "@/components/MissableTimeline";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { TrackerControls } from "@/components/Tracker";
-import { getMissables, getManifest } from "@/lib/content";
+import { getMissables, getManifest, getMissionGroups } from "@/lib/content";
 import {
   missablesPageIsIndexable,
   summariseMissables,
@@ -31,6 +32,7 @@ export default function MissablesPage() {
   const manifest = getManifest();
   const claims = getMissables();
   const summary = summariseMissables(claims);
+  const chapters = getMissionGroups();
 
   return (
     <Container width="content">
@@ -56,6 +58,35 @@ export default function MissablesPage() {
           <Stat label="Disputed" value={summary.disputed} tone="warn" />
           <Stat label="Recoverable" value={summary.recoverable} tone="muted" />
         </dl>
+      ) : null}
+
+      {/*
+       * The list answers "what can I lose". It cannot answer "how long have I
+       * got", because "before Tourist Trap" means nothing until you know
+       * Tourist Trap is the twentieth of twenty-two. One axis per chapter
+       * answers that, and shows the thing a list structurally cannot: where
+       * several windows shut on the same mission.
+       *
+       * Only chapters with two or more warnings get one. A single warning is
+       * a sentence, and a chart of one bar is decoration.
+       */}
+      {chapters.some(
+        (chapter) =>
+          chapter.items.filter((item) => item.status === "active" && item.missable)
+            .length >= 2,
+      ) ? (
+        <section className="mb-6">
+          <h2 className="text-section font-bold tracking-tight">
+            How long you have, chapter by chapter
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Each bar runs from the mission that opens the window to the one that
+            shuts it.
+          </p>
+          {chapters.map((chapter) => (
+            <MissableTimeline key={chapter.id} chapter={chapter} />
+          ))}
+        </section>
       ) : null}
 
       <TrackerControls />

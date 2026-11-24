@@ -19,6 +19,7 @@ import {
   getCollectibleGroup,
   getCollectibleGroups,
   getManifest,
+  getRequirementGroups,
   getSources,
   toSlimGroups,
 } from "@/lib/content";
@@ -33,6 +34,8 @@ import { CategoryGuide } from "@/components/CategoryGuide";
 import { Container } from "@/components/Container";
 import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { SetSizeChart } from "@/components/SetSizeChart";
+import { SourceThresholdChart } from "@/components/SourceThresholdChart";
+import type { TrackedGroup } from "@/lib/types";
 
 type RouteParams = { category: string };
 
@@ -123,6 +126,19 @@ export default async function CollectibleCategoryPage({
         />
       ) : null}
 
+      {/*
+       * Styles is fed by two sources and needs 70 of 79, so "can I just do the
+       * watches?" is the question the page gets asked. Prose answers it in
+       * three sentences of arithmetic; two bars under a threshold line answer
+       * it at a glance.
+       *
+       * Both figures come from the category breakdown rather than being
+       * written in, so the chart cannot drift from the numbers above it. The
+       * watches part is found by name and everything else is the scans, which
+       * is how the breakdown is actually shaped.
+       */}
+      {group.id === "styles" ? <StylesThreshold group={group} /> : null}
+
       <CategoryBreakdown
         group={group}
         heading={`All ${group.breakdown.length} ${group.name.toLowerCase()}`}
@@ -170,5 +186,65 @@ export default async function CollectibleCategoryPage({
         ])}
       />
     </Container>
+  );
+}
+
+/**
+ * Splits the Styles breakdown into its two real sources and charts them.
+ *
+ * The four parts are three kinds of magazine scan plus the watches, so the
+ * split is "the watches" against "everything else". Found by name rather than
+ * by position, and the chart is skipped entirely if the shape is not what we
+ * expect — a chart built on a guess about someone else's data is worse than no
+ * chart.
+ */
+function StylesThreshold({ group }: { group: TrackedGroup }) {
+  const parts = group.breakdown.filter(
+    (part): part is { name: string; total: number; note: string | null } =>
+      part.total !== null,
+  );
+  if (parts.length < 2) return null;
+
+  const watches = parts.find((part) => /watch/i.test(part.name));
+  const scans = parts.filter((part) => part !== watches);
+  if (!watches || scans.length === 0) return null;
+
+  const scanTotal = scans.reduce((n, part) => n + part.total, 0);
+  const total = scanTotal + watches.total;
+
+  /*
+   * The threshold is the 100% requirement, not the catalogue total.
+   *
+   * My first version read `group.total`, which is the 79 styles that exist,
+   * not the 70 you need — so the comparison said 79 of 79, found no slack and
+   * silently drew nothing. The number lives on the requirement the category is
+   * tracked through, which is what `trackedVia` points at.
+   */
+  const requirement = group.trackedVia
+    ? getRequirementGroups()
+        .flatMap((rg) => rg.requirements)
+        .find((r) => r.id === group.trackedVia && r.status === "active")
+    : undefined;
+
+  const required = requirement?.required ?? null;
+  if (required === null || required >= total) return null;
+
+  return (
+    <SourceThresholdChart
+      threshold={required}
+      sources={[
+        {
+          label: "Magazine scans",
+          value: scanTotal,
+          detail: scans.map((part) => part.total).join(" + "),
+        },
+        {
+          label: watches.name,
+          value: watches.total,
+          detail: "mostly Gang Operations",
+        },
+      ]}
+      caption={`You need ${required} of the ${total}. Scan every magazine and you still need ${required - scanTotal} watches; collect every watch and you still need ${required - watches.total} scans.`}
+    />
   );
 }

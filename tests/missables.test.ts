@@ -210,6 +210,32 @@ describe("published missable claims", () => {
     }
   });
 
+  /*
+   * This leaked twice in one day. Giving deadlines a readable label turned
+   * "before the chapter ends" into a real mission name, which is an
+   * improvement everywhere except Chapter 5, where every name is hidden. It
+   * reached the missables page and an aria-label before being caught.
+   *
+   * Not even its own name. That exemption looked safe and was not: the
+   * missables page lists these claims with the entity name itself hidden, so a
+   * self-referencing deadline printed it straight back onto the page.
+   */
+  it("never name a spoiler-hidden mission as a deadline", () => {
+    const hiddenNames = new Set<string>();
+    for (const group of bundle.allGroups) {
+      for (const item of group.items) {
+        if (item.spoiler && item.status === "active") hiddenNames.add(item.name);
+      }
+    }
+    expect(hiddenNames.size).toBeGreaterThan(0);
+
+    const leaks = claims
+      .filter((claim) => hiddenNames.has(claim.missable.lockedAfterLabel ?? ""))
+      .map((claim) => `${claim.entityId} names "${claim.missable.lockedAfterLabel}"`);
+
+    expect(leaks).toEqual([]);
+  });
+
   it("never assert permanent loss without evidence of their own", () => {
     for (const claim of claims) {
       if (claim.missable.permanent !== true) continue;
