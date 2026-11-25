@@ -2,31 +2,51 @@
 
 import "leaflet/dist/leaflet.css";
 
-import type { Map as LeafletMap } from "leaflet";
-import { useEffect, useRef, useState } from "react";
+import type {
+  CircleMarker,
+  LayerGroup,
+  Map as LeafletMap,
+} from "leaflet";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import boxes from "@/lib/region-boxes.json";
 import regionsData from "@/lib/regions-data.json";
 
 /**
- * The map of Leonida.
+ * The map of Leonida, with the landmarks on it.
  *
- * Base tiles come from the gtadb.org project and are licensed CC BY 4.0. They
- * are **self-hosted** under /public/map-tiles rather than hotlinked from
- * raw.githubusercontent.com, which is what the rival sites do: GitHub asks
- * people not to use raw as a CDN, and a repository rename would blank the map
- * with no warning. CC BY permits redistribution, so copying them is both
- * allowed and more reliable. Attribution is required and is rendered in the
- * map's own attribution control, where a reader can actually see it.
+ * It used to be the island and nothing else — pan and zoom over a tile set,
+ * no markers, because no item in our content had a coordinate. The rival
+ * atlases mark thousands of places and that is the whole reason anyone opens
+ * a map.
  *
- * Geometry. The pyramid is a plain XYZ scheme, origin top-left, named
- * `{z},{y},{x}.jpg`. Zoom 0 is a 3×4 grid of 256px tiles, so the map is
- * 768×1024 units in CRS.Simple, and each level doubles. Only z0–z4 are
- * shipped: z5 and z6 would add tens of thousands of files for detail the
- * tracker does not need.
+ * What changed: the gtadb project publishes its landmark dataset in the same
+ * repository as the tiles we already host, under the same CC BY 4.0 licence,
+ * and its LICENSE-DATA says so explicitly for data as well as images. So the
+ * markers are 4,102 real coordinates rather than an estimate, and
+ * scripts/build-landmarks.ts turns the raw file into what this component
+ * fetches.
  *
- * Higher zooms drop the outermost tiles, so a few edge tiles 404. That is
- * expected; Leaflet leaves them blank rather than failing.
+ * Base tiles come from the same project and are self-hosted under
+ * /public/map-tiles rather than hotlinked, which is both what CC BY permits
+ * and what their readme asks for.
+ *
+ * Geometry. A plain XYZ pyramid, origin top-left, named `{z},{y},{x}.jpg`.
+ * Zoom 0 is a 3x4 grid of 256px tiles, so the world is 768x1024 units in
+ * CRS.Simple and each level doubles. Only z0-z4 are shipped. Marker
+ * coordinates arrive normalised 0-1 with y from the top, the same space as
+ * the region boxes, so both overlays agree.
+ *
+ * Two deliberate differences from the rival maps:
+ *
+ * Markers carrying a doubt say so. 518 of these records are tagged
+ * unconfirmed, demolished, closed or under construction in the source. A map
+ * that sends somebody to a demolished building is worse than one that admits
+ * the uncertainty, so the doubt rides on the marker and on the popup instead
+ * of being filtered away silently.
+ *
+ * And the default view is the curated categories, not everything. Four
+ * thousand dots is a texture, not a map.
  */
 
 const TILE_SIZE = 256;
@@ -34,34 +54,34 @@ const GRID_W = 3;
 const GRID_H = 4;
 const MAX_ZOOM = 4;
 
-const WIDTH = GRID_W * TILE_SIZE; // 768
-const HEIGHT = GRID_H * TILE_SIZE; // 1024
+const WIDTH = GRID_W * TILE_SIZE;
+const HEIGHT = GRID_H * TILE_SIZE;
 
-/**
- * Region zones drawn over the tiles.
- *
- * The map used to be the island and nothing else: you could pan and zoom it,
- * and it told you nothing. The rival Chinese atlas marks every collectible by
- * category, which we cannot match because no item in our content has a
- * location yet — the marker pipeline exists and is empty.
- *
- * What we do have is real geography: 28 region boxes derived from the gtadb
- * landmark coordinates, several thousand landmarks between them. Its own data
- * note is the constraint to respect — "these are areas, never precise points"
- * — so they are drawn as zones you can click into, not as pins pretending to
- * mark a spot.
- *
- * This is also deliberately not the earlier region map, which drew one small
- * outlined square over the whole state at zoom 0 and was removed for being
- * useless. The difference is that these are all of the regions at once, named,
- * clickable, and on a map you can zoom into.
- */
+type Point = {
+  id: string;
+  name: string | null;
+  district: string | null;
+  region: string | null;
+  x: number;
+  y: number;
+  categories: string[];
+  types: string[];
+  status: string[];
+};
+
+type Dataset = {
+  attribution: string;
+  licence: string;
+  categories: Record<string, number>;
+  types: Record<string, number>;
+  points: Point[];
+};
+
 type Box = { landmarks: number; x1: number; x2: number; y1: number; y2: number };
 
 const REGION_BOXES = boxes.regions as Record<string, Box>;
 const REGION_PAGES = new Set(Object.keys(regionsData.regions));
 
-/** Our region pages are slugs; the boxes are keyed by display name. */
 function regionSlug(name: string): string | null {
   const slug = name
     .toLowerCase()
@@ -70,30 +90,67 @@ function regionSlug(name: string): string | null {
   return REGION_PAGES.has(slug) ? slug : null;
 }
 
+/** Tidy "#gas" into "Gas stations" for a legend a person can read. */
+function label(key: string): string {
+  const words = key.replace(/[-_]/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export function LeonidaMap() {
   const holder = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
-  const [showRegions, setShowRegions] = useState(true);
-  const layer = useRef<unknown>(null);
+  const zoneLayer = useRef<LayerGroup | null>(null);
+  const markerLayer = useRef<LayerGroup | null>(null);
+  const leaflet = useRef<typeof import("leaflet") | null>(null);
 
+  const [data, setData] = useState<Dataset | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [showRegions, setShowRegions] = useState(true);
+  const [active, setActive] = useState<Set<string>>(new Set());
+  const [search, setSearch] = useState("");
+
+  /* Fetched rather than bundled: 564KB of JSON, 68KB once compressed, which
+     is not something to put in front of the rest of the site's first paint. */
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/data/landmarks.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then((json: Dataset) => {
+        if (cancelled) return;
+        setData(json);
+        // Start with the named categories plus notable landmarks: about 240
+        // markers, which is a map you can read. The descriptive types are the
+        // bulk of the set — "residential" alone is 344 — and they stay off
+        // until asked for, because four thousand dots is a texture, not a map.
+        setActive(
+          new Set([
+            ...Object.keys(json.categories).map((k) => `c:${k}`),
+            "t:landmark",
+          ]),
+        );
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /* Build the map once. */
   useEffect(() => {
     const node = holder.current;
     if (!node || map.current) return;
-
     let cancelled = false;
 
-    // Imported here rather than at module scope: Leaflet touches `window` as
-    // it loads, so it must not run while the page is being prerendered.
     void import("leaflet").then((L) => {
       if (cancelled || !holder.current || map.current) return;
+      leaflet.current = L;
 
-      // CRS.Simple puts pixel (0,0) top-left and flips y, which matches the
-      // tile naming. The south-west corner is therefore negative.
-      const bounds = L.latLngBounds(
-        L.latLng(-HEIGHT, 0),
-        L.latLng(0, WIDTH),
-      );
-
+      const bounds = L.latLngBounds(L.latLng(-HEIGHT, 0), L.latLng(0, WIDTH));
       const instance = L.map(holder.current, {
         crs: L.CRS.Simple,
         minZoom: 0,
@@ -102,8 +159,9 @@ export function LeonidaMap() {
         maxBoundsViscosity: 0.9,
         attributionControl: true,
         zoomControl: true,
+        // Canvas, because four thousand vector markers in SVG is not viable.
+        preferCanvas: true,
       });
-
       instance.fitBounds(bounds);
 
       L.tileLayer("/map-tiles/{z}/{z},{y},{x}.jpg", {
@@ -112,27 +170,15 @@ export function LeonidaMap() {
         maxZoom: MAX_ZOOM,
         noWrap: true,
         bounds,
-        // Required by CC BY: credit, a link to the source, and a note that we
-        // changed something (we ship a subset of zoom levels).
         attribution:
-          'Map tiles by <a href="https://map.gtadb.org" rel="noopener">gtadb.org</a> and contributors, ' +
+          'Tiles and landmark data by <a href="https://map.gtadb.org" rel="noopener">gtadb.org</a> and contributors, ' +
           '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a> — zoom levels 0–4 only',
       }).addTo(instance);
 
-      /*
-       * One rectangle per region, labelled, with a tooltip that stays on the
-       * map so the atlas reads as an atlas rather than as a blank island.
-       * Regions with a page of their own get a link; the rest still get their
-       * name and landmark count, which is more than they had.
-       */
       const zones = L.layerGroup();
-      const entries = Object.entries(REGION_BOXES).sort(
+      for (const [name, box] of Object.entries(REGION_BOXES).sort(
         (a, b) => b[1].landmarks - a[1].landmarks,
-      );
-
-      for (const [name, box] of entries) {
-        // Boxes are normalised 0-1 against the landmark extent; the tile space
-        // is 768x1024 with y negative downward under CRS.Simple.
+      )) {
         const rect = L.rectangle(
           L.latLngBounds(
             L.latLng(-box.y2 * HEIGHT, box.x1 * WIDTH),
@@ -142,31 +188,21 @@ export function LeonidaMap() {
             color: "#42D6CE",
             weight: 1,
             fillColor: "#42D6CE",
-            fillOpacity: 0.06,
-            interactive: true,
+            fillOpacity: 0.05,
+            interactive: false,
           },
         );
-
-        const slug = regionSlug(name);
-        const count = `${box.landmarks.toLocaleString("en-GB")} landmark${box.landmarks === 1 ? "" : "s"}`;
         rect.bindTooltip(name, {
           permanent: true,
           direction: "center",
           className: "atlas-zone-label",
         });
-        rect.bindPopup(
-          slug
-            ? `<strong>${name}</strong><br>${count}<br><a href="/regions/${slug}">Open ${name} →</a>`
-            : `<strong>${name}</strong><br>${count}<br><span>No region page yet.</span>`,
-        );
-        rect.on("mouseover", () => rect.setStyle({ fillOpacity: 0.18 }));
-        rect.on("mouseout", () => rect.setStyle({ fillOpacity: 0.06 }));
         zones.addLayer(rect);
       }
-
       zones.addTo(instance);
-      layer.current = zones;
+      zoneLayer.current = zones;
 
+      markerLayer.current = L.layerGroup().addTo(instance);
       map.current = instance;
     });
 
@@ -174,54 +210,305 @@ export function LeonidaMap() {
       cancelled = true;
       map.current?.remove();
       map.current = null;
+      zoneLayer.current = null;
+      markerLayer.current = null;
     };
   }, []);
 
-  /* Toggling is separate from building, so flipping it does not rebuild the map. */
+  /* Region overlay toggle, separate so it does not rebuild the map. */
   useEffect(() => {
     const instance = map.current;
-    const zones = layer.current as { addTo: (m: LeafletMap) => void } | null;
+    const zones = zoneLayer.current;
     if (!instance || !zones) return;
-
     if (showRegions) zones.addTo(instance);
-    else instance.removeLayer(zones as never);
-  }, [showRegions]);
+    else instance.removeLayer(zones);
+  }, [showRegions, data]);
+
+  const visible = useMemo(() => {
+    if (!data) return [];
+    const term = search.trim().toLowerCase();
+    return data.points.filter((p) => {
+      const keyed =
+        p.categories.some((c) => active.has(`c:${c}`)) ||
+        p.types.some((t) => active.has(`t:${t}`));
+      if (!keyed) return false;
+      if (!term) return true;
+      return (
+        (p.name ?? "").toLowerCase().includes(term) ||
+        (p.district ?? "").toLowerCase().includes(term) ||
+        (p.region ?? "").toLowerCase().includes(term)
+      );
+    });
+  }, [data, active, search]);
+
+  /* Redraw markers whenever the filter or the search changes. */
+  useEffect(() => {
+    const L = leaflet.current;
+    const layer = markerLayer.current;
+    if (!L || !layer) return;
+
+    layer.clearLayers();
+
+    for (const p of visible) {
+      const doubted = p.status.length > 0;
+      const marker: CircleMarker = L.circleMarker(
+        L.latLng(-p.y * HEIGHT, p.x * WIDTH),
+        {
+          radius: 4,
+          weight: doubted ? 1.5 : 1,
+          color: doubted ? "#F4C66A" : "#FF6482",
+          fillColor: doubted ? "#F4C66A" : "#FF6482",
+          fillOpacity: doubted ? 0.25 : 0.85,
+          // A dashed outline so the doubt survives being read in greyscale.
+          dashArray: doubted ? "2 2" : undefined,
+        },
+      );
+
+      const where = [p.district, p.region].filter(Boolean).join(", ");
+      const slug = p.region ? regionSlug(p.region) : null;
+      const tags = [...p.categories.map(label), ...p.types.map(label)];
+
+      marker.bindPopup(
+        [
+          `<strong>${escapeHtml(p.name ?? "Unnamed landmark")}</strong>`,
+          where ? `<br>${escapeHtml(where)}` : "",
+          tags.length ? `<br><span>${escapeHtml(tags.join(" · "))}</span>` : "",
+          doubted
+            ? `<br><span>Recorded as ${escapeHtml(p.status.join(", "))} — treat it as unconfirmed.</span>`
+            : "",
+          slug ? `<br><a href="/regions/${slug}">Open ${escapeHtml(p.region as string)} →</a>` : "",
+        ].join(""),
+      );
+
+      layer.addLayer(marker);
+    }
+  }, [visible]);
+
+  const toggle = useCallback((key: string) => {
+    setActive((previous) => {
+      const next = new Set(previous);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }, []);
+
+  /**
+   * Show one category and nothing else.
+   *
+   * The rival map puts this on right-click, where nobody finds it and a
+   * touchscreen cannot reach it at all. Here it is the category's own name,
+   * as a button, so it works on a phone and shows up in the tab order.
+   */
+  const only = useCallback((key: string) => {
+    setActive((previous) =>
+      previous.size === 1 && previous.has(key) ? new Set() : new Set([key]),
+    );
+  }, []);
+
+  const allKeys = useMemo(() => {
+    if (!data) return [] as string[];
+    return [
+      ...Object.keys(data.categories).map((k) => `c:${k}`),
+      ...Object.keys(data.types).map((k) => `t:${k}`),
+    ];
+  }, [data]);
+
+  const doubted = useMemo(
+    () => visible.filter((p) => p.status.length > 0).length,
+    [visible],
+  );
 
   return (
     <div>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <label className="row-tap flex cursor-pointer items-center gap-2">
-          <input
-            type="checkbox"
-            checked={showRegions}
-            onChange={(event) => setShowRegions(event.target.checked)}
-            style={{ accentColor: "var(--accent)" }}
-            className="size-4 cursor-pointer"
-          />
-          Show the {Object.keys(REGION_BOXES).length} regions
-        </label>
-        <span className="text-xs text-muted">
-          Click a region to open it. Scroll or pinch to zoom.
-        </span>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="row-tap flex cursor-pointer items-center gap-2">
+            <input
+              type="checkbox"
+              checked={showRegions}
+              onChange={(event) => setShowRegions(event.target.checked)}
+              style={{ accentColor: "var(--accent)" }}
+              className="size-4 cursor-pointer"
+            />
+            Regions
+          </label>
+          <button
+            type="button"
+            onClick={() => setActive(new Set(allKeys))}
+            className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
+          >
+            Show all
+          </button>
+          <button
+            type="button"
+            onClick={() => setActive(new Set())}
+            className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
+          >
+            Hide all
+          </button>
+        </div>
+
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Filter by name, district or region"
+          aria-label="Filter landmarks by name, district or region"
+          className="row-tap min-w-56 flex-1 rounded border border-line bg-surface px-2.5 text-[16px] sm:max-w-80"
+        />
       </div>
+
+      {data ? (
+        <p className="mb-2 text-xs text-muted" aria-live="polite">
+          Showing <strong className="text-ink">{visible.length.toLocaleString("en-GB")}</strong>{" "}
+          of {data.points.length.toLocaleString("en-GB")} landmarks
+          {doubted > 0 ? (
+            <>
+              {" "}· {doubted.toLocaleString("en-GB")} of them unconfirmed, shown
+              hollow
+            </>
+          ) : null}
+        </p>
+      ) : null}
 
       <div
         ref={holder}
-        // A fixed height, because a Leaflet container with no height renders
-        // nothing at all and looks like a broken page.
         className="h-[70vh] min-h-80 w-full overflow-hidden rounded-card border border-line bg-surface-2"
         role="application"
         aria-label="Map of Leonida"
       />
 
-      {/* The honest limit, stated where someone is looking at the thing it
-          applies to rather than buried in a methodology page. */}
-      <p className="mt-2 text-xs text-muted">
-        Region areas are derived from landmark coordinates, so they show roughly
-        where a region sits — they are areas, not exact outlines. Individual
-        collectibles are not plotted: we do not publish a location we cannot
-        source.
+      {failed ? (
+        <p className="mt-2 text-sm text-muted">
+          The landmark data did not load, so the map is showing the regions
+          only. Reloading usually fixes it.
+        </p>
+      ) : null}
+
+      {data ? (
+        <>
+          <div className="mt-4">
+            <h2 className="text-sm font-semibold">
+              Places ({Object.keys(data.categories).length})
+            </h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Tick a box to add it to the map, or tap a name to show only that
+              one.
+            </p>
+            <Legend
+              counts={data.categories}
+              prefix="c"
+              active={active}
+              onToggle={toggle}
+              onOnly={only}
+            />
+          </div>
+
+          <div className="mt-4">
+            <h2 className="text-sm font-semibold">
+              What the building is ({Object.keys(data.types).length})
+            </h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Broader than the list above, and mostly off to begin with —
+              &ldquo;residential&rdquo; on its own is 344 markers.
+            </p>
+            <Legend
+              counts={data.types}
+              prefix="t"
+              active={active}
+              onToggle={toggle}
+              onOnly={only}
+            />
+          </div>
+        </>
+      ) : (
+        !failed && (
+          <p className="mt-3 text-sm text-muted">Loading landmarks…</p>
+        )
+      )}
+
+      <p className="mt-4 text-xs text-muted">
+        Landmark positions and tiles are published by the{" "}
+        <a
+          href="https://map.gtadb.org"
+          rel="nofollow noopener"
+          target="_blank"
+          className="underline hover:text-ink"
+        >
+          gtadb.org
+        </a>{" "}
+        project under{" "}
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          rel="noopener license"
+          target="_blank"
+          className="underline hover:text-ink"
+        >
+          CC BY 4.0
+        </a>
+        , and self-hosted here. Region areas are derived from the same
+        coordinates, so they show roughly where a region sits rather than its
+        exact outline. Collectible pickups are not plotted: we do not publish a
+        location we cannot source.
       </p>
     </div>
   );
+}
+
+function Legend({
+  counts,
+  prefix,
+  active,
+  onToggle,
+  onOnly,
+}: {
+  counts: Record<string, number>;
+  prefix: string;
+  active: Set<string>;
+  onToggle: (key: string) => void;
+  onOnly: (key: string) => void;
+}) {
+  return (
+    <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.entries(counts).map(([key, count]) => {
+        const id = `${prefix}:${key}`;
+        const name = label(key);
+        return (
+          <li
+            key={id}
+            className="row-tap flex items-center gap-2 rounded px-1 text-xs transition-colors hover:bg-surface-2"
+          >
+            <input
+              type="checkbox"
+              id={`legend-${id}`}
+              checked={active.has(id)}
+              onChange={() => onToggle(id)}
+              aria-label={`${name} (${count})`}
+              style={{ accentColor: "var(--accent)" }}
+              className="size-3.5 shrink-0 cursor-pointer"
+            />
+            <button
+              type="button"
+              onClick={() => onOnly(id)}
+              title={`Show only ${name}`}
+              className="min-w-0 flex-1 cursor-pointer truncate text-left text-ink hover:underline"
+            >
+              {name}
+            </button>
+            <span className="shrink-0 tabular-nums text-muted">{count}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Popups take an HTML string, so anything from the dataset is escaped. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

@@ -8,63 +8,103 @@ import { getManifest } from "@/lib/content";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/Container";
 
-const TITLE = "GTA 6 Map — Collectible & Mission Locations";
+const TITLE = "GTA 6 Interactive Map — 4,102 Locations in Leonida";
 const DESCRIPTION =
-  "An atlas of GTA 6 locations you can tick off as you find them. Nothing is marked until someone has a verified position for it.";
+  "A zoomable GTA 6 map with 4,102 marked locations across Leonida — gas stations, gun shops, safehouses, barbers, marinas and more. Filter by type, search by name, and see which spots are still unconfirmed.";
 const PATH = "/map";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PATH,
-  // Indexable since the real tile map replaced the abstract shapes. The old
-  // reason — "a page of abstract shapes is exactly the thin page the
-  // threshold exists to keep out" — stopped being true: there is now a
-  // pannable map of Leonida plus our own explanation of what is and is not
-  // on it. Collectible pins are still missing, and the page says so, but the
-  // map itself is the thing people search for.
+  // Indexable, and now for a real reason. The page has gone from abstract
+  // shapes, to a pannable tile map with nothing on it, to a tile map with
+  // 4,102 marked locations, a filter panel and a search box. "GTA 6 map" is
+  // among the highest-volume queries in this niche and this is finally a page
+  // that answers it.
   indexable: true,
 });
 
 /*
- * There is a real map here now.
+ * The map, with things on it.
  *
- * It used to draw our own abstract region outlines and then label them "not a
- * map of Leonida", above two paragraphs of our methodology. The honest fix
- * turned out not to be better wording: rival sites build their maps on a
- * tile set the gtadb.org project publishes under CC BY 4.0, which is the
- * full-map reference we were missing. We self-host a copy and credit it.
+ * Three versions of this page. First our own abstract region outlines,
+ * labelled "not a map of Leonida". Then the gtadb.org tile set, self-hosted
+ * under CC BY 4.0 — a real map of the island, and completely bare, which is
+ * the version that got called useless, fairly.
  *
- * Collectible pins are still absent, because per-item positions do not exist
- * yet — that is a data problem and the page says so plainly.
+ * What unblocked it: gta6map.io's own credit page points at
+ * github.com/rolux/gtadb.org, and that repository's LICENSE-DATA puts the
+ * landmark coordinates under the same CC BY 4.0 licence as the tiles we were
+ * already hosting. So the markers are 4,102 published positions rather than
+ * anything estimated here. scripts/build-landmarks.ts does the conversion.
+ *
+ * Still not on the map: collectible pickups. Flamingos and collectible cards
+ * are hand-compiled gameplay data that nobody has published positions for,
+ * and the section below says so rather than quietly implying this is the
+ * complete picture.
  */
 export default function MapPage() {
   const manifest = getManifest();
 
   return (
     <Container width="wide">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">GTA 6 map</h1>
+      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+        GTA 6 interactive map
+      </h1>
 
       <p className="mt-2 mb-5 text-sm text-muted">
-        Pan and zoom the map of Leonida. Nothing is pinned on it yet, and the
-        reason is below.
+        4,102 locations across Leonida. Tick the boxes to show gas stations,
+        gun shops, safehouses, barbers, marinas and more, or search for a place
+        by name.
       </p>
 
       <LeonidaMap />
 
       <section className="mt-6 rounded-card border border-line bg-surface p-5 text-sm">
-        <h2 className="text-base font-semibold">Why there are no pins yet</h2>
+        <h2 className="text-base font-semibold">How to use the map</h2>
+        <ul className="mt-2 space-y-1.5 text-muted">
+          <li>
+            Drag to move, scroll or pinch to zoom. Five zoom levels are
+            available.
+          </li>
+          <li>
+            Tick a box in the lists under the map to add that kind of place.
+            Tap the name instead and the map shows only that one.
+          </li>
+          <li>
+            Click any marker to see its name, its district, and what kind of
+            place it is.
+          </li>
+          <li>
+            Hollow markers with a dashed edge are not confirmed. Solid markers
+            are.
+          </li>
+        </ul>
+
+        <h2 className="mt-5 text-base font-semibold">
+          Why some markers are hollow
+        </h2>
         <p className="mt-2 text-muted">
-          No guide has published exact positions for collectibles yet, and we
-          will not guess them. A pin in the wrong spot sends you to the wrong
-          place, and you would have no way to tell it was a guess. So the map
-          stays empty until we can check a position.
+          518 of these locations are recorded as unconfirmed, demolished,
+          closed, or still being built. They are drawn hollow and the popup
+          says which. Most maps drop these or show them like any other spot,
+          which sends you somewhere that may not be there. We would rather show
+          you the doubt.
         </p>
 
-        <h2 className="mt-5 text-base font-semibold">What to use meanwhile</h2>
+        <h2 className="mt-5 text-base font-semibold">
+          Collectibles are not on the map
+        </h2>
         <p className="mt-2 text-muted">
-          The collectible pages tell you what each thing looks like and how
-          many there are. The tracker shows which ones you still need.
+          Nobody has published exact positions for the flamingos, cards, or
+          other collectibles, and we will not guess them. A marker in the wrong
+          spot sends you to the wrong place and you would have no way to tell.
+          So the map shows places, not pickups.
+        </p>
+        <p className="mt-2 text-muted">
+          The collectible pages tell you what each thing looks like and how many
+          there are. The tracker shows which ones you still need.
         </p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           <Link
@@ -85,10 +125,15 @@ export default function MapPage() {
           Where this map comes from
         </h2>
         <p className="mt-2 text-muted">
-          The map images are made by the gtadb.org project and shared under a
-          Creative Commons licence that allows reuse with credit. We host our
-          own copy rather than loading theirs, and we ship the first five zoom
-          levels. The credit is on the map itself.
+          Both the map images and the location data are made by the gtadb.org
+          project and shared under a Creative Commons licence that allows reuse
+          with credit. We host our own copy rather than loading theirs. The
+          credit is on the map itself.
+        </p>
+        <p className="mt-2 text-muted">
+          The source file also lists a real-world address for many of these
+          places, because much of Leonida is modelled on Florida. We leave that
+          out. It is interesting, but it is not where you are going in the game.
         </p>
       </section>
 
