@@ -40,7 +40,11 @@ export function MissionImages({
           <figure key={image.src}>
             <Image
               src={image.src}
-              alt={`${image.shows} in GTA 6 — ${image.caption}`}
+              /* The written description, not the caption. A screen reader
+                 wants to know what the photograph shows; the caption's job is
+                 to say why it is on the page, and it is read out separately
+                 as part of the figure. */
+              alt={`${image.alt} GTA 6, ${image.shows}.`}
               width={1120}
               height={630}
               sizes="(max-width: 768px) 100vw, 768px"

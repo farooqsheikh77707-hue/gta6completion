@@ -17,7 +17,6 @@ import { getManifest, getMissionGroups, getTrophies } from "@/lib/content";
 import {
   findMission,
   missionPageIsIndexable,
-  missionPlace,
   missionSlug,
   missionVideo,
   missionsWithPages,
@@ -265,7 +264,6 @@ export default async function MissionPage({
         />
       ) : (
         <LandmarkPhoto
-          place={missionPlace(mission.id)}
           region={mission.region}
           context={mission.name}
           priority

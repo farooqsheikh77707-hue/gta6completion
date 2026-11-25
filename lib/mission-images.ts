@@ -24,7 +24,17 @@ export type MissionImage = {
   src: string;
   /** What the photograph is of. */
   shows: string;
-  /** Our own words, shown under the image. */
+  /**
+   * What is in the picture, for somebody who cannot see it.
+   *
+   * Separate from `caption` on purpose. The caption says why the image is on
+   * the page — "the bag is in a locker inside this building" — which is an
+   * instruction, not a description. Feeding that to a screen reader as alt
+   * text describes the instruction twice and the photograph never. Validation
+   * rejects an entry where the two strings match.
+   */
+  alt: string;
+  /** Why the image is here. Shown under it, to everybody. */
   caption: string;
   /** 1-based index into the mission's walkthrough steps, or null for the page. */
   illustratesStep: number | null;
@@ -121,6 +131,14 @@ export function assertManifest(
       }
 
       if (!image.caption.trim()) problems.push(`${where}: empty caption`);
+
+      if (!image.alt?.trim()) {
+        problems.push(`${where}: empty alt text`);
+      } else if (image.alt.trim() === image.caption.trim()) {
+        problems.push(
+          `${where}: alt text repeats the caption, so it describes the instruction rather than the picture`,
+        );
+      }
     });
 
     const seen = new Set<string>();
