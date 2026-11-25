@@ -6,6 +6,8 @@ import { VerificationBadge } from "@/components/Badge";
 import { Container } from "@/components/Container";
 import { HeistChainDiagram } from "@/components/HeistChainDiagram";
 import { LandmarkPhoto } from "@/components/LandmarkPhoto";
+import { MissionImages } from "@/components/MissionImages";
+import { missionImages } from "@/lib/mission-images";
 import { LastVerified } from "@/components/InfoSections";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -77,6 +79,7 @@ export default async function MissionPage({
   const next = nextInChapter(chapter, mission);
   const walkthrough = mission.walkthrough;
   const video = missionVideo(mission.id);
+  const manifestImages = missionImages(mission.id);
 
   /*
    * The mission immediately before this one, and what has to be done first.
@@ -246,14 +249,28 @@ export default async function MissionPage({
         </p>
       )}
 
-      {/* A real in-game photo of where the mission happens — the specific
-          building where we have one, the region otherwise. */}
-      <LandmarkPhoto
-        place={missionPlace(mission.id)}
-        region={mission.region}
-        context={mission.name}
-        priority
-      />
+      {/*
+       * Two sources of images, in priority order.
+       *
+       * The manifest holds images somebody has deliberately tied to this
+       * mission and to a step within it, with the licence recorded per image.
+       * Where it covers a mission it is strictly better than resolving a region
+       * to a picture of the county, so it wins and the fallback is skipped —
+       * otherwise the same photograph renders twice.
+       */}
+      {manifestImages.length > 0 ? (
+        <MissionImages
+          missionId={mission.id}
+          stepHeadings={walkthrough?.steps.map((step) => step.heading) ?? []}
+        />
+      ) : (
+        <LandmarkPhoto
+          place={missionPlace(mission.id)}
+          region={mission.region}
+          context={mission.name}
+          priority
+        />
+      )}
 
       {/*
        * The region map was removed from here on 23 November.

@@ -1,0 +1,35 @@
+{
+  "note": "Images mapped to the permanent mission id that owns them, and to the walkthrough step each one illustrates. Keyed by mission id rather than by slug or position because ids never change: they are what share links encode. One mission may hold several images. The licence field is not decoration - the manifest's job is to prove we may publish each file, so an entry without a resolvable licence fails validation rather than rendering.",
+  "startedAt": "2026-11-25",
+  "licences": {
+    "cc-by-4.0": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUse": true,
+      "requiresCredit": true
+    }
+  },
+  "sources": {
+    "gtadb": {
+      "name": "gtadb.org",
+      "url": "https://map.gtadb.org",
+      "note": "The project's own in-game captures of Leonida landmarks, published under CC BY 4.0. Self-hosted rather than hotlinked."
+    }
+  },
+  "missions": {
+    "m-gear-up": {
+      "images": [
+        {
+          "src": "/landmarks/place-ammu-nation.jpg",
+          "shows": "Phil's Ammu-Nation",
+          "caption": "The gun shop the mission opens at. Andrew is inside.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-25"
+        }
+      ]
+    }
+  }
+}
