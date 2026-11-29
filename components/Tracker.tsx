@@ -17,6 +17,7 @@ import {
   computeCompletion,
 } from "@/lib/completion";
 import type { CompletionGroupInput, GroupCompletion } from "@/lib/completion";
+import { isDisputed } from "@/lib/types";
 import type { TrackedGroup } from "@/lib/types";
 
 /**
@@ -26,13 +27,37 @@ import type { TrackedGroup } from "@/lib/types";
  * same number on every page. `displayGroups` is the full content for this page
  * only, which keeps per-page JS down.
  */
-export type ItemFilter = "all" | "remaining" | "completed";
+/**
+ * `disputed` is the brief's "Disputed/Provisional" filter, narrowed.
+ *
+ * It started as "disputed or unconfirmed" and that was useless: every one of
+ * the 207 active items is `community-reported`, because nothing has been
+ * confirmed in game, so the option would have matched everything and
+ * filtered nothing. A control that appears to do something and does not is
+ * worse than no control.
+ *
+ * What actually separates items is whether their sources contradict each
+ * other, which 49 of the 207 do. That is the thing a completionist wants to
+ * see before trusting a count, so it is what the filter finds.
+ *
+ * Offered only on pages that contain such an item, which is what the brief's
+ * "where applicable" has to mean in practice.
+ */
+export type ItemFilter = "all" | "remaining" | "completed" | "disputed";
+
+/** Sources contradict each other, or the item is flagged outright. */
+function sourcesDisagree(item: TrackedGroup["items"][number]): boolean {
+  return (
+    isDisputed(item.verification.status) ||
+    (item.evidence?.conflicts.length ?? 0) > 0
+  );
+}
 
 export function Tracker({
   allGroups,
   displayGroups,
   lastVerified,
-  // Not "Being mapped — check back": that promised a list we had no date
+  // Not "Being mapped â€” check back": that promised a list we had no date
   // for, in the most valuable space on the page.
   collapseGroups = false,
   emptyMessage = "No full list has been published anywhere yet, so there is nothing to tick here.",
@@ -68,6 +93,17 @@ export function Tracker({
     }
     return [...found].sort();
   }, [displayGroups]);
+
+  /** Whether anything on this page has sources that contradict each other. */
+  const hasDisputed = useMemo(
+    () =>
+      displayGroups.some((group) =>
+        group.items.some(
+          (item) => item.status === "active" && sourcesDisagree(item),
+        ),
+      ),
+    [displayGroups],
+  );
 
   function changeFilter(next: ItemFilter) {
     setFilter(next);
@@ -172,6 +208,7 @@ export function Tracker({
         activeGroup={displayGroups.length > 1 ? activeGroup : undefined}
         filter={filter}
         onFilterChange={changeFilter}
+        hasDisputed={hasDisputed}
         character={character}
         onCharacterChange={setCharacter}
         characters={characters}
@@ -194,6 +231,7 @@ export function Tracker({
 
             if (filter === "remaining" && isChecked) return false;
             if (filter === "completed" && !isChecked) return false;
+            if (filter === "disputed" && !sourcesDisagree(item)) return false;
 
             // "unknown" is its own bucket rather than a silent exclusion:
             // two thirds of missions have no character recorded, and a
@@ -273,7 +311,7 @@ export function Tracker({
                * A chapter's preparation guide, where it has one, above its
                * mission list. This is the "is there anything I will regret
                * not doing before this ends" answer, and it is useless after
-               * the fact — so it goes before the checklist, not after it.
+               * the fact â€” so it goes before the checklist, not after it.
                */}
               {group.guide.length > 0 ? (
                 <div className="border-b border-line bg-surface-2/40 px-3 py-3">
@@ -317,7 +355,9 @@ export function Tracker({
                     ? "Nothing here matches your search."
                     : filter === "remaining"
                       ? "Everything here is checked off."
-                      : "Nothing here is checked off yet."}
+                      : filter === "disputed"
+                        ? "Nothing in this group has sources that disagree."
+                        : "Nothing here is checked off yet."}
                 </p>
               ) : (
                 <ul>
@@ -359,6 +399,7 @@ function StickyHeader({
   activeGroup,
   filter,
   onFilterChange,
+  hasDisputed,
   character,
   onCharacterChange,
   characters,
@@ -380,6 +421,8 @@ function StickyHeader({
   activeGroup?: GroupCompletion;
   filter: ItemFilter;
   onFilterChange: (next: ItemFilter) => void;
+  /** Whether this page has anything the "disputed" option would find. */
+  hasDisputed: boolean;
   character: string;
   onCharacterChange: (next: string) => void;
   characters: string[];
@@ -399,7 +442,7 @@ function StickyHeader({
         {/*
           Rendered from real totals, not gated on storage. The server and the
           first client render both see an empty checked set, so they agree on
-          "0% of N" — which is the true state for a new visitor, and is what a
+          "0% of N" â€” which is the true state for a new visitor, and is what a
           crawler reads instead of a placeholder dash.
         */}
         <span className="w-[4.5rem] shrink-0 text-3xl leading-none font-bold tabular-nums">
@@ -428,8 +471,8 @@ function StickyHeader({
            * The ten missions whose classification is disputed were computed
            * and then never shown, so this line said 91 while the list below it
            * held 101 rows. Numbers that do not add up on a completion site
-           * read as a broken site, and the reason — ten entries guides
-           * disagree about — is more interesting than the arithmetic.
+           * read as a broken site, and the reason â€” ten entries guides
+           * disagree about â€” is more interesting than the arithmetic.
            *
            * And these figures were site-wide while the noun was page-scoped,
            * so the missions page reported sixteen Strangers and Freaks strands
@@ -448,7 +491,7 @@ function StickyHeader({
             )}
             {scoped.unclear > 0 ? (
               <>
-                {" · "}
+                {" Â· "}
                 <span title="Guides disagree about whether these count toward 100%, so they are listed and tickable but left out of the percentage.">
                   {scoped.unclear} disputed
                 </span>
@@ -456,7 +499,7 @@ function StickyHeader({
             ) : null}
             {scoped.optionalTotal > 0 ? (
               <>
-                {" · "}Optional: {scoped.optionalCompleted} of{" "}
+                {" Â· "}Optional: {scoped.optionalCompleted} of{" "}
                 {scoped.optionalTotal}
               </>
             ) : null}
@@ -480,7 +523,7 @@ function StickyHeader({
       {activeGroup ? (
         <p className="mt-1.5 truncate text-xs text-muted">
           <span className="text-ink/80">{activeGroup.name}</span>
-          {" — "}
+          {" â€” "}
           {`${activeGroup.requiredCompleted} of ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`}
         </p>
       ) : null}
@@ -510,13 +553,16 @@ function StickyHeader({
             <option value="all">Show all</option>
             <option value="remaining">Remaining only</option>
             <option value="completed">Completed only</option>
+            {hasDisputed ? (
+              <option value="disputed">Sources disagree</option>
+            ) : null}
           </select>
         </label>
 
         {/*
          * Only rendered where the data supports it. 35 of 101 missions have
          * a character recorded and 66 do not, so "Not recorded" is a real
-         * option rather than a bucket we pretend is empty — filtering to
+         * option rather than a bucket we pretend is empty â€” filtering to
          * Jason must not quietly imply the other 66 are Lucia's.
          */}
         {characters.length > 0 ? (
@@ -580,7 +626,7 @@ function GroupCounts({
       {/*
        * "4 unclear if they count" said nothing useful: unclear about what,
        * counting toward what, and does it affect the number above it? It now
-       * says what is actually true — those entries are held out of the
+       * says what is actually true â€” those entries are held out of the
        * figure rather than silently folded into it.
        */}
       {result.unclearCount > 0 ? (
@@ -597,7 +643,7 @@ function GroupCounts({
  * What the tracker is counting, for the progress line.
  *
  * A missions page saying "known required items" reads as though it were the
- * official 100% checklist, which it is not — and they are missions, not
+ * official 100% checklist, which it is not â€” and they are missions, not
  * items. Where a page tracks one kind of thing, the line says so; where it
  * mixes kinds, "entries" is the honest fallback.
  */
@@ -641,13 +687,13 @@ function categoryHref(group: TrackedGroup): string | null {
 /**
  * What a category shows before anyone has listed its individual items.
  *
- * This used to read "Being mapped — check back" and nothing else, on every
+ * This used to read "Being mapped â€” check back" and nothing else, on every
  * collectible category, in the most valuable space on the page. It was a
  * promise we were not keeping and it told a player nothing.
  *
  * Now it sends them to whatever actually exists. Where the category has a
- * written guide — how to recognise the thing, how to collect it, what the
- * counter does — that is the useful destination, and it says so. Where there
+ * written guide â€” how to recognise the thing, how to collect it, what the
+ * counter does â€” that is the useful destination, and it says so. Where there
  * is no guide either, it is honest about that rather than implying a list is
  * days away.
  */
@@ -679,7 +725,7 @@ function EmptyGroup({
             href={href}
             className="row-tap mt-3 inline-flex items-center rounded-card border border-line-strong px-3 text-sm font-medium text-accent hover:border-accent"
           >
-            Read the {name ? name.toLowerCase() : ""} guide →
+            Read the {name ? name.toLowerCase() : ""} guide â†’
           </Link>
         </>
       ) : (

@@ -104,7 +104,93 @@ const TITLE_MAX = 65;
 const DESCRIPTION_MIN = 70;
 const DESCRIPTION_MAX = 165;
 
+/**
+ * The narrowest phone the brief asks us to work at.
+ *
+ * Anything forced wider than this at page level will push the document
+ * sideways, and horizontal scroll on a checklist is miserable: you tick an
+ * item, the page drifts, and the next tap lands somewhere else.
+ */
+const NARROWEST_PHONE = 360;
+
+/**
+ * Responsive hazards visible in the markup.
+ *
+ * This cannot replace opening the site on a handset — the brief says as much,
+ * and it is right. What it can do is catch the two things that cause almost
+ * all horizontal overflow, which are a fixed pixel width wider than a phone
+ * and a table with nothing to scroll it. Those are mechanical, so they
+ * should not wait for somebody to notice them on a train.
+ */
+function auditResponsive(page: string, html: string): void {
+  /* Inline widths. `style="width:420px"` ignores every breakpoint. */
+  for (const match of html.matchAll(
+    /style="[^"]*?\bwidth:\s*(\d+(?:\.\d+)?)px/gi,
+  )) {
+    const width = Number(match[1]);
+    if (width > NARROWEST_PHONE) {
+      report(
+        page,
+        "warn",
+        `inline width:${width}px is wider than a ${NARROWEST_PHONE}px phone`,
+      );
+      break;
+    }
+  }
+
+  /* Tailwind arbitrary widths, which are equally absolute. */
+  for (const match of html.matchAll(/\b(?:min-)?w-\[(\d+(?:\.\d+)?)px\]/g)) {
+    const width = Number(match[1]);
+    if (width > NARROWEST_PHONE) {
+      report(
+        page,
+        "warn",
+        `w-[${width}px] is wider than a ${NARROWEST_PHONE}px phone`,
+      );
+      break;
+    }
+  }
+
+  /*
+   * A table needs something that scrolls, or it drags the page with it.
+   * Checked by looking at the markup just before the table rather than
+   * parsing the tree: a wrapper more than 400 characters away is not the
+   * wrapper.
+   */
+  for (const match of html.matchAll(/<table\b/gi)) {
+    const before = html.slice(Math.max(0, match.index - 400), match.index);
+    if (!/overflow-x-auto|overflow-auto|overflow-x-scroll/.test(before)) {
+      report(page, "warn", "a <table> has no horizontal scroll container");
+      break;
+    }
+  }
+}
+
+/**
+ * Images that will shift the page as they load.
+ *
+ * An <img> with no dimensions is laid out at zero height, then jumps to its
+ * real size when the bytes arrive, moving everything below it. On a
+ * checklist that means the row under your thumb is not the row you tapped.
+ * next/image sets these automatically, so a bare one is usually hand-written.
+ */
+function auditLayoutStability(page: string, html: string): void {
+  for (const tag of tagsOf(html, "img")) {
+    const hasSize =
+      (has(tag, "width") && has(tag, "height")) ||
+      /style="[^"]*aspect-ratio/.test(tag);
+    if (!hasSize) {
+      const src = attr(tag, "src") ?? "(no src)";
+      report(page, "warn", `<img> without width/height: ${src.slice(0, 60)}`);
+      break;
+    }
+  }
+}
+
 function auditPage(page: string, html: string): void {
+  auditResponsive(page, html);
+  auditLayoutStability(page, html);
+
   /* --- Headings ------------------------------------------------------- */
 
   const h1s = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi) ?? [];
@@ -284,7 +370,55 @@ function auditPage(page: string, html: string): void {
 /* Run                                                                        */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Prove the responsive checks can still fire before trusting them.
+ *
+ * The site currently has no tables, no arbitrary pixel widths and 151 images
+ * that all carry dimensions, so these checks correctly find nothing. That is
+ * indistinguishable, from the outside, from a regex that stopped matching —
+ * and "0 warnings" from a broken check is worse than no check, because it
+ * reads as a clean bill of health.
+ *
+ * So the audit runs itself against known-bad markup first and refuses to
+ * report anything unless each check produced the finding it should.
+ */
+function selfTest(): string[] {
+  const broken: string[] = [];
+  const before = findings.length;
+
+  const cases: [string, string, RegExp][] = [
+    ["inline width", '<div style="width: 900px"></div>', /inline width/],
+    ["arbitrary width", '<div class="w-[800px]"></div>', /w-\[800px\]/],
+    ["unscrollable table", "<div><table><tr><td>x</td></tr></table></div>", /table/],
+    ["unsized image", '<img src="/a.jpg">', /without width\/height/],
+  ];
+
+  for (const [name, html, expected] of cases) {
+    const mark = findings.length;
+    auditResponsive("(self-test)", html);
+    auditLayoutStability("(self-test)", html);
+    const produced = findings.slice(mark).map((f) => f.message);
+    if (!produced.some((message) => expected.test(message))) {
+      broken.push(name);
+    }
+  }
+
+  // Drop the self-test findings; they are not findings about the site.
+  findings.length = before;
+  return broken;
+}
+
 function main(): void {
+  const broken = selfTest();
+  if (broken.length > 0) {
+    console.error(
+      `Responsive checks are not working: ${broken.join(", ")}.\n` +
+        "Fix them before trusting this audit's result.",
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   const files = findHtmlFiles(APP_DIR);
 
   if (files.length === 0) {
