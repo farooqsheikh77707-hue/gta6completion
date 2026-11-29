@@ -76,6 +76,14 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
                   Search
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/changelog"
+                  className="text-sm text-muted hover:text-ink hover:underline"
+                >
+                  What has changed
+                </Link>
+              </li>
             </ul>
           </div>
         </nav>

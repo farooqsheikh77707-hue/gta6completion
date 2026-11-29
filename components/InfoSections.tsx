@@ -144,18 +144,40 @@ export function Methodology() {
   );
 }
 
+/**
+ * Recent changes, and not many of them.
+ *
+ * This used to print ten entries unconditionally. On the homepage that came
+ * to about three quarters of the page's body text — the design audit lists
+ * "the changelog no longer dominates the homepage" as an acceptance
+ * criterion, and measuring the live page confirmed it was failing. The
+ * summaries have also grown long, which made it worse the more carefully
+ * each one was written.
+ *
+ * So the count is the caller's decision, and the homepage asks for three.
+ * The full list lives at /changelog, which is where someone who actually
+ * wants the history is going.
+ */
 export function Changelog({
   entries,
+  limit = 10,
+  showAllLink = false,
 }: {
   entries: readonly ChangelogEntry[];
+  limit?: number;
+  /** Link on to the full history, for a page showing only the newest few. */
+  showAllLink?: boolean;
 }) {
   if (entries.length === 0) return null;
+
+  const shown = entries.slice(0, limit);
+  const hidden = entries.length - shown.length;
 
   return (
     <section className="mt-8 text-sm">
       <h2 className="text-base font-semibold">Recently updated</h2>
       <ul className="mt-2 space-y-2">
-        {entries.slice(0, 10).map((entry) => (
+        {shown.map((entry) => (
           <li key={entry.contentVersion}>
             <p className="text-xs text-muted/80">
               {formatDate(entry.date)} · content version {entry.contentVersion}
@@ -164,6 +186,17 @@ export function Changelog({
           </li>
         ))}
       </ul>
+
+      {showAllLink && hidden > 0 ? (
+        <p className="mt-3">
+          <Link
+            href="/changelog"
+            className="font-medium text-accent hover:underline"
+          >
+            All {entries.length} updates →
+          </Link>
+        </p>
+      ) : null}
     </section>
   );
 }

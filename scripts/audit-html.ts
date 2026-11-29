@@ -176,7 +176,18 @@ function auditResponsive(page: string, html: string): void {
  */
 function auditLayoutStability(page: string, html: string): void {
   for (const tag of tagsOf(html, "img")) {
+    /*
+     * An absolutely positioned image cannot shift anything: it is taken out
+     * of flow and stretched to a parent that already has a size. next/image
+     * with `fill` emits exactly that and deliberately omits width and
+     * height, so demanding them here flags correct code.
+     *
+     * This check caught the hero on its first run, which is the right
+     * outcome for a check and the wrong outcome for the hero.
+     */
+    const filled = /style="[^"]*position:\s*absolute/.test(tag);
     const hasSize =
+      filled ||
       (has(tag, "width") && has(tag, "height")) ||
       /style="[^"]*aspect-ratio/.test(tag);
     if (!hasSize) {

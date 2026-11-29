@@ -23,6 +23,8 @@ const APP = join(process.cwd(), "app");
 const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "page.tsx": "content", // homepage
   "activities/page.tsx": "content",
+  // Prose, read top to bottom, so it takes the narrow measure.
+  "changelog/page.tsx": "reading",
   "catalogue/page.tsx": "content",
   "catalogue/[category]/page.tsx": "content",
   "collectibles/page.tsx": "content",

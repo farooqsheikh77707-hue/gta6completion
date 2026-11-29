@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import {
   Badge,
@@ -36,6 +36,34 @@ import type { VerificationStatus } from "@/lib/types";
  * single blended percentage: how the game weights requirements inside a group
  * is not known, so inventing one would be a guess dressed up as a number.
  */
+/**
+ * The filter the design audit asked for, on the page it actually meant.
+ *
+ * The audit's §6 asks the completion tracker for All / Incomplete /
+ * Completed / Disputed. Those were added to components/Tracker.tsx, which
+ * serves missions, collectibles, activities and the catalogue — but the page
+ * a reader calls "the 100% tracker" is this one, and it is a different
+ * component that had no filter at all. Checking the deployed site is what
+ * surfaced that; the markup had the words "Sources disagree" on it, but from
+ * a badge rather than a control.
+ *
+ * `disputed` means the sources contradict each other, as it does in the
+ * other tracker. "Provisional" is not offered for the same reason: nothing
+ * here has been confirmed in game, so it would match every row.
+ */
+type RequirementFilter = "all" | "unmet" | "met" | "disputed";
+
+const FILTER_LABEL: Record<RequirementFilter, string> = {
+  all: "Show all",
+  unmet: "Not met yet",
+  met: "Met",
+  disputed: "Sources disagree",
+};
+
+function requirementDisagrees(requirement: Requirement): boolean {
+  return (requirement.evidence?.conflicts.length ?? 0) > 0;
+}
+
 export function Requirements({
   groups,
   requiredMissionIds,
@@ -45,6 +73,7 @@ export function Requirements({
   requiredMissionIds: string[];
 }) {
   const { checked, counts } = useProgress();
+  const [filter, setFilter] = useState<RequirementFilter>("all");
 
   const storyComplete = useMemo(
     () =>
@@ -58,6 +87,37 @@ export function Requirements({
     counts,
     storyComplete,
   });
+
+  /** Offered only where it would find something, per the audit. */
+  const hasDisputed = useMemo(
+    () =>
+      summary.groups.some((groupState) =>
+        groupState.requirements.some((state) =>
+          requirementDisagrees(state.requirement),
+        ),
+      ),
+    [summary.groups],
+  );
+
+  /*
+   * Filtering drops rows, then drops any group left with none. A group
+   * header reading "0 of 4 met" above nothing is a worse answer than the
+   * group simply not being there.
+   */
+  const visibleGroups = useMemo(() => {
+    if (filter === "all") return summary.groups;
+
+    return summary.groups
+      .map((groupState) => ({
+        ...groupState,
+        requirements: groupState.requirements.filter((state) => {
+          if (filter === "met") return state.met;
+          if (filter === "unmet") return !state.met;
+          return requirementDisagrees(state.requirement);
+        }),
+      }))
+      .filter((groupState) => groupState.requirements.length > 0);
+  }, [summary.groups, filter]);
 
   if (summary.total === 0) {
     return (
@@ -98,11 +158,41 @@ export function Requirements({
               percentage.
             </p>
           </div>
+
+          <label className="shrink-0">
+            <span className="sr-only">Filter requirements</span>
+            <select
+              value={filter}
+              onChange={(event) =>
+                setFilter(event.target.value as RequirementFilter)
+              }
+              className="row-tap rounded border border-line-strong bg-surface px-2 text-sm"
+            >
+              {(["all", "unmet", "met"] as const).map((value) => (
+                <option key={value} value={value}>
+                  {FILTER_LABEL[value]}
+                </option>
+              ))}
+              {hasDisputed ? (
+                <option value="disputed">{FILTER_LABEL.disputed}</option>
+              ) : null}
+            </select>
+          </label>
         </div>
       </div>
 
+      {visibleGroups.length === 0 ? (
+        <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
+          {filter === "met"
+            ? "Nothing is met yet."
+            : filter === "unmet"
+              ? "Every requirement here is met."
+              : "No requirement here has sources that disagree."}
+        </p>
+      ) : null}
+
       <div className="space-y-6">
-        {summary.groups.map((groupState) => (
+        {visibleGroups.map((groupState) => (
           <section
             key={groupState.group.id}
             id={groupState.group.id}

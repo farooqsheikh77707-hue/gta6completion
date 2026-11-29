@@ -215,7 +215,8 @@ export default function HomePage() {
             changes={getRecentChanges()}
             contentVersion={manifest.contentVersion}
           />
-          <Changelog entries={getChangelog()} />
+          {/* Three, not ten. The full history is a page of its own. */}
+          <Changelog entries={getChangelog()} limit={3} showAllLink />
         </div>
 
         <div className="mt-10">

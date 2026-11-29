@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { Icon } from "@/components/Icon";
@@ -17,26 +18,53 @@ import type { IconName } from "@/components/Icon";
 /* -------------------------------------------------------------------------- */
 
 /**
- * There is no artwork here, and that is deliberate rather than unfinished.
+ * There is artwork here now.
  *
- * The brief asks for "large cinematic Leonida artwork". We have none we are
- * entitled to use: Rockstar's art is theirs, and original artwork has to be
- * commissioned and approved. So the hero is typographic, with one restrained
- * radial wash — the brief also says to avoid excessive gradients and glow.
- * It is built to accept an image behind the text later without the layout
- * changing: add a background to the outer section and the overlay already
- * keeps the text readable.
+ * It used to be typographic, with a note saying the brief wanted "large
+ * cinematic Leonida artwork" and we had none we were entitled to use. That
+ * stopped being true: the gtadb.org photo set is CC BY 4.0, and it contains
+ * a 3840-wide capture of the Vice City sign at sunset — a landmark sign,
+ * which is the one subject that reads as an establishing shot for a whole
+ * site rather than a picture of somewhere in particular.
+ *
+ * The scrim is 90% and that number is not a taste decision.
+ *
+ * This design system's rule is that every contrast ratio is measured, and a
+ * photograph behind text breaks that: the ratio depends on which pixel a
+ * letter happens to land on. So the scrim is solved instead. Take the worst
+ * case — a pure white pixel — composite the page background over it at alpha
+ * a, and find the smallest a where every foreground colour still clears AA.
+ * That is 89%; this uses 90% for margin. The hero's contrast is therefore
+ * provable without knowing anything about the photograph, and would survive
+ * swapping it for a different one. tests/contrast.test.ts checks the bound.
+ *
+ * The two gradient tokens finally do something. The night gradient is the
+ * section's own background, which is what shows before the photo paints and
+ * if it never does; the sunset gradient is the rule along the bottom edge.
+ * The brief specifies both, and they had been sitting in the stylesheet
+ * defined and referenced nowhere.
  */
 export function Hero({ children }: { children?: React.ReactNode }) {
   return (
-    <section className="relative isolate -mx-4 overflow-hidden border-b border-line px-4">
+    <section
+      className="relative isolate -mx-4 overflow-hidden border-b border-line px-4"
+      style={{ backgroundImage: "var(--gradient-night)" }}
+    >
+      {/* Decorative: the h1 below says what this page is, so a description
+          here would be read out as a second, worse version of it. */}
+      <Image
+        src="/landmarks/hero-vice-city.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-70"
-        style={{
-          backgroundImage:
-            "radial-gradient(70% 55% at 18% 0%, var(--surface-2) 0%, transparent 60%), radial-gradient(55% 45% at 100% 10%, color-mix(in oklab, var(--accent) 14%, transparent) 0%, transparent 70%)",
-        }}
+        className="absolute inset-0 -z-10"
+        style={{ background: "color-mix(in oklab, var(--bg) 90%, transparent)" }}
       />
 
       <div className="mx-auto w-full max-w-content py-12 md:py-20">
@@ -89,7 +117,39 @@ export function Hero({ children }: { children?: React.ReactNode }) {
         </p>
 
         {children}
+
+        {/* CC BY asks for credit, and a background does not excuse us from
+            it. Small, but present and linked, like every other photo here. */}
+        <p className="mt-8 text-[11px] text-muted">
+          Vice City sign, photographed by{" "}
+          <a
+            href="https://map.gtadb.org"
+            rel="nofollow noopener"
+            target="_blank"
+            className="underline hover:text-ink"
+          >
+            gtadb.org
+          </a>{" "}
+          under{" "}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            rel="noopener license"
+            target="_blank"
+            className="underline hover:text-ink"
+          >
+            CC BY 4.0
+          </a>
+          .
+        </p>
       </div>
+
+      {/* The brief's sunset gradient, as a hero accent. Carries no text, so
+          it needs no contrast of its own. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-0.5"
+        style={{ backgroundImage: "var(--gradient-sunset)" }}
+      />
     </section>
   );
 }
@@ -272,6 +332,20 @@ export function MapPreview({
         href="/map"
         className="mt-5 flex flex-col gap-4 rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong sm:flex-row sm:items-center sm:justify-between"
       >
+        {/* The island itself, from the same stitched zoom-0 tiles the mission
+            locator maps use. The brief asks for a live map preview here; this
+            is the honest version of that — the real shape of Leonida, not a
+            stock picture of a map. */}
+        <Image
+          src="/map-overview.jpg"
+          alt=""
+          width={768}
+          height={1024}
+          sizes="96px"
+          /* 3:4, the island's own proportions, so nothing is cropped away. */
+          className="h-28 w-[5.25rem] shrink-0 rounded border border-line object-cover"
+        />
+
         <span className="flex flex-wrap gap-x-8 gap-y-3">
           <span className="block">
             <span className="block font-display text-2xl font-bold tabular-nums text-ink">

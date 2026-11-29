@@ -141,6 +141,58 @@ describe.each([
 });
 
 /*
+ * The hero scrim.
+ *
+ * A photograph behind text defeats every other number in this file: the
+ * ratio depends on which pixel a letter lands on. The hero solves it instead
+ * of hoping — the page background is composited over the image at a known
+ * alpha, and that alpha is chosen so the worst possible pixel, pure white,
+ * still leaves every foreground colour above AA.
+ *
+ * This recomputes the bound from the opacity actually in the component. Drop
+ * the scrim to make the photo more visible and this fails, which is the
+ * point: the trade is legible rather than silent.
+ */
+describe("hero scrim over the photograph", () => {
+  const home = fs.readFileSync(
+    path.join(process.cwd(), "components", "Home.tsx"),
+    "utf8",
+  );
+
+  const match = home.match(
+    /color-mix\(in oklab, var\(--bg\) (\d+)%, transparent\)/,
+  );
+
+  it("states its opacity in the component", () => {
+    expect(match, "no --bg scrim found in Home.tsx").not.toBeNull();
+  });
+
+  it("keeps every hero colour above AA over a pure white pixel", () => {
+    const alpha = Number(match?.[1] ?? 0) / 100;
+    const bg = parseInt(dark.bg.hex.slice(1), 16);
+    const channels = [(bg >> 16) & 255, (bg >> 8) & 255, bg & 255];
+
+    // Normal alpha compositing, in sRGB, against the brightest backdrop
+    // a photograph can produce.
+    const worstCase = `#${channels
+      .map((v) =>
+        Math.round(v * alpha + 255 * (1 - alpha))
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")}`;
+
+    for (const token of ["text", "muted", "accent-2", "accent"]) {
+      const r = contrast(dark[token].hex, worstCase);
+      expect(
+        r,
+        `--${token} is ${r.toFixed(2)} over a white pixel behind a ${Math.round(alpha * 100)}% scrim`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+/*
  * Colours that cannot be CSS variables.
  *
  * Three places need literal hex: Leaflet hands marker colours to a canvas
