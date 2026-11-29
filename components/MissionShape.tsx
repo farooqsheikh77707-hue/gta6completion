@@ -33,7 +33,21 @@ type Step = {
   sticks?: boolean;
 };
 
-type Shape = { summary: string; steps: Step[] };
+type Shape = {
+  summary: string;
+  steps: Step[];
+  /**
+   * Why this page has a strip rather than a picture.
+   *
+   * "moves" is the original case: the mission has no single place to
+   * photograph. "no-photo" is a different and more awkward one — the mission
+   * has a perfectly good location and we have no photograph of it we can
+   * stand behind. Saying "this mission moves between places" about Tourist
+   * Trap, which has a visitor centre and a boat, would be a lie told to
+   * cover a gap in our own library.
+   */
+  reason: "moves" | "no-photo";
+};
 
 /**
  * Colour per kind.
@@ -148,7 +162,17 @@ export function MissionShape({
       </ul>
 
       <p className="mt-3 border-t border-line pt-2 text-[11px] text-muted">
-        This mission moves between places, so there is no one spot to show you.
+        {shape.reason === "moves" ? (
+          <>
+            This mission moves between places, so there is no one spot to show
+            you.{" "}
+          </>
+        ) : (
+          <>
+            We have no photograph of this area that we can stand behind, so
+            there is a shape here instead of a picture.{" "}
+          </>
+        )}
         The step count and what happens in each come from the walkthrough above;
         sorting them into these kinds is our reading of it, not something a
         source states.

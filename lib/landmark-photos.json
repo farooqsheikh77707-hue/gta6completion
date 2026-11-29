@@ -20,17 +20,17 @@
     },
     "Vice City": {
       "src": "/landmarks/vice-city.jpg",
-      "subject": "Redford Gallery",
-      "district": "Stockyard",
+      "subject": "Lou's Restaurant",
+      "district": "Rockridge",
       "region": "Vice City",
-      "bytes": 291719
+      "bytes": 265201
     },
     "Kelly County": {
       "src": "/landmarks/kelly-county.jpg",
-      "subject": "Pool",
-      "district": "Starlet Motel",
+      "subject": "Hog House",
+      "district": null,
       "region": "Kelly County",
-      "bytes": 249621
+      "bytes": 182359
     },
     "Leonard County": {
       "src": "/landmarks/leonard-county.jpg",
@@ -41,17 +41,10 @@
     },
     "Ambrosia": {
       "src": "/landmarks/ambrosia.jpg",
-      "subject": "Guard Booth",
-      "district": "Allied Crystal",
-      "region": "Ambrosia",
-      "bytes": 197980
-    },
-    "Mariana County": {
-      "src": "/landmarks/mariana-county.jpg",
-      "subject": "Gas Station",
+      "subject": "Ambrosia Fire District",
       "district": null,
-      "region": "Mariana County",
-      "bytes": 192150
+      "region": "Ambrosia",
+      "bytes": 256809
     },
     "Key Lento": {
       "src": "/landmarks/key-lento.jpg",
@@ -67,33 +60,19 @@
       "region": "Gloriana Key",
       "bytes": 119138
     },
-    "Capri": {
-      "src": "/landmarks/capri.jpg",
-      "subject": "Xero Gas Station",
-      "district": null,
-      "region": "Capri",
-      "bytes": 114014
-    },
-    "Mount Kalaga National Park": {
-      "src": "/landmarks/mount-kalaga-national-park.jpg",
-      "subject": "Fire Danger Sign",
-      "district": null,
-      "region": "Mount Kalaga National Park",
-      "bytes": 109966
-    },
     "Vice CIty": {
       "src": "/landmarks/vice-city.jpg",
-      "subject": "Vice CIty",
-      "district": "Stockyard",
+      "subject": "Lou's Restaurant",
+      "district": "Rockridge",
       "region": "Vice CIty",
-      "bytes": 291719
+      "bytes": 265201
     },
     "Hamlet": {
       "src": "/landmarks/hamlet.jpg",
-      "subject": "Boone Speedway",
-      "district": null,
+      "subject": "Hamlet Correctional watchtower",
+      "district": "Prison",
       "region": "Hamlet",
-      "bytes": 107463
+      "bytes": 247632
     },
     "Waning Sands": {
       "src": "/landmarks/waning-sands.jpg",
@@ -137,54 +116,12 @@
       "region": "Watson Bay",
       "bytes": 48417
     },
-    "Catalan Key": {
-      "src": "/landmarks/catalan-key.jpg",
-      "subject": "Lighthouse",
-      "district": null,
-      "region": "Catalan Key",
-      "bytes": 46105
-    },
-    "Abismo Key": {
-      "src": "/landmarks/abismo-key.jpg",
-      "subject": "Abismo Key",
-      "district": null,
-      "region": "Abismo Key",
-      "bytes": 39325
-    },
     "Vice-Dale County": {
       "src": "/landmarks/vice-dale-county.jpg",
-      "subject": "Star Island Bridge",
+      "subject": "Catalan Bay",
       "district": null,
       "region": "Vice-Dale County",
-      "bytes": 31464
-    },
-    "Dalton Island": {
-      "src": "/landmarks/dalton-island.jpg",
-      "subject": "Dalton Island",
-      "district": null,
-      "region": "Dalton Island",
-      "bytes": 30724
-    },
-    "Southwind": {
-      "src": "/landmarks/southwind.jpg",
-      "subject": "Southwind",
-      "district": null,
-      "region": "Southwind",
-      "bytes": 29640
-    },
-    "Lummox County": {
-      "src": "/landmarks/lummox-county.jpg",
-      "subject": "\"Maple Syrup Hill\"",
-      "district": null,
-      "region": "Lummox County",
-      "bytes": 28985
-    },
-    "Peregrine Bay": {
-      "src": "/landmarks/peregrine-bay.jpg",
-      "subject": "Peregrine Bay",
-      "district": null,
-      "region": "Peregrine Bay",
-      "bytes": 27960
+      "bytes": 222192
     },
     "Rialto Islands": {
       "src": "/landmarks/rialto-islands.jpg",
@@ -199,6 +136,41 @@
       "district": null,
       "region": "Key Largo",
       "bytes": 20472
+    },
+    "Tequesta": {
+      "src": "/landmarks/district-tequesta.jpg",
+      "subject": "Penny Haus",
+      "district": "Tequesta",
+      "region": "Vice City",
+      "bytes": 165304
+    },
+    "Crosstown": {
+      "src": "/landmarks/district-crosstown.jpg",
+      "subject": "Melody Theater",
+      "district": "Crosstown",
+      "region": "Vice City",
+      "bytes": 269160
+    },
+    "Stockyard": {
+      "src": "/landmarks/district-stockyard.jpg",
+      "subject": "Electric Fang Tattoo",
+      "district": "Stockyard",
+      "region": "Vice City",
+      "bytes": 202090
+    },
+    "La Perle": {
+      "src": "/landmarks/district-la-perle.jpg",
+      "subject": "Simon's Tires",
+      "district": "La Perle",
+      "region": "Vice City",
+      "bytes": 266563
+    },
+    "Ocean Beach": {
+      "src": "/landmarks/district-ocean-beach.jpg",
+      "subject": "Muscle Sands",
+      "district": "Ocean Beach",
+      "region": "Vice Beach",
+      "bytes": 238712
     }
   },
   "places": {
@@ -216,13 +188,6 @@
       "district": null,
       "bytes": 117518
     },
-    "place-visitor-center": {
-      "src": "/landmarks/place-visitor-center.jpg",
-      "subject": "Grassrivers Visitor Center",
-      "region": "Mariana County",
-      "district": null,
-      "bytes": 339659
-    },
     "place-pawn-and-gun": {
       "src": "/landmarks/place-pawn-and-gun.jpg",
       "subject": "Pawn & Gun",
@@ -231,17 +196,13 @@
       "bytes": 186492
     }
   },
-  "districtNote": "Districts that have no in-game photo of their own, mapped to the region whose photo stands in for them. The caption wording already distinguishes a photo of the exact place from a photo of the surrounding area, so a stand-in does not overstate what it shows. Basis per district: most are placed in Vice City or Vice Beach by the mission guides themselves. Waxman Island is listed under Vice-Dale County and placed in the bay south of Starfish Island; Washington Island is placed in the Vice Beach bay-islands group; Peacock Estates rests on a single summary placing it in the same county, which is the weakest of the three and is recorded as such rather than presented as settled.",
+  "resolutionNote": "Every photo added from 29 November on is a 3840-wide capture, which is an official trailer frame. The bar is about provenance, not sharpness: a 1760x893 capture of a Salton metro station came back carrying an NVIDIA driver overlay, a mouse cursor and a red Preview watermark, which is a pre-release development build and therefore the 2022 Rockstar breach. gtadb cannot license Rockstar's leaked internal build to anyone whatever its LICENSE-DATA says, so that is not publishable however it is credited. Every image rejected on sight came in under 3840 and every one accepted is at or above it, so the threshold does the sorting without anyone having to spot a watermark. It is a filter and not a clearance: each image is still looked at before it is used.",
+  "districtNote": "Districts that have no in-game photo of their own, mapped to the region whose photo stands in for them. Five districts left this list on 29 November because they now have their own photo in the set above - Tequesta, Crosstown, Stockyard, La Perle and Ocean Beach - which is why 21 mission pages stopped showing a county-wide shot of Vice City. The caption wording already distinguishes a photo of the exact place from a photo of the surrounding area, so a stand-in does not overstate what it shows. Basis per district: most are placed in Vice City or Vice Beach by the mission guides themselves. Waxman Island is listed under Vice-Dale County and placed in the bay south of Starfish Island; Washington Island is placed in the Vice Beach bay-islands group; Peacock Estates rests on a single summary placing it in the same county, which is the weakest of the three and is recorded as such rather than presented as settled.",
   "districts": {
-    "Crosstown": "Vice City",
-    "La Perle": "Vice City",
     "Bayside": "Vice City",
     "Salton": "Vice City",
-    "Stockyard": "Vice City",
-    "Tequesta": "Vice City",
     "Downtown": "Vice City",
     "Starfish Island": "Vice City",
-    "Ocean Beach": "Vice Beach",
     "Washington Beach": "Vice Beach",
     "Waxman Island": "Vice-Dale County",
     "Washington Island": "Vice Beach",

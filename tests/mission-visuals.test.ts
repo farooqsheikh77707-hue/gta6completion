@@ -27,7 +27,10 @@ const bundle = parseContentBundle(productionContent());
 const missions = bundle.missions.flatMap((chapter) => chapter.items);
 
 const LOCATIONS = locations.missions as Record<string, { places: unknown[] }>;
-const SHAPES = shapes.missions as Record<string, { steps: { kind: string }[] }>;
+const SHAPES = shapes.missions as Record<
+  string,
+  { steps: { kind: string }[]; reason: string }
+>;
 const KINDS = new Set(Object.keys(shapes.kinds as Record<string, string>));
 
 const REGION_PHOTOS = photos.photos as Record<string, unknown>;
@@ -89,13 +92,41 @@ describe("mission page visuals", () => {
     }
   });
 
-  it("only shapes missions that have no location to show", () => {
+  it("only shapes missions that have nothing better to show", () => {
     for (const id of Object.keys(SHAPES)) {
       const mission = missions.find((m) => m.id === id);
       expect(mission, `${id} is not a mission`).toBeTruthy();
-      // The strip says "this mission moves between places". If a region were
-      // known, a photograph of it would be the better answer.
-      expect(mission?.region ?? null, `${id} has a region, so show that`).toBeNull();
+      // A strip is the last resort. If a photograph or a pin is available for
+      // this mission, that is the better answer and the strip is shadowing it.
+      const v = visualsFor(mission as { id: string; region?: string | null });
+      expect(
+        v.image || v.locator || v.photo,
+        `${id} has a photo or a pin, so the strip should not be there`,
+      ).toBe(false);
+    }
+  });
+
+  /*
+   * The strip's closing line states why there is no picture, and the two
+   * reasons are not interchangeable. "moves" claims something about the
+   * mission; "no-photo" admits something about us. Saying the first when the
+   * second is true would be covering a gap in our own library with a claim
+   * about the game.
+   */
+  it("says why each strip has no picture, and means it", () => {
+    for (const [id, shape] of Object.entries(SHAPES)) {
+      expect(["moves", "no-photo"], `${id}: reason "${shape.reason}"`).toContain(
+        shape.reason,
+      );
+
+      const region = missions.find((m) => m.id === id)?.region ?? null;
+      if (region) {
+        // It has a named location, so the reason cannot be that it has none.
+        expect(
+          shape.reason,
+          `${id} is set in ${region}, so "moves" would be untrue`,
+        ).toBe("no-photo");
+      }
     }
   });
 

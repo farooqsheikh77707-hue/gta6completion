@@ -38,8 +38,31 @@ const OUT_DIR = "public/landmarks";
 const BASE =
   "https://raw.githubusercontent.com/rolux/gtadb.org/main/map/photos/6";
 
-/** Below this the capture is a thumbnail, not an illustration. */
-const MIN_WIDTH = 700;
+/**
+ * Only 3840-wide captures, and this is a provenance rule before it is a
+ * quality one.
+ *
+ * The threshold started at 700, as a guard against thumbnails. Then a
+ * 1760x893 capture of a Salton metro station came back carrying an NVIDIA
+ * driver overlay across the top, a mouse cursor and a red "Preview"
+ * watermark — a pre-release development build, which is to say the 2022
+ * Rockstar breach. gtadb cannot license Rockstar's leaked internal build to
+ * anyone, whatever its own LICENSE-DATA says about image files, so that is
+ * not a picture this site can publish however it is credited.
+ *
+ * The sorting turned out to be mechanical. Every capture accepted into the
+ * repo so far is exactly 3840 wide, 3840x2160 or 3840x1728, which are
+ * official trailer frames. Every one rejected on sight — the wanted-level
+ * HUD, the dev overlay, the blurred night shot — came in under it. So the
+ * bar is 3840: it keeps the set to trailer-resolution material and drops
+ * gameplay and development captures without needing anyone to spot a
+ * watermark.
+ *
+ * This is a filter, not a clearance. Resolution is evidence about where a
+ * frame came from, not proof, so every image still gets looked at before it
+ * is used.
+ */
+const MIN_WIDTH = 3840;
 /** Repo hygiene: nothing here needs to be wider than a retina content column. */
 const MAX_WIDTH = 1600;
 

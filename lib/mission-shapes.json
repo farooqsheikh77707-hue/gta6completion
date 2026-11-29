@@ -12,79 +12,259 @@
     "m-lab-fees": {
       "summary": "A rent run that turns into a robbery, and ends on a drive.",
       "steps": [
-        { "kind": "travel" },
-        { "kind": "talk" },
-        { "kind": "action" },
-        { "kind": "action" },
-        { "kind": "travel" }
-      ]
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "travel"
+        }
+      ],
+      "reason": "moves"
     },
     "m-another-life": {
       "summary": "Three steps, all inside the house, as Lucia.",
       "steps": [
-        { "kind": "talk" },
-        { "kind": "talk" },
-        { "kind": "talk" }
-      ]
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "talk"
+        }
+      ],
+      "reason": "moves"
     },
     "m-making-gainz": {
       "summary": "Step 4 changes Lucia for the rest of the game, and there is no undoing it.",
       "steps": [
-        { "kind": "travel" },
-        { "kind": "talk" },
-        { "kind": "talk" },
-        { "kind": "choice", "sticks": true },
-        { "kind": "talk" }
-      ]
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "choice",
+          "sticks": true
+        },
+        {
+          "kind": "talk"
+        }
+      ],
+      "reason": "moves"
     },
     "m-childs-play": {
       "summary": "Two separate ways to fail it, and a chase that changes vehicle twice.",
       "steps": [
-        { "kind": "prepare", "canFail": true },
-        { "kind": "prepare" },
-        { "kind": "action" },
-        { "kind": "travel" },
-        { "kind": "action", "canFail": true },
-        { "kind": "action" }
-      ]
+        {
+          "kind": "prepare",
+          "canFail": true
+        },
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action"
+        }
+      ],
+      "reason": "moves"
     },
     "m-blood-sweat-and-gear": {
       "summary": "Three steps. There is no fight to win and nothing to buy.",
       "steps": [
-        { "kind": "travel" },
-        { "kind": "prepare" },
-        { "kind": "talk" }
-      ]
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "talk"
+        }
+      ],
+      "reason": "moves"
     },
     "m-doggie-bag": {
       "summary": "Step 1 is a fork: talk to Mattia instead and you start the other job.",
       "steps": [
-        { "kind": "choice", "sticks": true },
-        { "kind": "prepare" },
-        { "kind": "action" },
-        { "kind": "action", "canFail": true }
-      ]
+        {
+          "kind": "choice",
+          "sticks": true
+        },
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        }
+      ],
+      "reason": "moves"
     },
     "m-operation-savage-glory": {
       "summary": "Reported at close to fifty minutes, the longest mission in the game.",
       "steps": [
-        { "kind": "prepare" },
-        { "kind": "action" },
-        { "kind": "action" },
-        { "kind": "action" },
-        { "kind": "travel" }
-      ]
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "travel"
+        }
+      ],
+      "reason": "moves"
     },
     "m-the-end-of-the-road": {
       "summary": "Six steps, ending on the choice that decides which ending you get.",
       "steps": [
-        { "kind": "prepare" },
-        { "kind": "prepare" },
-        { "kind": "action" },
-        { "kind": "travel" },
-        { "kind": "talk" },
-        { "kind": "choice", "sticks": true }
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "choice",
+          "sticks": true
+        }
+      ],
+      "reason": "moves"
+    },
+    "m-clear-skies": {
+      "reason": "no-photo",
+      "summary": "A seaplane intercept that ends in a bike chase. If Donnie dies at step 4, the mission is over.",
+      "steps": [
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action"
+        }
+      ]
+    },
+    "m-swamped": {
+      "reason": "no-photo",
+      "summary": "A drive out to the Kingfishers camp that turns into a helicopter chase, and you can end it two ways.",
+      "steps": [
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "prepare"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "choice"
+        }
+      ]
+    },
+    "m-tourist-trap": {
+      "reason": "no-photo",
+      "summary": "The one point in Chapter 1 where being unprepared costs you money you cannot get back.",
+      "steps": [
+        {
+          "kind": "prepare",
+          "sticks": true
+        },
+        {
+          "kind": "prepare",
+          "sticks": true
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "action"
+        }
+      ]
+    },
+    "m-dubious-provenance": {
+      "reason": "no-photo",
+      "summary": "Refuse at step 2 and the optional call that replaces it dies with Chapter 3, taking parts two and three with it.",
+      "steps": [
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "choice"
+        },
+        {
+          "kind": "choice",
+          "sticks": true
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "action"
+        }
       ]
     }
-  }
+  },
+  "reasonNote": "Why this mission has a shape strip instead of a picture. \"moves\" means the mission has no single place to photograph - it is on a ship, or spread across the map. \"no-photo\" means it has a perfectly good location and we have no photograph of it we can stand behind, which since 29 November is the case for Mariana County and Capri: the images we had were a Rockstar promotional illustration and a frame with a cryptocurrency advert burned into it, and the CC BY set has no 3840-wide replacement in either region."
 }

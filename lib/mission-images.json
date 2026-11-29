@@ -35,6 +35,152 @@
         }
       ]
     },
+    "m-feng-shui": {
+      "images": [
+        {
+          "src": "/landmarks/place-jasons-house.jpg",
+          "shows": "Jason's house",
+          "alt": "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.",
+          "caption": "The marker appears here, so this one starts at home.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-recalibration": {
+      "images": [
+        {
+          "src": "/landmarks/place-jasons-house.jpg",
+          "shows": "Jason's house",
+          "alt": "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.",
+          "caption": "Lucia's call puts the marker here, out on Key Lento.",
+          "illustratesStep": 2,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-home-sweet-home": {
+      "images": [
+        {
+          "src": "/landmarks/place-jasons-house.jpg",
+          "shows": "Jason's house",
+          "alt": "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.",
+          "caption": "Lucia comes back here to collect Jason's things.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-coming-home": {
+      "images": [
+        {
+          "src": "/landmarks/place-jasons-house.jpg",
+          "shows": "Jason's house",
+          "alt": "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.",
+          "caption": "Sleep here until Lucia calls. The prison marker will not appear before that.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        },
+        {
+          "src": "/landmarks/place-rusty-anchor.jpg",
+          "shows": "The Rusty Anchor",
+          "alt": "A low green and cream timber bar with its name on a board above the porch, drinkers along the rail, a Crab Festival banner on the fence and picnic tables out front.",
+          "caption": "Two Pindayho beers at the bar cost $6. Carry both out to Lucia.",
+          "illustratesStep": 5,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-ambulance-chaser": {
+      "images": [
+        {
+          "src": "/landmarks/place-starlet-motel.jpg",
+          "shows": "The Starlet Motel",
+          "alt": "A lit neon arrow sign reading Starlet Motel, Vacancy, King Size Beds, Low Rates, Pool and Wifi, standing over a low motel block at dusk, with palms, a swimming pool and a green pickup parked outside.",
+          "caption": "Walking out of the room starts it. The ambulance is in a barn a little east of here.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-just-moved-in": {
+      "images": [
+        {
+          "src": "/landmarks/place-starlet-motel.jpg",
+          "shows": "The Starlet Motel",
+          "alt": "A lit neon arrow sign reading Starlet Motel, Vacancy, King Size Beds, Low Rates, Pool and Wifi, standing over a low motel block at dusk, with palms, a swimming pool and a green pickup parked outside.",
+          "caption": "The Alpha holding all eight of Lucia's supplies is directly across from here.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-girls-trip": {
+      "images": [
+        {
+          "src": "/landmarks/place-starlet-motel.jpg",
+          "shows": "The Starlet Motel",
+          "alt": "A lit neon arrow sign reading Starlet Motel, Vacancy, King Size Beds, Low Rates, Pool and Wifi, standing over a low motel block at dusk, with palms, a swimming pool and a green pickup parked outside.",
+          "caption": "The search area opens here. Zach is between the room and reception.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-checking-out": {
+      "images": [
+        {
+          "src": "/landmarks/place-starlet-motel.jpg",
+          "shows": "The Starlet Motel",
+          "alt": "A lit neon arrow sign reading Starlet Motel, Vacancy, King Size Beds, Low Rates, Pool and Wifi, standing over a low motel block at dusk, with palms, a swimming pool and a green pickup parked outside.",
+          "caption": "Strip the place before you touch the marker. Starting this ends Chapter 2 and the motel stops being home for good.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-adventures-in-babysitting": {
+      "images": [
+        {
+          "src": "/landmarks/place-the-vault.jpg",
+          "shows": "The Vault",
+          "alt": "A packed nightclub dance floor lit red and blue, with a DJ raised in a booth at the back and the crowd dancing in front of it.",
+          "caption": "The nightclub you escort him through, before the night turns.",
+          "illustratesStep": 2,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
     "m-clean-up-after-donnie": {
       "images": [
         {
@@ -88,21 +234,6 @@
           "alt": "A waterside workshop and jetty at Brian's marina, with boats moored alongside.",
           "caption": "Where the seaplane run ends, on the water at Key Lento.",
           "illustratesStep": 6,
-          "sourceId": "gtadb",
-          "licenceId": "cc-by-4.0",
-          "exact": true,
-          "checkedAt": "2026-11-25"
-        }
-      ]
-    },
-    "m-tourist-trap": {
-      "images": [
-        {
-          "src": "/landmarks/place-visitor-center.jpg",
-          "shows": "Grassrivers Visitor Center",
-          "alt": "The Grassrivers Visitor Center building, a low visitor centre set back from its car park.",
-          "caption": "The bag is in a locker inside this building.",
-          "illustratesStep": 3,
           "sourceId": "gtadb",
           "licenceId": "cc-by-4.0",
           "exact": true,
