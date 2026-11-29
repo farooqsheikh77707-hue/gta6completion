@@ -11,18 +11,29 @@
  *
  *   [0] "Name, District, Region"   (a bare "?" where the name is unknown)
  *   [1] [x, y] in-game coordinates
- *   [2] [w, h]                     meaning not established
+ *   [2] [w, h] of the in-game photo      (confirmed, see below)
  *   [3] real-world street address
  *   [4] [lat, lng] of the real building
- *   [5] [w, h]                     meaning not established
+ *   [5] [w, h] of the real-world photo   (same pattern as [2])
  *   [6] tags
- *   [7] six hex characters         meaning not established
- *   [8] three unix timestamps      meaning not established
+ *   [7] six hex characters               meaning not established
+ *   [8] three unix timestamps            meaning not established
  *
- * Positions 2, 5, 7 and 8 are dropped rather than guessed at. The real-world
- * address and latitude are dropped too: this is a map of Leonida, and a page
- * that quietly pairs each landmark with a real Miami address invites the
- * reader to treat the two as the same place.
+ * Positions 2 and 5 were "meaning not established" until the photo set was
+ * found. Each landmark has up to two files at map/photos/6/<id>,ig.jpg and
+ * <id>,rl.jpg; downloading five of the ig files gave pixel dimensions
+ * matching position 2 exactly in all five cases, including a 3840x1728 and a
+ * 748x874, which is not a coincidence available to chance. So position 2
+ * reads as the in-game capture's size and position 5 as the real-world one's.
+ * Useful beyond tidiness: it says how big a photo is before downloading it,
+ * which is how scripts/fetch-landmark-photo.ts rejects thumbnail-sized
+ * captures without fetching them.
+ *
+ * They are still dropped from the output, along with 7 and 8, because the
+ * map does not need them. The real-world address and latitude are dropped on
+ * principle rather than for space: this is a map of Leonida, and a page that
+ * quietly pairs each landmark with a real Miami address invites the reader to
+ * treat the two as the same place.
  *
  * The coordinate transform was not invented here. `lib/region-boxes.json` was
  * derived from this same dataset earlier and says its values are "normalised

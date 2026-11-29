@@ -64,16 +64,49 @@ Keep it short. A long email asking for a favour reads as a negotiation.
 
 ## If someone says yes
 
-Record it, do not remember it. Our media policy's tier 4 requires the grant to
-be recorded against the asset:
+Record it, do not remember it — and the build now enforces that rather than
+trusting anyone to. An image in `lib/mission-images.json` must carry either a
+commercial-use licence or a `grantId` resolving to an entry in `grants`, and
+that entry must point at an evidence file that is actually in the repository.
+An image with a verbal yes and nothing saved fails the test suite, which is the
+right outcome: a push to `main` deploys, so "do not publish it yet" cannot be
+something a person remembers.
 
-- Who granted it, from what address, on what date.
-- Exactly what was granted: which images, which pages, any limits on count or
-  size.
-- Whether it is revocable and on what notice.
+What a usable grant has to contain:
 
-Keep the email itself. A permission nobody can produce is a permission you do
-not have.
+| Field | Why |
+|---|---|
+| `holder` | Who owns the thing being granted. |
+| `grantedBy` | The person and the address it came from. |
+| `grantedAt` | The date. |
+| `scope` | What was actually permitted, in their words. "A few images" is not a scope; "up to three per mission page, displayed at page size, credited with a link" is. |
+| `revocable` | Almost always yes. Worth knowing before you build on it. |
+| `evidence` | Repo path to the saved email. Checked for real. |
+| `coversUnderlyingArtwork` | See below. This is the one that catches people. |
+
+Save the email itself into `docs/permissions/` as a file. A permission nobody
+can produce is a permission you do not have.
+
+## The layer a yes from these sites may not cover
+
+A guide site can licence you its own photography. It cannot licence you the
+game inside the photograph unless it holds that right itself.
+
+Beebom credits every image on its mission pages to Rockstar Games — we measured
+43 of 43 across six pages. So a yes from Beebom settles Beebom's interest and
+leaves Rockstar's untouched. The same is true of the others; they simply do not
+print a credit line, which makes the position harder to check rather than
+different.
+
+So when a reply arrives, the question to put back is plain:
+
+> Does your permission cover the game footage in the screenshots, or only your
+> own capture of it? If only the capture, do you know whether Rockstar's media
+> policy allows a commercial site to republish it?
+
+`coversUnderlyingArtwork: false` records a grant honestly and still refuses to
+publish on it, because that is what a half-cleared image is. Nobody has to
+remember the distinction at the point of committing.
 
 ## If someone says no, or does not reply
 
@@ -84,11 +117,22 @@ it shows the copying was deliberate.
 ## What to do first anyway
 
 Asking is option two. Option one is finishing the licensed set we are already
-on: gtadb.org publishes about 1,339 in-game photographs under CC BY 4.0, which
-permits commercial use with credit, and we currently use 80 of them. The only
-blocker is their landmark index, which refuses automated clients — opening
-`map.gtadb.org/data/landmarks.json` in a browser and saving the file into the
-repository unblocks specific photographs for all 101 missions.
+on: gtadb.org publishes its in-game photographs under CC BY 4.0, which permits
+commercial use with credit, and we currently use 80 of them.
 
-That is a bigger win than any single permission grant, it needs no one's
-agreement, and it is one file away.
+The blocker that used to sit here is gone. This document previously said the
+landmark index refused automated clients and had to be saved by hand from a
+browser. That was the wrong door. The project's source repository is
+`github.com/rolux/gtadb.org`, its `LICENSE-DATA` puts `map/data/*/landmarks.json`
+and `map/photos/**.jpg` under CC BY 4.0 explicitly, and the data file fetches
+fine from `raw.githubusercontent.com`. It is now in the repository at
+`lib/gtadb/landmarks-raw.json` and `scripts/build-landmarks.ts` builds the map's
+dataset from it.
+
+`map/photos/**.jpg` in that same repository is the route to the 17 mission pages
+still carrying no visual. Same licence, same credit line, nobody's permission
+needed. Their readme asks that people use git rather than scraping the live
+site, which is worth honouring.
+
+That is a bigger win than any single permission grant, and it needs no one's
+agreement.

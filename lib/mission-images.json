@@ -10,6 +10,8 @@
       "requiresCredit": true
     }
   },
+  "grantNote": "Permissions somebody actually gave us, one entry per grant, referenced by an image's grantId. Empty until a grant exists: a pending permission is not a permission, and the build refuses an image whose grant is not recorded here with its evidence file present in the repo. Required fields are holder, grantedBy, grantedAt, scope, revocable, evidence and coversUnderlyingArtwork - that last one because a guide site can licence us its own capture but cannot licence the game inside it unless it holds that right itself.",
+  "grants": {},
   "sources": {
     "gtadb": {
       "name": "gtadb.org",
@@ -30,6 +32,51 @@
           "licenceId": "cc-by-4.0",
           "exact": true,
           "checkedAt": "2026-11-25"
+        }
+      ]
+    },
+    "m-clean-up-after-donnie": {
+      "images": [
+        {
+          "src": "/landmarks/place-jasons-house.jpg",
+          "shows": "Jason's house",
+          "alt": "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.",
+          "caption": "The mission ends back here.",
+          "illustratesStep": 6,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-down-to-earth": {
+      "images": [
+        {
+          "src": "/landmarks/place-jasons-house.jpg",
+          "shows": "Jason's house",
+          "alt": "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.",
+          "caption": "Where this one finishes, out on Key Lento.",
+          "illustratesStep": 4,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
+        }
+      ]
+    },
+    "m-day-release": {
+      "images": [
+        {
+          "src": "/landmarks/place-rusty-anchor.jpg",
+          "shows": "The Rusty Anchor",
+          "alt": "A low green and cream timber bar with its name on a board above the porch, drinkers along the rail, a Crab Festival banner on the fence and picnic tables out front.",
+          "caption": "The mission opens here, where Burim takes the ankle monitor off.",
+          "illustratesStep": 1,
+          "sourceId": "gtadb",
+          "licenceId": "cc-by-4.0",
+          "exact": true,
+          "checkedAt": "2026-11-29"
         }
       ]
     },

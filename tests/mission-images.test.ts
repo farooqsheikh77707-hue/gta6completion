@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { parseContentBundle } from "../lib/content-core";
 import {
   assertManifest,
+  imageGrant,
   imageLicence,
   imageSource,
   missionImages,
@@ -21,8 +22,11 @@ const stepCountOf = (missionId: string) =>
   missions.find((mission) => mission.id === missionId)?.walkthrough?.steps
     .length ?? 0;
 
-const fileExists = (publicPath: string) =>
+const publicFileExists = (publicPath: string) =>
   fs.existsSync(path.join("public", publicPath.replace(/^\//, "")));
+
+/** Evidence lives in the repo, not under /public. */
+const repoFileExists = (repoPath: string) => fs.existsSync(repoPath);
 
 describe("the mission image manifest", () => {
   /*
@@ -36,7 +40,9 @@ describe("the mission image manifest", () => {
    * would otherwise render a reference to nothing.
    */
   it("passes every check needed to publish its images", () => {
-    expect(assertManifest(ids, stepCountOf, fileExists)).toEqual([]);
+    expect(
+      assertManifest(ids, stepCountOf, publicFileExists, repoFileExists),
+    ).toEqual([]);
   });
 
   it("covers at least one mission, so the checks above are not vacuous", () => {
@@ -48,12 +54,45 @@ describe("the mission image manifest", () => {
     for (const missionId of missionsWithImages()) {
       for (const image of missionImages(missionId)) {
         const source = imageSource(image.sourceId);
-        const licence = imageLicence(image.licenceId);
 
         expect(source?.name, `${missionId} source name`).toBeTruthy();
         expect(source?.url, `${missionId} source url`).toMatch(/^https?:\/\//);
-        expect(licence?.name, `${missionId} licence name`).toBeTruthy();
-        expect(licence?.url, `${missionId} licence url`).toMatch(/^https?:\/\//);
+
+        if (image.licenceId) {
+          const licence = imageLicence(image.licenceId);
+          expect(licence?.name, `${missionId} licence name`).toBeTruthy();
+          expect(licence?.url, `${missionId} licence url`).toMatch(/^https?:\/\//);
+        }
+      }
+    }
+  });
+
+  /*
+   * The check that matters while permissions are outstanding.
+   *
+   * An image reaches the site by being committed, because a push to main
+   * deploys. So "do not publish it yet" cannot be a thing anyone remembers —
+   * it has to be a thing the build refuses. Every image needs either a
+   * commercial-use licence or a recorded grant whose evidence is in the repo.
+   */
+  it("gives every image a provable right to be published", () => {
+    for (const missionId of missionsWithImages()) {
+      for (const image of missionImages(missionId)) {
+        const hasLicence =
+          Boolean(image.licenceId) &&
+          imageLicence(image.licenceId as string)?.commercialUse === true;
+
+        const grant = image.grantId ? imageGrant(image.grantId) : undefined;
+        const hasGrant =
+          Boolean(grant) &&
+          grant!.coversUnderlyingArtwork &&
+          Boolean(grant!.evidence) &&
+          repoFileExists(grant!.evidence);
+
+        expect(
+          hasLicence || hasGrant,
+          `${missionId} ${image.src}: neither a commercial-use licence nor a grant with evidence on disk`,
+        ).toBe(true);
       }
     }
   });

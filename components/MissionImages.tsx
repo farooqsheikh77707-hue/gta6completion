@@ -1,6 +1,11 @@
 import Image from "next/image";
 
-import { imageLicence, imageSource, missionImages } from "@/lib/mission-images";
+import {
+  imageGrant,
+  imageLicence,
+  imageSource,
+  missionImages,
+} from "@/lib/mission-images";
 
 /**
  * Images the manifest has mapped to this mission, with the step each belongs to.
@@ -30,7 +35,9 @@ export function MissionImages({
     <div className="mt-6 space-y-5">
       {images.map((image) => {
         const source = imageSource(image.sourceId);
-        const licence = imageLicence(image.licenceId);
+        /* One of the two carries the right to show this; credit whichever. */
+        const licence = image.licenceId ? imageLicence(image.licenceId) : undefined;
+        const grant = image.grantId ? imageGrant(image.grantId) : undefined;
         const heading =
           image.illustratesStep !== null
             ? stepHeadings[image.illustratesStep - 1]
@@ -66,7 +73,7 @@ export function MissionImages({
               {image.exact ? null : (
                 <>This shows the surrounding area rather than the exact spot. </>
               )}
-              {source && licence ? (
+              {source ? (
                 <>
                   Photo by{" "}
                   <a
@@ -76,16 +83,25 @@ export function MissionImages({
                     className="underline hover:text-ink"
                   >
                     {source.name}
-                  </a>{" "}
-                  under{" "}
-                  <a
-                    href={licence.url}
-                    rel="noopener license"
-                    target="_blank"
-                    className="underline hover:text-ink"
-                  >
-                    {licence.name}
                   </a>
+                  {licence ? (
+                    <>
+                      {" "}
+                      under{" "}
+                      <a
+                        href={licence.url}
+                        rel="noopener license"
+                        target="_blank"
+                        className="underline hover:text-ink"
+                      >
+                        {licence.name}
+                      </a>
+                    </>
+                  ) : grant ? (
+                    /* A permission rather than a public licence, so the credit
+                       names the party who gave it instead of a licence page. */
+                    <>, used with permission from {grant.holder}</>
+                  ) : null}
                   .
                 </>
               ) : null}

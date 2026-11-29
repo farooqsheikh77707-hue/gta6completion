@@ -169,6 +169,11 @@
       "contentVersion": 34,
       "date": "2026-11-25",
       "summary": "The map has 4,102 locations on it. Until now it was the island and nothing else, because we had no positions we could stand behind. The gtadb.org project, which makes the map images we already host, publishes its location data under the same licence that allows reuse with credit - so these are published coordinates, not our estimates. You can filter by 41 kinds of place and 33 kinds of building: gas stations, gun shops, safehouses, barbers, marinas, fences, mod shops. Tick a box to add a kind to the map, or tap its name to show only that one, and search for a place by name. 518 of the locations are drawn hollow because the source records them as unconfirmed, demolished, closed or still being built, and the popup says which - other maps tend to either drop these or show them like anything else. Collectible pickups are still not on the map. Nobody has published positions for the flamingos or the cards, and a marker in the wrong place is worse than no marker, so the map shows places rather than pickups."
+    },
+    {
+      "contentVersion": 35,
+      "date": "2026-11-29",
+      "summary": "Every one of the 101 mission pages now shows something. Seventeen had nothing at all, because the photo set is filed by region and those missions have no region recorded. Their walkthroughs do name places, though, so we matched those names against the 1,051 named locations on the new map. Three got a real in-game photograph of the building: Jason's house for two of them and the Rusty Anchor for Day Release. Six got a small map of Leonida with the place pinned on it, which for a gym or a bank is more use than a photo of the wider area would be. The last eight genuinely have nowhere to photograph - a flashback indoors, a job on a cruise ship, a lab hunt spread across the map, two that end on an unnamed bridge - so instead of picking a spot and hoping, they show the shape of the mission: how many steps, which ones can fail it, and where a choice sticks for the rest of the game. Five photographs were fetched and three thrown away after looking at them: one had a wanted-level overlay across it, one was too blurred to read, and one showed high-rise flats where the walkthrough says motel."
     }
   ]
 }

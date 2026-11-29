@@ -39,7 +39,10 @@ export type MissionImage = {
   /** 1-based index into the mission's walkthrough steps, or null for the page. */
   illustratesStep: number | null;
   sourceId: string;
-  licenceId: string;
+  /** A public licence that permits this use, where one exists. */
+  licenceId?: string;
+  /** Or a permission somebody gave us. One of the two is required. */
+  grantId?: string;
   /** True for the exact place, false where it only shows the area. */
   exact: boolean;
   checkedAt: string;
@@ -54,9 +57,42 @@ export type ImageLicence = {
 
 export type ImageSource = { name: string; url: string; note?: string };
 
+/**
+ * A permission somebody actually gave us, recorded rather than remembered.
+ *
+ * Our media policy's fourth tier says the grant "must be recorded against the
+ * asset, not remembered", and this is that requirement in code. The field that
+ * does the work is `evidence`: a path to the saved email. Validation checks the
+ * file is really there, because a permission nobody can produce is a permission
+ * we do not have — and the person who can produce it is rarely the person
+ * answering the complaint a year later.
+ *
+ * `coversUnderlyingArtwork` exists because of a specific trap. A guide site can
+ * licence us its own photography; it cannot licence us the game it photographed
+ * unless it holds that right itself. Beebom credits every mission image to
+ * Rockstar Games, so a grant from Beebom alone leaves the artwork layer
+ * unresolved. Where this is false, the grant is recorded but the image is not
+ * publishable on it.
+ */
+export type ImageGrant = {
+  /** Who owns the thing being granted. */
+  holder: string;
+  /** The person who sent it, and from where. */
+  grantedBy: string;
+  grantedAt: string;
+  /** What was actually permitted, in their words where possible. */
+  scope: string;
+  revocable: boolean;
+  /** Repo path to the saved email or licence. Must exist. */
+  evidence: string;
+  /** Whether the grant covers the game artwork inside the image, not just the capture. */
+  coversUnderlyingArtwork: boolean;
+};
+
 const MISSIONS = manifest.missions as Record<string, { images: MissionImage[] }>;
 const LICENCES = manifest.licences as Record<string, ImageLicence>;
 const SOURCES = manifest.sources as Record<string, ImageSource>;
+const GRANTS = (manifest.grants ?? {}) as Record<string, ImageGrant>;
 
 export function missionImages(missionId: string): MissionImage[] {
   return MISSIONS[missionId]?.images ?? [];
@@ -68,6 +104,10 @@ export function imageLicence(id: string): ImageLicence | undefined {
 
 export function imageSource(id: string): ImageSource | undefined {
   return SOURCES[id];
+}
+
+export function imageGrant(id: string): ImageGrant | undefined {
+  return GRANTS[id];
 }
 
 /** Mission ids the manifest covers, for progress reporting. */
@@ -86,7 +126,10 @@ export function missionsWithImages(): string[] {
 export function assertManifest(
   knownMissionIds: ReadonlySet<string>,
   stepCountOf: (missionId: string) => number,
-  fileExists: (publicPath: string) => boolean,
+  /** Resolves a /public path, e.g. "/landmarks/x.jpg". */
+  publicFileExists: (publicPath: string) => boolean,
+  /** Resolves a repo-relative path, e.g. "docs/permissions/x.eml". */
+  repoFileExists: (repoPath: string) => boolean,
 ): string[] {
   const problems: string[] = [];
 
@@ -105,20 +148,61 @@ export function assertManifest(
         problems.push(`${where}: unknown source "${image.sourceId}"`);
       }
 
-      const licence = imageLicence(image.licenceId);
-      if (!licence) {
-        problems.push(`${where}: unknown licence "${image.licenceId}"`);
-      } else if (!licence.commercialUse) {
-        // This site carries advertising, or intends to. A licence that
-        // forbids commercial use is not a licence we can rely on here.
+      /*
+       * Every image needs a right to publish it, and exactly one of the two
+       * kinds: a public licence that already permits this use, or a permission
+       * somebody gave us. An entry with neither is the failure this whole file
+       * exists to prevent, so it is checked first and reported plainly.
+       */
+      if (!image.licenceId && !image.grantId) {
         problems.push(
-          `${where}: licence "${image.licenceId}" does not permit commercial use`,
+          `${where}: no licenceId and no grantId — nothing establishes a right to publish this`,
         );
+      }
+
+      if (image.licenceId) {
+        const licence = imageLicence(image.licenceId);
+        if (!licence) {
+          problems.push(`${where}: unknown licence "${image.licenceId}"`);
+        } else if (!licence.commercialUse) {
+          // This site carries advertising, or intends to. A licence that
+          // forbids commercial use is not a licence we can rely on here.
+          problems.push(
+            `${where}: licence "${image.licenceId}" does not permit commercial use`,
+          );
+        }
+      }
+
+      if (image.grantId) {
+        const grant = imageGrant(image.grantId);
+        if (!grant) {
+          problems.push(`${where}: unknown grant "${image.grantId}"`);
+        } else {
+          if (!grant.evidence?.trim()) {
+            problems.push(`${where}: grant "${image.grantId}" records no evidence path`);
+          } else if (!repoFileExists(grant.evidence)) {
+            // The rule from the outreach doc, enforced: a permission nobody
+            // can produce is a permission we do not have.
+            problems.push(
+              `${where}: grant "${image.grantId}" points at evidence that is not in the repo ("${grant.evidence}")`,
+            );
+          }
+          if (!grant.coversUnderlyingArtwork) {
+            problems.push(
+              `${where}: grant "${image.grantId}" does not cover the game artwork inside the image, only the capture`,
+            );
+          }
+          for (const field of ["holder", "grantedBy", "grantedAt", "scope"] as const) {
+            if (!grant[field]?.toString().trim()) {
+              problems.push(`${where}: grant "${image.grantId}" is missing ${field}`);
+            }
+          }
+        }
       }
 
       if (!image.src.startsWith("/")) {
         problems.push(`${where}: src must be a public path, got "${image.src}"`);
-      } else if (!fileExists(image.src)) {
+      } else if (!publicFileExists(image.src)) {
         problems.push(`${where}: no file at "${image.src}"`);
       }
 

@@ -1,0 +1,90 @@
+{
+  "note": "The shape of missions that have no fixed location to photograph or pin. These eight move between places, happen on a vehicle, or are spread across the map, so a photograph of one spot would be a claim we cannot support. What they do have is a shape: how many steps, where you can fail, where a choice sticks. Each step's kind is our reading of the walkthrough text on the same page, not data from the game, and the component says so.",
+  "kindsNote": "Five kinds, not more. Every colour has to stay apart from the others in both the dark and the light theme, and the palette only has so many tokens defined in both. Stealth was folded into action for that reason rather than given a sixth colour nobody could distinguish.",
+  "kinds": {
+    "prepare": "Something to do before you start",
+    "talk": "Talking, or a cutscene",
+    "travel": "Getting somewhere",
+    "action": "A fight, a chase, or going in quietly",
+    "choice": "A decision that changes something"
+  },
+  "missions": {
+    "m-lab-fees": {
+      "summary": "A rent run that turns into a robbery, and ends on a drive.",
+      "steps": [
+        { "kind": "travel" },
+        { "kind": "talk" },
+        { "kind": "action" },
+        { "kind": "action" },
+        { "kind": "travel" }
+      ]
+    },
+    "m-another-life": {
+      "summary": "Three steps, all inside the house, as Lucia.",
+      "steps": [
+        { "kind": "talk" },
+        { "kind": "talk" },
+        { "kind": "talk" }
+      ]
+    },
+    "m-making-gainz": {
+      "summary": "Step 4 changes Lucia for the rest of the game, and there is no undoing it.",
+      "steps": [
+        { "kind": "travel" },
+        { "kind": "talk" },
+        { "kind": "talk" },
+        { "kind": "choice", "sticks": true },
+        { "kind": "talk" }
+      ]
+    },
+    "m-childs-play": {
+      "summary": "Two separate ways to fail it, and a chase that changes vehicle twice.",
+      "steps": [
+        { "kind": "prepare", "canFail": true },
+        { "kind": "prepare" },
+        { "kind": "action" },
+        { "kind": "travel" },
+        { "kind": "action", "canFail": true },
+        { "kind": "action" }
+      ]
+    },
+    "m-blood-sweat-and-gear": {
+      "summary": "Three steps. There is no fight to win and nothing to buy.",
+      "steps": [
+        { "kind": "travel" },
+        { "kind": "prepare" },
+        { "kind": "talk" }
+      ]
+    },
+    "m-doggie-bag": {
+      "summary": "Step 1 is a fork: talk to Mattia instead and you start the other job.",
+      "steps": [
+        { "kind": "choice", "sticks": true },
+        { "kind": "prepare" },
+        { "kind": "action" },
+        { "kind": "action", "canFail": true }
+      ]
+    },
+    "m-operation-savage-glory": {
+      "summary": "Reported at close to fifty minutes, the longest mission in the game.",
+      "steps": [
+        { "kind": "prepare" },
+        { "kind": "action" },
+        { "kind": "action" },
+        { "kind": "action" },
+        { "kind": "travel" }
+      ]
+    },
+    "m-the-end-of-the-road": {
+      "summary": "Six steps, ending on the choice that decides which ending you get.",
+      "steps": [
+        { "kind": "prepare" },
+        { "kind": "prepare" },
+        { "kind": "action" },
+        { "kind": "travel" },
+        { "kind": "talk" },
+        { "kind": "choice", "sticks": true }
+      ]
+    }
+  }
+}

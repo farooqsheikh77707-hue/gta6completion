@@ -7,6 +7,8 @@ import { Container } from "@/components/Container";
 import { HeistChainDiagram } from "@/components/HeistChainDiagram";
 import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { MissionImages } from "@/components/MissionImages";
+import { MissionLocator, missionLocations } from "@/components/MissionLocator";
+import { MissionShape, missionShape } from "@/components/MissionShape";
 import { missionImages } from "@/lib/mission-images";
 import { LastVerified } from "@/components/InfoSections";
 import { Faq } from "@/components/Faq";
@@ -249,16 +251,41 @@ export default async function MissionPage({
       )}
 
       {/*
-       * Two sources of images, in priority order.
+       * Three sources of visual, in priority order, and only ever one of them.
        *
-       * The manifest holds images somebody has deliberately tied to this
-       * mission and to a step within it, with the licence recorded per image.
-       * Where it covers a mission it is strictly better than resolving a region
-       * to a picture of the county, so it wins and the fallback is skipped —
-       * otherwise the same photograph renders twice.
+       * 1. The manifest: images somebody has deliberately tied to this mission
+       *    and to a step within it, with the licence recorded per image. Where
+       *    it covers a mission it beats everything below, so the fallbacks are
+       *    skipped — otherwise the same photograph renders twice.
+       *
+       * 2. The locator map, for missions whose `region` is null but whose
+       *    walkthrough names a place the landmark dataset has coordinates for.
+       *    These pages used to render nothing at all. A pin on the exact
+       *    building also beats a region photo for them: the Vice Beach photo is
+       *    a rooftop cocktail bar, which says nothing under a gym mission.
+       *
+       * 3. The shape strip, for the eight missions that can have none of the
+       *    above and cannot honestly be given one — they move between places,
+       *    happen on a ship, or are spread across the map. Rather than
+       *    inventing a location for them, it draws what we can support: how
+       *    long the mission is, where it can be failed, where a choice
+       *    sticks. All eight have a null region, so this never takes a
+       *    photograph's place; it fills a space that was empty.
+       *
+       * 4. The region photo, which is what the other eighty-odd pages use.
        */}
       {manifestImages.length > 0 ? (
         <MissionImages
+          missionId={mission.id}
+          stepHeadings={walkthrough?.steps.map((step) => step.heading) ?? []}
+        />
+      ) : missionLocations(mission.id).length > 0 ? (
+        <MissionLocator
+          missionId={mission.id}
+          stepHeadings={walkthrough?.steps.map((step) => step.heading) ?? []}
+        />
+      ) : missionShape(mission.id) ? (
+        <MissionShape
           missionId={mission.id}
           stepHeadings={walkthrough?.steps.map((step) => step.heading) ?? []}
         />
