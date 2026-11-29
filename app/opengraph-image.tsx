@@ -24,14 +24,16 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Mirrors app/globals.css. Hardcoded because ImageResponse resolves no CSS
-// variables — if the palette changes, change it here too.
-const BG = "#0b1020";
-const SURFACE_2 = "#1b293b";
-const TEXT = "#f5f7fb";
-const MUTED = "#aab7ca";
-const CORAL = "#ff6482";
-const TEAL = "#42d6ce";
-const GOLD = "#f4c66a";
+// variables. tests/contrast.test.ts asserts these equal the tokens, so a
+// palette change that misses this file fails the suite rather than shipping
+// a social card in last season's colours.
+const BG = "#10131d";
+const SURFACE_2 = "#222839";
+const TEXT = "#f1f3f8";
+const MUTED = "#a1a9b9";
+const CORAL = "#ff4fa3";
+const TEAL = "#36d6cf";
+const GOLD = "#f5c95d";
 
 export default function OpengraphImage() {
   // Read from the content bundle, like every other figure on the site. The

@@ -185,9 +185,12 @@ export function LeonidaMap() {
             L.latLng(-box.y1 * HEIGHT, box.x2 * WIDTH),
           ),
           {
-            color: "#42D6CE",
+            // Literal hex, not var(--accent-2): Leaflet hands these to a
+            // canvas context, which resolves no CSS variables. The contrast
+            // test asserts they match the tokens.
+            color: "#36d6cf",
             weight: 1,
-            fillColor: "#42D6CE",
+            fillColor: "#36d6cf",
             fillOpacity: 0.05,
             interactive: false,
           },
@@ -256,8 +259,8 @@ export function LeonidaMap() {
         {
           radius: 4,
           weight: doubted ? 1.5 : 1,
-          color: doubted ? "#F4C66A" : "#FF6482",
-          fillColor: doubted ? "#F4C66A" : "#FF6482",
+          color: doubted ? "#f5c95d" : "#ff4fa3",
+          fillColor: doubted ? "#f5c95d" : "#ff4fa3",
           fillOpacity: doubted ? 0.25 : 0.85,
           // A dashed outline so the doubt survives being read in greyscale.
           dashArray: doubted ? "2 2" : undefined,

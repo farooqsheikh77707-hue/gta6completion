@@ -28,59 +28,87 @@ committed. Ratios are the **worst case across all three backgrounds**
 (`--bg`, `--surface`, `--surface-2`), because a token that passes on the page
 background can still fail on an elevated card.
 
+> **Vice City / Neon Night, 29 November 2026.** The palette below replaces
+> the original Leonida Night set, following the design brief of that date.
+> The hues are the brief's; `--muted` and `--surface-2` are not, and the
+> reasons are in `app/globals.css` beside them. `tests/contrast.test.ts` now
+> recomputes every figure in these tables from the shipped stylesheet, so a
+> number here that stops being true fails the build.
+
 ### Dark (default)
 
 | Token | Value | Worst ratio | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#0B1020` | — | Page background |
-| `--surface` | `#121B2B` | — | Cards |
-| `--surface-2` | `#1B293B` | — | Elevated surfaces, inset rows |
-| `--border` | `#29394D` | **1.25** | **Decorative only.** See the rule below |
-| `--border-strong` | `#6B7C94` | 3.46 | Any edge that carries meaning |
-| `--text` | `#F5F7FB` | 13.72 | Body and headings |
-| `--muted` | `#AAB7CA` | 7.24 | Secondary text |
-| `--accent` | `#FF6482` | 5.18 | Vice coral. Identity and calls to action |
-| `--accent-strong` | `#FF4D6F` | 4.59 | Hover and pressed states |
-| `--accent-2` | `#42D6CE` | 8.23 | Leonida teal |
-| `--highlight` | `#F4C66A` | 9.20 | Sunset gold |
-| `--done` | `#42D6CE` | 8.23 | Settled, verified, complete |
-| `--progress` | `#F4C66A` | 9.20 | In progress, reported |
-| `--disputed` | `#F0A63C` | 7.17 | Sources contradict |
-| `--unverified` | `#AAB7CA` | 7.24 | Nobody has checked. Neutral on purpose |
-| `--spoiler` | `#A78BFA` | 5.41 | Hidden content |
-| `--danger` | `#FF5C6C` | 4.91 | Errors and destructive actions |
-| `--focus` | `#42D6CE` | 8.23 | Focus ring, distinct from coral |
+| `--bg` | `#10131D` | — | Page background. Brief: Midnight |
+| `--surface` | `#191E2B` | — | Cards. Brief: Dark slate |
+| `--surface-2` | `#222839` | — | Elevated surfaces, inset rows |
+| `--border` | `#2B3245` | **1.15** | **Decorative only.** See the rule below |
+| `--border-strong` | `#78839A` | 3.85 | Any edge that carries meaning |
+| `--text` | `#F1F3F8` | 13.22 | Body and headings. Brief: Off-white |
+| `--muted` | `#A1A9B9` | 6.21 | Secondary text |
+| `--accent` | `#FF4FA3` | 4.82 | Vice City pink. Identity and calls to action |
+| `--accent-strong` | `#FF5AA9` | 5.09 | Hover and pressed. Brighter, not deeper |
+| `--accent-2` | `#36D6CF` | 8.16 | Ocean teal |
+| `--highlight` | `#FF8057` | 5.93 | Sunset orange |
+| `--done` | `#5FD68A` | 8.02 | Complete. Green is reserved for this |
+| `--progress` | `#F5C95D` | 9.36 | In progress, reported. Golden yellow |
+| `--disputed` | `#F0A63C` | 7.15 | Sources contradict |
+| `--unverified` | `#A1A9B9` | 6.21 | Nobody has checked. Neutral on purpose |
+| `--spoiler` | `#A78BFA` | 5.39 | Hidden content |
+| `--danger` | `#FF5C6C` | 4.89 | Errors and destructive actions |
+| `--focus` | `#36D6CF` | 8.16 | Focus ring, distinct from pink |
 
 ### Light
 
-Coral and teal **must** darken here: `#FF6482` on white is 2.3 and fails.
+Every accent **must** darken here: the brief's pink on white is 2.57 and
+fails, the same trap the old coral fell into at 2.3.
 
 | Token | Value | Worst ratio |
 | --- | --- | --- |
 | `--bg` / `--surface` / `--surface-2` | `#F7F8FB` / `#FFFFFF` / `#EEF1F6` | — |
 | `--border` | `#D8DEE8` | **1.19** — decorative only |
 | `--border-strong` | `#7C8899` | 3.18 |
-| `--text` | `#0B1020` | 16.72 |
+| `--text` | `#10131D` | 16.37 |
 | `--muted` | `#4C5A6E` | 6.19 |
-| `--accent` / `--accent-strong` | `#C62A50` / `#A81F42` | 4.82 / 6.31 |
-| `--accent-2` / `--done` / `--focus` | `#0C6F6A` | 5.30 |
-| `--highlight` / `--progress` | `#8A5A00` | 5.24 |
+| `--accent` / `--accent-strong` | `#B53874` / `#992F62` | 4.90 / 6.31 |
+| `--accent-2` / `--focus` | `#1D7470` | 4.90 |
+| `--done` | `#33744B` | 4.96 |
+| `--highlight` | `#A15137` | 4.95 |
+| `--progress` / `--warn` | `#7B652F` | 4.95 |
 | `--disputed` | `#9A5B00` | 4.79 |
 | `--spoiler` | `#6D47C7` | 5.49 |
 | `--danger` | `#C0243A` | 5.22 |
 
+The light accents were darkened past the brief's values a second time: at the
+first pass they measured exactly 4.50 on `--surface-2`, which passes AA and
+leaves no margin at all. The test checks all three surfaces, which is how
+that was caught.
+
+### Gradients
+
+| Token | Value |
+| --- | --- |
+| `--gradient-sunset` | `#FF4FA3 → #FF8057 → #F5C95D` (brief's Sunset) |
+| `--gradient-night` | `#191E2B → #292344 → #174D59` (brief's Vice City night) |
+
+Never behind body copy. A gradient under text makes contrast unmeasurable,
+and every other number in this file depends on being able to measure it.
+
 ### Three colour rules
 
-1. **A coral surface takes dark text, never white.** White on `#FF6482` is
-   2.84 and fails at every size; `#0B1020` on it is 6.67 and passes. In light
-   theme the reverse holds: coral darkens to `#C62A50`, where white text is
-   5.46 and dark text is only 3.47. So the button text colour flips with the
-   theme, and both directions are checked.
-2. **`--border` is decorative.** At 1.25 worst case it cannot be the only
+1. **An accent surface takes dark text in the dark theme, never white.**
+   White on `#FF4FA3` is 3.04 and fails at every size; `#10131D` on it is
+   6.09 and passes. This rule outlived a full palette change — white on the
+   old coral failed at 2.84 for the same reason. In light theme the reverse
+   holds: the accent darkens to `#B53874`, where white text passes and dark
+   text does not. So the button text colour flips with the theme, and
+   `tests/contrast.test.ts` asserts both directions rather than restating
+   them.
+2. **`--border` is decorative.** At 1.15 worst case it cannot be the only
    indication of a control's boundary — WCAG 1.4.11 wants 3:1 for that. Inputs,
    checkboxes, toggles and anything whose edge is the affordance use
    `--border-strong`. Card outlines and dividers may use `--border`.
-3. **Coral is never a status.** It is identity and calls to action. Status uses
+3. **The pink is never a status.** It is identity and calls to action. Status uses
    `--done`, `--progress`, `--disputed`, `--unverified`. This matters because
    the previous accent was emerald, so badges used "accent" to mean *verified*
    — carried over unchanged, every verified item would have rendered in a

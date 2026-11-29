@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import boxes from "@/lib/region-boxes.json";
 
+import summary from "../lib/landmark-summary.json";
 import landmarks from "../public/data/landmarks.json";
 
 /**
@@ -156,6 +157,25 @@ describe("landmark dataset", () => {
     for (const [key, count] of fromPoints) {
       expect(published[key], `category ${key}`).toBe(count);
     }
+  });
+
+  /*
+   * The homepage reads lib/landmark-summary.json and the map page fetches
+   * the dataset itself. That is the fix for the two pages disagreeing, and
+   * it only holds while the summary is actually a summary of this file.
+   */
+  it("keeps the summary the homepage reads in step with the dataset", () => {
+    expect(summary.points).toBe(points.length);
+    expect(summary.named).toBe(points.filter((p) => p.name).length);
+    expect(summary.doubted).toBe(
+      points.filter((p) => p.status.length > 0).length,
+    );
+    expect(summary.categories).toBe(
+      Object.keys(landmarks.categories as Record<string, number>).length,
+    );
+    expect(summary.types).toBe(
+      Object.keys(landmarks.types as Record<string, number>).length,
+    );
   });
 
   it("credits the source, because the licence requires it", () => {

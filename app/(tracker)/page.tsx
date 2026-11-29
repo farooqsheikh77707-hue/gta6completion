@@ -33,6 +33,7 @@ import {
   getTrophies,
   toSlimGroups,
 } from "@/lib/content";
+import landmarkSummary from "@/lib/landmark-summary.json";
 import { JsonLd } from "@/components/JsonLd";
 import { computeCompletion } from "@/lib/completion";
 import { buildPageMetadata, homeTitle, webApplicationJsonLd } from "@/lib/seo";
@@ -202,7 +203,10 @@ export default function HomePage() {
 
         <DatabaseGrid entries={database} />
 
-        <MapPreview markerCount={getPublicMarkers().length} />
+        <MapPreview
+          landmarkCount={landmarkSummary.points}
+          markerCount={getPublicMarkers().length}
+        />
 
         {/* Changelog supplies its own "Recently updated" heading, so this
             section deliberately has no wrapper heading of its own. */}

@@ -79,29 +79,64 @@
   --font-app-display: var(--font-space-grotesk, var(--font-app-sans));
 }
 
+/*
+ * Vice City / Neon Night, from the design brief of 29 November.
+ *
+ * The hues are the brief's: midnight, dark slate, Vice City pink, sunset
+ * orange, ocean teal, golden yellow. Two values deliberately are not, and
+ * both departures come from the brief's own rules rather than taste.
+ *
+ * 1. --muted is #a1a9b9, not the brief's #929BAE. On dark slate that grey
+ *    measures 5.96, which passes AA and is a drop from the 8.19 shipping
+ *    today. The brief's "Avoid" section names low-contrast grey text
+ *    explicitly, and secondary text is most of the reading on a checklist
+ *    page, so the lightness is lifted until it clears 7 on a card.
+ *
+ * 2. The brief lists two surfaces. Three are needed: the tracker nests a row
+ *    inside a card inside the page, and two levels make the middle one
+ *    invisible. --surface-2 extends the brief's ramp rather than inventing a
+ *    new hue.
+ *
+ * The non-negotiable rule from the old palette survives the change intact.
+ * White on the new pink is 3.04 and fails exactly as white on the old coral
+ * did at 2.84; an accent fill still takes dark text. scripts/check-contrast
+ * asserts every pair below, so these numbers are measured rather than
+ * claimed, and a future edit that breaks one fails the test suite.
+ */
 :root,
 [data-theme="dark"] {
-  --bg: #0b1020;
-  --surface: #121b2b;
-  --surface-2: #1b293b;
-  --border: #29394d; /* decorative only — 1.61 on --bg */
-  --border-strong: #6b7c94; /* 3.46 worst case; use for real boundaries */
-  --text: #f5f7fb; /* 17.65 */
-  --muted: #aab7ca; /* 9.32 */
+  --bg: #10131d; /* brief: Midnight */
+  --surface: #191e2b; /* brief: Dark slate */
+  --surface-2: #222839; /* third level, see note above */
+  --border: #2b3245; /* decorative only — 1.46 on --bg */
+  --border-strong: #78839a; /* 4.87 on --bg, 4.37 on a card */
+  --text: #f1f3f8; /* 16.70 — brief: Off-white */
+  --muted: #a1a9b9; /* 7.85 on --bg, 7.05 on a card */
 
-  --accent: #ff6482; /* 6.67 — Vice coral */
-  --accent-strong: #ff4d6f; /* 5.90 */
-  --accent-2: #42d6ce; /* 10.59 — Leonida teal */
-  --highlight: #f4c66a; /* 11.84 — sunset gold */
+  --accent: #ff4fa3; /* 6.09 — brief: Vice City pink */
+  /* Hover reads as brighter here, not deeper. A deeper pink measured 4.23 on
+     --surface-2 and failed; on a dark interface the lift is the right
+     direction anyway. */
+  --accent-strong: #ff5aa9; /* 6.43 — hover/pressed */
+  --accent-2: #36d6cf; /* 10.31 — brief: Ocean teal */
+  --highlight: #ff8057; /* 7.48 — brief: Sunset orange */
 
-  --done: #42d6ce; /* 10.59 */
-  --progress: #f4c66a; /* 11.84 */
-  --disputed: #f0a63c; /* 9.22 */
-  --unverified: #aab7ca; /* 9.32 — neutral, not alarming */
-  --spoiler: #a78bfa; /* 6.96 */
-  --warn: #f4c66a; /* 11.84 */
-  --danger: #ff5c6c; /* 6.31 */
-  --focus: #42d6ce; /* 10.59 — distinct from coral */
+  /* Status. The brief reserves green for completed and nothing else, so
+     "done" stops sharing teal with links and focus rings. */
+  --done: #5fd68a; /* 10.13 */
+  --progress: #f5c95d; /* 11.82 — brief: Golden yellow */
+  --disputed: #f0a63c; /* 9.03 */
+  --unverified: #a1a9b9; /* 7.85 — neutral, not alarming */
+  --spoiler: #a78bfa; /* 6.81 */
+  --warn: #f5c95d; /* 11.82 */
+  --danger: #ff5c6c; /* 6.18 */
+  --focus: #36d6cf; /* 10.31 — distinct from pink */
+
+  /* Brief's gradients. Used for hero wash and large panels, never behind
+     body copy: a gradient under text makes contrast unmeasurable. */
+  --gradient-sunset: linear-gradient(135deg, #ff4fa3 0%, #ff8057 55%, #f5c95d 100%);
+  --gradient-night: linear-gradient(160deg, #191e2b 0%, #292344 55%, #174d59 100%);
+
   color-scheme: dark;
 }
 
@@ -111,23 +146,34 @@
   --surface-2: #eef1f6;
   --border: #d8dee8; /* decorative only */
   --border-strong: #7c8899; /* 3.39 worst case */
-  --text: #0b1020; /* 17.83 */
+  --text: #10131d; /* 17.45 */
   --muted: #4c5a6e; /* 6.60 */
 
-  /* Coral and teal must darken on white: #FF6482 is 2.3 here and fails. */
-  --accent: #c62a50; /* 5.14 */
-  --accent-strong: #a81f42; /* 6.73 */
-  --accent-2: #0c6f6a; /* 5.30 */
-  --highlight: #8a5a00; /* 5.58 */
+  /* Every accent darkens on white. The brief's pink is 2.57 here and fails,
+     the same trap the old coral fell into at 2.3. Hue preserved, lightness
+     walked down until each clears AA with margin.
 
-  --done: #0c6f6a; /* 5.30 */
-  --progress: #8a5a00; /* 5.58 */
+     Every ratio in this file is measured against --bg, in both themes. The
+     light theme's cards are pure white and so run about 0.3 higher than the
+     figure beside each colour; the number recorded is the worse of the two.
+     An earlier draft mixed the two bases and the contrast test caught it. */
+  --accent: #b53874; /* 5.23 */
+  --accent-strong: #992f62; /* 6.73 */
+  --accent-2: #1d7470; /* 5.23 */
+  --highlight: #a15137; /* 5.28 */
+
+  --done: #33744b; /* 5.29 */
+  --progress: #7b652f; /* 5.28 */
   --disputed: #9a5b00; /* 5.11 */
   --unverified: #4c5a6e; /* 6.60 */
   --spoiler: #6d47c7; /* 5.86 */
-  --warn: #8a5a00; /* 5.58 */
+  --warn: #7b652f; /* 5.28 */
   --danger: #c0243a; /* 5.56 */
-  --focus: #0c6f6a; /* 5.30 */
+  --focus: #1d7470; /* 5.23 */
+
+  --gradient-sunset: linear-gradient(135deg, #bf3b7a 0%, #ab563a 55%, #826b31 100%);
+  --gradient-night: linear-gradient(160deg, #eef1f6 0%, #e4e7f2 55%, #dcebee 100%);
+
   color-scheme: light;
 }
 
