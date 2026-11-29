@@ -9,6 +9,7 @@ import type {
 } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { clusterPoints } from "@/lib/cluster";
 import boxes from "@/lib/region-boxes.json";
 import regionsData from "@/lib/regions-data.json";
 
@@ -53,6 +54,11 @@ const TILE_SIZE = 256;
 const GRID_W = 3;
 const GRID_H = 4;
 const MAX_ZOOM = 4;
+
+/** Zoom levels below this group their markers. */
+const CLUSTER_UNTIL = 3;
+/** Below this many markers there is nothing to untangle. */
+const CLUSTER_MIN = 60;
 
 const WIDTH = GRID_W * TILE_SIZE;
 const HEIGHT = GRID_H * TILE_SIZE;
@@ -108,6 +114,10 @@ export function LeonidaMap() {
   const [showRegions, setShowRegions] = useState(true);
   const [active, setActive] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState("");
+  /** Drives clustering. Zoomed out, individual dots are a texture. */
+  const [zoom, setZoom] = useState(0);
+  /** Mobile only: the filter sheet. Desktop keeps the sidebar open. */
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   /* Fetched rather than bundled: 564KB of JSON, 68KB once compressed, which
      is not something to put in front of the rest of the site's first paint. */
@@ -206,6 +216,8 @@ export function LeonidaMap() {
       zoneLayer.current = zones;
 
       markerLayer.current = L.layerGroup().addTo(instance);
+      instance.on("zoomend", () => setZoom(instance.getZoom()));
+      setZoom(instance.getZoom());
       map.current = instance;
     });
 
@@ -244,13 +256,66 @@ export function LeonidaMap() {
     });
   }, [data, active, search]);
 
-  /* Redraw markers whenever the filter or the search changes. */
+  /*
+   * Redraw whenever the filter, the search or the zoom changes.
+   *
+   * Below CLUSTER_UNTIL the markers are grouped into grid cells and drawn as
+   * one numbered bubble each. Four thousand four-pixel dots on a 768px map is
+   * a texture that tells you nothing, and it is what the rival atlas does;
+   * the brief asks for clustering at low zoom for exactly this reason.
+   *
+   * Hand-rolled rather than pulling in leaflet.markercluster: the cell size is
+   * four lines of arithmetic, and the library is 30KB plus a stylesheet to
+   * reconcile with the palette.
+   */
   useEffect(() => {
     const L = leaflet.current;
     const layer = markerLayer.current;
     if (!L || !layer) return;
 
     layer.clearLayers();
+
+    if (zoom < CLUSTER_UNTIL && visible.length > CLUSTER_MIN) {
+      for (const group of clusterPoints(visible, zoom, WIDTH)) {
+        const at = L.latLng(-group.y * HEIGHT, group.x * WIDTH);
+
+        // A lone point in its own cell stays a dot: a bubble reading "1" is
+        // a worse marker than the marker it replaced.
+        if (group.count === 1) {
+          layer.addLayer(
+            L.circleMarker(at, {
+              radius: 4,
+              weight: 1,
+              color: "#ff4fa3",
+              fillColor: "#ff4fa3",
+              fillOpacity: 0.85,
+            }),
+          );
+          continue;
+        }
+
+        const size = group.count > 500 ? 44 : group.count > 100 ? 38 : 32;
+        const marker = L.marker(at, {
+          icon: L.divIcon({
+            className: "atlas-cluster",
+            html: `<span>${group.count > 999 ? "999+" : group.count}</span>`,
+            iconSize: [size, size],
+          }),
+          keyboard: false,
+        });
+
+        marker.bindTooltip(
+          `${group.count.toLocaleString("en-GB")} places — zoom in to separate them`,
+        );
+        marker.on("click", () => {
+          map.current?.setView(at, zoom + 1);
+        });
+
+        layer.addLayer(marker);
+      }
+
+      return;
+    }
 
     for (const p of visible) {
       const doubted = p.status.length > 0;
@@ -285,7 +350,7 @@ export function LeonidaMap() {
 
       layer.addLayer(marker);
     }
-  }, [visible]);
+  }, [visible, zoom]);
 
   const toggle = useCallback((key: string) => {
     setActive((previous) => {
@@ -322,82 +387,68 @@ export function LeonidaMap() {
     [visible],
   );
 
-  return (
-    <div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="row-tap flex cursor-pointer items-center gap-2">
-            <input
-              type="checkbox"
-              checked={showRegions}
-              onChange={(event) => setShowRegions(event.target.checked)}
-              style={{ accentColor: "var(--accent)" }}
-              className="size-4 cursor-pointer"
-            />
-            Regions
-          </label>
-          <button
-            type="button"
-            onClick={() => setActive(new Set(allKeys))}
-            className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
-          >
-            Show all
-          </button>
-          <button
-            type="button"
-            onClick={() => setActive(new Set())}
-            className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
-          >
-            Hide all
-          </button>
-        </div>
+  /* The controls, shared by the desktop sidebar and the mobile sheet. */
+  const controls = (
+    <>
+      <input
+        type="search"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+        placeholder="Search by name, district or region"
+        aria-label="Search landmarks by name, district or region"
+        /* 16px minimum, or iOS Safari zooms the whole page on focus. */
+        className="row-tap w-full rounded border border-line-strong bg-surface px-2.5 text-[16px]"
+      />
 
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Filter by name, district or region"
-          aria-label="Filter landmarks by name, district or region"
-          className="row-tap min-w-56 flex-1 rounded border border-line bg-surface px-2.5 text-[16px] sm:max-w-80"
-        />
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+        <label className="row-tap flex cursor-pointer items-center gap-2">
+          <input
+            type="checkbox"
+            checked={showRegions}
+            onChange={(event) => setShowRegions(event.target.checked)}
+            style={{ accentColor: "var(--accent)" }}
+            className="size-4 cursor-pointer"
+          />
+          Regions
+        </label>
+        <button
+          type="button"
+          onClick={() => setActive(new Set(allKeys))}
+          className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
+        >
+          Show all
+        </button>
+        <button
+          type="button"
+          onClick={() => setActive(new Set())}
+          className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
+        >
+          Hide all
+        </button>
       </div>
 
       {data ? (
-        <p className="mb-2 text-xs text-muted" aria-live="polite">
-          Showing <strong className="text-ink">{visible.length.toLocaleString("en-GB")}</strong>{" "}
-          of {data.points.length.toLocaleString("en-GB")} landmarks
-          {doubted > 0 ? (
-            <>
-              {" "}· {doubted.toLocaleString("en-GB")} of them unconfirmed, shown
-              hollow
-            </>
-          ) : null}
-        </p>
-      ) : null}
-
-      <div
-        ref={holder}
-        className="h-[70vh] min-h-80 w-full overflow-hidden rounded-card border border-line bg-surface-2"
-        role="application"
-        aria-label="Map of Leonida"
-      />
-
-      {failed ? (
-        <p className="mt-2 text-sm text-muted">
-          The landmark data did not load, so the map is showing the regions
-          only. Reloading usually fixes it.
-        </p>
-      ) : null}
-
-      {data ? (
         <>
+          <p className="mt-3 text-xs text-muted" aria-live="polite">
+            Showing{" "}
+            <strong className="text-ink">
+              {visible.length.toLocaleString("en-GB")}
+            </strong>{" "}
+            of {data.points.length.toLocaleString("en-GB")} landmarks
+            {doubted > 0 ? (
+              <>
+                {" "}
+                · {doubted.toLocaleString("en-GB")} unconfirmed, shown hollow
+              </>
+            ) : null}
+          </p>
+
           <div className="mt-4">
             <h2 className="text-sm font-semibold">
               Places ({Object.keys(data.categories).length})
             </h2>
             <p className="mt-0.5 text-xs text-muted">
-              Tick a box to add it to the map, or tap a name to show only that
-              one.
+              Tick a box to add it, or tap a name to show only that one.
             </p>
             <Legend
               counts={data.categories}
@@ -426,10 +477,97 @@ export function LeonidaMap() {
           </div>
         </>
       ) : (
-        !failed && (
-          <p className="mt-3 text-sm text-muted">Loading landmarks…</p>
-        )
+        !failed && <p className="mt-3 text-sm text-muted">Loading landmarks…</p>
       )}
+    </>
+  );
+
+  return (
+    <div>
+      {/*
+        Map first.
+
+        This page used to be a heading, two paragraphs, a 70vh map and then
+        the filters underneath, which meant choosing what to show required
+        scrolling away from the thing you were changing. The brief asks for a
+        map-first workspace, and on desktop the map now takes the width that
+        is left after a 20rem sidebar — about three quarters, which is the
+        range it specifies.
+      */}
+      <div className="md:flex md:items-start md:gap-4">
+        <aside className="hidden w-80 shrink-0 md:block">
+          <div className="max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-card border border-line bg-surface p-4">
+            {controls}
+          </div>
+        </aside>
+
+        <div className="min-w-0 flex-1">
+          <div
+            ref={holder}
+            /* Taller than it was, and sized against the viewport rather than
+               a fixed height, so a laptop and a desktop both fill the space
+               they have. */
+            className="h-[70vh] min-h-80 w-full overflow-hidden rounded-card border border-line bg-surface-2 md:h-[calc(100dvh-9rem)]"
+            role="application"
+            aria-label="Map of Leonida"
+          />
+
+          {failed ? (
+            <p className="mt-2 text-sm text-muted">
+              The landmark data did not load, so the map is showing the regions
+              only. Reloading usually fixes it.
+            </p>
+          ) : null}
+
+          {/* Mobile: the control that opens the sheet. Kept under the map so
+              a thumb reaches it without covering the map while scrolling. */}
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            className="row-tap mt-3 flex w-full items-center justify-center gap-2 rounded border border-line-strong bg-surface px-3 text-sm font-medium text-ink md:hidden"
+          >
+            Filters and search
+            {data ? (
+              <span className="text-muted">
+                ({visible.length.toLocaleString("en-GB")} shown)
+              </span>
+            ) : null}
+          </button>
+        </div>
+      </div>
+
+      {/*
+        The mobile sheet.
+
+        Anchored above the bottom navigation rather than to the bottom of the
+        screen, because the bar is fixed there and would sit on top of the
+        close button. It is a sheet without a drag handle: resizing by gesture
+        needs pointer-event plumbing that would be the largest thing in this
+        file, and a scrollable panel with a close button does the same job.
+      */}
+      {sheetOpen ? (
+        <div className="fixed inset-0 z-40 md:hidden">
+          <button
+            type="button"
+            aria-label="Close filters"
+            onClick={() => setSheetOpen(false)}
+            className="absolute inset-0 bg-bg/70"
+          />
+          <div className="absolute inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] max-h-[70dvh] overflow-y-auto rounded-t-card border-t border-line bg-surface p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="font-display font-semibold">Filters</h2>
+              <button
+                type="button"
+                onClick={() => setSheetOpen(false)}
+                className="row-tap rounded border border-line-strong px-3 text-sm text-ink"
+              >
+                Done
+              </button>
+            </div>
+            {controls}
+          </div>
+        </div>
+      ) : null}
 
       <p className="mt-4 text-xs text-muted">
         Landmark positions and tiles are published by the{" "}
@@ -452,8 +590,9 @@ export function LeonidaMap() {
         </a>
         , and self-hosted here. Region areas are derived from the same
         coordinates, so they show roughly where a region sits rather than its
-        exact outline. Collectible pickups are not plotted: we do not publish a
-        location we cannot source.
+        exact outline. Zoomed out, nearby places are grouped into a numbered
+        bubble; tap one to zoom in. Collectible pickups are not plotted: we do
+        not publish a location we cannot source.
       </p>
     </div>
   );

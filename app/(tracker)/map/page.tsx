@@ -69,12 +69,17 @@ export default function MapPage() {
             available.
           </li>
           <li>
-            Tick a box in the lists under the map to add that kind of place.
-            Tap the name instead and the map shows only that one.
+            Tick a box in the filter panel to add that kind of place. Tap the
+            name instead and the map shows only that one. On a phone the panel
+            opens with the button under the map.
           </li>
           <li>
             Click any marker to see its name, its district, and what kind of
             place it is.
+          </li>
+          <li>
+            Zoomed out, places close together are grouped into one numbered
+            bubble. Tap it to zoom in and separate them.
           </li>
           <li>
             Hollow markers with a dashed edge are not confirmed. Solid markers

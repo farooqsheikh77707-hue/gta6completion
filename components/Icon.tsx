@@ -42,9 +42,24 @@ export type IconName =
   | "trophy"
   | "warning"
   | "map"
-  | "list";
+  | "list"
+  | "home"
+  | "search";
 
 const PATHS: Record<IconName, React.ReactNode> = {
+  /* Added for the mobile bottom bar, which needs a glyph per destination. */
+  home: (
+    <>
+      <path d="M4 10.5 12 4l8 6.5" />
+      <path d="M6 9.8V19h12V9.8" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6" />
+      <path d="m15.5 15.5 4 4" />
+    </>
+  ),
   cards: (
     <>
       <rect x="4" y="6" width="10" height="13" rx="1.5" />

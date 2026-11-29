@@ -192,6 +192,21 @@ body {
   text-size-adjust: 100%;
 }
 
+/*
+ * Room for the fixed bottom bar, on phones only.
+ *
+ * Without this the last thing on every page sits underneath the navigation:
+ * on a checklist that means the final item cannot be ticked, which is the
+ * exact failure the bar was added to prevent. The inset keeps it clear of
+ * the iOS home indicator as well, so the reserved height is the bar plus
+ * whatever the device asks for.
+ */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Headings carry the identity. Body text does not pay for a webfont. */
 h1,
 h2,
@@ -262,6 +277,30 @@ h6 {
 
 .atlas-zone-label::before {
   display: none;
+}
+
+/*
+ * Cluster bubbles on the atlas.
+ *
+ * A divIcon rather than a canvas marker, because a canvas circle cannot
+ * carry a number. There are only ever a few dozen of these on screen, so the
+ * DOM cost is nothing next to the four thousand dots they replace.
+ */
+.atlas-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 85%, transparent);
+  color: var(--bg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent);
+  cursor: pointer;
+}
+
+.atlas-cluster span {
+  font-size: 0.75rem;
+  line-height: 1;
 }
 
 /* Leaflet popups default to light; match the surface so the atlas is one piece. */

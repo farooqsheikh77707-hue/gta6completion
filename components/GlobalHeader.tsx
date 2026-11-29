@@ -70,9 +70,14 @@ export function GlobalHeader() {
                       section.id === currentId ? "page" : undefined
                     }
                     className={cx(
-                      "row-tap flex items-center rounded px-2.5 transition-colors",
+                      // The brief asks for the active section in pink. It is
+                      // the underline that does the work, not the colour:
+                      // pink against grey is the kind of distinction the
+                      // design system forbids relying on alone, and
+                      // aria-current only helps a screen reader.
+                      "row-tap relative flex items-center rounded px-2.5 transition-colors",
                       section.id === currentId
-                        ? "bg-surface-2 font-medium text-ink"
+                        ? "font-medium text-accent after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent after:content-['']"
                         : "text-muted hover:bg-surface-2 hover:text-ink",
                     )}
                   >

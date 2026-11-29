@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 
+import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Chrome";
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { themeInitScript } from "@/components/ThemeToggle";
@@ -84,6 +85,10 @@ export default function RootLayout({
         </main>
 
         <Footer updatedAt={manifest.updatedAt} />
+
+        {/* Fixed, so it sits outside the flex column. The body reserves the
+            space it covers — see --bottom-nav-h in globals.css. */}
+        <BottomNav />
       </body>
     </html>
   );
