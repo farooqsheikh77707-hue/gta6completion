@@ -57,7 +57,7 @@ export function Tracker({
   allGroups,
   displayGroups,
   lastVerified,
-  // Not "Being mapped â€” check back": that promised a list we had no date
+  // Not "Being mapped — check back": that promised a list we had no date
   // for, in the most valuable space on the page.
   collapseGroups = false,
   emptyMessage = "No full list has been published anywhere yet, so there is nothing to tick here.",
@@ -311,7 +311,7 @@ export function Tracker({
                * A chapter's preparation guide, where it has one, above its
                * mission list. This is the "is there anything I will regret
                * not doing before this ends" answer, and it is useless after
-               * the fact â€” so it goes before the checklist, not after it.
+               * the fact — so it goes before the checklist, not after it.
                */}
               {group.guide.length > 0 ? (
                 <div className="border-b border-line bg-surface-2/40 px-3 py-3">
@@ -442,7 +442,7 @@ function StickyHeader({
         {/*
           Rendered from real totals, not gated on storage. The server and the
           first client render both see an empty checked set, so they agree on
-          "0% of N" â€” which is the true state for a new visitor, and is what a
+          "0% of N" — which is the true state for a new visitor, and is what a
           crawler reads instead of a placeholder dash.
         */}
         <span className="w-[4.5rem] shrink-0 text-3xl leading-none font-bold tabular-nums">
@@ -471,8 +471,8 @@ function StickyHeader({
            * The ten missions whose classification is disputed were computed
            * and then never shown, so this line said 91 while the list below it
            * held 101 rows. Numbers that do not add up on a completion site
-           * read as a broken site, and the reason â€” ten entries guides
-           * disagree about â€” is more interesting than the arithmetic.
+           * read as a broken site, and the reason — ten entries guides
+           * disagree about — is more interesting than the arithmetic.
            *
            * And these figures were site-wide while the noun was page-scoped,
            * so the missions page reported sixteen Strangers and Freaks strands
@@ -491,7 +491,7 @@ function StickyHeader({
             )}
             {scoped.unclear > 0 ? (
               <>
-                {" Â· "}
+                {" · "}
                 <span title="Guides disagree about whether these count toward 100%, so they are listed and tickable but left out of the percentage.">
                   {scoped.unclear} disputed
                 </span>
@@ -499,7 +499,7 @@ function StickyHeader({
             ) : null}
             {scoped.optionalTotal > 0 ? (
               <>
-                {" Â· "}Optional: {scoped.optionalCompleted} of{" "}
+                {" · "}Optional: {scoped.optionalCompleted} of{" "}
                 {scoped.optionalTotal}
               </>
             ) : null}
@@ -523,7 +523,7 @@ function StickyHeader({
       {activeGroup ? (
         <p className="mt-1.5 truncate text-xs text-muted">
           <span className="text-ink/80">{activeGroup.name}</span>
-          {" â€” "}
+          {" — "}
           {`${activeGroup.requiredCompleted} of ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`}
         </p>
       ) : null}
@@ -562,7 +562,7 @@ function StickyHeader({
         {/*
          * Only rendered where the data supports it. 35 of 101 missions have
          * a character recorded and 66 do not, so "Not recorded" is a real
-         * option rather than a bucket we pretend is empty â€” filtering to
+         * option rather than a bucket we pretend is empty — filtering to
          * Jason must not quietly imply the other 66 are Lucia's.
          */}
         {characters.length > 0 ? (
@@ -626,7 +626,7 @@ function GroupCounts({
       {/*
        * "4 unclear if they count" said nothing useful: unclear about what,
        * counting toward what, and does it affect the number above it? It now
-       * says what is actually true â€” those entries are held out of the
+       * says what is actually true — those entries are held out of the
        * figure rather than silently folded into it.
        */}
       {result.unclearCount > 0 ? (
@@ -643,7 +643,7 @@ function GroupCounts({
  * What the tracker is counting, for the progress line.
  *
  * A missions page saying "known required items" reads as though it were the
- * official 100% checklist, which it is not â€” and they are missions, not
+ * official 100% checklist, which it is not — and they are missions, not
  * items. Where a page tracks one kind of thing, the line says so; where it
  * mixes kinds, "entries" is the honest fallback.
  */
@@ -687,13 +687,13 @@ function categoryHref(group: TrackedGroup): string | null {
 /**
  * What a category shows before anyone has listed its individual items.
  *
- * This used to read "Being mapped â€” check back" and nothing else, on every
+ * This used to read "Being mapped — check back" and nothing else, on every
  * collectible category, in the most valuable space on the page. It was a
  * promise we were not keeping and it told a player nothing.
  *
  * Now it sends them to whatever actually exists. Where the category has a
- * written guide â€” how to recognise the thing, how to collect it, what the
- * counter does â€” that is the useful destination, and it says so. Where there
+ * written guide — how to recognise the thing, how to collect it, what the
+ * counter does — that is the useful destination, and it says so. Where there
  * is no guide either, it is honest about that rather than implying a list is
  * days away.
  */
@@ -725,7 +725,7 @@ function EmptyGroup({
             href={href}
             className="row-tap mt-3 inline-flex items-center rounded-card border border-line-strong px-3 text-sm font-medium text-accent hover:border-accent"
           >
-            Read the {name ? name.toLowerCase() : ""} guide â†’
+            Read the {name ? name.toLowerCase() : ""} guide →
           </Link>
         </>
       ) : (

@@ -174,7 +174,7 @@ export default async function SharePage({
                   {group.name}
                 </span>
                 <span className="shrink-0 text-xs tabular-nums text-muted">
-                  {group.requiredCompleted}/{group.requiredEffectiveTotal} Â·{" "}
+                  {group.requiredCompleted}/{group.requiredEffectiveTotal} ·{" "}
                   {group.percent}%
                 </span>
               </div>
