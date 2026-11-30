@@ -9,6 +9,7 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { Tracker, TrackerControls } from "@/components/Tracker";
+import { WalkthroughIndex } from "@/components/WalkthroughIndex";
 import {
   getAllGroups,
   getCollectibleGroups,
@@ -24,7 +25,7 @@ import {
   itemListJsonLd,
 } from "@/lib/seo";
 import { Container } from "@/components/Container";
-import { missionSlug, missionsWithPages } from "@/lib/missions";
+import { missionsWithPages } from "@/lib/missions";
 
 const TITLE = "GTA 6 Mission List & Progress Tracker";
 const DESCRIPTION =
@@ -94,25 +95,10 @@ export default function MissionsPage() {
           </h2>
           <p className="mt-1 text-sm text-muted">
             Written up step by step, with story beats hidden until you reveal
-            them. More are added as they are researched.
+            them. Grouped by chapter and numbered in the order you play them.
           </p>
 
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {withWalkthroughs.map(({ mission, chapter }) => (
-              <li key={mission.id}>
-                <Link
-                  href={`/missions/${missionSlug(mission.id)}`}
-                  className="flex h-full flex-col rounded-card border border-line bg-surface p-3 transition-colors hover:border-line-strong"
-                >
-                  <span className="font-medium text-ink">{mission.name}</span>
-                  <span className="mt-0.5 text-xs text-muted">
-                    {chapter.name} ·{" "}
-                    {mission.walkthrough?.steps.length ?? 0} steps
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <WalkthroughIndex entries={withWalkthroughs} />
         </section>
       ) : null}
 

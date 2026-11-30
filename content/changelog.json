@@ -194,6 +194,11 @@
       "contentVersion": 39,
       "date": "2026-11-30",
       "summary": "Two numbers on the homepage looked like they disagreed, and now they explain each other. One card said the Atlas catalogue holds 117 items; the meter just below it said 0 of 91, also labelled Atlas catalogue. Both were right and neither was lying: 117 is everything we track, and 91 is the part that moves the percentage, because 16 items are optional and 10 are ones we cannot confirm count at all. 91 plus 16 plus 10 is 117 exactly. The meter now says it counts the items that move the number, and the line underneath does that sum in front of you rather than asking you to take it on trust. Nothing about what is tracked or how progress is worked out has changed - only the labels, which were the part that was wrong."
+    },
+    {
+      "contentVersion": 40,
+      "date": "2026-11-30",
+      "summary": "The walkthrough list on the missions page was showing eleven mission names it should have been hiding. Spoiler-free mode is on by default and the checklist further down the page hides those names correctly, so the page looked like it was protecting you while the list at the top printed them in full - most of Chapter 5 among them. That is fixed, and the list is rebuilt: grouped by chapter, numbered in the order you play, and each mission now carries the one-line description of what it is. Those descriptions already existed and were only being shown in the checklist. A hidden mission hides its description too, because summarising a mission we have just refused to name gives it away just as well."
     }
   ]
 }
