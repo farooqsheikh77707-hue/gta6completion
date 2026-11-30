@@ -86,6 +86,24 @@ export default function HomePage() {
     new Set<string>(),
   ).requiredEffectiveTotal;
 
+  /*
+   * How many catalogue items move the homepage percentage.
+   *
+   * Equal to confirmedMissionCount today, because every required item in the
+   * catalogue happens to be a mission — the other 26 are 16 optional
+   * activities and 10 missions nobody can confirm. Deriving it separately
+   * anyway: the moment a collectible becomes required those two numbers
+   * diverge, and reusing the mission figure would then be quietly wrong on
+   * the homepage, which is the worst place for it.
+   *
+   * Totals do not depend on what is ticked, so an empty set is the right
+   * input here and the server can compute it.
+   */
+  const catalogueCounted = computeCompletion(
+    allGroups,
+    new Set<string>(),
+  ).requiredEffectiveTotal;
+
   const systems: SystemCard[] = [
     {
       href: "/gta-6-100-percent-completion",
@@ -101,7 +119,10 @@ export default function HomePage() {
       label: "Atlas catalogue",
       count: atlasItemCount,
       unit: "tracked items",
-      what: "Everything we can name and verify, which is more than 100% asks for.",
+      // Names the subset the meter below counts. The card and the meter were
+      // both labelled "Atlas catalogue" with different numbers, which read as
+      // a contradiction even though 117 = 91 + 16 + 10 exactly.
+      what: `Everything we can name and verify, which is more than 100% asks for. ${catalogueCounted} of them count toward the percentage below.`,
     },
     {
       href: "/trophies",

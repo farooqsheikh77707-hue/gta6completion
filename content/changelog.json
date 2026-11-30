@@ -189,6 +189,11 @@
       "contentVersion": 38,
       "date": "2026-11-29",
       "summary": "The homepage has a picture on it, and this list has moved. There is now a photograph behind the top of the homepage - the Vice City sign at sunset, taken by the gtadb.org project and used under the licence that allows it with credit, which is printed under it. Text over a photograph is usually a readability problem, so rather than guess, we worked out how dark the layer over the image has to be for every piece of text to stay legible even against a pure white part of the picture, and used that. The 100% tracker can now be filtered to what you have not done, what you have, and the requirements where our sources contradict each other - the last of which was already on the other checklists but had been missed here. And this list used to take up about three quarters of the homepage, so the homepage now shows the three newest and links to the full history on its own page."
+    },
+    {
+      "contentVersion": 39,
+      "date": "2026-11-30",
+      "summary": "Two numbers on the homepage looked like they disagreed, and now they explain each other. One card said the Atlas catalogue holds 117 items; the meter just below it said 0 of 91, also labelled Atlas catalogue. Both were right and neither was lying: 117 is everything we track, and 91 is the part that moves the percentage, because 16 items are optional and 10 are ones we cannot confirm count at all. 91 plus 16 plus 10 is 117 exactly. The meter now says it counts the items that move the number, and the line underneath does that sum in front of you rather than asking you to take it on trust. Nothing about what is tracked or how progress is worked out has changed - only the labels, which were the part that was wrong."
     }
   ]
 }

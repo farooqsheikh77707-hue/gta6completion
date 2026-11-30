@@ -59,20 +59,38 @@ export function Overview({
             </div>
 
             {/*
-             * This meter sits under the three system cards and used to read
-             * "0 of 91 known required items" with nothing saying which of the
-             * three it was. A visitor reads the biggest number on the page as
-             * the headline, so an unlabelled 91 right below a card saying 35
-             * looks like a contradiction. It is the Atlas catalogue, and it
-             * now says so.
+             * Two fixes, one after the other, and the second was caused by
+             * the first.
+             *
+             * Originally this read "0 of 91 known required items" with
+             * nothing saying which of the three systems it counted, so an
+             * unlabelled 91 sat under a card reading 35 and looked like a
+             * contradiction. It was relabelled "items in the Atlas
+             * catalogue" — which collided with the card directly above it
+             * that says the Atlas catalogue holds 117. Same name, two
+             * numbers, which is the same trust problem wearing a different
+             * hat, and a reviewer reading the live homepage caught it.
+             *
+             * So the meter now says what the 91 actually is — the subset
+             * that moves this percentage — and the line under it does the
+             * arithmetic, because 117 and 91 reconcile exactly and the
+             * reader should be able to see that rather than take it on
+             * faith. Every figure is derived, so they cannot drift apart.
              */}
             <p className="mt-2 text-sm text-muted">
               {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-              items in the Atlas catalogue
+              items that count toward this number
             </p>
             <p className="mt-0.5 text-xs text-muted">
-              This is our own catalogue, not the game&apos;s 35-requirement
-              checklist.{" "}
+              The Atlas catalogue holds{" "}
+              {overall.requiredEffectiveTotal +
+                overall.optionalEffectiveTotal +
+                overall.unclearCount}{" "}
+              items in total: these {overall.requiredEffectiveTotal}, plus{" "}
+              {overall.optionalEffectiveTotal} optional and{" "}
+              {overall.unclearCount} we cannot confirm count, which is why
+              neither is in the percentage. None of this is the game&apos;s
+              own 35-requirement checklist.{" "}
               <Link
                 href="/true-completion"
                 className="underline hover:text-ink"
