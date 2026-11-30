@@ -1,0 +1,232 @@
+import Link from "next/link";
+
+import type { TrackedGroup } from "@/lib/types";
+
+/**
+ * The eighteen card sets, as a table you can actually plan from.
+ *
+ * It replaced a plain name-and-number list after a comparison with IGN's
+ * page, which carries a set, a type, a card count and a tick box per row.
+ * Three of those four we can now match: the types came from that comparison
+ * and the counts were already ours. The fourth is a data-model decision
+ * rather than a layout one, and is not taken here — see the note under the
+ * table.
+ *
+ * The column IGN does not have is the one worth most. You need 15 of 18
+ * sets, and five sets hold 36 cards each, so the arithmetic is not "skip the
+ * three biggest": thirteen sets are unavoidable, and of the five largest you
+ * do any two and drop three. A completionist planning a route wants to know
+ * which thirteen they cannot escape, and no amount of card-by-card detail
+ * substitutes for that.
+ *
+ * Derived from the data rather than written down, so it cannot drift: the
+ * cut is "how many sets may be skipped", everything smaller than the sets at
+ * that cut is mandatory, and the sets level with it are the choice.
+ */
+
+type Row = TrackedGroup["breakdown"][number];
+
+export function CardSetTable({
+  group,
+  required,
+}: {
+  group: TrackedGroup;
+  /** How many of the sets the 100% requirement asks you to finish. */
+  required: number;
+}) {
+  const sets = group.breakdown.filter(
+    (row): row is Row & { total: number } => row.total !== null,
+  );
+  if (sets.length === 0) return null;
+
+  const sorted = [...sets].sort((a, b) => b.total - a.total);
+  const skippable = sorted.length - required;
+
+  // The size at the cut, and how many sets sit level with it.
+  const cutoff = sorted[Math.max(skippable - 1, 0)]?.total ?? 0;
+  const tied = sorted.filter((row) => row.total === cutoff);
+  const mustDoOfTied = Math.max(tied.length - skippable, 0);
+  const hasChoice = skippable > 0 && tied.length > skippable;
+
+  const mandatory = sorted.filter((row) => row.total < cutoff);
+  const totalCards = sets.reduce((n, row) => n + row.total, 0);
+  const cheapest = [...mandatory]
+    .sort((a, b) => a.total - b.total)
+    .concat(tied.slice(0, mustDoOfTied))
+    .reduce((n, row) => n + row.total, 0);
+
+  const status = (row: Row & { total: number }) =>
+    hasChoice && row.total === cutoff
+      ? { label: `Pick ${mustDoOfTied} of these ${tied.length}`, tone: "choice" as const }
+      : row.total > cutoff
+        ? { label: "Skippable", tone: "skip" as const }
+        : { label: "Unavoidable", tone: "must" as const };
+
+  return (
+    <section className="mt-10">
+      <h2 className="text-section font-bold tracking-tight">
+        All {sets.length} collectible card sets
+      </h2>
+      <p className="mt-1 max-w-2xl text-sm text-muted">
+        {mandatory.length} of the {sets.length} sets have to be done whatever
+        route you take. {hasChoice ? (
+          <>
+            The other {tied.length} are the same size, so finish any{" "}
+            {mustDoOfTied} of them and leave the rest. That is {cheapest} cards
+            instead of {totalCards}.
+          </>
+        ) : null}
+      </p>
+
+      {/*
+        One source of rows, two presentations.
+
+        A four-column table is right on a laptop and unreadable on a phone —
+        the set names alone run to thirty characters. Below the small
+        breakpoint each row becomes a block with its labels attached, which
+        is the same information without a horizontal scrollbar. The markup is
+        duplicated rather than being a table that pretends to reflow,
+        because a <table> forced into blocks loses its semantics anyway.
+      */}
+      {/* overflow-x-auto, not overflow-hidden. The small breakpoint is
+          640px and four columns of thirty-character set names do not
+          always fit there; hidden would silently clip the last column,
+          which is worse than a scrollbar. The HTML audit flagged this the
+          first time it ran against the new table. */}
+      <div className="mt-4 hidden overflow-x-auto rounded-card border border-line sm:block">
+        <table className="w-full border-collapse text-sm">
+          <caption className="sr-only">
+            Every collectible card set, its type, how many cards it holds and
+            whether it can be skipped.
+          </caption>
+          <thead>
+            <tr className="bg-surface-2 text-left">
+              <th scope="col" className="px-3 py-2 font-semibold">
+                Card set
+              </th>
+              <th scope="col" className="px-3 py-2 font-semibold">
+                Type
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-semibold">
+                Cards
+              </th>
+              <th scope="col" className="px-3 py-2 font-semibold">
+                Needed for 100%
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((row) => {
+              const state = status(row);
+              return (
+                <tr key={row.name} className="border-t border-line bg-surface">
+                  <th
+                    scope="row"
+                    className="px-3 py-2 text-left font-medium text-ink"
+                  >
+                    {row.name}
+                    {row.note ? (
+                      <span className="mt-0.5 block text-xs font-normal text-muted/80">
+                        {row.note}
+                      </span>
+                    ) : null}
+                  </th>
+                  <td className="px-3 py-2 text-muted">{row.type ?? "—"}</td>
+                  <td className="px-3 py-2 text-right tabular-nums text-ink">
+                    {row.total}
+                  </td>
+                  <td className="px-3 py-2">
+                    <StatusTag tone={state.tone} label={state.label} />
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <ul className="mt-4 space-y-2 sm:hidden">
+        {sorted.map((row) => {
+          const state = status(row);
+          return (
+            <li
+              key={row.name}
+              className="rounded-card border border-line bg-surface p-3"
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="font-medium text-ink">{row.name}</span>
+                <span className="shrink-0 tabular-nums text-ink">
+                  {row.total}
+                  <span className="text-muted"> cards</span>
+                </span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                {row.type ? (
+                  <span className="rounded border border-line px-1.5 text-[11px] text-muted">
+                    {row.type}
+                  </span>
+                ) : null}
+                <StatusTag tone={state.tone} label={state.label} />
+              </div>
+              {row.note ? (
+                <p className="mt-1.5 text-xs text-muted/80">{row.note}</p>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+
+      {/*
+        What is missing, said out loud.
+
+        IGN lists a location for every one of the 480 cards. We have none,
+        and a page that simply omits that looks like an oversight rather
+        than a position. It is a position: nobody has published positions we
+        can check, and a map pin in the wrong room is worse than no pin.
+      */}
+      <div className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm">
+        <h3 className="font-semibold text-ink">
+          Why there are no per-card locations here
+        </h3>
+        <p className="mt-1 text-muted">
+          Other guides mark all {totalCards} cards on a map. We do not have
+          positions we can verify, and a pin in the wrong building costs you
+          more time than no pin at all. The sets, sizes and types above are
+          cross-checked; the locations are not ours to publish yet.
+        </p>
+        <p className="mt-2">
+          <Link
+            href="/map"
+            className="font-medium text-accent hover:underline"
+          >
+            The map does have 4,102 places on it →
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function StatusTag({
+  tone,
+  label,
+}: {
+  tone: "must" | "choice" | "skip";
+  label: string;
+}) {
+  // Text first, colour second: the label says which it is on its own.
+  const className =
+    tone === "must"
+      ? "border-line-strong text-ink"
+      : tone === "choice"
+        ? "border-accent/60 text-accent"
+        : "border-line text-muted";
+
+  return (
+    <span
+      className={`inline-flex rounded border px-1.5 py-0.5 text-[11px] whitespace-nowrap ${className}`}
+    >
+      {label}
+    </span>
+  );
+}

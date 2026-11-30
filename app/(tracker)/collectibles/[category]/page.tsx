@@ -30,6 +30,7 @@ import {
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { CardSetTable } from "@/components/CardSetTable";
 import { CategoryGuide } from "@/components/CategoryGuide";
 import { Container } from "@/components/Container";
 import { LandmarkPhoto } from "@/components/LandmarkPhoto";
@@ -107,13 +108,36 @@ export default async function CollectibleCategoryPage({
         categoryName={group.name}
       />
 
-      {/* Card duplicates are sold at pawn shops, so a picture of one is
-          actually relevant rather than decorative. */}
+      {/*
+        Three photographs, each illustrating a sentence in the guide above.
+
+        The guide says cards sit indoors on counters and shelves, and that
+        duplicates sell at pawn shops. A strip of shops and a roadside store
+        are what "indoors" means here, and the pawn shop is where the money
+        comes from. None of them is decoration: a reader who has not played
+        does not know what a Leonida shop front looks like.
+
+        What is deliberately absent is a picture of a card. Those are
+        Rockstar's artwork and not ours to publish, which is why this is
+        three locations rather than eighteen set covers.
+      */}
       {group.id === "collectible-card-sets" ? (
-        <LandmarkPhoto
-          place="place-pawn-and-gun"
-          context="selling duplicate cards"
-        />
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <LandmarkPhoto
+            place="place-cipher-mall"
+            context="searching shops for cards"
+          />
+          <LandmarkPhoto
+            place="place-country-store"
+            context="searching shops for cards"
+          />
+          <div className="sm:col-span-2">
+            <LandmarkPhoto
+              place="place-pawn-and-gun"
+              context="selling duplicate cards"
+            />
+          </div>
+        </div>
       ) : null}
 
       {/* Where a category's parts differ in size, the chart makes the
@@ -142,10 +166,17 @@ export default async function CollectibleCategoryPage({
        */}
       {group.id === "styles" ? <StylesThreshold group={group} /> : null}
 
-      <CategoryBreakdown
-        group={group}
-        heading={`All ${group.breakdown.length} ${group.name.toLowerCase()}`}
-      />
+      {/* The card sets carry a type and a skippability that a plain
+          name-and-number list cannot show, so they get their own table.
+          Every other category is still the simple list. */}
+      {group.id === "collectible-card-sets" ? (
+        <CardSetTable group={group} required={15} />
+      ) : (
+        <CategoryBreakdown
+          group={group}
+          heading={`All ${group.breakdown.length} ${group.name.toLowerCase()}`}
+        />
+      )}
 
       <h2 className="mt-10 text-section font-bold tracking-tight">
         Track your {group.name.toLowerCase()}

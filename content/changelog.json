@@ -204,6 +204,11 @@
       "contentVersion": 41,
       "date": "2026-11-30",
       "summary": "The collectible cards page was telling you to skip three particular sets, and the chart beside it highlighted three different ones. Both were right, which was the problem: five sets hold 36 cards each, the most any set has, and you only need to skip three of them. There is no \"three biggest\" to name. The page now says to skip any three of the five and names all five, and the chart marks all five as a choice rather than picking for you. Whichever three you drop, the hunt is 372 cards instead of 480. Each set now also shows what kind it is - baseball, basketball, football, soccer, comic, dancers or novelty - which came from checking our figures against IGN's. That comparison also turned up one disagreement: IGN lists Los Santos Corkers at 25 cards where we and three other guides have 24, and IGN's own table adds up to 481 while its introduction says 480. We have left it at 24 and written the disagreement on the set rather than quietly picking a side."
+    },
+    {
+      "contentVersion": 42,
+      "date": "2026-11-30",
+      "summary": "The collectible cards page now has a proper table and three photographs. Every set is listed with its type, how many cards it holds, and whether you can skip it - and that last column answers the question the page was not answering: 13 of the 18 sets have to be done whatever route you take, and of the 5 largest you finish any 2 and drop 3. That is 372 cards rather than 480. The table becomes a stack of cards on a phone instead of scrolling sideways. The photographs show a strip of shops, a roadside store and the pawn shop, because the guide tells you to search indoors and to sell duplicates, and those are what those places look like. What is still missing is said on the page rather than left as a gap: other guides mark all 480 cards on a map and we do not, because nobody has published positions we can check, and a pin in the wrong building wastes more of your time than no pin."
     }
   ]
 }

@@ -194,6 +194,20 @@
       "region": "Port Gellhorn",
       "district": null,
       "bytes": 186492
+    },
+    "place-cipher-mall": {
+      "src": "/landmarks/place-cipher-mall.jpg",
+      "subject": "Cipher Mall",
+      "region": "Vice City",
+      "district": "Rockridge",
+      "bytes": 304363
+    },
+    "place-country-store": {
+      "src": "/landmarks/place-country-store.jpg",
+      "subject": "Emerald Springs Country Store",
+      "region": "Emerald Springs",
+      "district": null,
+      "bytes": 242997
     }
   },
   "resolutionNote": "Every photo added from 29 November on is a 3840-wide capture, which is an official trailer frame. The bar is about provenance, not sharpness: a 1760x893 capture of a Salton metro station came back carrying an NVIDIA driver overlay, a mouse cursor and a red Preview watermark, which is a pre-release development build and therefore the 2022 Rockstar breach. gtadb cannot license Rockstar's leaked internal build to anyone whatever its LICENSE-DATA says, so that is not publishable however it is credited. Every image rejected on sight came in under 3840 and every one accepted is at or above it, so the threshold does the sorting without anyone having to spot a watermark. It is a filter and not a clearance: each image is still looked at before it is used.",
