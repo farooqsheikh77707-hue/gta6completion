@@ -27,22 +27,34 @@ import type { IconName } from "@/components/Icon";
  * which is the one subject that reads as an establishing shot for a whole
  * site rather than a picture of somewhere in particular.
  *
- * The scrim is 90% and that number is not a taste decision.
+ * The photo is beside the text, not behind it, and that is the second
+ * attempt.
  *
- * This design system's rule is that every contrast ratio is measured, and a
- * photograph behind text breaks that: the ratio depends on which pixel a
- * letter happens to land on. So the scrim is solved instead. Take the worst
- * case — a pure white pixel — composite the page background over it at alpha
- * a, and find the smallest a where every foreground colour still clears AA.
- * That is 89%; this uses 90% for margin. The hero's contrast is therefore
- * provable without knowing anything about the photograph, and would survive
- * swapping it for a different one. tests/contrast.test.ts checks the bound.
+ * The first put it full-bleed behind everything under a 90% scrim. The scrim
+ * was solved rather than guessed — worst case a pure white pixel, find the
+ * alpha where every foreground colour still clears AA — and it was correct
+ * and useless. A screenshot of the deployed page showed the sign crushed to
+ * near-black: the letters that were the entire reason for choosing the
+ * photograph could not be made out.
  *
- * The two gradient tokens finally do something. The night gradient is the
- * section's own background, which is what shows before the photo paints and
- * if it never does; the sunset gradient is the rule along the bottom edge.
- * The brief specifies both, and they had been sitting in the stylesheet
- * defined and referenced nowhere.
+ * Lowering the scrim does not help, and the arithmetic says why. The AA
+ * bound caps how bright the backdrop behind text may be, so a lighter scrim
+ * forces a correspondingly darker image and the composite lands in the same
+ * narrow range either way. 90% over the untouched photo and 70% over one
+ * capped at 42% grey produce the same wall. There is no setting that shows a
+ * photograph properly underneath readable text.
+ *
+ * So the text moved off it. In a two-column hero nothing overlays the image,
+ * its contrast constraint disappears, and it can be shown at full strength —
+ * which also happens to be what the design review asked for: an atmospheric
+ * background that does not compete with the content. Below the large
+ * breakpoint the columns stack, and the photo sits under the buttons rather
+ * than behind them.
+ *
+ * It stops being decoration at that point, so it takes real alt text.
+ *
+ * The two gradient tokens still do their work: the night gradient is the
+ * section's background and the sunset gradient the rule along the bottom.
  */
 export function Hero({ children }: { children?: React.ReactNode }) {
   return (
@@ -50,24 +62,9 @@ export function Hero({ children }: { children?: React.ReactNode }) {
       className="relative isolate -mx-4 overflow-hidden border-b border-line px-4"
       style={{ backgroundImage: "var(--gradient-night)" }}
     >
-      {/* Decorative: the h1 below says what this page is, so a description
-          here would be read out as a second, worse version of it. */}
-      <Image
-        src="/landmarks/hero-vice-city.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10"
-        style={{ background: "color-mix(in oklab, var(--bg) 90%, transparent)" }}
-      />
-
-      <div className="mx-auto w-full max-w-content py-12 md:py-20">
+      <div className="mx-auto w-full max-w-content py-12 md:py-16">
+        <div className="gap-10 lg:grid lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-center">
+          <div>
         <p className="font-display text-sm font-medium tracking-[0.2em] text-accent-2 uppercase">
           Completion Atlas
         </p>
@@ -81,8 +78,11 @@ export function Hero({ children }: { children?: React.ReactNode }) {
           brief's own performance-and-SEO section asks for exactly that
           caution.
         */}
+        {/* Non-breaking space: in the two-column hero the line broke between
+            "GTA" and "6", which reads as a typo at a glance. Seen in a
+            screenshot, not in the markup. */}
         <h1 className="mt-3 max-w-3xl text-hero leading-[1.05] font-bold tracking-tight text-balance">
-          The complete GTA 6 100% completion tracker and world database
+          The complete GTA&nbsp;6 100% completion tracker and world database
         </h1>
 
         <p className="mt-4 font-display text-xl text-ink md:text-2xl">
@@ -105,7 +105,10 @@ export function Hero({ children }: { children?: React.ReactNode }) {
           <HeroAction href="/catalogue">Browse the database</HeroAction>
         </div>
 
-        <p className="mt-4 text-xs text-muted">
+        {/* Desktop only: a phone has no Ctrl key, and the screenshot at
+            390px showed this sitting under the buttons telling a thumb to
+            press one. The search button in the header is the mobile path. */}
+        <p className="mt-4 hidden text-xs text-muted md:block">
           Or press{" "}
           <kbd className="rounded border border-line-strong px-1.5 py-0.5">
             Ctrl
@@ -116,31 +119,50 @@ export function Hero({ children }: { children?: React.ReactNode }) {
           to search everything.
         </p>
 
-        {children}
+          </div>
 
-        {/* CC BY asks for credit, and a background does not excuse us from
-            it. Small, but present and linked, like every other photo here. */}
-        <p className="mt-8 text-[11px] text-muted">
-          Vice City sign, photographed by{" "}
-          <a
-            href="https://map.gtadb.org"
-            rel="nofollow noopener"
-            target="_blank"
-            className="underline hover:text-ink"
-          >
-            gtadb.org
-          </a>{" "}
-          under{" "}
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            rel="noopener license"
-            target="_blank"
-            className="underline hover:text-ink"
-          >
-            CC BY 4.0
-          </a>
-          .
-        </p>
+          {/*
+            Not decoration any more: nothing sits on top of it, so it is
+            shown at full strength and described properly. Width and height
+            are the file's own, so the space is reserved before it loads.
+          */}
+          <figure className="mt-10 lg:mt-0">
+            <Image
+              src="/landmarks/hero-vice-city.jpg"
+              alt="The Vice City sign at sunset: giant weathered letters lit from below, palms silhouetted behind them, and a passenger jet passing low overhead."
+              width={1600}
+              height={900}
+              priority
+              sizes="(max-width: 1024px) 100vw, 34rem"
+              className="w-full rounded-card border border-line object-cover"
+            />
+
+            {/* CC BY asks for credit, and it belongs with the picture. */}
+            <figcaption className="mt-2 text-[11px] text-muted">
+              Vice City sign, photographed by{" "}
+              <a
+                href="https://map.gtadb.org"
+                rel="nofollow noopener"
+                target="_blank"
+                className="underline hover:text-ink"
+              >
+                gtadb.org
+              </a>{" "}
+              under{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                rel="noopener license"
+                target="_blank"
+                className="underline hover:text-ink"
+              >
+                CC BY 4.0
+              </a>
+              .
+            </figcaption>
+          </figure>
+        </div>
+
+        {children}
       </div>
 
       {/* The brief's sunset gradient, as a hero accent. Carries no text, so

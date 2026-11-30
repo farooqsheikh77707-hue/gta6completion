@@ -261,7 +261,15 @@ h6 {
  * which over a dark map reads as 28 sticky notes. These are labels, so they
  * are drawn as text with a shadow for legibility and nothing else.
  */
-.atlas-zone-label {
+/*
+ * Leaflet ships its own stylesheet and imports it from inside the map
+ * component, so it lands after this file and wins every tie on source order.
+ * `.atlas-zone-label` alone has the same specificity as `.leaflet-tooltip`
+ * and was losing: a screenshot of the running map showed 28 white sticky
+ * notes, which is the exact thing the rule below was written to prevent.
+ * Qualifying it with Leaflet's own class outranks them.
+ */
+.leaflet-tooltip.atlas-zone-label {
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -275,8 +283,22 @@ h6 {
   white-space: nowrap;
 }
 
-.atlas-zone-label::before {
+.leaflet-tooltip.atlas-zone-label::before {
   display: none;
+}
+
+/*
+ * Leaflet's default container background is #ddd, which shows wherever the
+ * tile pyramid does not reach — on this map that is everything beyond the
+ * island's bounds, so a dark page had a large light-grey margin down one
+ * side. Visible in a screenshot, invisible in the markup.
+ */
+/* `div.` rather than a bare class: same specificity ties go to whichever
+   stylesheet loads last, and Leaflet's always does. Fixing the tooltip the
+   same way and leaving this one as a bare class left the grey band in the
+   second screenshot. */
+div.leaflet-container {
+  background: var(--surface-2);
 }
 
 /*

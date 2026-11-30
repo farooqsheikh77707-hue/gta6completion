@@ -141,53 +141,67 @@ describe.each([
 });
 
 /*
- * The hero scrim.
+ * Text is never laid over the hero photograph.
  *
- * A photograph behind text defeats every other number in this file: the
- * ratio depends on which pixel a letter lands on. The hero solves it instead
- * of hoping — the page background is composited over the image at a known
- * alpha, and that alpha is chosen so the worst possible pixel, pure white,
- * still leaves every foreground colour above AA.
+ * The first version of the hero put the photo full-bleed behind everything
+ * under a scrim solved for the worst case a photograph can contain, a pure
+ * white pixel. The maths was right and the result was unusable: a screenshot
+ * of the deployed page showed the sign crushed to near-black.
  *
- * This recomputes the bound from the opacity actually in the component. Drop
- * the scrim to make the photo more visible and this fails, which is the
- * point: the trade is legible rather than silent.
+ * Lowering the scrim cannot fix that. The AA bound caps how bright the
+ * backdrop behind text may be, so a lighter scrim demands a correspondingly
+ * darker image and the composite lands in the same narrow range. The only
+ * way to show a photograph properly is to keep text off it.
+ *
+ * So the rule this enforces is the structural one rather than a number: the
+ * hero image is laid out beside the text, not underneath it. `fill` is what
+ * would put it back behind everything, so its absence is the thing to check
+ * — together with the width and height that a non-fill image must carry.
  */
-describe("hero scrim over the photograph", () => {
+describe("the hero photograph", () => {
   const home = fs.readFileSync(
     path.join(process.cwd(), "components", "Home.tsx"),
     "utf8",
   );
 
-  const match = home.match(
-    /color-mix\(in oklab, var\(--bg\) (\d+)%, transparent\)/,
+  const hero = home.slice(
+    home.indexOf("hero-vice-city.jpg") - 400,
+    home.indexOf("hero-vice-city.jpg") + 400,
   );
 
-  it("states its opacity in the component", () => {
-    expect(match, "no --bg scrim found in Home.tsx").not.toBeNull();
+  it("is not stretched behind the whole hero", () => {
+    expect(
+      /\bfill\b/.test(hero),
+      "the hero image uses `fill` again, which puts it back under the text",
+    ).toBe(false);
   });
 
-  it("keeps every hero colour above AA over a pure white pixel", () => {
-    const alpha = Number(match?.[1] ?? 0) / 100;
-    const bg = parseInt(dark.bg.hex.slice(1), 16);
-    const channels = [(bg >> 16) & 255, (bg >> 8) & 255, bg & 255];
+  it("reserves its space, so nothing shifts as it loads", () => {
+    expect(hero).toMatch(/width=\{\d+\}/);
+    expect(hero).toMatch(/height=\{\d+\}/);
+  });
 
-    // Normal alpha compositing, in sRGB, against the brightest backdrop
-    // a photograph can produce.
-    const worstCase = `#${channels
-      .map((v) =>
-        Math.round(v * alpha + 255 * (1 - alpha))
-          .toString(16)
-          .padStart(2, "0"),
-      )
-      .join("")}`;
+  it("is described, because it is content now rather than decoration", () => {
+    const alt = hero.match(/alt="([^"]*)"/);
+    expect(alt, "no alt attribute on the hero image").not.toBeNull();
+    expect(
+      (alt?.[1] ?? "").length,
+      "the hero image has empty alt text, which only suits decoration",
+    ).toBeGreaterThan(20);
+  });
 
-    for (const token of ["text", "muted", "accent-2", "accent"]) {
-      const r = contrast(dark[token].hex, worstCase);
+  /*
+   * If a scrim is ever reintroduced over text, it still has to clear the
+   * bound. This keeps the arithmetic available rather than deleting it.
+   */
+  it("has no scrim weaker than the proven bound", () => {
+    for (const match of home.matchAll(
+      /color-mix\(in oklab, var\(--bg\) (\d+)%, transparent\)/g,
+    )) {
       expect(
-        r,
-        `--${token} is ${r.toFixed(2)} over a white pixel behind a ${Math.round(alpha * 100)}% scrim`,
-      ).toBeGreaterThanOrEqual(4.5);
+        Number(match[1]),
+        `a ${match[1]}% scrim is below the 89% needed over an arbitrary photograph`,
+      ).toBeGreaterThanOrEqual(89);
     }
   });
 });
