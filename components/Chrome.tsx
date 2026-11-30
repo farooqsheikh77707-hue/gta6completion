@@ -19,12 +19,27 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
   return (
     <footer className="mt-12 border-t border-line">
       <div className="mx-auto w-full max-w-wide px-4 py-8">
+        {/*
+         * Column flow, not a grid.
+         *
+         * There are five blocks and the grid was four wide, so "Explore"
+         * dropped onto a second row by itself with three empty columns
+         * beside it. At two columns the same thing happened vertically: the
+         * Map block has two links and sat next to Guides, which has five, so
+         * grid row alignment left a gap you could park a car in. Both only
+         * show up in a screenshot — the markup is identical either way.
+         *
+         * CSS columns pack the blocks instead of aligning them into rows,
+         * and balance the height themselves. `break-inside-avoid` keeps a
+         * heading from being orphaned from its links. DOM order is
+         * unchanged, so the reading order is still the one that makes sense.
+         */}
         <nav
           aria-label="Site"
-          className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4"
+          className="columns-2 gap-6 sm:columns-3 lg:columns-4"
         >
           {columns.map((section) => (
-            <div key={section.id}>
+            <div key={section.id} className="mb-6 break-inside-avoid">
               {/* Not <h2>. These are navigation labels, and as headings they
                   appeared in the outline of every page on the site — four of
                   the Prologue page's seven h2 elements were footer columns,
@@ -47,7 +62,7 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
             </div>
           ))}
 
-          <div>
+          <div className="mb-6 break-inside-avoid">
             <p className="text-xs font-semibold tracking-wide text-ink uppercase">
               Explore
             </p>
