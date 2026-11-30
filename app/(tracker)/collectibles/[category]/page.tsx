@@ -122,7 +122,10 @@ export default async function CollectibleCategoryPage({
         <SetSizeChart
           sets={group.breakdown}
           skipCount={3}
-          caption="Every set is a different size, and you only need fifteen of the eighteen. Skipping the three longest is the difference between hunting 372 cards and 480."
+          // Not "the three longest": five sets hold 36 cards each, so there
+          // is no identifiable three. The chart marks all five and the
+          // legend says how many of them to drop.
+          caption="Every set is a different size, and you only need fifteen of the eighteen. Dropping three of the five largest is the difference between hunting 372 cards and 480."
         />
       ) : null}
 
@@ -200,7 +203,7 @@ export default async function CollectibleCategoryPage({
  */
 function StylesThreshold({ group }: { group: TrackedGroup }) {
   const parts = group.breakdown.filter(
-    (part): part is { name: string; total: number; note: string | null } =>
+    (part): part is TrackedGroup["breakdown"][number] & { total: number } =>
       part.total !== null,
   );
   if (parts.length < 2) return null;

@@ -23,6 +23,8 @@
 export type SetSize = {
   name: string;
   total: number | null;
+  /** "Baseball", "Comic" and so on, where the category has such a split. */
+  type?: string | null;
 };
 
 const ROW = 26;
@@ -42,7 +44,7 @@ export function SetSizeChart({
   caption: string;
 }) {
   const sized = sets
-    .filter((s): s is { name: string; total: number } => s.total !== null)
+    .filter((s): s is SetSize & { total: number } => s.total !== null)
     .sort((a, b) => b.total - a.total);
 
   if (sized.length < 3) return null;
@@ -50,6 +52,34 @@ export function SetSizeChart({
   const max = sized[0].total;
   const barMax = CHART_W - LABEL_W - VALUE_W;
   const height = sized.length * ROW + 8;
+
+  /*
+   * Ties at the cut line.
+   *
+   * This used to colour the first `skipCount` bars after sorting, which is
+   * only meaningful when the sets at that boundary are distinguishable. In
+   * the card data five sets hold 36 cards each and three may be skipped, so
+   * "the three biggest" named whichever three the sort happened to put
+   * first — and the prose on the same page named a different three. Both
+   * were right and they contradicted each other in front of the reader.
+   *
+   * So a set is only marked "skip" if it is strictly larger than the cut.
+   * Sets level with it are marked "choose": any of them will do, and the
+   * legend says how many to take. Where nothing ties, this behaves exactly
+   * as it did before.
+   */
+  const cutoff = sized[skipCount - 1].total;
+  const definite = sized.filter((s) => s.total > cutoff);
+  const tied = sized.filter((s) => s.total === cutoff);
+  const slotsLeft = skipCount - definite.length;
+  /** True when the reader genuinely has a choice to make. */
+  const hasChoice = tied.length > slotsLeft;
+
+  const state = (set: { total: number }): "skip" | "choose" | "keep" => {
+    if (set.total > cutoff) return "skip";
+    if (set.total === cutoff) return hasChoice ? "choose" : "skip";
+    return "keep";
+  };
 
   const kept = sized.slice(skipCount);
   const keptTotal = kept.reduce((n, s) => n + s.total, 0);
@@ -71,7 +101,9 @@ export function SetSizeChart({
             className="inline-block h-2.5 w-4 rounded-sm bg-accent"
           />
           <span className="text-muted">
-            Skip these {skipCount} — the biggest
+            {hasChoice
+              ? `Skip any ${slotsLeft} of these ${tied.length} — all ${cutoff} cards`
+              : `Skip these ${skipCount} — the biggest`}
           </span>
         </span>
         <span className="flex items-center gap-1.5">
@@ -89,10 +121,14 @@ export function SetSizeChart({
         viewBox={`0 0 ${CHART_W} ${height}`}
         className="mt-3 w-full"
         role="img"
-        aria-label={`Bar chart of ${sized.length} card sets by size. The ${skipCount} largest hold ${allTotal - keptTotal} cards between them and can be skipped, leaving ${keptTotal} cards across ${kept.length} sets.`}
+        aria-label={
+          hasChoice
+            ? `Bar chart of ${sized.length} card sets by size. ${tied.length} sets hold ${cutoff} cards each, the largest any set has; skipping any ${slotsLeft} of them leaves ${keptTotal} cards across ${kept.length} sets instead of ${allTotal}.`
+            : `Bar chart of ${sized.length} card sets by size. The ${skipCount} largest hold ${allTotal - keptTotal} cards between them and can be skipped, leaving ${keptTotal} cards across ${kept.length} sets.`
+        }
       >
         {sized.map((set, index) => {
-          const skip = index < skipCount;
+          const kind = state(set);
           const y = index * ROW + 4;
           const w = Math.max(3, Math.round((set.total / max) * barMax));
 
@@ -108,13 +144,25 @@ export function SetSizeChart({
                 {set.name}
               </text>
 
+              {/* A "choose" bar is the skip colour, outlined rather than
+                  filled: it is a candidate, not a decision. Shape carries
+                  that as well as colour, so it survives being read in
+                  greyscale — the same rule the rest of the site follows. */}
               <rect
                 x={LABEL_W}
                 y={y}
                 width={w}
                 height={BAR_H}
                 rx={4}
-                className={skip ? "fill-accent" : "fill-accent-2"}
+                className={
+                  kind === "keep"
+                    ? "fill-accent-2"
+                    : kind === "skip"
+                      ? "fill-accent"
+                      : "fill-accent/25 stroke-accent"
+                }
+                strokeWidth={kind === "choose" ? 1.5 : 0}
+                strokeDasharray={kind === "choose" ? "3 2" : undefined}
               />
 
               <text
@@ -136,12 +184,20 @@ export function SetSizeChart({
           Read the sizes as a list
         </summary>
         <ul className="mt-2 space-y-0.5 pl-4">
-          {sized.map((set, index) => (
-            <li key={set.name}>
-              {set.name} — {set.total} cards
-              {index < skipCount ? " (skip)" : ""}
-            </li>
-          ))}
+          {sized.map((set) => {
+            const kind = state(set);
+            return (
+              <li key={set.name}>
+                {set.name}
+                {set.type ? ` (${set.type})` : ""} — {set.total} cards
+                {kind === "skip"
+                  ? " (skip)"
+                  : kind === "choose"
+                    ? ` (one of ${tied.length} you may skip ${slotsLeft} of)`
+                    : ""}
+              </li>
+            );
+          })}
         </ul>
       </details>
     </figure>

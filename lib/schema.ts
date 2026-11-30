@@ -322,6 +322,13 @@ const groupShape = {
       strict({
         name: z.string().min(1),
         total: z.number().int().nonnegative().nullable().optional().default(null),
+        /**
+         * What kind of thing the sub-group is — "Baseball", "Comic", and so
+         * on for the card sets. Published by IGN per set and useful for
+         * grouping a long list; optional because most categories have no
+         * such division.
+         */
+        type: z.string().min(1).nullable().optional().default(null),
         note: z.string().min(1).nullable().optional().default(null),
       }),
     )

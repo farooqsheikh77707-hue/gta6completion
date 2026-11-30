@@ -199,6 +199,11 @@
       "contentVersion": 40,
       "date": "2026-11-30",
       "summary": "The walkthrough list on the missions page was showing eleven mission names it should have been hiding. Spoiler-free mode is on by default and the checklist further down the page hides those names correctly, so the page looked like it was protecting you while the list at the top printed them in full - most of Chapter 5 among them. That is fixed, and the list is rebuilt: grouped by chapter, numbered in the order you play, and each mission now carries the one-line description of what it is. Those descriptions already existed and were only being shown in the checklist. A hidden mission hides its description too, because summarising a mission we have just refused to name gives it away just as well."
+    },
+    {
+      "contentVersion": 41,
+      "date": "2026-11-30",
+      "summary": "The collectible cards page was telling you to skip three particular sets, and the chart beside it highlighted three different ones. Both were right, which was the problem: five sets hold 36 cards each, the most any set has, and you only need to skip three of them. There is no \"three biggest\" to name. The page now says to skip any three of the five and names all five, and the chart marks all five as a choice rather than picking for you. Whichever three you drop, the hunt is 372 cards instead of 480. Each set now also shows what kind it is - baseball, basketball, football, soccer, comic, dancers or novelty - which came from checking our figures against IGN's. That comparison also turned up one disagreement: IGN lists Los Santos Corkers at 25 cards where we and three other guides have 24, and IGN's own table adds up to 481 while its introduction says 480. We have left it at 24 and written the disagreement on the set rather than quietly picking a side."
     }
   ]
 }

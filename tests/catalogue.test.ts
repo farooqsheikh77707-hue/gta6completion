@@ -146,6 +146,7 @@ describe("the catalogue indexing gate", () => {
       breakdown: Array.from({ length: parts }, (_, i) => ({
         name: `Part ${i}`,
         total: i,
+        type: null,
         note: null,
       })),
     };

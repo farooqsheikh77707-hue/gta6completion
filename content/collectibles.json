@@ -20,8 +20,8 @@
           "conflict": null
         },
         {
-          "heading": "Skip the right three sets and save 108 cards",
-          "body": "The sets are not the same size. The smallest has 12 cards and the biggest have 36. Since you only need 15 sets, skip the three biggest ones — The Legends of Ratface, Right Wing: America's Hero, Ed Comics Universe. Do that and you finish the requirement with 372 cards instead of 480. Skip three small sets by mistake and you hunt over a hundred cards you never needed.",
+          "heading": "Skip any three of the five biggest and save 108 cards",
+          "body": "The sets are not the same size. The smallest has 12 cards, and five of them hold 36, which is the most any set has: Jack of Hearts Dancers, Nine1Nine Dancers, The Legends of Ratface, Right Wing: America's Hero and Ed Comics Universe. Since you only need 15 sets, skip any three of those five. It does not matter which three — every one of them is 36 cards, so you finish the requirement with 372 instead of 480 either way. Pick whichever three are furthest from where you are playing. Skip three small sets by mistake and you hunt over a hundred cards you never needed.",
           "sourceIds": [
             "games-gg-cards"
           ],
@@ -84,101 +84,123 @@
         {
           "name": "Vice City Flamingos",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Baseball"
         },
         {
           "name": "Vice City Narcos",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Basketball"
         },
         {
           "name": "Vice City Manatees",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Football"
         },
         {
           "name": "Vice City Club De Fútbol",
           "total": 30,
-          "note": null
+          "note": null,
+          "type": "Soccer"
         },
         {
           "name": "Liberty City Swingers",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Baseball"
         },
         {
           "name": "Liberty City Penetrators",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Basketball"
         },
         {
           "name": "Liberty City Wrath",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Football"
         },
         {
           "name": "Los Santos Corkers",
           "total": 24,
-          "note": null
+          "note": "IGN lists 25 cards for this set; three other guides and our own count give 24. IGN's own table sums to 481 while its introduction says 480, so the extra card appears to be a slip on their side. Left at 24 rather than changed on one source.",
+          "type": "Baseball"
         },
         {
           "name": "Los Santos Panic",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Basketball"
         },
         {
           "name": "Los Santos Pounders",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Football"
         },
         {
           "name": "Backyard Wrestling",
           "total": 12,
-          "note": null
+          "note": null,
+          "type": "Novelty"
         },
         {
           "name": "America's Next Top Hooker",
           "total": 24,
-          "note": null
+          "note": null,
+          "type": "Novelty"
         },
         {
           "name": "Delights Dancers",
           "total": 18,
-          "note": null
+          "note": null,
+          "type": "Dancers"
         },
         {
           "name": "Jack of Hearts Dancers",
           "total": 36,
-          "note": null
+          "note": null,
+          "type": "Dancers"
         },
         {
           "name": "Nine1Nine Dancers",
           "total": 36,
-          "note": null
+          "note": null,
+          "type": "Dancers"
         },
         {
           "name": "The Legends of Ratface",
           "total": 36,
-          "note": null
+          "note": null,
+          "type": "Comic"
         },
         {
           "name": "Right Wing: America's Hero",
           "total": 36,
-          "note": null
+          "note": null,
+          "type": "Comic"
         },
         {
           "name": "Ed Comics Universe",
           "total": 36,
-          "note": null
+          "note": null,
+          "type": "Comic"
         }
       ],
       "evidence": {
         "sources": [
           "powerpyx",
           "endgametools",
-          "game-checklists"
+          "game-checklists",
+          "ign-cards"
         ],
-        "agreement": 3
+        "agreement": 3,
+        "conflicts": [
+          "IGN's set table gives Los Santos Corkers 25 cards and totals 481, one more than the 480 its own introduction states. Every other set matches our figures exactly."
+        ]
       },
       "items": []
     },

@@ -327,7 +327,13 @@ export type TrackedGroup = {
   /** The 100% requirement this category is counted through, if any. */
   trackedVia: string | null;
   /** Sub-counts inside the category, where a source breaks them out. */
-  breakdown: { name: string; total: number | null; note: string | null }[];
+  breakdown: {
+    name: string;
+    total: number | null;
+    /** What kind of thing it is — "Baseball", "Comic" — where that applies. */
+    type: string | null;
+    note: string | null;
+  }[];
   /** The written guide for this category. See groupShape in lib/schema.ts. */
   guide: GuideSection[];
   items: TrackedItem[];
