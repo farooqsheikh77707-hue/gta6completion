@@ -554,6 +554,109 @@ export const regionsFileSchema = strict({
   ),
 });
 
+/**
+ * How many published guides say the same thing about a card's location.
+ *
+ * Deliberately not called "confirmed". The site's rule, set out in
+ * lib/types.ts, is that several guides agreeing is not several independent
+ * investigations — launch-week checklists plausibly restate one another and we
+ * cannot tell from outside. So this records agreement and the UI says
+ * "3 guides agree", never "confirmed".
+ */
+export const cardAgreementSchema = z.enum([
+  "three-plus",
+  "two",
+  "one",
+  "conflict",
+]);
+
+/**
+ * How a card is reached, derived from the location wording by
+ * scripts/build-cards.ts. Used for filters like "needs a boat".
+ */
+export const cardAccessSchema = z.enum([
+  "climb",
+  "boat_or_islands",
+  "safe",
+  "time_limited",
+  "restricted_area",
+  "break_in",
+  "alarm",
+  "tool_needed",
+]);
+
+const cardSchema = strict({
+  slug: slug,
+  name: z.string().min(1),
+  /** "Standard" where a card has no colour variant. */
+  variant: z.string().min(1),
+  /** In-game collection order, known only for Vice City Flamingos. */
+  menuOrder: z.number().int().positive().nullable(),
+  region: z.string().min(1),
+  /** `region` split up, for filtering when a card spans two areas. */
+  regions: z.array(z.string().min(1)).min(1),
+  location: z.string().min(1),
+  /**
+   * Shown instead of `location` while spoilers are hidden, for the one card
+   * whose location names a spoiler-flagged mission.
+   */
+  safeLocation: z.string().min(1).nullable(),
+  agreement: cardAgreementSchema,
+  note: z.string().min(1).nullable(),
+  safeNote: z.string().min(1).nullable(),
+  /** Pawn-shop price, only where a guide published one. Never estimated. */
+  sellPrice: z.number().int().positive().nullable(),
+  priceNote: z.string().min(1).nullable(),
+  priceGuides: z.array(slug),
+  access: z.array(cardAccessSchema),
+  safeCode: z.string().min(1).nullable(),
+  availability: strict({
+    note: z.string().min(1),
+    safeNote: z.string().min(1).nullable(),
+  }).nullable(),
+  /** At least one, or we would not be publishing the location. */
+  guides: z.array(slug).min(1),
+  /** Only present for the cards that appear in more than one place. */
+  spawns: z.array(
+    strict({
+      no: z.number().int().positive(),
+      location: z.string().min(1),
+      safeLocation: z.string().min(1).nullable(),
+      kind: z.enum(["primary", "alternate"]),
+    }),
+  ),
+});
+
+export const cardsFileSchema = strict({
+  note: z.string().min(1),
+  provenance: z.string().min(1),
+  videoNote: z.string().min(1),
+  /** The availability line almost every card shares, stored once. */
+  defaultAvailability: z.string().min(1),
+  guides: z.array(
+    strict({
+      id: slug,
+      host: z.string().min(1),
+      label: z.string().min(1),
+      url: z.string().url(),
+    }),
+  ),
+  /**
+   * Empty is valid so a checkout that has not run `npm run build:cards` still
+   * parses. The cross-file check in lib/content-core.ts is what insists the
+   * eighteen published sets each have their cards.
+   */
+  sets: z.array(
+    strict({
+      slug: slug,
+      name: z.string().min(1),
+      type: z.string().min(1).nullable(),
+      total: z.number().int().positive(),
+      cards: z.array(cardSchema).min(1),
+    }),
+  ),
+});
+
 export const progressSettingsSchema = strict({
   spoilers: z.boolean(),
   hideCompleted: z.boolean(),

@@ -1,0 +1,8 @@
+{
+  "note": "Dev fixture: no cards. The fixture collectibles have no card-sets category, so there is nothing for card data to be checked against here.",
+  "provenance": "Dev fixture. Real card locations and their agreement levels live in content/cards.json, generated from data/cards/*.csv.",
+  "videoNote": "Dev fixture: no videos.",
+  "defaultAvailability": "Unknown in fixtures",
+  "guides": [],
+  "sets": []
+}

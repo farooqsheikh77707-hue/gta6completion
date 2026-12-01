@@ -60,6 +60,9 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     children: [
       { href: "/catalogue", label: "Catalogue" },
       { href: "/collectibles", label: "Collectibles" },
+      // The 480 individual cards, as opposed to the eighteen sets the
+      // collectibles category tracks. Two different questions, two pages.
+      { href: "/cards", label: "Collectible cards" },
       { href: "/activities", label: "Activities" },
       { href: "/trophies", label: "Trophies" },
     ],

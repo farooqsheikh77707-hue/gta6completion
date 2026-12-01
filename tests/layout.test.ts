@@ -29,6 +29,13 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "catalogue/[category]/page.tsx": "content",
   "collectibles/page.tsx": "content",
   "collectibles/[category]/page.tsx": "content",
+  // Card pages are checklists with filter rows and stat grids, so they take
+  // the same measure as every other checklist rather than the prose width.
+  "cards/page.tsx": "content",
+  "cards/[set]/page.tsx": "content",
+  "cards/safe-codes/page.tsx": "content",
+  "cards/missable/page.tsx": "content",
+  "cards/most-valuable/page.tsx": "content",
   "gta-6-100-percent-completion/page.tsx": "content",
   "missables/page.tsx": "content",
   "missions/page.tsx": "content",

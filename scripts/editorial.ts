@@ -57,6 +57,7 @@ function loadBundle(): ContentBundle {
     requirements: readJson("requirements.json"),
     trophies: readJson("trophies.json"),
     regions: readJson("regions.json"),
+    cards: readJson("cards.json"),
   };
 
   return parseContentBundle(raw);

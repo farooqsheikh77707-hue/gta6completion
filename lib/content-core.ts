@@ -6,6 +6,7 @@ import { spoilerPlaceholder } from "./item-label";
 import { groupHref } from "./routes";
 import {
   activitiesFileSchema,
+  cardsFileSchema,
   changelogFileSchema,
   collectiblesFileSchema,
   contentGroupSchema,
@@ -24,6 +25,7 @@ import type { Trophy } from "./trophies";
 import type { ContentGroup, SizesFile } from "./schema";
 import { isConfirmed, itemNoun } from "./types";
 import type {
+  CardsData,
   ChangelogEntry,
   GroupKind,
   Manifest,
@@ -53,6 +55,8 @@ export type RawContent = {
   trophies?: unknown;
   regions?: unknown;
   catalogue?: unknown;
+  /** Generated from data/cards/*.csv by scripts/build-cards.ts. */
+  cards?: unknown;
 };
 
 export type ContentBundle = {
@@ -72,6 +76,15 @@ export type ContentBundle = {
   trophies: Trophy[];
   /** Schematic region outlines for the atlas. Not real geography. */
   regions: MapRegion[];
+  /**
+   * Every individual collectible card and where it sits.
+   *
+   * Separate from the `collectibles` category of the same subject: that holds
+   * the eighteen sets as one tracked item apiece, which is how the game counts
+   * them. This is the 480 cards underneath, which the game does not count but
+   * a player still has to find.
+   */
+  cards: CardsData;
   /** Every group on the site, in page order. */
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
@@ -251,6 +264,27 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/regions.json",
     issues,
   );
+  /*
+   * Absent means no card pages, not a broken build.
+   *
+   * The file is generated, so a checkout that has not run `npm run
+   * build:cards` yet still parses. `collectContentIssues` then reports the
+   * mismatch against the eighteen published set totals, which is where a
+   * missing or stale file actually shows up.
+   */
+  const cardsFile = parseFile(
+    cardsFileSchema,
+    raw.cards ?? {
+      note: "No card data in this build.",
+      provenance: "No card data in this build.",
+      videoNote: "No card data in this build.",
+      defaultAvailability: "Unknown",
+      guides: [],
+      sets: [],
+    },
+    "content/cards.json",
+    issues,
+  );
 
   if (
     !manifest ||
@@ -263,7 +297,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !sourcesFile ||
     !requirementsFile ||
     !trophiesFile ||
-    !regionsFile
+    !regionsFile ||
+    !cardsFile
   ) {
     throw new ContentValidationError(issues);
   }
@@ -355,6 +390,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     requirementGroups: requirementsFile.groups,
     trophies: trophiesFile.trophies,
     regions: regionsFile.regions,
+    cards: cardsFile,
     allGroups,
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
@@ -366,6 +402,128 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
       ...trophiesFile.trophies.map((trophy) => trophy.id),
     ],
   };
+}
+
+/**
+ * Rules tying content/cards.json to the rest of the content.
+ *
+ * The site published "18 sets, 480 cards" from four guides' set tables long
+ * before any per-card data existed. The 480 individual cards arrived from a
+ * different direction and happened to agree set for set. These checks keep
+ * that agreement enforced rather than coincidental: a future CSV revision that
+ * disagrees with the published totals fails the build instead of putting two
+ * different numbers on two pages, which is a mistake this site has made before
+ * and does not intend to repeat.
+ *
+ * A build with no card data at all is allowed through with a single issue
+ * rather than eighteen, since the usual cause is a checkout that has not run
+ * `npm run build:cards`.
+ */
+function collectCardIssues(bundle: ContentBundle): string[] {
+  const issues: string[] = [];
+  const { cards } = bundle;
+
+  const category = bundle.collectibles.find(
+    (group) => group.id === "collectible-card-sets",
+  );
+
+  if (!category) {
+    if (cards.sets.length > 0) {
+      issues.push(
+        `content/cards.json has ${cards.sets.length} card sets but there is no ` +
+          `"collectible-card-sets" category to check them against`,
+      );
+    }
+    return issues;
+  }
+
+  const published = new Map(
+    category.breakdown
+      .filter((part) => part.total !== null)
+      .map((part) => [part.name, part.total as number]),
+  );
+
+  if (cards.sets.length === 0) {
+    issues.push(
+      `content/cards.json has no card sets, so the ${published.size} sets in ` +
+        `content/collectibles.json have no cards. Run \`npm run build:cards\`.`,
+    );
+    return issues;
+  }
+
+  const guideIds = new Set(cards.guides.map((guide) => guide.id));
+  const seenSetSlugs = new Set<string>();
+
+  for (const set of cards.sets) {
+    if (seenSetSlugs.has(set.slug)) {
+      issues.push(`duplicate card set slug "${set.slug}"`);
+    }
+    seenSetSlugs.add(set.slug);
+
+    const expected = published.get(set.name);
+    if (expected === undefined) {
+      issues.push(
+        `card set "${set.name}" is not in the collectible-card-sets breakdown`,
+      );
+    } else if (expected !== set.cards.length) {
+      issues.push(
+        `card set "${set.name}": the breakdown says ${expected} cards, ` +
+          `content/cards.json has ${set.cards.length}`,
+      );
+    }
+
+    if (set.total !== set.cards.length) {
+      issues.push(
+        `card set "${set.name}" states a total of ${set.total} but lists ` +
+          `${set.cards.length} cards`,
+      );
+    }
+
+    const seenCardSlugs = new Set<string>();
+
+    for (const card of set.cards) {
+      const where = `card "${set.slug}/${card.slug}"`;
+
+      if (seenCardSlugs.has(card.slug)) {
+        issues.push(`duplicate ${where} within its set`);
+      }
+      seenCardSlugs.add(card.slug);
+
+      for (const id of [...card.guides, ...card.priceGuides]) {
+        if (!guideIds.has(id)) {
+          issues.push(`${where} credits unknown guide "${id}"`);
+        }
+      }
+
+      // A disagreement that does not say what the disagreement is tells a
+      // reader to distrust the location without telling them what else to try.
+      if (card.agreement === "conflict" && card.note === null) {
+        issues.push(
+          `${where} is marked as a conflict but carries no note saying what ` +
+            `the guides disagree about`,
+        );
+      }
+
+      // A bare number reads as fact. Every price on this site arrives with
+      // how well it is attested, because 92 of the 480 have a figure and the
+      // ones that do are mostly two guides repeating one source.
+      if (card.sellPrice !== null && card.priceNote === null) {
+        issues.push(`${where} has a sell price with no note about its source`);
+      }
+
+      if (card.priceGuides.length === 0 && card.sellPrice !== null) {
+        issues.push(`${where} has a sell price credited to no guide`);
+      }
+    }
+  }
+
+  for (const name of published.keys()) {
+    if (!cards.sets.some((set) => set.name === name)) {
+      issues.push(`card set "${name}" has no cards in content/cards.json`);
+    }
+  }
+
+  return issues;
 }
 
 /** Does the raw content contain any dev fixture item? */
@@ -444,6 +602,8 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
     }
     seenItemIds.add(id);
   }
+
+  issues.push(...collectCardIssues(bundle));
 
   // A category that says it is counted through a requirement must point at one
   // that exists, or the link silently goes nowhere.

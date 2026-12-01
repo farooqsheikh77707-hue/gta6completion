@@ -234,3 +234,33 @@ export function itemListJsonLd(
     })),
   };
 }
+
+/**
+ * ItemList structured data from names the caller has already prepared.
+ *
+ * Cards are not tracked items, so they have no `TrackedGroup` to pass to
+ * `itemListJsonLd`. The caller is responsible for having applied the same
+ * spoiler rule the visible page applies — which for cards means using the
+ * spoiler-free wording, never omitting the card, since a collectibles page
+ * that silently drops an entry is worse than one that softens a sentence.
+ */
+export function nameListJsonLd(
+  name: string,
+  path: string,
+  names: readonly string[],
+): Record<string, unknown> | null {
+  if (names.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    url: absoluteUrl(path),
+    numberOfItems: names.length,
+    itemListElement: names.map((itemName, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: itemName,
+    })),
+  };
+}

@@ -1,6 +1,11 @@
 {
   "entries": [
     {
+      "contentVersion": 43,
+      "date": "2026-12-01",
+      "summary": "Every one of the 480 collectible cards now has a location. Each of the 18 sets has its own page listing every card in it, where it sits - the area, the building, the shelf - which colour variant it is, what a pawn shop pays for a duplicate where anybody has published a figure, and a box to tick when you find it. Three shortcut pages come with them: the cards locked in safes with the 3 published codes, the ones that can be missed, and what the dearest duplicates sell for. Two things are deliberately not claimed. Nothing says \"confirmed\": each location says instead how many guides describe it the same way, because 181 are backed by three or more guides, 196 by two, 97 by a single guide and 6 are disputed outright - and several guides agreeing is not several people checking. And 388 of the 480 cards have no published price, which the page says plainly rather than filling the gap with an estimate that would get quoted back as a fact. The missable page exists to correct a figure that gets repeated: 4 cards sit in places that close during the story, but 3 of them turn up somewhere else afterwards, so only 1 can genuinely be lost - and even that cannot cost you 100%, because completion counts finished sets and you need 15 of the 18."
+    },
+    {
       "contentVersion": 1,
       "date": "2026-11-19",
       "summary": "Tracker is live. No items are published yet: every mission, collectible and activity appears here only once it has been confirmed in game, so the lists fill up over the first few days."

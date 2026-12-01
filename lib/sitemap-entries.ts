@@ -1,5 +1,6 @@
 import {
   getActivityGroups,
+  getCardSets,
   getCatalogueGroups,
   getCollectibleGroups,
   getMissables,
@@ -122,6 +123,29 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           path: `/collectibles/${group.slug}`,
           indexable: groupIsIndexable(group).indexable,
           priority: 0.7,
+        })),
+      ];
+    },
+  },
+  {
+    id: "cards",
+    label: "Collectible cards",
+    entries: () => {
+      const sets = getCardSets();
+      // A set page is worth indexing once it has cards with locations on it,
+      // which is the same threshold the rest of the site uses: a page earns
+      // indexing by having the content it promises, not by existing.
+      const hasCards = sets.some((set) => set.cards.length > 0);
+
+      return [
+        { path: "/cards", indexable: hasCards, priority: 0.9 },
+        { path: "/cards/safe-codes", indexable: hasCards, priority: 0.7 },
+        { path: "/cards/missable", indexable: hasCards, priority: 0.7 },
+        { path: "/cards/most-valuable", indexable: hasCards, priority: 0.7 },
+        ...sets.map((set) => ({
+          path: `/cards/${set.slug}`,
+          indexable: set.cards.length > 0,
+          priority: 0.75,
         })),
       ];
     },

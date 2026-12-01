@@ -19,6 +19,7 @@ import { composeRegistry, ITEM_REGISTRY } from "./item-registry";
 import type { TrackedGroup } from "./types";
 
 import activitiesJson from "../content/activities.json";
+import cardsJson from "../content/cards.json";
 import catalogueJson from "../content/catalogue.json";
 import changelogJson from "../content/changelog.json";
 import collectiblesJson from "../content/collectibles.json";
@@ -62,6 +63,7 @@ function readRawContent(): RawContent {
     trophies: trophiesJson,
     regions: regionsJson,
     catalogue: catalogueJson,
+    cards: cardsJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -188,6 +190,27 @@ export function getRequiredMissionIds(): string[] {
 
 export function getCollectibleGroup(slug: string): TrackedGroup | undefined {
   return getCollectibleGroups().find((group) => group.slug === slug);
+}
+
+/**
+ * The 480 individual cards, by set.
+ *
+ * Not filtered through `toPublicGroups`: cards are not tracked items and carry
+ * no map coordinates, so there is nothing in them the visibility rule applies
+ * to. The one thing that does need hiding — a location naming a spoiler-flagged
+ * mission — travels with the card as `safeLocation` and is chosen in the
+ * component, because whether to hide it is the reader's setting and not ours.
+ */
+export function getCards() {
+  return getContent().cards;
+}
+
+export function getCardSets() {
+  return getCards().sets;
+}
+
+export function getCardSet(slug: string) {
+  return getCardSets().find((set) => set.slug === slug);
 }
 
 /**

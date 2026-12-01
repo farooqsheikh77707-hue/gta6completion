@@ -88,6 +88,7 @@ export function productionContent(): RawContent {
     requirements: readJson("content/requirements.json"),
     trophies: readJson("content/trophies.json"),
     regions: readJson("content/regions.json"),
+    cards: readJson("content/cards.json"),
   };
 }
 
@@ -102,6 +103,10 @@ export function fixtureContent(): RawContent {
     trophies: readJson("fixtures/trophies.json"),
     sources: readJson("fixtures/sources.json"),
     requirements: readJson("fixtures/requirements.json"),
+    // The fixture collectibles have no card-sets category, so the real 480
+    // cards would have nothing to be checked against. An empty card file is
+    // the consistent fixture, not the production one.
+    cards: readJson("fixtures/cards.json"),
   };
 }
 

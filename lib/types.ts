@@ -429,3 +429,94 @@ export type ProgressExport = {
   playthroughId?: string;
   playthroughName?: string;
 };
+
+/* -------------------------------------------------------------------------- */
+/* Collectible cards                                                          */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * How many published guides agree on where a card is.
+ *
+ * The vocabulary is about agreement, not truth, for the reason set out under
+ * `SourceIndependence` above: we cannot tell from outside whether two guides
+ * looked for a card or whether one copied the other. So the UI says "3 guides
+ * agree" and "1 guide only", and never "confirmed".
+ */
+export type CardAgreement = "three-plus" | "two" | "one" | "conflict";
+
+export type CardAccess =
+  | "climb"
+  | "boat_or_islands"
+  | "safe"
+  | "time_limited"
+  | "restricted_area"
+  | "break_in"
+  | "alarm"
+  | "tool_needed";
+
+/** One of the publications a card's location is credited to. */
+export type CardGuide = {
+  id: string;
+  host: string;
+  label: string;
+  url: string;
+};
+
+/** A second place the same card is reported to appear. */
+export type CardSpawn = {
+  no: number;
+  location: string;
+  safeLocation: string | null;
+  kind: "primary" | "alternate";
+};
+
+export type Card = {
+  slug: string;
+  name: string;
+  /** "Standard" when the card has no colour variants. */
+  variant: string;
+  /** In-game order, known for one set only. */
+  menuOrder: number | null;
+  region: string;
+  regions: string[];
+  location: string;
+  /**
+   * Wording to show in place of `location` while spoilers are hidden. Non-null
+   * only where the real location names a spoiler-flagged mission.
+   */
+  safeLocation: string | null;
+  agreement: CardAgreement;
+  note: string | null;
+  safeNote: string | null;
+  /**
+   * What a pawn shop pays, where a guide has published a figure. `null` means
+   * nobody has reported one — it is never estimated from other cards.
+   */
+  sellPrice: number | null;
+  priceNote: string | null;
+  priceGuides: string[];
+  access: CardAccess[];
+  safeCode: string | null;
+  /** `null` means the set's default availability line applies. */
+  availability: { note: string; safeNote: string | null } | null;
+  guides: string[];
+  spawns: CardSpawn[];
+};
+
+export type CardSet = {
+  slug: string;
+  name: string;
+  /** Baseball, Basketball, Dancers, Comic and so on. */
+  type: string | null;
+  total: number;
+  cards: Card[];
+};
+
+export type CardsData = {
+  note: string;
+  provenance: string;
+  videoNote: string;
+  defaultAvailability: string;
+  guides: CardGuide[];
+  sets: CardSet[];
+};

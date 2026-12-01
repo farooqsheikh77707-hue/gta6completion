@@ -21,7 +21,8 @@
     "migrate": "tsx scripts/migrate.ts",
     "sql": "tsx scripts/sql.ts",
     "import:dataset": "tsx scripts/import-dataset.ts",
-    "registry:snapshot": "tsx scripts/update-registry-snapshot.ts"
+    "registry:snapshot": "tsx scripts/update-registry-snapshot.ts",
+    "build:cards": "tsx scripts/build-cards.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

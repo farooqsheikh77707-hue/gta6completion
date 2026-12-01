@@ -177,29 +177,44 @@ export function CardSetTable({
       </ul>
 
       {/*
-        What is missing, said out loud.
+        This panel used to explain why there were no per-card locations here.
+        There are now: all 480 have one, compiled from published guides and
+        credited per card, on their own pages under /cards.
 
-        IGN lists a location for every one of the 480 cards. We have none,
-        and a page that simply omits that looks like an oversight rather
-        than a position. It is a position: nobody has published positions we
-        can check, and a map pin in the wrong room is worse than no pin.
+        It still is not a map. Nobody has published coordinates we can check,
+        so the locations are written directions rather than pins, and the panel
+        says which of the two this is rather than letting the word "locations"
+        imply the other.
       */}
       <div className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm">
         <h3 className="font-semibold text-ink">
-          Why there are no per-card locations here
+          Looking for a single card?
         </h3>
         <p className="mt-1 text-muted">
-          Other guides mark all {totalCards} cards on a map. We do not have
-          positions we can verify, and a pin in the wrong building costs you
-          more time than no pin at all. The sets, sizes and types above are
-          cross-checked; the locations are not ours to publish yet.
+          All {totalCards} cards now have written directions — the area, the
+          building and the shelf — with the guides that describe each spot
+          credited on the card. What they do not have is map pins: no verifiable
+          coordinates have been published, and a pin in the wrong building costs
+          you more time than written directions do.
         </p>
-        <p className="mt-2">
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           <Link
-            href="/map"
+            href="/cards"
             className="font-medium text-accent hover:underline"
           >
-            The map does have 4,102 places on it →
+            Every card, set by set →
+          </Link>
+          <Link
+            href="/cards/safe-codes"
+            className="font-medium text-accent hover:underline"
+          >
+            Safe codes →
+          </Link>
+          <Link
+            href="/cards/missable"
+            className="font-medium text-accent hover:underline"
+          >
+            What you can miss →
           </Link>
         </p>
       </div>
