@@ -5,12 +5,16 @@ import {
   LastVerified,
   MethodologySummary,
 } from "@/components/InfoSections";
+import { CompletionStrategyPanel } from "@/components/CompletionStrategy";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Requirements } from "@/components/Requirements";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
+import { buildStrategy, storyDeadlines } from "@/lib/completion-strategy";
 import {
+  getAllGroups,
   getManifest,
+  getMissables,
   getRequiredMissionIds,
   getRequirementGroups,
   getSources,
@@ -43,6 +47,19 @@ export default function RequirementsPage() {
     0,
   );
 
+  const requiredMissionIds = getRequiredMissionIds();
+
+  /*
+   * The planning view, derived from the same 35 and changing none of them.
+   *
+   * `buildStrategy` only reads `required` and `totalAvailable` and sorts;
+   * `storyDeadlines` crosses the missable claims with the missions the story
+   * requirement depends on, which is the only place a missable claim touches
+   * one of the 35 — no item in any requirement-tracked category is missable.
+   */
+  const strategy = buildStrategy(groups, getAllGroups());
+  const deadlines = storyDeadlines(getMissables(), requiredMissionIds);
+
   return (
     <Container width="content">
       <h1 className="pt-6 text-2xl font-bold tracking-tight">
@@ -67,10 +84,21 @@ export default function RequirementsPage() {
         </Link>
       </p>
 
-      <Requirements
-        groups={groups}
-        requiredMissionIds={getRequiredMissionIds()}
+      <CompletionStrategyPanel
+        strategy={strategy}
+        deadlines={deadlines}
+        total={total}
       />
+
+      <h2 className="mt-10 text-section font-bold tracking-tight">
+        The full checklist
+      </h2>
+      <p className="mt-1 mb-4 text-sm text-muted">
+        All {total} requirements, grouped the way the game groups them. Tick
+        as you go — the counts save in this browser.
+      </p>
+
+      <Requirements groups={groups} requiredMissionIds={requiredMissionIds} />
 
       <section className="mt-8 text-sm">
         <h2 className="text-base font-semibold">
