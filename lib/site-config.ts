@@ -28,10 +28,15 @@ export const siteConfig = {
   brand: "Completion Atlas",
   baseUrl: resolveBaseUrl(),
   /**
-   * Keep "(Updated <date>)" in the home page title while content changes
-   * daily; set to false once updates slow down.
+   * Whether to append "(<Mon Year>)" to the home page title.
+   *
+   * Off since the title became "GTA 6 Completion Atlas – 100% Tracker,
+   * Interactive Map & Database", which is already the full 65 characters a
+   * search result shows. Turning this on would push the date past the cut and
+   * take "& Database" with it. Shorten the base title in lib/seo.ts first if
+   * the freshness cue is wanted back.
    */
-  showUpdatedInHomeTitle: true,
+  showUpdatedInHomeTitle: false,
   disclaimer:
     "Unofficial fan-made tool. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.",
 } as const;

@@ -582,6 +582,14 @@ function main(): void {
   }
 
   const out = {
+    /**
+     * When this file was generated.
+     *
+     * Read by the homepage, which says how fresh each dataset is. Written by
+     * the script rather than by hand for the obvious reason: a freshness date
+     * somebody has to remember to update is a date that will eventually lie.
+     */
+    builtAt: new Date().toISOString().slice(0, 10),
     note:
       "Every collectible card in GTA 6, with where each one sits and how well " +
       "that location is corroborated. Generated from data/cards/*.csv by " +

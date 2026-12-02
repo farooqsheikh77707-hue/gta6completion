@@ -85,18 +85,24 @@ describe("the home page title", () => {
   it("stays inside what a search result shows", () => {
     const title = homeTitle("2026-11-21");
 
-    // Google shows roughly 65 characters.
+    // Google shows roughly 65 characters. The current title is exactly that,
+    // so this is the check that stops the next edit from spilling over.
     expect(title.length).toBeLessThanOrEqual(65);
   });
 
-  it("carries the month and year, not a day nobody searches for", () => {
-    expect(homeTitle("2026-11-21")).toContain("Nov 2026");
-    expect(homeTitle("2026-11-21")).not.toContain("21");
+  it("names all three things the site is", () => {
+    // The homepage stopped competing for one keyword: the dedicated pages
+    // target those better, and this one carries the brand and the scope.
+    const title = homeTitle("2026-11-21");
+
+    expect(title).toContain("GTA 6");
+    expect(title).toContain("Completion Atlas");
+    expect(title).toContain("100% Tracker");
+    expect(title).toContain("Interactive Map");
+    expect(title).toContain("Database");
   });
 
-  it("falls back to the plain title on an unparseable date", () => {
-    expect(homeTitle("not-a-date")).toBe(
-      "GTA 6 100% Completion Tracker & Checklist",
-    );
+  it("is the same whatever the date, while the date suffix is off", () => {
+    expect(homeTitle("2026-11-21")).toBe(homeTitle("not-a-date"));
   });
 });

@@ -628,6 +628,8 @@ const cardSchema = strict({
 });
 
 export const cardsFileSchema = strict({
+  /** Written by scripts/build-cards.ts, so it cannot go stale by neglect. */
+  builtAt: isoDate,
   note: z.string().min(1),
   provenance: z.string().min(1),
   videoNote: z.string().min(1),

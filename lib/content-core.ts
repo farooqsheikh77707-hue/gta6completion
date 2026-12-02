@@ -275,6 +275,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
   const cardsFile = parseFile(
     cardsFileSchema,
     raw.cards ?? {
+      builtAt: "1970-01-01",
       note: "No card data in this build.",
       provenance: "No card data in this build.",
       videoNote: "No card data in this build.",

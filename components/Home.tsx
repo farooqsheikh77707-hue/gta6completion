@@ -268,6 +268,100 @@ export type DatabaseEntry = {
   icon: IconName;
 };
 
+/**
+ * The card database, given its own band above the grid.
+ *
+ * It is the largest single dataset on the site and the newest, and inside a
+ * six-tile grid it would read as one more category. It is also the clearest
+ * answer to "what does this site have that the others do not": the rival
+ * guides list the eighteen sets, and this lists the 480 cards inside them
+ * with how well each location is attested.
+ *
+ * The agreement figures are in the band rather than a "100% accurate" claim
+ * because they are the differentiator. Every number is passed in.
+ */
+export function CardsFeature({
+  cards,
+  sets,
+  threePlus,
+  two,
+  one,
+  shortRoute,
+}: {
+  cards: number;
+  sets: number;
+  threePlus: number;
+  two: number;
+  one: number;
+  /** Cards needed if the three largest skippable sets are dropped. */
+  shortRoute: number;
+}) {
+  return (
+    <section className="mt-10">
+      <div
+        className="rounded-card border border-accent/30 p-5 sm:p-6"
+        style={{ backgroundImage: "var(--gradient-night)" }}
+      >
+        <p className="font-display text-xs font-medium tracking-[0.18em] text-accent-2 uppercase">
+          New in the database
+        </p>
+
+        <h2 className="mt-2 text-section font-bold tracking-tight">
+          All {cards} collectible cards, with directions to each one
+        </h2>
+
+        <p className="mt-2 max-w-2xl text-sm text-muted">
+          Every card in all {sets} sets: the area, the building and the shelf,
+          plus what a pawn shop pays for a duplicate. You only need{" "}
+          {shortRoute} of the {cards} if you skip the right sets, and the
+          pages work out which those are.
+        </p>
+
+        <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+          <Figure value={threePlus} label="backed by 3+ guides" />
+          <Figure value={two} label="backed by 2 guides" />
+          <Figure value={one} label="a single guide, and labelled so" />
+        </dl>
+
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <Link
+            href="/cards"
+            className="row-tap inline-flex items-center rounded-card bg-accent px-4 font-medium text-bg transition-colors hover:bg-accent-strong"
+          >
+            Browse all {cards} cards
+          </Link>
+          <Link
+            href="/cards/safe-codes"
+            className="row-tap inline-flex items-center text-accent hover:underline"
+          >
+            Safe codes →
+          </Link>
+          <Link
+            href="/cards/missable"
+            className="row-tap inline-flex items-center text-accent hover:underline"
+          >
+            What you can miss →
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Figure({ value, label }: { value: number; label: string }) {
+  return (
+    <div>
+      <dt className="sr-only">{label}</dt>
+      <dd>
+        <span className="block font-display text-2xl font-bold tabular-nums text-ink">
+          {value}
+        </span>
+        <span className="mt-0.5 block text-xs text-muted">{label}</span>
+      </dd>
+    </div>
+  );
+}
+
 export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
   return (
     <section className="mt-10">
@@ -319,6 +413,85 @@ export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Recently updated database                                                  */
+/* -------------------------------------------------------------------------- */
+
+export type DatasetRow = {
+  href: string;
+  name: string;
+  /** What the dataset holds, e.g. "480 card locations". */
+  size: string;
+  /** When it was last generated or verified, already formatted. */
+  freshness: string;
+  /** How well stood up it is — the figure, not an adjective. */
+  evidence: string;
+};
+
+/**
+ * What is in the database and how fresh each part of it is.
+ *
+ * The audit asked for a "recently updated database" section rather than only
+ * a changelog, and the first version of this listed newly added and newly
+ * evidence-checked records. It rendered nothing, correctly: every tracked
+ * item was added at content version 4 or 6 and none has ever carried a
+ * `verifiedIn`, so there are no recent item-level changes to list and there
+ * have not been for forty versions.
+ *
+ * What has actually grown is the datasets — 4,102 map landmarks, then 480
+ * card locations — and those changes are invisible at item level because
+ * neither is a tracked item. So this says what each dataset holds, when it
+ * was last built, and how well attested it is. Every date comes from a build
+ * script or the manifest rather than from anybody remembering to update it,
+ * and the evidence column is a count, because "well sourced" is an opinion
+ * and "181 of 480 backed by three or more guides" is not.
+ */
+export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
+  if (rows.length === 0) return null;
+
+  return (
+    <section className="mt-10">
+      <h2 className="text-section font-bold tracking-tight">
+        What is in the database, and how fresh
+      </h2>
+      <p className="mt-2 max-w-2xl text-sm text-muted">
+        Each dataset, when it was last rebuilt, and how well stood up it is.
+        The dates are written by the scripts that generate the data, so they
+        cannot drift from it.
+      </p>
+
+      <ul className="mt-5 space-y-3">
+        {rows.map((row) => (
+          <li key={row.href}>
+            <Link
+              href={row.href}
+              className="block rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+            >
+              <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span className="font-medium text-ink">{row.name}</span>
+                <span className="text-sm text-muted tabular-nums">
+                  {row.size}
+                </span>
+              </span>
+              <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-muted">
+                <span>Last rebuilt {row.freshness}</span>
+                <span>{row.evidence}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-3 text-xs text-muted">
+        <Link href="/changelog" className="underline hover:text-ink">
+          The full history of changes
+        </Link>{" "}
+        · nothing here is published without the sources it rests on.
+      </p>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /* Map preview                                                                */
 /* -------------------------------------------------------------------------- */
 
@@ -337,12 +510,25 @@ export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
  * comes from lib/landmark-summary.json — generated by the same script that
  * writes the dataset /map fetches, so the two figures cannot drift again.
  */
+/**
+ * The handful of categories worth offering as a one-tap entry.
+ *
+ * Chosen for what a player goes looking for rather than for size: bus stops
+ * are the largest category in the dataset at 34 and nobody opens a map to
+ * find one. Each `key` is a real category in public/data/landmarks.json and
+ * the count is passed in from that file, so a chip cannot promise a filter
+ * that turns up empty.
+ */
+export type MapFilter = { key: string; label: string; count: number };
+
 export function MapPreview({
   landmarkCount,
   markerCount,
+  filters,
 }: {
   landmarkCount: number;
   markerCount: number;
+  filters: readonly MapFilter[];
 }) {
   return (
     <section className="mt-10">
@@ -398,6 +584,38 @@ export function MapPreview({
           Open the map →
         </span>
       </Link>
+
+      {/*
+        Filters as links, not as a description of a filter panel.
+
+        The preview used to be one link to a map that opens on its default
+        view, leaving someone who wants a gun shop to arrive and go hunting
+        through a panel of 41 categories. Each of these opens the map on that
+        one kind of place via `?show=`, which also means the result is a URL
+        worth bookmarking.
+      */}
+      {filters.length > 0 ? (
+        <>
+          <h3 className="mt-5 text-sm font-semibold text-ink">
+            Open the map on one kind of place
+          </h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {filters.map((filter) => (
+              <li key={filter.key}>
+                <Link
+                  href={`/map?show=${filter.key}`}
+                  className="row-tap inline-flex items-center gap-1.5 rounded-card border border-line px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+                >
+                  {filter.label}
+                  <span className="tabular-nums text-xs opacity-70">
+                    {filter.count}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   );
 }

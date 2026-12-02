@@ -85,6 +85,15 @@ describe("card data shape", () => {
     expect(cards.sets).toHaveLength((breakdown ?? []).length);
   });
 
+  it("records when it was generated", () => {
+    // The homepage prints this as "last rebuilt <date>". A date somebody has
+    // to remember to update is a date that eventually lies, so it comes from
+    // the build script — and must not be the placeholder the empty fallback
+    // in lib/content-core.ts uses.
+    expect(cards.builtAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(cards.builtAt).not.toBe("1970-01-01");
+  });
+
   it("gives every set and card a unique slug", () => {
     const setSlugs = cards.sets.map((set) => set.slug);
     expect(new Set(setSlugs).size).toBe(setSlugs.length);

@@ -1,4 +1,5 @@
 {
+  "builtAt": "2026-12-02",
   "note": "Every collectible card in GTA 6, with where each one sits and how well that location is corroborated. Generated from data/cards/*.csv by scripts/build-cards.ts — edit the CSVs, never this file.",
   "provenance": "Locations are compiled from the published guides listed in `guides` and credited per card. The wording is ours; the observations are theirs. `agreement` records how many of those guides say the same thing, and nothing here claims the guides investigated independently of one another — several launch-week checklists plausibly restate each other, which is why three agreeing is reported as three agreeing and not as proof. Prices are only present where a guide published one; 388 of the 480 cards have no reported price and say so.",
   "videoNote": "data/cards/videos.csv holds a candidate YouTube walkthrough per set. None is published yet: the CSV's own status column says to verify the embed and its timestamps first, and the channel behind each video could not be confirmed, so crediting a creator would be guesswork. Nothing is embedded until both are settled.",

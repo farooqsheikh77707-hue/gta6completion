@@ -7,6 +7,7 @@ import type {
   LayerGroup,
   Map as LeafletMap,
 } from "leaflet";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { clusterPoints } from "@/lib/cluster";
@@ -102,6 +103,29 @@ function label(key: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/**
+ * Categories named in `?show=`, lower-cased and de-duplicated.
+ *
+ * Kept outside the component so it can be tested without a browser, and so
+ * the parsing rules are in one readable place: comma-separated, whitespace
+ * ignored, and anything that is not a real category in the dataset is
+ * dropped rather than producing an empty map.
+ */
+export function parseShowParam(
+  raw: string | null,
+  known: readonly string[],
+): string[] {
+  if (raw === null) return [];
+
+  const valid = new Set(known);
+  const wanted = raw
+    .split(",")
+    .map((part) => part.trim().toLowerCase())
+    .filter((part) => part !== "");
+
+  return [...new Set(wanted)].filter((part) => valid.has(part));
+}
+
 export function LeonidaMap() {
   const holder = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
@@ -119,6 +143,21 @@ export function LeonidaMap() {
   /** Mobile only: the filter sheet. Desktop keeps the sidebar open. */
   const [sheetOpen, setSheetOpen] = useState(false);
 
+  /*
+   * `?show=guns,safehouse` opens the map on those categories alone.
+   *
+   * Added so the homepage can offer "gun shops" and "safehouses" as real
+   * entry points rather than dropping everyone on the default view and
+   * leaving them to find the filter panel. It also makes a filtered map
+   * shareable, which the panel on its own never was.
+   *
+   * Read through the hook rather than from `window.location` so that
+   * navigating between two filtered links updates the map instead of keeping
+   * whichever one mounted first.
+   */
+  const searchParams = useSearchParams();
+  const showParam = searchParams.get("show");
+
   /* Fetched rather than bundled: 564KB of JSON, 68KB once compressed, which
      is not something to put in front of the rest of the site's first paint. */
   useEffect(() => {
@@ -131,16 +170,6 @@ export function LeonidaMap() {
       .then((json: Dataset) => {
         if (cancelled) return;
         setData(json);
-        // Start with the named categories plus notable landmarks: about 240
-        // markers, which is a map you can read. The descriptive types are the
-        // bulk of the set — "residential" alone is 344 — and they stay off
-        // until asked for, because four thousand dots is a texture, not a map.
-        setActive(
-          new Set([
-            ...Object.keys(json.categories).map((k) => `c:${k}`),
-            "t:landmark",
-          ]),
-        );
       })
       .catch(() => {
         if (!cancelled) setFailed(true);
@@ -149,6 +178,43 @@ export function LeonidaMap() {
       cancelled = true;
     };
   }, []);
+
+  /*
+   * Which filters start on: whatever `?show=` asked for, or the default view.
+   *
+   * The default is the named categories plus notable landmarks — about 240
+   * markers, which is a map you can read. The descriptive types are the bulk
+   * of the set ("residential" alone is 344) and stay off until asked for,
+   * because four thousand dots is a texture, not a map.
+   *
+   * Only re-runs when the data arrives or the link changes, so it cannot
+   * stamp on filters the visitor has toggled by hand. The state is set in a
+   * microtask rather than in the effect body, which is how ProgressProvider
+   * and useCardProgress avoid the cascading render the lint rules reject.
+   */
+  useEffect(() => {
+    if (!data) return;
+    let cancelled = false;
+
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+
+      const requested = parseShowParam(showParam, Object.keys(data.categories));
+
+      setActive(
+        requested.length > 0
+          ? new Set(requested.map((key) => `c:${key}`))
+          : new Set([
+              ...Object.keys(data.categories).map((key) => `c:${key}`),
+              "t:landmark",
+            ]),
+      );
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [data, showParam]);
 
   /* Build the map once. */
   useEffect(() => {

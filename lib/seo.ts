@@ -124,14 +124,26 @@ export function faqJsonLd(entries: readonly { q: string; a: string }[]) {
 }
 
 /**
- * Home page title keeps the update date while content changes daily.
+ * The home page title, naming the three things the site is.
  *
- * Shortened to a month and year: the full date pushed the title past the ~65
- * characters Google shows, which spent the truncation budget on a day number
- * nobody searches for.
+ * It used to be "GTA 6 100% Completion Tracker & Checklist (Nov 2026)" —
+ * one job, plus a freshness signal. The content audit's reading is that the
+ * homepage should carry the brand and the full utility rather than compete
+ * for a single keyword that the dedicated pages target better: /map owns
+ * "GTA 6 map", /cards owns the card queries, and the requirement pages own
+ * the 100% long tail. So the homepage names tracker, map and database
+ * together.
+ *
+ * The replacement is exactly 65 characters, which is the whole budget a
+ * search result shows, so the "(Nov 2026)" suffix no longer fits. That is a
+ * real loss of a freshness cue and the reason `showUpdatedInHomeTitle` is now
+ * off rather than deleted: shorten the base title and the date comes back.
+ * The date still appears in the page's own "last verified" line and in the
+ * sitemap's lastmod, which is where crawlers actually read it.
  */
 export function homeTitle(updatedAt: string): string {
-  const base = "GTA 6 100% Completion Tracker & Checklist";
+  const base =
+    "GTA 6 Completion Atlas – 100% Tracker, Interactive Map & Database";
   if (!siteConfig.showUpdatedInHomeTitle) return base;
 
   const parsed = new Date(`${updatedAt}T00:00:00Z`);

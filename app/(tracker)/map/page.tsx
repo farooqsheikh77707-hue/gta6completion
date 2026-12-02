@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { LeonidaMap } from "@/components/LeonidaMap";
 import { LastVerified } from "@/components/InfoSections";
@@ -59,7 +60,26 @@ export default function MapPage() {
         by name.
       </p>
 
-      <LeonidaMap />
+      {/*
+        Suspense because the map reads `?show=` with useSearchParams, and a
+        statically rendered page has no query string at build time. The
+        boundary lets the page stay static — which matters, "GTA 6 map" is one
+        of the highest-volume queries this site targets — while the filter in
+        the link is applied in the browser.
+
+        The fallback reserves the map's own height so the page does not jump
+        when it arrives.
+      */}
+      <Suspense
+        fallback={
+          <div
+            className="h-[70vh] min-h-[28rem] animate-pulse rounded-card border border-line bg-surface-2"
+            aria-label="Loading the map"
+          />
+        }
+      >
+        <LeonidaMap />
+      </Suspense>
 
       <section className="mt-6 rounded-card border border-line bg-surface p-5 text-sm">
         <h2 className="text-base font-semibold">How to use the map</h2>
@@ -84,6 +104,15 @@ export default function MapPage() {
           <li>
             Hollow markers with a dashed edge are not confirmed. Solid markers
             are.
+          </li>
+          <li>
+            A filtered map can be linked to directly. Adding{" "}
+            <code className="rounded border border-line px-1 text-xs">
+              ?show=guns,safehouse
+            </code>{" "}
+            to this page&rsquo;s address opens it on those kinds of place
+            alone, so a view worth keeping can be bookmarked or sent to
+            somebody.
           </li>
         </ul>
 

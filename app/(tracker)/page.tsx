@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 import { BackupReminder } from "@/components/BackupReminder";
-import { ContinueCard } from "@/components/ContinueCard";
 import { DataPanel } from "@/components/DataPanel";
+import { JourneyPanel } from "@/components/JourneyPanel";
 import {
   Changelog,
   LastVerified,
@@ -13,15 +13,26 @@ import { Overview } from "@/components/Overview";
 import type { OverviewCard } from "@/components/Overview";
 import { WhatsNew } from "@/components/WhatsNew";
 import {
+  CardsFeature,
+  DatabaseFreshness,
   DatabaseGrid,
   Hero,
   MapPreview,
   ThreeSystems,
 } from "@/components/Home";
-import type { DatabaseEntry, SystemCard } from "@/components/Home";
+import type {
+  DatabaseEntry,
+  DatasetRow,
+  MapFilter,
+  SystemCard,
+} from "@/components/Home";
+import { cardTotals, skipPlan } from "@/lib/cards";
+import { mapFilterLinks } from "@/lib/map-filters";
 import {
   getActivityGroups,
   getAllGroups,
+  getCards,
+  getCardSets,
   getCatalogueGroups,
   getChangelog,
   getCollectibleGroups,
@@ -30,13 +41,19 @@ import {
   getPublicMarkers,
   getRecentChanges,
   getRequirementGroups,
+  getSources,
   getTrophies,
   toSlimGroups,
 } from "@/lib/content";
 import landmarkSummary from "@/lib/landmark-summary.json";
 import { JsonLd } from "@/components/JsonLd";
 import { computeCompletion } from "@/lib/completion";
-import { buildPageMetadata, homeTitle, webApplicationJsonLd } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  formatDate,
+  homeTitle,
+  webApplicationJsonLd,
+} from "@/lib/seo";
 import { Container } from "@/components/Container";
 
 const DESCRIPTION =
@@ -58,6 +75,7 @@ function itemCount(groups: { items: { status: string }[] }[]): number {
     0,
   );
 }
+
 
 export default function HomePage() {
   const manifest = getManifest();
@@ -103,6 +121,19 @@ export default function HomePage() {
     allGroups,
     new Set<string>(),
   ).requiredEffectiveTotal;
+
+  /*
+   * The card figures, derived through the same helpers the card pages use.
+   *
+   * Nothing here is typed in: the homepage quoting "480" while /cards derives
+   * a different number from the data is exactly the kind of drift this file's
+   * header warns about, and the short-route figure is arithmetic on the set
+   * sizes rather than a remembered 372.
+   */
+  const cardData = getCards();
+  const cardSets = getCardSets();
+  const cardFigures = cardTotals(cardSets);
+  const cardRoute = skipPlan(cardSets, 15);
 
   const systems: SystemCard[] = [
     {
@@ -153,6 +184,14 @@ export default function HomePage() {
       unit: "categories",
     },
     {
+      href: "/cards",
+      title: "Collectible cards",
+      icon: "cards",
+      blurb:
+        "Where each card sits, how many guides agree on it, and which sets you can skip.",
+      count: cardFigures.cards,
+    },
+    {
       href: "/activities",
       title: "Activities",
       icon: "flag",
@@ -183,6 +222,40 @@ export default function HomePage() {
     },
   ];
 
+  /*
+   * What each dataset holds and when it was last rebuilt.
+   *
+   * Every date here is generated: `builtAt` is written by build-cards.ts and
+   * build-landmarks.ts when they run, and the manifest date by the content
+   * release. None of it is a figure anybody has to remember to update, which
+   * is the only kind of freshness claim worth making.
+   */
+  const datasets: DatasetRow[] = [
+    {
+      href: "/cards",
+      name: "Collectible card locations",
+      size: `${cardFigures.cards} cards in ${cardFigures.sets} sets`,
+      freshness: formatDate(cardData.builtAt),
+      evidence: `${cardFigures.threePlus} backed by three or more guides, ${cardFigures.conflicts} disputed`,
+    },
+    {
+      href: "/map",
+      name: "Map of Leonida",
+      size: `${landmarkSummary.points.toLocaleString("en-GB")} places`,
+      freshness: formatDate(landmarkSummary.builtAt),
+      evidence: `${landmarkSummary.doubted} carry a recorded doubt and are drawn hollow`,
+    },
+    {
+      href: "/catalogue",
+      name: "Tracked items and requirements",
+      size: `${atlasItemCount} items, ${requirementCount} requirements`,
+      freshness: formatDate(manifest.updatedAt),
+      evidence: `${getSources().length} sources cited across them`,
+    },
+  ];
+
+  const mapFilters: MapFilter[] = mapFilterLinks();
+
   const cards: OverviewCard[] = [
     {
       href: "/missions",
@@ -211,23 +284,40 @@ export default function HomePage() {
       <Hero />
 
       <Container width="content">
-        {/* Returning visitors come back to carry on, so their own progress
-            sits above the marketing. First-timers see nothing here. */}
+        {/* The first thing under the hero, for both kinds of visitor: where
+            a returning one left off, or what a new one does first. It used
+            to be a thin "continue" link that first-timers never saw, which
+            left the most prominent slot on the page empty for everybody
+            arriving from a search. */}
         <div className="pt-8">
-          <ContinueCard allGroups={allGroups} />
-          <BackupReminder contentVersion={manifest.contentVersion} />
+          <JourneyPanel allGroups={allGroups} />
+          <div className="mt-4">
+            <BackupReminder contentVersion={manifest.contentVersion} />
+          </div>
         </div>
 
         <ThreeSystems cards={systems} />
 
         <Overview allGroups={allGroups} cards={cards} />
 
+        <CardsFeature
+          cards={cardFigures.cards}
+          sets={cardFigures.sets}
+          threePlus={cardFigures.threePlus}
+          two={cardFigures.two}
+          one={cardFigures.one}
+          shortRoute={cardRoute.cheapestCards}
+        />
+
         <DatabaseGrid entries={database} />
 
         <MapPreview
           landmarkCount={landmarkSummary.points}
           markerCount={getPublicMarkers().length}
+          filters={mapFilters}
         />
+
+        <DatabaseFreshness rows={datasets} />
 
         {/* Changelog supplies its own "Recently updated" heading, so this
             section deliberately has no wrapper heading of its own. */}

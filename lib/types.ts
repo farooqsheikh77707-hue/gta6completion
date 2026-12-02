@@ -513,6 +513,8 @@ export type CardSet = {
 };
 
 export type CardsData = {
+  /** The day scripts/build-cards.ts last wrote the file. */
+  builtAt: string;
   note: string;
   provenance: string;
   videoNote: string;

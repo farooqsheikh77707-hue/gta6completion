@@ -226,6 +226,13 @@ fs.writeFileSync(
       categories: Object.keys(out.categories).length,
       types: Object.keys(out.types).length,
       regions: Object.keys(out.regions).length,
+      /*
+       * Per-category counts, so the homepage can offer "gun shops (6)" as a
+       * link into the map without importing 564KB of coordinates to count
+       * them, and without anybody typing the number in by hand. Small: 41
+       * keys. tests/landmarks.test.ts checks these against the dataset.
+       */
+      categoryCounts: out.categories,
       builtAt: out.builtAt,
     },
     null,
