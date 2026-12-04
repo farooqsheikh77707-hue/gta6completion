@@ -157,7 +157,18 @@ function BreakdownRow({ part }: { part: BreakdownPart }) {
   );
 }
 
-export function CategoryTracking({ group }: { group: TrackedGroup }) {
+export function CategoryTracking({
+  group,
+  records,
+}: {
+  group: TrackedGroup;
+  /**
+   * Where this category's individual records live, once they exist. Vehicles
+   * have them; animals and weapons do not yet, and the paragraph below is
+   * written for each case rather than claiming the same thing for both.
+   */
+  records?: { href: string; label: string } | null;
+}) {
   if (!group.trackedVia) return null;
 
   const lower = group.name.toLowerCase();
@@ -165,33 +176,61 @@ export function CategoryTracking({ group }: { group: TrackedGroup }) {
   return (
     <section className="mt-8 text-sm">
       <h2 className="text-base font-semibold">How to track this</h2>
-      <p className="mt-2 text-muted">
-        Individual entries are not published yet — nobody has a verified full
-        list, and we will not invent one. In the meantime this is counted
-        through its 100% requirement, where you can record how many you have.
+      {records ? (
+        <p className="mt-2 text-muted">
+          Every one of these is now listed by name, with the guides reporting
+          it. This page is the count the 100% requirement asks for; the list
+          is where you look one up.
+        </p>
+      ) : (
+        <p className="mt-2 text-muted">
+          Individual entries are not published yet — nobody has a verified full
+          list, and we will not invent one. In the meantime this is counted
+          through its 100% requirement, where you can record how many you have.
+        </p>
+      )}
+
+      {records ? (
+        <Link
+          href={records.href}
+          className="mt-1.5 inline-block font-medium text-accent hover:underline"
+        >
+          {records.label} →
+        </Link>
+      ) : null}
+      <p className="mt-2">
+        <Link
+          href="/gta-6-100-percent-completion"
+          className="font-medium hover:text-accent"
+        >
+          Track it on the 100% requirements page →
+        </Link>
       </p>
-      <Link
-        href="/gta-6-100-percent-completion"
-        className="mt-1.5 inline-block font-medium hover:text-accent"
-      >
-        Track it on the 100% requirements page →
-      </Link>
 
       {/*
         Where the site does hold individual records, said here.
 
         A reader who came looking for one named thing and found a count is
-        owed somewhere to go. Three parts of this site are item-level and two
-        of them are large, which is worth saying on the page that is not.
+        owed somewhere to go.
       */}
       <h3 className="mt-6 text-base font-semibold">
         What is listed one by one
       </h3>
       <p className="mt-2 text-muted">
-        The {lower} count is a total, not a list. These are the parts of the
-        site that do name every entry:
+        {records
+          ? `Elsewhere on the site, these also name every entry:`
+          : `The ${lower} count is a total, not a list. These are the parts of the site that do name every entry:`}
       </p>
       <ul className="mt-2 space-y-1">
+        <li>
+          <Link href="/vehicles" className="font-medium hover:text-accent">
+            558 vehicles
+          </Link>
+          <span className="text-muted">
+            {" "}
+            — 277 base models and 281 standout one-offs, by name
+          </span>
+        </li>
         <li>
           <Link href="/map" className="font-medium hover:text-accent">
             4,102 places on the map

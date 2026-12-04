@@ -1,0 +1,20 @@
+video_id,chapter,game_class,start_s,end_s,seconds,expected_vehicles,sec_per_vehicle
+dYX9L-iYJ8g,Coupes,Coupes,86,129,43,18,2.4
+dYX9L-iYJ8g,Sedans,Sedans,129,197,68,29,2.3
+dYX9L-iYJ8g,Muscle cars,Muscle Cars,197,263,66,26,2.5
+dYX9L-iYJ8g,SUVs,SUVs,263,315,52,23,2.3
+dYX9L-iYJ8g,Off-road,Off-Road Vehicles,315,333,18,8,2.2
+dYX9L-iYJ8g,Pickups,Pickups,333,383,50,17,2.9
+dYX9L-iYJ8g,Vans,Vans,383,415,32,14,2.3
+dYX9L-iYJ8g,Sports cars,Sports Cars,415,446,31,13,2.4
+dYX9L-iYJ8g,Bikes,Bikes,446,512,66,29,2.3
+dYX9L-iYJ8g,Boats,Watercraft,512,569,57,28,2.0
+dYX9L-iYJ8g,Aircraft,Aircraft,569,602,33,16,2.1
+dYX9L-iYJ8g,Military,Military Vehicles,602,621,19,8,2.4
+dYX9L-iYJ8g,Emergency,Emergency Vehicles,621,636,15,7,2.1
+dYX9L-iYJ8g,Trucks,Trucks,636,662,26,11,2.4
+dYX9L-iYJ8g,Utility,Utility Vehicles,662,681,19,9,2.1
+dYX9L-iYJ8g,Transport,Transport Vehicles,681,692,11,6,1.8
+dYX9L-iYJ8g,Industrial,Industrial Vehicles,692,703,11,6,1.8
+dYX9L-iYJ8g,Everything else,,703,720,17,,
+dYX9L-iYJ8g,Super cars,Supercars,720,742,22,9,2.4

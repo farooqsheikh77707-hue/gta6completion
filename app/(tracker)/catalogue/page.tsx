@@ -81,20 +81,33 @@ export default function CataloguePage() {
         one, is the difference between a page that looks unfinished and one
         that is being straight about what exists.
       */}
+      {/*
+        This section used to say the whole catalogue was counts rather than
+        lists. Vehicles stopped being true the week 558 of them arrived with
+        names and sources, so the page now distinguishes the one domain that
+        has records from the two that still do not.
+      */}
       <section className="mt-8 text-sm">
         <h2 className="text-base font-semibold">
-          These are counts, not lists — and why
+          Which of these are lists, and which are just counts
         </h2>
         <p className="mt-2 text-muted">
-          Nobody has published a verified list of every vehicle, animal or
-          weapon with a name against each entry. The totals here are agreed by
-          three checklists; the splits underneath them come from one guide and
-          say so on the row. A list of 277 invented vehicle names would rank
-          well and waste your time, so there is not one.
+          Vehicles are a list.{" "}
+          <Link href="/vehicles" className="font-medium hover:text-accent">
+            All 558 are named
+          </Link>{" "}
+          — the 277 base models that count toward 100% and the 281 standout
+          one-offs that do not — each with the guides reporting it and, where
+          anybody has published one, a spawn.
         </p>
         <p className="mt-2 text-muted">
-          That changes the week real records exist. Until then, the parts of
-          this site that do name every entry are{" "}
+          Animals and weapons are still counts. Nobody has published a
+          verified list naming each one, and a list of 255 invented animal
+          names would rank well and waste your time, so there is not one. They
+          become lists the week real records exist.
+        </p>
+        <p className="mt-2 text-muted">
+          The other parts of this site that name every entry are{" "}
           <Link href="/map" className="font-medium hover:text-accent">
             the map
           </Link>{" "}

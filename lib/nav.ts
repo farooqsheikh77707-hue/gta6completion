@@ -11,12 +11,15 @@
  *  1. No route may lose its entry point. Every page that was reachable from
  *     the old nav is still reachable here, which `tests/nav.test.ts` asserts
  *     against an explicit list rather than trusting a reading of this file.
- *  2. A database section appears only when it has records. Vehicles,
- *     characters, weapons, animals, locations, businesses and secrets are
- *     deliberately absent: the dataset holds totals for some of them and no
- *     individual records for any, and a nav entry promising a database that
- *     does not exist is worse than no entry. See docs/ui-ux/
- *     current-state-audit.md §5.
+ *  2. A database section appears only when it has records. Characters,
+ *     weapons, animals, locations, businesses and secrets are deliberately
+ *     absent: the dataset holds totals for some of them and no individual
+ *     records for any, and a nav entry promising a database that does not
+ *     exist is worse than no entry. See docs/ui-ux/current-state-audit.md §5.
+ *
+ *     Vehicles were on that list until 277 base models and 281 standout
+ *     one-offs arrived with names and sources behind each. The rule did not
+ *     change; the data did.
  */
 
 export type NavLink = {
@@ -59,6 +62,9 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: "Database",
     children: [
       { href: "/catalogue", label: "Catalogue" },
+      // The 558 named vehicles, as opposed to the counts the catalogue
+      // category tracks. Two different questions, two pages.
+      { href: "/vehicles", label: "Vehicles" },
       { href: "/collectibles", label: "Collectibles" },
       // The 480 individual cards, as opposed to the eighteen sets the
       // collectibles category tracks. Two different questions, two pages.

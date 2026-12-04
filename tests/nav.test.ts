@@ -78,12 +78,17 @@ describe("the navigation model", () => {
   });
 
   it("lists no database section that has no records", () => {
-    // The dataset holds totals and zero individual records for these, so a
-    // nav entry would promise a database that does not exist.
+    // A nav entry promises a database. These still hold totals and zero
+    // individual records, so linking to them would promise one that does not
+    // exist.
+    //
+    // /vehicles left this list when 277 base models and 281 standouts
+    // arrived with names and sources. Weapons and animals have not: they are
+    // still counts, and tests/vehicles.test.ts is what holds the vehicle
+    // records to the same standard the nav entry now implies.
     const hrefs = allNavHrefs().join(" ");
 
     for (const absent of [
-      "/vehicles",
       "/characters",
       "/weapons",
       "/animals",
@@ -93,6 +98,10 @@ describe("the navigation model", () => {
     ]) {
       expect(hrefs).not.toContain(absent);
     }
+  });
+
+  it("links the vehicle database, which does have records", () => {
+    expect(allNavHrefs()).toContain("/vehicles");
   });
 
   it("uses each href at most once within a single section", () => {

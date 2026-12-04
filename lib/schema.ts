@@ -677,6 +677,81 @@ export const cardsFileSchema = strict({
   ),
 });
 
+/**
+ * Vehicles: the 277 base models that count toward 100%, and the standout
+ * one-offs that do not.
+ *
+ * `whereFound` is nullable on purpose and most of them are null. A vehicle
+ * with no published spawn says so; it never gets a plausible-sounding guess.
+ */
+const guideSchema = strict({
+  id: slug,
+  host: z.string().min(1),
+  label: z.string().min(1),
+  url: z.string().url(),
+});
+
+const baseVehicleSchema = strict({
+  slug: slug,
+  name: z.string().min(1),
+  manufacturer: z.string().min(1).nullable(),
+  model: z.string().min(1),
+  modelYear: z.string().min(1).nullable(),
+  tab: slug,
+  gameClass: z.string().min(1),
+  availability: z.string().min(1),
+  request: z.string().min(1).nullable(),
+  requestSoleSource: z.boolean(),
+  nameAgreement: cardAgreementSchema,
+  /** At least one, or we would not be publishing the name. */
+  nameGuides: z.array(slug).min(1),
+  whereFound: z.string().min(1).nullable(),
+  whereAgreement: cardAgreementSchema.nullable(),
+  whereNote: z.string().min(1).nullable(),
+  whereGuides: z.array(slug),
+});
+
+const standoutVehicleSchema = strict({
+  slug: slug,
+  name: z.string().min(1),
+  baseModel: z.string().min(1).nullable(),
+  baseSlug: slug.nullable(),
+  tab: slug,
+  gameClass: z.string().min(1).nullable(),
+  manufacturer: z.string().min(1).nullable(),
+  area: z.string().min(1).nullable(),
+  location: z.string().min(1).nullable(),
+  access: z.string().min(1).nullable(),
+  availability: z.string().min(1),
+  nameAgreement: cardAgreementSchema,
+  locationAgreement: cardAgreementSchema.nullable(),
+  locationGuides: z.array(slug),
+  guides: z.array(slug),
+  note: z.string().min(1).nullable(),
+});
+
+export const vehiclesFileSchema = strict({
+  /** Written by scripts/build-vehicles.ts, so it cannot go stale by neglect. */
+  builtAt: isoDate,
+  note: z.string().min(1),
+  provenance: z.string().min(1),
+  guides: z.array(guideSchema),
+  classes: z.array(
+    strict({
+      slug: slug,
+      name: z.string().min(1),
+      total: z.number().int().nonnegative(),
+    }),
+  ),
+  /**
+   * Empty is valid so a checkout that has not run `npm run build:vehicles`
+   * still parses. The cross-file check in lib/content-core.ts is what insists
+   * the published class totals have vehicles behind them.
+   */
+  base: z.array(baseVehicleSchema),
+  standout: z.array(standoutVehicleSchema),
+});
+
 export const progressSettingsSchema = strict({
   spoilers: z.boolean(),
   hideCompleted: z.boolean(),

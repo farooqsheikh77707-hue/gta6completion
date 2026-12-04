@@ -457,7 +457,10 @@ export type ProgressExport = {
  * looked for a card or whether one copied the other. So the UI says "3 guides
  * agree" and "1 guide only", and never "confirmed".
  */
-export type CardAgreement = "three-plus" | "two" | "one" | "conflict";
+export type SourceAgreement = "three-plus" | "two" | "one" | "conflict";
+
+/** The cards' name for it. Same vocabulary, same rule. */
+export type CardAgreement = SourceAgreement;
 
 export type CardAccess =
   | "climb"
@@ -525,6 +528,82 @@ export type CardSet = {
   type: string | null;
   total: number;
   cards: Card[];
+};
+
+/* -------------------------------------------------------------------------- */
+/* Vehicles                                                                   */
+/* -------------------------------------------------------------------------- */
+
+/** One of the five tabs the game's Progress menu divides vehicles into. */
+export type VehicleClass = {
+  slug: string;
+  name: string;
+  total: number;
+};
+
+export type BaseVehicle = {
+  slug: string;
+  name: string;
+  manufacturer: string | null;
+  model: string;
+  /** "'85", where a guide gives one. Part of how the game names the vehicle. */
+  modelYear: string | null;
+  /** Which Progress tab it sits in. */
+  tab: string;
+  /** The finer class inside that tab — Coupes, Muscle Cars, Trucks. */
+  gameClass: string;
+  /** "Base game", "Ultimate Edition", "Vintage Vice City Pack". */
+  availability: string;
+  /** "Randy's Wish List", "Moses request", "Military", where one applies. */
+  request: string | null;
+  /** True where only one guide puts it on that list. */
+  requestSoleSource: boolean;
+  nameAgreement: SourceAgreement;
+  nameGuides: string[];
+  /**
+   * Where it has been seen. Null for 215 of the 277 — most are ordinary
+   * traffic cars nobody has bothered to place, and a guess would be worse
+   * than the gap.
+   */
+  whereFound: string | null;
+  whereAgreement: SourceAgreement | null;
+  whereNote: string | null;
+  whereGuides: string[];
+};
+
+/**
+ * A one-off: a uniquely painted or modified vehicle that sits in the game's
+ * Standout tab and does NOT count toward the 277 you must scan.
+ */
+export type StandoutVehicle = {
+  slug: string;
+  name: string;
+  /** The base model this is a version of, where the guides agree which. */
+  baseModel: string | null;
+  baseSlug: string | null;
+  tab: string;
+  gameClass: string | null;
+  manufacturer: string | null;
+  area: string | null;
+  location: string | null;
+  /** A keypad code or a tool the guides say you need. */
+  access: string | null;
+  availability: string;
+  nameAgreement: SourceAgreement;
+  locationAgreement: SourceAgreement | null;
+  locationGuides: string[];
+  guides: string[];
+  note: string | null;
+};
+
+export type VehiclesData = {
+  builtAt: string;
+  note: string;
+  provenance: string;
+  guides: CardGuide[];
+  classes: VehicleClass[];
+  base: BaseVehicle[];
+  standout: StandoutVehicle[];
 };
 
 export type CardsData = {

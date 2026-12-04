@@ -11,7 +11,7 @@
       "blurb": "Two hundred of the 277 base models must be scanned. Standout vehicles are a separate, larger set that is reported not to count toward that requirement, which is why the two totals differ so sharply.",
       "breakdown": [
         { "name": "Base models (count toward 100%)", "total": 277, "role": "total" },
-        { "name": "Standout vehicles (do not count)", "total": 280, "role": "excluded", "note": "Single-sourced." },
+        { "name": "Standout vehicles (do not count)", "total": 281, "role": "excluded", "note": "We now name all 281 individually. The figure was 280, from one guide's count with no names attached." },
         { "name": "Cars", "total": 157, "role": "class", "note": "Single-sourced." },
         { "name": "Service vehicles", "total": 47, "role": "class", "note": "Single-sourced." },
         { "name": "Bikes", "total": 29, "role": "class", "note": "Single-sourced." },
@@ -22,8 +22,9 @@
         "sources": ["powerpyx", "endgametools", "game-checklists"],
         "agreement": 3,
         "conflicts": [
-          "The 277 base-model figure is agreed by three checklists. The 557 overall total and every sub-count below it come from one progress-database guide only, and are not corroborated.",
-          "One guide's introduction gives 557 vehicles where its own checklist gives 277 base models."
+          "The 277 base-model figure is agreed by three checklists, and the per-class split below it is now backed by 277 individually named vehicles that add up the same way.",
+          "One guide's introduction gives 557 vehicles where its own checklist gives 277 base models.",
+          "The standout total was published as 280, from one guide's count. We now list 281 standouts by name, each with the guides reporting it, so the figure moved to 281. The disagreement is one vehicle and nobody has reconciled it in game."
         ]
       },
       "items": []

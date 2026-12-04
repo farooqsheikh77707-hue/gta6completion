@@ -17,6 +17,7 @@ import {
   sizesFileSchema,
   sourcesFileSchema,
   trophiesFileSchema,
+  vehiclesFileSchema,
 } from "./schema";
 import type { RequirementGroup } from "./requirements";
 import type { MapMarker, MapRegion } from "./map";
@@ -32,6 +33,7 @@ import type {
   SourceRecord,
   TrackedGroup,
   TrackedItem,
+  VehiclesData,
 } from "./types";
 
 /**
@@ -57,6 +59,8 @@ export type RawContent = {
   catalogue?: unknown;
   /** Generated from data/cards/*.csv by scripts/build-cards.ts. */
   cards?: unknown;
+  /** Generated from data/vehicles/*.csv by scripts/build-vehicles.ts. */
+  vehicles?: unknown;
 };
 
 export type ContentBundle = {
@@ -85,6 +89,14 @@ export type ContentBundle = {
    * a player still has to find.
    */
   cards: CardsData;
+  /**
+   * The 277 base models and 281 standout one-offs.
+   *
+   * Separate from the `catalogue` group of the same subject: that holds the
+   * totals the 100% requirement counts, this holds the named records
+   * underneath them.
+   */
+  vehicles: VehiclesData;
   /** Every group on the site, in page order. */
   allGroups: TrackedGroup[];
   /** Every id in the content files, active and removed. */
@@ -286,6 +298,21 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     "content/cards.json",
     issues,
   );
+  /* Absent means no vehicle pages, not a broken build — same as cards. */
+  const vehiclesFile = parseFile(
+    vehiclesFileSchema,
+    raw.vehicles ?? {
+      builtAt: "1970-01-01",
+      note: "No vehicle data in this build.",
+      provenance: "No vehicle data in this build.",
+      guides: [],
+      classes: [],
+      base: [],
+      standout: [],
+    },
+    "content/vehicles.json",
+    issues,
+  );
 
   if (
     !manifest ||
@@ -299,7 +326,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     !requirementsFile ||
     !trophiesFile ||
     !regionsFile ||
-    !cardsFile
+    !cardsFile ||
+    !vehiclesFile
   ) {
     throw new ContentValidationError(issues);
   }
@@ -392,6 +420,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     trophies: trophiesFile.trophies,
     regions: regionsFile.regions,
     cards: cardsFile,
+    vehicles: vehiclesFile,
     allGroups,
     allItemIds: allGroups.flatMap((group) =>
       group.items.map((item) => item.id),
@@ -527,6 +556,138 @@ function collectCardIssues(bundle: ContentBundle): string[] {
   return issues;
 }
 
+/**
+ * Rules tying content/vehicles.json to the rest of the content.
+ *
+ * The catalogue has published "277 base models — Cars 157, Service 47, Bikes
+ * 29, Watercraft 28, Aircraft 16" from three checklists. The named vehicles
+ * arrived separately and agree on every one of those figures. These checks
+ * keep that enforced rather than coincidental, and stop the page from ever
+ * listing a number of vehicles that disagrees with the heading above them.
+ */
+function collectVehicleIssues(bundle: ContentBundle): string[] {
+  const issues: string[] = [];
+  const { vehicles } = bundle;
+
+  const category = bundle.catalogue.find((group) => group.id === "vehicles");
+
+  if (!category) {
+    if (vehicles.base.length > 0) {
+      issues.push(
+        `content/vehicles.json has ${vehicles.base.length} vehicles but there is no "vehicles" catalogue category to check them against`,
+      );
+    }
+    return issues;
+  }
+
+  if (vehicles.base.length === 0) {
+    if ((category.total ?? 0) > 0) {
+      issues.push(
+        `content/vehicles.json has no vehicles, so the catalogue's ${category.total} have no records. Run \`npm run build:vehicles\`.`,
+      );
+    }
+    return issues;
+  }
+
+  // The category total is the number of base models, not base + standout.
+  if (category.total !== null && category.total !== vehicles.base.length) {
+    issues.push(
+      `the vehicles category states ${category.total} but content/vehicles.json has ${vehicles.base.length} base models`,
+    );
+  }
+
+  const published = new Map(
+    category.breakdown
+      .filter((part) => part.role === "class" && part.total !== null)
+      .map((part) => [part.name, part.total as number]),
+  );
+
+  for (const vehicleClass of vehicles.classes) {
+    const built = vehicles.base.filter(
+      (vehicle) => vehicle.tab === vehicleClass.slug,
+    ).length;
+
+    if (vehicleClass.total !== built) {
+      issues.push(
+        `vehicle class "${vehicleClass.slug}" states ${vehicleClass.total} but ${built} vehicles carry that tab`,
+      );
+    }
+
+    const expected = published.get(vehicleClass.name);
+    if (expected === undefined) {
+      issues.push(
+        `vehicle class "${vehicleClass.name}" has no matching class row in the catalogue breakdown`,
+      );
+    } else if (expected !== built) {
+      issues.push(
+        `vehicle class "${vehicleClass.name}": the catalogue breakdown says ${expected}, content/vehicles.json has ${built}`,
+      );
+    }
+  }
+
+  const guideIds = new Set(vehicles.guides.map((guide) => guide.id));
+  const baseSlugs = new Set(vehicles.base.map((vehicle) => vehicle.slug));
+  const seen = new Set<string>();
+
+  for (const vehicle of vehicles.base) {
+    if (seen.has(vehicle.slug)) {
+      issues.push(`duplicate vehicle slug "${vehicle.slug}"`);
+    }
+    seen.add(vehicle.slug);
+
+    for (const id of [...vehicle.nameGuides, ...vehicle.whereGuides]) {
+      if (!guideIds.has(id)) {
+        issues.push(`vehicle "${vehicle.slug}" credits unknown guide "${id}"`);
+      }
+    }
+
+    // A location nobody is named for is a claim with no author.
+    if (vehicle.whereFound !== null && vehicle.whereGuides.length === 0) {
+      issues.push(
+        `vehicle "${vehicle.slug}" reports a location with no guide behind it`,
+      );
+    }
+
+    // And a location with no agreement level cannot be labelled on the page.
+    if (vehicle.whereFound !== null && vehicle.whereAgreement === null) {
+      issues.push(
+        `vehicle "${vehicle.slug}" reports a location with no agreement level`,
+      );
+    }
+  }
+
+  const standoutSlugs = new Set<string>();
+
+  for (const standout of vehicles.standout) {
+    if (standoutSlugs.has(standout.slug)) {
+      issues.push(`duplicate standout slug "${standout.slug}"`);
+    }
+    standoutSlugs.add(standout.slug);
+
+    // A standout pointing at a base model that does not exist would render a
+    // dead link on the page it matters most.
+    if (standout.baseSlug !== null && !baseSlugs.has(standout.baseSlug)) {
+      issues.push(
+        `standout "${standout.slug}" points at unknown base model "${standout.baseSlug}"`,
+      );
+    }
+
+    for (const id of [...standout.guides, ...standout.locationGuides]) {
+      if (!guideIds.has(id)) {
+        issues.push(`standout "${standout.slug}" credits unknown guide "${id}"`);
+      }
+    }
+
+    if (standout.location !== null && standout.locationAgreement === null) {
+      issues.push(
+        `standout "${standout.slug}" reports a location with no agreement level`,
+      );
+    }
+  }
+
+  return issues;
+}
+
 /** Does the raw content contain any dev fixture item? */
 export function findFixtureItemIds(raw: RawContent): string[] {
   const found: string[] = [];
@@ -605,6 +766,7 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
   }
 
   issues.push(...collectCardIssues(bundle));
+  issues.push(...collectVehicleIssues(bundle));
 
   /*
    * A breakdown that names its classes must have them add up.

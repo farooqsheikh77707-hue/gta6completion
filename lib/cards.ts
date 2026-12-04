@@ -23,38 +23,12 @@ import type { Card, CardAccess, CardAgreement, CardSet } from "./types";
 /* -------------------------------------------------------------------------- */
 
 /**
- * How a location's corroboration is described.
- *
- * Never "confirmed". Three guides agreeing is three guides agreeing: we have
- * no way to tell from outside whether they each went and looked or whether two
- * of them restated the first. The site says that out loud everywhere else and
- * says it here too.
+ * The agreement vocabulary moved to lib/agreement.ts when the vehicles
+ * dataset started needing the same words. Re-exported here so every existing
+ * caller and test keeps working, and so there is still only one definition of
+ * the rule that nothing on this site is ever called "confirmed".
  */
-export function agreementLabel(agreement: CardAgreement): string {
-  switch (agreement) {
-    case "three-plus":
-      return "3+ guides agree";
-    case "two":
-      return "2 guides agree";
-    case "one":
-      return "1 guide only";
-    case "conflict":
-      return "Guides disagree";
-  }
-}
-
-export function agreementBlurb(agreement: CardAgreement): string {
-  switch (agreement) {
-    case "three-plus":
-      return "At least three published guides describe the same spot.";
-    case "two":
-      return "Two published guides describe the same spot.";
-    case "one":
-      return "Only one guide has published this spot, so treat it as a lead rather than a fact.";
-    case "conflict":
-      return "Guides describe different spots for this card. Both are listed; we do not know which is right.";
-  }
-}
+export { agreementBlurb, agreementLabel } from "./agreement";
 
 /** Plain English for an access tag, used on badges and in filters. */
 export function accessLabel(access: CardAccess): string {

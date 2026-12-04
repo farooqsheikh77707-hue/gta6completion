@@ -89,6 +89,7 @@ export function productionContent(): RawContent {
     trophies: readJson("content/trophies.json"),
     regions: readJson("content/regions.json"),
     cards: readJson("content/cards.json"),
+    vehicles: readJson("content/vehicles.json"),
   };
 }
 
@@ -107,6 +108,7 @@ export function fixtureContent(): RawContent {
     // cards would have nothing to be checked against. An empty card file is
     // the consistent fixture, not the production one.
     cards: readJson("fixtures/cards.json"),
+    vehicles: readJson("fixtures/vehicles.json"),
   };
 }
 

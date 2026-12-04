@@ -36,6 +36,11 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "cards/safe-codes/page.tsx": "content",
   "cards/missable/page.tsx": "content",
   "cards/most-valuable/page.tsx": "content",
+  // Vehicle pages are searchable lists with stat grids, same measure as
+  // every other list on the site.
+  "vehicles/page.tsx": "content",
+  "vehicles/[class]/page.tsx": "content",
+  "vehicles/standout/page.tsx": "content",
   "gta-6-100-percent-completion/page.tsx": "content",
   "missables/page.tsx": "content",
   "missions/page.tsx": "content",

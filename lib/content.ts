@@ -30,6 +30,7 @@ import requirementsJson from "../content/requirements.json";
 import sizesJson from "../content/sizes.json";
 import sourcesJson from "../content/sources.json";
 import trophiesJson from "../content/trophies.json";
+import vehiclesJson from "../content/vehicles.json";
 
 /**
  * Server-side content access. Pages import from here; nothing else does.
@@ -64,6 +65,7 @@ function readRawContent(): RawContent {
     regions: regionsJson,
     catalogue: catalogueJson,
     cards: cardsJson,
+    vehicles: vehiclesJson,
   };
 
   if (!FIXTURES_ENABLED) return production;
@@ -211,6 +213,21 @@ export function getCardSets() {
 
 export function getCardSet(slug: string) {
   return getCardSets().find((set) => set.slug === slug);
+}
+
+/**
+ * The 277 base models and the 281 standout one-offs.
+ *
+ * Like the cards, these are records rather than tracked items: they carry no
+ * ids in the share-link registry and no coordinates, so there is nothing for
+ * the public-visibility filter to strip.
+ */
+export function getVehicles() {
+  return getContent().vehicles;
+}
+
+export function getVehicleClass(slug: string) {
+  return getVehicles().classes.find((entry) => entry.slug === slug);
 }
 
 /**

@@ -3,6 +3,7 @@ import {
   getCardSets,
   getCatalogueGroups,
   getCollectibleGroups,
+  getVehicles,
   getMissables,
   getMissionGroups,
   getRequirementGroups,
@@ -146,6 +147,28 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           path: `/cards/${set.slug}`,
           indexable: set.cards.length > 0,
           priority: 0.75,
+        })),
+      ];
+    },
+  },
+  {
+    id: "vehicles",
+    label: "Vehicle database",
+    entries: () => {
+      const data = getVehicles();
+      const hasVehicles = data.base.length > 0;
+
+      return [
+        { path: "/vehicles", indexable: hasVehicles, priority: 0.9 },
+        {
+          path: "/vehicles/standout",
+          indexable: data.standout.length > 0,
+          priority: 0.75,
+        },
+        ...data.classes.map((entry) => ({
+          path: `/vehicles/${entry.slug}`,
+          indexable: entry.total > 0,
+          priority: 0.8,
         })),
       ];
     },

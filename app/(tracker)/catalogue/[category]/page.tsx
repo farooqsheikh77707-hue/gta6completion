@@ -167,7 +167,16 @@ export default async function CatalogueCategoryPage({
 
       <CategoryBreakdown group={group} />
       <CategoryEvidence group={group} />
-      <CategoryTracking group={group} />
+      {/* Vehicles are the one catalogue domain with named records behind the
+          count. Animals and weapons still have none, and say so. */}
+      <CategoryTracking
+        group={group}
+        records={
+          group.id === "vehicles"
+            ? { href: "/vehicles", label: "Browse all 558 vehicles by name" }
+            : null
+        }
+      />
 
       <Faq
         entries={faqs}

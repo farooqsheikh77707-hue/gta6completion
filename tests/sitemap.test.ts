@@ -79,6 +79,7 @@ describe("the sitemap sections", () => {
       "missions",
       "collectibles",
       "cards",
+      "vehicles",
       "catalogue",
       "activities",
       "trophies",

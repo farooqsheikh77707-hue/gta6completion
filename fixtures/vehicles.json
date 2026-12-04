@@ -1,0 +1,9 @@
+{
+  "builtAt": "1970-01-01",
+  "note": "Dev fixture: no vehicles. The fixture catalogue has no vehicles category, so there is nothing for vehicle records to be checked against here.",
+  "provenance": "Dev fixture. The real 277 base models and 281 standouts live in content/vehicles.json, generated from data/vehicles/*.csv.",
+  "guides": [],
+  "classes": [],
+  "base": [],
+  "standout": []
+}
