@@ -147,6 +147,9 @@ describe("the catalogue indexing gate", () => {
         name: `Part ${i}`,
         total: i,
         type: null,
+        // Undifferentiated, like the card sets: these fixtures test the
+        // indexing threshold, not how a mixed breakdown is laid out.
+        role: null,
         note: null,
       })),
     };

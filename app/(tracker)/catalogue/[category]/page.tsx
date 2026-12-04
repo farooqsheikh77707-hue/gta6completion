@@ -89,14 +89,26 @@ export default async function CatalogueCategoryPage({
    */
   const faqs: FaqEntry[] = [];
 
+  /*
+   * Only the class rows divide the total.
+   *
+   * This counted every breakdown row and told readers the 277 vehicles were
+   * "made up of 7 smaller groups". Two of those seven are a restatement of
+   * the 277 itself and a separate 280 that do not count toward it, so the
+   * real answer is five.
+   */
+  const classParts = group.breakdown.filter((part) => part.role === "class");
+  const dividingParts =
+    classParts.length > 0 ? classParts : group.breakdown.filter((p) => p.role === null);
+
   faqs.push({
     q: `How many ${lower} are in GTA 6?`,
     a:
       group.total === null
         ? `No guide we read gives a total yet. We would rather tell you that than make one up.`
         : `${group.total}${group.totalConfirmed ? "" : ", as far as anyone has counted"}. ` +
-          (group.breakdown.length > 0
-            ? `That number is made up of ${group.breakdown.length} smaller groups, listed above.`
+          (dividingParts.length > 0
+            ? `That number is made up of ${dividingParts.length} smaller groups, listed above.`
             : `That is the figure our sources agree on.`),
   });
 

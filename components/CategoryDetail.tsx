@@ -39,6 +39,21 @@ export function CategoryEvidence({ group }: { group: TrackedGroup }) {
   );
 }
 
+type BreakdownPart = TrackedGroup["breakdown"][number];
+
+/**
+ * What a category's total is made of.
+ *
+ * Three kinds of row, where a breakdown mixes them. The vehicles list held
+ * five classes, a restatement of the 277 that count and a separate 280 that
+ * do not, rendered as one flat column of seven numbers — a reader adding
+ * them up got 834. Classes now sit together under a line that totals them,
+ * and the excluded sets are their own block saying what they are excluded
+ * from.
+ *
+ * A breakdown whose rows carry no role, such as the eighteen card sets, is
+ * still one plain list: there is nothing to separate.
+ */
 export function CategoryBreakdown({
   group,
   heading,
@@ -50,48 +65,102 @@ export function CategoryBreakdown({
 }) {
   if (group.breakdown.length === 0) return null;
 
+  const classes = group.breakdown.filter((part) => part.role === "class");
+  const excluded = group.breakdown.filter((part) => part.role === "excluded");
+  // A row restating the category total is dropped: the heading already
+  // carries it, and repeating it in the list is what made the column
+  // unaddable in the first place.
+  const plain = group.breakdown.filter((part) => part.role === null);
+
+  const classTotal = classes.reduce((acc, part) => acc + (part.total ?? 0), 0);
+  const reconciles = classes.length > 0 && classTotal === group.total;
+
   return (
     <section className="mt-8 text-sm">
       <h2 className="text-section font-bold tracking-tight">
         {heading ?? "What the total is made of"}
       </h2>
-      <ul className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">
-        {group.breakdown.map((part) => (
-          <li
-            key={part.name}
-            className="flex items-baseline justify-between gap-3 px-3 py-2"
-          >
-            {/* The note used to sit inline after the name in small grey
-                text. That was fine for "approximate" and wrong once a note
-                became a sentence explaining why two guides disagree, which
-                is the useful kind. It gets its own line. */}
-            <span className="min-w-0">
-              <span className="flex flex-wrap items-baseline gap-x-2">
-                <span>{part.name}</span>
-                {part.type ? (
-                  <span className="rounded border border-line px-1.5 text-[11px] text-muted">
-                    {part.type}
-                  </span>
-                ) : null}
-              </span>
-              {part.note ? (
-                <span className="mt-0.5 block text-xs text-muted/80">
-                  {part.note}
-                </span>
-              ) : null}
-            </span>
-            <span className="shrink-0 tabular-nums text-muted">
-              {part.total ?? "not counted"}
-            </span>
-          </li>
-        ))}
-      </ul>
+
+      {classes.length > 0 ? (
+        <>
+          <ul className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">
+            {classes.map((part) => (
+              <BreakdownRow key={part.name} part={part} />
+            ))}
+
+            {/* The sum, shown rather than left for the reader to do. It is
+                also enforced: lib/content-core.ts fails the build if these
+                stop adding up to the category total. */}
+            {reconciles ? (
+              <li className="flex items-baseline justify-between gap-3 bg-surface-2 px-3 py-2 font-medium text-ink">
+                <span>Adds up to</span>
+                <span className="shrink-0 tabular-nums">{classTotal}</span>
+              </li>
+            ) : null}
+          </ul>
+
+          {excluded.length > 0 ? (
+            <>
+              <h3 className="mt-6 text-sm font-semibold text-ink">
+                Counted separately, and not part of that total
+              </h3>
+              <p className="mt-1 text-xs text-muted">
+                Reported as not counting toward the {group.name.toLowerCase()}{" "}
+                requirement. Listed because they exist and people look for
+                them, not because they add to the {group.total}.
+              </p>
+              <ul className="mt-2 divide-y divide-line rounded-card border border-line bg-surface">
+                {excluded.map((part) => (
+                  <BreakdownRow key={part.name} part={part} />
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </>
+      ) : (
+        <ul className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">
+          {plain.map((part) => (
+            <BreakdownRow key={part.name} part={part} />
+          ))}
+        </ul>
+      )}
     </section>
+  );
+}
+
+function BreakdownRow({ part }: { part: BreakdownPart }) {
+  return (
+    <li className="flex items-baseline justify-between gap-3 px-3 py-2">
+      {/* The note used to sit inline after the name in small grey text. That
+          was fine for "approximate" and wrong once a note became a sentence
+          explaining why two guides disagree, which is the useful kind. It
+          gets its own line. */}
+      <span className="min-w-0">
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          <span>{part.name}</span>
+          {part.type ? (
+            <span className="rounded border border-line px-1.5 text-[11px] text-muted">
+              {part.type}
+            </span>
+          ) : null}
+        </span>
+        {part.note ? (
+          <span className="mt-0.5 block text-xs text-muted/80">
+            {part.note}
+          </span>
+        ) : null}
+      </span>
+      <span className="shrink-0 tabular-nums text-muted">
+        {part.total ?? "not counted"}
+      </span>
+    </li>
   );
 }
 
 export function CategoryTracking({ group }: { group: TrackedGroup }) {
   if (!group.trackedVia) return null;
+
+  const lower = group.name.toLowerCase();
 
   return (
     <section className="mt-8 text-sm">
@@ -107,6 +176,47 @@ export function CategoryTracking({ group }: { group: TrackedGroup }) {
       >
         Track it on the 100% requirements page →
       </Link>
+
+      {/*
+        Where the site does hold individual records, said here.
+
+        A reader who came looking for one named thing and found a count is
+        owed somewhere to go. Three parts of this site are item-level and two
+        of them are large, which is worth saying on the page that is not.
+      */}
+      <h3 className="mt-6 text-base font-semibold">
+        What is listed one by one
+      </h3>
+      <p className="mt-2 text-muted">
+        The {lower} count is a total, not a list. These are the parts of the
+        site that do name every entry:
+      </p>
+      <ul className="mt-2 space-y-1">
+        <li>
+          <Link href="/map" className="font-medium hover:text-accent">
+            4,102 places on the map
+          </Link>
+          <span className="text-muted">
+            {" "}
+            — named, with their district and what kind of place each is
+          </span>
+        </li>
+        <li>
+          <Link href="/cards" className="font-medium hover:text-accent">
+            480 collectible cards
+          </Link>
+          <span className="text-muted">
+            {" "}
+            — each with directions and how many guides agree on them
+          </span>
+        </li>
+        <li>
+          <Link href="/missions" className="font-medium hover:text-accent">
+            101 story missions
+          </Link>
+          <span className="text-muted"> — by chapter, with walkthroughs</span>
+        </li>
+      </ul>
     </section>
   );
 }

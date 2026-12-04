@@ -332,12 +332,27 @@ export type TrackedGroup = {
     total: number | null;
     /** What kind of thing it is — "Baseball", "Comic" — where that applies. */
     type: string | null;
+    /**
+     * Whether the row is one of the classes the total is divided into, a
+     * restatement of that total, or a set deliberately excluded from it.
+     * Null where every row in the breakdown is the same kind of thing.
+     */
+    role: BreakdownRole;
     note: string | null;
   }[];
   /** The written guide for this category. See groupShape in lib/schema.ts. */
   guide: GuideSection[];
   items: TrackedItem[];
 };
+
+/**
+ * What a breakdown row is, where a breakdown mixes kinds.
+ *
+ * "class" rows partition the category's total; "total" restates it; "excluded"
+ * is a related set that deliberately does not count toward it — the 280
+ * standout vehicles, the 130 weapon variants.
+ */
+export type BreakdownRole = "class" | "total" | "excluded" | null;
 
 /** One section of a category's written guide, with the sources behind it. */
 export type GuideSection = {

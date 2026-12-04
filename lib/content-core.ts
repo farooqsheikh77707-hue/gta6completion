@@ -606,6 +606,56 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
 
   issues.push(...collectCardIssues(bundle));
 
+  /*
+   * A breakdown that names its classes must have them add up.
+   *
+   * The vehicles breakdown holds five classes, a restatement of the total and
+   * a separate excluded set, and before the rows carried a role they rendered
+   * as seven comparable figures that sum to 834 against a stated total of
+   * 277. Now that the roles exist, the arithmetic they imply is checked: if a
+   * class count changes and the total does not, the build stops instead of
+   * publishing a breakdown that contradicts its own heading.
+   */
+  for (const group of bundle.allGroups) {
+    const classes = group.breakdown.filter(
+      (part) => part.role === "class" && part.total !== null,
+    );
+    if (classes.length === 0) continue;
+
+    const missing = group.breakdown.filter(
+      (part) => part.role === "class" && part.total === null,
+    );
+    if (missing.length > 0) {
+      issues.push(
+        `group "${group.id}" has ${missing.length} class row(s) with no total, so the classes cannot be checked against the category total`,
+      );
+      continue;
+    }
+
+    const sum = classes.reduce((acc, part) => acc + (part.total ?? 0), 0);
+
+    if (group.total === null) {
+      issues.push(
+        `group "${group.id}" breaks its total into classes but states no total of its own`,
+      );
+    } else if (sum !== group.total) {
+      issues.push(
+        `group "${group.id}": the ${classes.length} class rows add up to ${sum}, but the category total is ${group.total}`,
+      );
+    }
+
+    // A restated total that disagrees with the real one is the same defect
+    // wearing a different hat.
+    for (const part of group.breakdown) {
+      if (part.role !== "total") continue;
+      if (part.total !== null && part.total !== group.total) {
+        issues.push(
+          `group "${group.id}": breakdown row "${part.name}" restates the total as ${part.total}, but the category total is ${group.total}`,
+        );
+      }
+    }
+  }
+
   // A category that says it is counted through a requirement must point at one
   // that exists, or the link silently goes nowhere.
   const requirementIds = new Set(

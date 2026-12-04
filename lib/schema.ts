@@ -329,6 +329,24 @@ const groupShape = {
          * such division.
          */
         type: z.string().min(1).nullable().optional().default(null),
+        /**
+         * What kind of row this is, where a breakdown mixes them.
+         *
+         * The vehicles breakdown holds five classes that add up to the 277
+         * that count, plus a restatement of that total and a separate set of
+         * 280 standout vehicles that do not count. Rendered as one flat list
+         * they read as seven comparable figures, and a reader adding them up
+         * gets 834. The role says which is which, so the page can total the
+         * classes and keep the rest apart.
+         *
+         * `null` means an undifferentiated list — the eighteen card sets, for
+         * instance, where every row is the same kind of thing.
+         */
+        role: z
+          .enum(["class", "total", "excluded"])
+          .nullable()
+          .optional()
+          .default(null),
         note: z.string().min(1).nullable().optional().default(null),
       }),
     )

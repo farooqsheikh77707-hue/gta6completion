@@ -10,13 +10,13 @@
       "trackedVia": "r-base-vehicles-scanned",
       "blurb": "Two hundred of the 277 base models must be scanned. Standout vehicles are a separate, larger set that is reported not to count toward that requirement, which is why the two totals differ so sharply.",
       "breakdown": [
-        { "name": "Base models (count toward 100%)", "total": 277 },
-        { "name": "Standout vehicles (do not count)", "total": 280, "note": "Single-sourced." },
-        { "name": "Cars", "total": 157, "note": "Single-sourced." },
-        { "name": "Service vehicles", "total": 47, "note": "Single-sourced." },
-        { "name": "Bikes", "total": 29, "note": "Single-sourced." },
-        { "name": "Watercraft", "total": 28, "note": "Single-sourced." },
-        { "name": "Aircraft", "total": 16, "note": "Single-sourced." }
+        { "name": "Base models (count toward 100%)", "total": 277, "role": "total" },
+        { "name": "Standout vehicles (do not count)", "total": 280, "role": "excluded", "note": "Single-sourced." },
+        { "name": "Cars", "total": 157, "role": "class", "note": "Single-sourced." },
+        { "name": "Service vehicles", "total": 47, "role": "class", "note": "Single-sourced." },
+        { "name": "Bikes", "total": 29, "role": "class", "note": "Single-sourced." },
+        { "name": "Watercraft", "total": 28, "role": "class", "note": "Single-sourced." },
+        { "name": "Aircraft", "total": 16, "role": "class", "note": "Single-sourced." }
       ],
       "evidence": {
         "sources": ["powerpyx", "endgametools", "game-checklists"],
@@ -37,14 +37,14 @@
       "trackedVia": "r-animals-studied",
       "blurb": "A hundred of the 255 must be studied, the widest margin of any requirement in the game. The species split below is reported by a single guide.",
       "breakdown": [
-        { "name": "Hunts", "total": 61, "note": "Single-sourced." },
-        { "name": "Birds", "total": 60, "note": "Single-sourced." },
-        { "name": "Fish", "total": 35, "note": "Single-sourced." },
-        { "name": "Cats & dogs", "total": 34, "note": "Single-sourced." },
-        { "name": "Other", "total": 23, "note": "Single-sourced." },
-        { "name": "Mammals", "total": 18, "note": "Single-sourced." },
-        { "name": "Aquatic", "total": 18, "note": "Single-sourced." },
-        { "name": "Reptiles", "total": 6, "note": "Single-sourced." }
+        { "name": "Hunts", "total": 61, "role": "class", "note": "Single-sourced." },
+        { "name": "Birds", "total": 60, "role": "class", "note": "Single-sourced." },
+        { "name": "Fish", "total": 35, "role": "class", "note": "Single-sourced." },
+        { "name": "Cats & dogs", "total": 34, "role": "class", "note": "Single-sourced." },
+        { "name": "Other", "total": 23, "role": "class", "note": "Single-sourced." },
+        { "name": "Mammals", "total": 18, "role": "class", "note": "Single-sourced." },
+        { "name": "Aquatic", "total": 18, "role": "class", "note": "Single-sourced." },
+        { "name": "Reptiles", "total": 6, "role": "class", "note": "Single-sourced." }
       ],
       "evidence": {
         "sources": ["powerpyx", "endgametools", "game-checklists"],
@@ -65,10 +65,10 @@
       "trackedVia": "r-standard-weapons",
       "blurb": "Fifty of the 66 standard weapons are enough. Variants of a base weapon are a much larger set and are reported not to count as separate finds.",
       "breakdown": [
-        { "name": "Guns", "total": 53, "note": "Single-sourced." },
-        { "name": "Melee", "total": 9, "note": "Single-sourced." },
-        { "name": "Explosives", "total": 4, "note": "Single-sourced." },
-        { "name": "Variants (do not count)", "total": 130, "note": "Single-sourced." }
+        { "name": "Guns", "total": 53, "role": "class", "note": "Single-sourced." },
+        { "name": "Melee", "total": 9, "role": "class", "note": "Single-sourced." },
+        { "name": "Explosives", "total": 4, "role": "class", "note": "Single-sourced." },
+        { "name": "Variants (do not count)", "total": 130, "role": "excluded", "note": "Single-sourced." }
       ],
       "evidence": {
         "sources": ["powerpyx", "endgametools", "game-checklists"],

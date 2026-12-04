@@ -73,6 +73,43 @@ export default function CataloguePage() {
         </p>
       ) : null}
 
+      {/*
+        Said at the top level rather than only inside each category.
+
+        Somebody searching for one named vehicle lands here and finds a
+        number. Telling them why, and where the site does list things one by
+        one, is the difference between a page that looks unfinished and one
+        that is being straight about what exists.
+      */}
+      <section className="mt-8 text-sm">
+        <h2 className="text-base font-semibold">
+          These are counts, not lists — and why
+        </h2>
+        <p className="mt-2 text-muted">
+          Nobody has published a verified list of every vehicle, animal or
+          weapon with a name against each entry. The totals here are agreed by
+          three checklists; the splits underneath them come from one guide and
+          say so on the row. A list of 277 invented vehicle names would rank
+          well and waste your time, so there is not one.
+        </p>
+        <p className="mt-2 text-muted">
+          That changes the week real records exist. Until then, the parts of
+          this site that do name every entry are{" "}
+          <Link href="/map" className="font-medium hover:text-accent">
+            the map
+          </Link>{" "}
+          with 4,102 places,{" "}
+          <Link href="/cards" className="font-medium hover:text-accent">
+            the collectible cards
+          </Link>{" "}
+          with all 480 and directions to each, and{" "}
+          <Link href="/missions" className="font-medium hover:text-accent">
+            the missions
+          </Link>
+          .
+        </p>
+      </section>
+
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
