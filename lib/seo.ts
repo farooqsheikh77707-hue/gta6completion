@@ -18,6 +18,23 @@ export type PageMetaInput = {
   path: string;
   /** Whether this page's content passes the threshold in lib/indexable.ts. */
   indexable: boolean;
+  /**
+   * A card drawn for this page alone, in place of the site-wide one.
+   *
+   * Built from `vehicleCardImage` and friends — never a photograph. We have
+   * no licence to publish Rockstar's artwork or another site's screenshots,
+   * and we have not played the game, so there is nothing of our own to
+   * photograph. What there is, is our own data, which a generated card can
+   * carry.
+   */
+  image?: ShareImage;
+};
+
+export type ShareImage = {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
 };
 
 /**
@@ -54,23 +71,51 @@ export function clipDescription(
 }
 
 /**
- * The share card, drawn by app/opengraph-image.tsx from our own tokens — no
- * third-party artwork. One image for every page: a per-page card would be
- * better, but a branded card beats the bare text every shared link produced
- * before this existed.
+ * The site-wide share card, drawn by app/opengraph-image.tsx from our own
+ * tokens — no third-party artwork. Still the default for every page that has
+ * nothing more specific to say.
+ *
+ * Pages that do have something specific pass `image` instead. The 558 vehicle
+ * pages were the reason that became worth doing: a link to one car and a link
+ * to another are not the same thing, and sharing both produced the same
+ * picture.
  */
-const SHARE_IMAGE = {
+const SHARE_IMAGE: ShareImage = {
   url: absoluteUrl("/opengraph-image"),
   width: 1200,
   height: 630,
   alt: "Completion Atlas — the GTA 6 100% completion tracker",
-} as const;
+};
+
+/**
+ * A card for one vehicle, drawn by /api/og from the same data the page shows.
+ *
+ * Not a photograph of the car, and the alt text does not pretend otherwise.
+ * There is no photograph we may publish: Take-Two's policy covers
+ * non-commercial fan use with takedown rights reserved, lifting another
+ * site's screenshots is the thing our own footer promises we do not do, and
+ * we have not played the game. So the card carries what we do have — the
+ * name, what it is, and where it has been reported.
+ */
+export function vehicleCardImage(
+  kind: "base" | "standout",
+  slug: string,
+  name: string,
+): ShareImage {
+  return {
+    url: absoluteUrl(`/api/og?vehicle=${kind}/${encodeURIComponent(slug)}`),
+    width: 1200,
+    height: 630,
+    alt: `${name} — what it is and where it has been reported, from Completion Atlas`,
+  };
+}
 
 export function buildPageMetadata({
   title,
   description,
   path,
   indexable,
+  image = SHARE_IMAGE,
 }: PageMetaInput): Metadata {
   // The whole-site switch wins: nothing is indexed until it is flipped on.
   const index = SITE_INDEXING_ENABLED && indexable;
@@ -87,7 +132,7 @@ export function buildPageMetadata({
       url: absoluteUrl(path),
       siteName: siteConfig.brand,
       type: "website",
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     // Both the image and the card type are named explicitly. Next's
     // file-based opengraph-image convention injects og:image on its own only
@@ -98,7 +143,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description: clipped,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
   };
 }

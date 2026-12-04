@@ -5,6 +5,7 @@ import {
   getAllGroups,
   getRegistry,
   getRequirementGroups,
+  getVehicles,
   toSlimGroups,
 } from "@/lib/content";
 import { findRequirement, requirementSpare } from "@/lib/requirements";
@@ -42,6 +43,26 @@ const CACHE_HEADERS = {
 export async function GET(request: Request) {
   try {
     const params = new URL(request.url).searchParams;
+
+    /**
+     * A per-vehicle card: `?vehicle=base/<slug>` or `?vehicle=standout/<slug>`.
+     *
+     * There is no photograph of the car here and the card does not imply one.
+     * We have no licence to republish Rockstar's artwork, taking another
+     * site's screenshots is the thing our own footer promises we do not do,
+     * and we have not played the game. What the card does carry is the thing
+     * somebody sharing the link is actually sharing: which vehicle, what it
+     * is, and whether anybody has said where it is.
+     */
+    const vehicle = params.get("vehicle");
+    if (vehicle !== null) {
+      const card = vehicleCard(vehicle);
+
+      return new ImageResponse(card ?? <FallbackCard />, {
+        ...SIZE,
+        headers: CACHE_HEADERS,
+      });
+    }
 
     /**
      * A per-requirement card: `?r=<slug>` and optionally `&n=<count>`.
@@ -351,6 +372,143 @@ function RequirementCard({
               (spare !== null && spare > 0
                 ? ` · ${format(spare)} spare in the game`
                 : "")}
+        </div>
+      </div>
+
+      <Disclaimer />
+    </Shell>
+  );
+}
+
+/**
+ * Looks up `base/<slug>` or `standout/<slug>` and draws its card.
+ *
+ * The parameter comes off a query string, so nothing is trusted: anything
+ * that does not resolve to a vehicle we publish returns null and the caller
+ * falls back to the generic card, rather than rendering a card for a name
+ * somebody typed into the URL.
+ */
+function vehicleCard(raw: string): React.ReactElement | null {
+  const slash = raw.indexOf("/");
+  if (slash < 1) return null;
+
+  const kind = raw.slice(0, slash);
+  const slug = raw.slice(slash + 1);
+  if (slug === "") return null;
+
+  const data = getVehicles();
+
+  if (kind === "base") {
+    const found = data.base.find((entry) => entry.slug === slug);
+    if (!found) return null;
+
+    const tab = data.classes.find((entry) => entry.slug === found.tab);
+
+    return (
+      <VehicleCard
+        name={found.name}
+        kind={[found.manufacturer, found.gameClass].filter(Boolean).join(" · ")}
+        where={found.whereFound}
+        fallbackWhere="No spawn published — most are ordinary traffic"
+        counts={
+          found.availability === "Base game"
+            ? `One of the ${tab?.total ?? data.base.length} in the ${tab?.name ?? "vehicle"} tab · counts toward 100%`
+            : `${found.availability} · counts toward 100%`
+        }
+      />
+    );
+  }
+
+  if (kind === "standout") {
+    const found = data.standout.find((entry) => entry.slug === slug);
+    if (!found) return null;
+
+    return (
+      <VehicleCard
+        name={found.name}
+        kind={[found.manufacturer, found.gameClass].filter(Boolean).join(" · ")}
+        where={found.location ?? found.area}
+        fallbackWhere="Exact spot not reported"
+        counts={`Standout one-off${found.baseModel ? ` built on the ${found.baseModel}` : ""} · does not count toward 100%`}
+      />
+    );
+  }
+
+  return null;
+}
+
+/**
+ * Satori has no text-overflow, so anything that could be long is cut here.
+ * A name that ran past the edge would be worse than one that ends in an
+ * ellipsis, because the card is a fixed 1200px and nobody can scroll it.
+ */
+function clip(text: string, limit: number): string {
+  return text.length <= limit ? text : `${text.slice(0, limit - 1).trimEnd()}…`;
+}
+
+function VehicleCard({
+  name,
+  kind,
+  where,
+  fallbackWhere,
+  counts,
+}: {
+  name: string;
+  kind: string;
+  where: string | null;
+  fallbackWhere: string;
+  counts: string;
+}) {
+  const located = where !== null && where !== "";
+
+  return (
+    <Shell>
+      <Brand />
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {kind ? (
+          <div style={{ display: "flex", fontSize: 32, color: COLORS.muted }}>
+            {clip(kind, 60)}
+          </div>
+        ) : null}
+
+        <div
+          style={{
+            display: "flex",
+            fontSize: name.length > 24 ? 86 : 110,
+            fontWeight: 700,
+            color: COLORS.ink,
+            lineHeight: 1.05,
+            marginTop: 10,
+          }}
+        >
+          {clip(name, 40)}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            marginTop: 30,
+            padding: "20px 26px",
+            borderRadius: 14,
+            backgroundColor: COLORS.surface,
+            border: `2px solid ${COLORS.line}`,
+            fontSize: 34,
+            color: located ? COLORS.ink : COLORS.muted,
+          }}
+        >
+          {clip(located ? (where as string) : fallbackWhere, 86)}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            marginTop: 22,
+            fontSize: 26,
+            color: COLORS.muted,
+          }}
+        >
+          {clip(counts, 96)}
         </div>
       </div>
 

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { clipDescription, DESCRIPTION_LIMIT, homeTitle } from "../lib/seo";
+import {
+  buildPageMetadata,
+  clipDescription,
+  DESCRIPTION_LIMIT,
+  homeTitle,
+  vehicleCardImage,
+} from "../lib/seo";
 
 describe("description clipping", () => {
   it("leaves a short description alone", () => {
@@ -104,5 +110,76 @@ describe("the home page title", () => {
 
   it("is the same whatever the date, while the date suffix is off", () => {
     expect(homeTitle("2026-11-21")).toBe(homeTitle("not-a-date"));
+  });
+});
+
+/**
+ * Share cards.
+ *
+ * Every page used to share the same picture, which made a link to one car and
+ * a link to another indistinguishable in a Discord or WhatsApp preview. The
+ * cards are drawn by /api/og from our own data and our own tokens — there is
+ * no photograph of any vehicle on this site, because we have no licence to
+ * publish one, and the alt text is written so it never implies otherwise.
+ */
+describe("share cards", () => {
+  const meta = (image?: ReturnType<typeof vehicleCardImage>) =>
+    buildPageMetadata({
+      title: "A title",
+      description: "A description.",
+      path: "/somewhere",
+      indexable: true,
+      image,
+    });
+
+  it("falls back to the site card when a page has nothing specific", () => {
+    const built = meta();
+    const url = built.openGraph?.images;
+
+    expect(JSON.stringify(url)).toContain("/opengraph-image");
+  });
+
+  it("uses a page's own card for both Open Graph and Twitter", () => {
+    // Both are set explicitly in buildPageMetadata, and a previous bug had
+    // og:image present while twitter:image silently was not. Checking one
+    // would not have caught it.
+    const card = vehicleCardImage("base", "95-annis-hellion", "'95 Annis Hellion");
+    const built = meta(card);
+
+    expect(JSON.stringify(built.openGraph?.images)).toContain(
+      "vehicle=base/95-annis-hellion",
+    );
+    expect(JSON.stringify(built.twitter?.images)).toContain(
+      "vehicle=base/95-annis-hellion",
+    );
+  });
+
+  it("keeps base models and one-offs apart in the URL", () => {
+    // A base model and a standout can share a slug, so the kind has to be in
+    // the parameter or one would serve the other's card.
+    expect(vehicleCardImage("base", "cheetah", "Cheetah").url).not.toBe(
+      vehicleCardImage("standout", "cheetah", "Cheetah").url,
+    );
+  });
+
+  it("escapes a slug rather than trusting it", () => {
+    const card = vehicleCardImage("base", "a b&c", "A B&C");
+    expect(card.url).toContain("a%20b%26c");
+  });
+
+  it("gives the card the right size for a large summary", () => {
+    const card = vehicleCardImage("base", "x", "X");
+    expect(card.width).toBe(1200);
+    expect(card.height).toBe(630);
+  });
+
+  it("writes alt text that does not claim to be a photograph", () => {
+    const card = vehicleCardImage("base", "x", "Declasse Vigero");
+
+    expect(card.alt).toContain("Declasse Vigero");
+    // The card is a data card. Alt text saying "a photo of" or "image of"
+    // would describe something that is not there, to the one reader who
+    // cannot check.
+    expect(card.alt.toLowerCase()).not.toMatch(/photo|screenshot|picture/);
   });
 });

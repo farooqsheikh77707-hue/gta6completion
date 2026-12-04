@@ -17,7 +17,12 @@ import {
   vehicleHref,
   vehicleIsIndexable,
 } from "@/lib/vehicles";
-import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  formatDate,
+  vehicleCardImage,
+} from "@/lib/seo";
 import type { BaseVehicle, VehiclesData } from "@/lib/types";
 
 /**
@@ -93,6 +98,9 @@ export async function generateMetadata({
             : `, and we do not guess.`),
     path: vehicleHref(vehicle),
     indexable: vehicleIsIndexable(data, vehicle).indexable,
+    // Its own share card rather than the site's. Sharing two different cars
+    // produced the same picture before this.
+    image: vehicleCardImage("base", vehicle.slug, vehicle.name),
   });
 }
 

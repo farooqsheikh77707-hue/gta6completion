@@ -15,7 +15,11 @@ import {
   standoutHref,
   vehicleHref,
 } from "@/lib/vehicles";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  vehicleCardImage,
+} from "@/lib/seo";
 
 /**
  * One page per standout one-off.
@@ -64,6 +68,7 @@ export async function generateMetadata({
     // Every standout has a place and a source, so each page has something
     // worth finding. The base models are the ones that need a threshold.
     indexable: true,
+    image: vehicleCardImage("standout", entry.slug, entry.name),
   });
 }
 
