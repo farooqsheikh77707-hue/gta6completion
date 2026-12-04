@@ -223,6 +223,129 @@ export function editions(data: VehiclesData): { name: string; total: number }[] 
 }
 
 /* -------------------------------------------------------------------------- */
+/* Individual pages                                                           */
+/* -------------------------------------------------------------------------- */
+
+export function vehicleHref(vehicle: BaseVehicle): string {
+  return `/vehicles/${vehicle.tab}/${vehicle.slug}`;
+}
+
+export function standoutHref(entry: StandoutVehicle): string {
+  return `/vehicles/standout/${entry.slug}`;
+}
+
+/**
+ * Whether a vehicle's own page has earned being indexed.
+ *
+ * A page carrying a name, a maker and "no spawn published" is a thin page,
+ * and 130 of the 277 would be exactly that. Published, they would be 130
+ * near-identical pages competing with each other and dragging the rest down.
+ *
+ * So the page exists for every vehicle — somebody who lands on one should
+ * find a real answer, including the answer "nobody has written down where
+ * this spawns" — but it is only offered to search once it has something
+ * search would be glad to find: a spawn, or the one-offs built on it.
+ *
+ * Same threshold the card spec set for its 480: a per-item page is indexed
+ * when it is filled in, not when it is created.
+ */
+export function vehicleIsIndexable(
+  data: VehiclesData,
+  vehicle: BaseVehicle,
+): { indexable: boolean; reason: string } {
+  if (vehicle.whereFound !== null) {
+    return { indexable: true, reason: "has a reported spawn" };
+  }
+
+  const standouts = standoutsOf(data, vehicle.slug);
+  if (standouts.length > 0) {
+    return {
+      indexable: true,
+      reason: `${standouts.length} standout one-off${standouts.length === 1 ? "" : "s"} built on it`,
+    };
+  }
+
+  return {
+    indexable: false,
+    reason: "no spawn published and no standout built on it",
+  };
+}
+
+/**
+ * Standouts worth linking from one standout's page: the others parked in the
+ * same area, then the others built on the same base model, then the others of
+ * the same kind.
+ *
+ * Internal links between 281 otherwise isolated pages, and genuinely useful —
+ * somebody reading about a one-off in Port Gellhorn is already there.
+ *
+ * The third rung exists because not every standout has an area: a reward car
+ * is "solve the Snapmatic puzzles", which is not a place. Without it those
+ * pages were dead ends with nothing to click but the breadcrumb.
+ */
+export function relatedStandouts(
+  data: VehiclesData,
+  entry: StandoutVehicle,
+  limit = 6,
+): StandoutVehicle[] {
+  const picked: StandoutVehicle[] = [];
+  const seen = new Set([entry.slug]);
+
+  const take = (candidates: StandoutVehicle[]) => {
+    for (const other of candidates) {
+      if (picked.length >= limit) return;
+      if (seen.has(other.slug)) continue;
+      seen.add(other.slug);
+      picked.push(other);
+    }
+  };
+
+  if (entry.area !== null) {
+    take(data.standout.filter((other) => other.area === entry.area));
+  }
+
+  if (entry.baseSlug !== null) {
+    take(data.standout.filter((other) => other.baseSlug === entry.baseSlug));
+  }
+
+  if (entry.gameClass !== null) {
+    take(data.standout.filter((other) => other.gameClass === entry.gameClass));
+  }
+
+  if (entry.manufacturer !== null) {
+    take(
+      data.standout.filter(
+        (other) => other.manufacturer === entry.manufacturer,
+      ),
+    );
+  }
+
+  // Three of the 281 have no area, no base model and no class, so every rung
+  // above comes back empty for them. Same tab is a weak link, but a weak link
+  // beats a page you can only leave backwards.
+  take(data.standout.filter((other) => other.tab === entry.tab));
+
+  return picked;
+}
+
+/** The other vehicles in the same fine class, for cross-linking. */
+export function siblingVehicles(
+  data: VehiclesData,
+  vehicle: BaseVehicle,
+  limit = 8,
+): BaseVehicle[] {
+  return data.base
+    .filter(
+      (other) =>
+        other.slug !== vehicle.slug &&
+        other.tab === vehicle.tab &&
+        other.gameClass === vehicle.gameClass,
+    )
+    .sort(compareVehicles)
+    .slice(0, limit);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Doubt                                                                      */
 /* -------------------------------------------------------------------------- */
 

@@ -21,6 +21,11 @@ import {
 } from "@/lib/indexable";
 import { missablesPageIsIndexable } from "@/lib/missables";
 import { requirementSlug } from "@/lib/requirements";
+import {
+  standoutHref,
+  vehicleHref,
+  vehicleIsIndexable,
+} from "@/lib/vehicles";
 
 /**
  * Every URL this site would like indexed, grouped by entity type.
@@ -169,6 +174,24 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           path: `/vehicles/${entry.slug}`,
           indexable: entry.total > 0,
           priority: 0.8,
+        })),
+        /*
+         * The long tail. Every base model has a page; only the ones with a
+         * reported spawn or a standout built on them are offered to search,
+         * because the rest would be 130 near-identical thin pages competing
+         * with each other. See `vehicleIsIndexable`.
+         */
+        ...data.base.map((vehicle) => ({
+          path: vehicleHref(vehicle),
+          indexable: vehicleIsIndexable(data, vehicle).indexable,
+          priority: 0.6,
+        })),
+        // Every standout has a place and a source, so each has something
+        // worth finding.
+        ...data.standout.map((entry) => ({
+          path: standoutHref(entry),
+          indexable: true,
+          priority: 0.6,
         })),
       ];
     },

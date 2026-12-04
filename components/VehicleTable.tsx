@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
+import { vehicleHref } from "@/lib/vehicles";
 import type { BaseVehicle, CardGuide } from "@/lib/types";
 
 /**
@@ -157,7 +159,15 @@ function VehicleRow({
   return (
     <li id={vehicle.slug} className="rounded-card border border-line bg-surface p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <span className="font-medium text-ink">{vehicle.name}</span>
+        {/* The name is the link to its own page. Without this the 277
+            individual pages would be reachable only from the sitemap, which
+            is how a long tail gets built and then ignored. */}
+        <Link
+          href={vehicleHref(vehicle)}
+          className="font-medium text-ink hover:text-accent"
+        >
+          {vehicle.name}
+        </Link>
         <span className="text-xs text-muted">{vehicle.gameClass}</span>
       </div>
 

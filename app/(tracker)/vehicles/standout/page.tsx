@@ -7,7 +7,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { LastVerified } from "@/components/InfoSections";
 import { agreementLabel } from "@/lib/agreement";
 import { getManifest, getVehicles } from "@/lib/content";
-import { byArea, disputedStandouts, vehicleTotals } from "@/lib/vehicles";
+import {
+  byArea,
+  disputedStandouts,
+  standoutHref,
+  vehicleTotals,
+} from "@/lib/vehicles";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -133,7 +138,12 @@ export default async function StandoutVehiclesPage() {
                 className="rounded-card border border-line bg-surface p-3 text-sm"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <span className="font-medium text-ink">{entry.name}</span>
+                  <Link
+                    href={standoutHref(entry)}
+                    className="font-medium text-ink hover:text-accent"
+                  >
+                    {entry.name}
+                  </Link>
                   <span className="text-xs text-muted">
                     {entry.manufacturer ?? ""}
                     {entry.gameClass ? ` · ${entry.gameClass}` : ""}

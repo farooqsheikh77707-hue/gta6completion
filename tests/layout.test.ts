@@ -41,6 +41,10 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "vehicles/page.tsx": "content",
   "vehicles/[class]/page.tsx": "content",
   "vehicles/standout/page.tsx": "content",
+  // An individual vehicle page is a fact grid, a spawn, and lists of related
+  // models — not prose — so it takes the list measure too.
+  "vehicles/[class]/[vehicle]/page.tsx": "content",
+  "vehicles/standout/[vehicle]/page.tsx": "content",
   "gta-6-100-percent-completion/page.tsx": "content",
   "missables/page.tsx": "content",
   "missions/page.tsx": "content",
