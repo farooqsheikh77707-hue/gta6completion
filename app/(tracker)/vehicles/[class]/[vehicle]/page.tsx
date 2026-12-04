@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LastVerified } from "@/components/InfoSections";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
+import { VehicleScanButton } from "@/components/VehicleScanButton";
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { getManifest, getVehicles } from "@/lib/content";
 import {
@@ -213,6 +214,14 @@ export default async function VehiclePage({
           </>
         )}
       </section>
+
+      <VehicleScanButton
+        kind="base"
+        slug={vehicle.slug}
+        name={vehicle.name}
+        tabSlug={vehicle.tab}
+        tabName={tab?.name ?? "vehicles"}
+      />
 
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Fact label="Tab" value={tab?.name ?? vehicle.tab} />

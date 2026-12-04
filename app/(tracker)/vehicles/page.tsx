@@ -5,7 +5,14 @@ import { Container } from "@/components/Container";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
-import { getManifest, getVehicles } from "@/lib/content";
+import { VehicleProgressPanel } from "@/components/VehicleProgressPanel";
+import {
+  getManifest,
+  getRequirementGroups,
+  getVehicles,
+} from "@/lib/content";
+import { findRequirement, requirementSlug } from "@/lib/requirements";
+import { VEHICLE_REQUIREMENT_ID } from "@/lib/vehicle-progress";
 import {
   disputedStandouts,
   editions,
@@ -57,6 +64,18 @@ export default async function VehiclesHubPage() {
   const packs = editions(data);
   const disputed = disputedStandouts(data);
   const thinNames = singleSourcedNames(data);
+
+  /*
+   * The target comes from the requirement, not from a number typed in here.
+   * If the 200 is ever corrected in the data, the checklist follows it
+   * instead of quietly disagreeing with the 100% page. The fallback is never
+   * reached in practice and a test holds it that way.
+   */
+  const vehicleRequirement = findRequirement(
+    getRequirementGroups(),
+    requirementSlug(VEHICLE_REQUIREMENT_ID),
+  );
+  const required = vehicleRequirement?.requirement.required ?? 200;
 
   const faq = [
     {
@@ -111,6 +130,12 @@ export default async function VehiclesHubPage() {
         />
         <Stat label="Guides credited" value={String(totals.guides)} />
       </dl>
+
+      <VehicleProgressPanel
+        baseSlugs={data.base.map((vehicle) => vehicle.slug)}
+        standoutSlugs={data.standout.map((entry) => entry.slug)}
+        required={required}
+      />
 
       {/*
         The honest headline, before any of the data is used. A database that
