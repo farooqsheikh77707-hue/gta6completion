@@ -11,6 +11,7 @@ import {
   roadmapStep,
   trophyDemand,
   trophyRisk,
+  trophySourceIds,
   trophyTarget,
 } from "../lib/trophy-roadmap";
 import type { RoadmapContent, RoadmapProgress } from "../lib/trophy-roadmap";
@@ -526,6 +527,48 @@ describe("the Xbox side of the list", () => {
       expect(trophy).not.toHaveProperty("gamerscore");
       expect(trophy).not.toHaveProperty("points");
     }
+  });
+});
+
+describe("the sources the page prints", () => {
+  const cited = trophySourceIds(
+    live,
+    bundle.trophyEstimates,
+    bundle.trophyXbox,
+  );
+
+  it("lists only what the trophy content rests on", () => {
+    // The page used to print all of sources.json on a trophy page.
+    expect(cited.size).toBeLessThan(20);
+    expect(bundle.sources.length).toBeGreaterThan(300);
+  });
+
+  it("includes every source a trophy, estimate or the Xbox totals cite", () => {
+    for (const trophy of live) {
+      for (const id of trophy.evidence?.sources ?? []) {
+        expect(cited.has(id)).toBe(true);
+      }
+      for (const id of trophy.missable?.evidence?.sources ?? []) {
+        expect(cited.has(id)).toBe(true);
+      }
+    }
+    for (const estimate of bundle.trophyEstimates) {
+      expect(cited.has(estimate.sourceId)).toBe(true);
+    }
+    for (const id of bundle.trophyXbox?.sources ?? []) {
+      expect(cited.has(id)).toBe(true);
+    }
+  });
+
+  it("every cited id resolves to a real source", () => {
+    const known = new Set(bundle.sources.map((source) => source.id));
+    for (const id of cited) expect(known.has(id)).toBe(true);
+  });
+
+  it("leaves out sources about other subjects", () => {
+    // A vehicle spawn source has no business on the trophy page.
+    expect(cited.has("powerpyx-flamingos")).toBe(false);
+    expect(cited.has("ign-cards")).toBe(false);
   });
 });
 

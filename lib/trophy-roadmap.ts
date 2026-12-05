@@ -860,6 +860,37 @@ export function trophyRisk(
   };
 }
 
+/**
+ * The sources the trophy content actually rests on.
+ *
+ * The page used to print all 342 sources in content/sources.json, because
+ * that is what getSources() returns. Only 7 of them say anything about
+ * trophies: the rest are vehicle spawns and card locations. A reader checking
+ * our working had to find the relevant seven in a list of three hundred, and a
+ * trophy page carrying 335 links about other subjects is making itself look
+ * less about trophies than it is.
+ *
+ * Derived rather than listed, so citing a new source anywhere in the trophy
+ * data puts it on the page without anybody remembering to.
+ */
+export function trophySourceIds(
+  trophies: readonly Trophy[],
+  estimates: readonly { sourceId: string }[] = [],
+  xbox: { sources: readonly string[] } | null = null,
+): Set<string> {
+  const cited = new Set<string>();
+
+  for (const trophy of trophies) {
+    if (trophy.status !== "active") continue;
+    for (const id of trophy.evidence?.sources ?? []) cited.add(id);
+    for (const id of trophy.missable?.evidence?.sources ?? []) cited.add(id);
+  }
+  for (const estimate of estimates) cited.add(estimate.sourceId);
+  for (const id of xbox?.sources ?? []) cited.add(id);
+
+  return cited;
+}
+
 /** Trophies reported genuinely losable, which is narrower than "time-limited". */
 export function genuinelyMissable(
   trophies: readonly Trophy[],

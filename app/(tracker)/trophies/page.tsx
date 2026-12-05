@@ -23,7 +23,11 @@ import { trophiesPageIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import { TIER_LABEL, TIER_ORDER } from "@/lib/trophies";
-import { genuinelyMissable, roadmapRows } from "@/lib/trophy-roadmap";
+import {
+  genuinelyMissable,
+  roadmapRows,
+  trophySourceIds,
+} from "@/lib/trophy-roadmap";
 import type { RoadmapContent } from "@/lib/trophy-roadmap";
 import { Container } from "@/components/Container";
 
@@ -42,9 +46,12 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TrophiesPage() {
   const manifest = getManifest();
   const trophies = getTrophies();
-  const sources = getSources();
   const estimates = getTrophyEstimates();
   const xbox = getTrophyXbox();
+
+  // Only what the trophy content cites. See trophySourceIds for why.
+  const cited = trophySourceIds(trophies, estimates, xbox);
+  const sources = getSources().filter((source) => cited.has(source.id));
 
   const content: RoadmapContent = {
     chapters: getMissionGroups(),
