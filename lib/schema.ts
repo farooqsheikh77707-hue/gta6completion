@@ -585,9 +585,56 @@ export const trophySchema = strict({
   fixture: z.boolean().optional(),
 });
 
+/**
+ * What another guide claims about platinum difficulty or time.
+ *
+ * We publish none of our own, because we have not played the game to the end
+ * and those two numbers are the ones a reader plans a week around. But two
+ * guides do publish them, and a page that stays silent reads as a page that
+ * never looked. So each claim is recorded with who made it, what it rests on,
+ * and why it might be wrong — which is more use than the bare number either
+ * of them prints.
+ *
+ * `weakness` is required, not optional. A claim we cannot find a weakness in
+ * is a claim we have not examined, and the honest move then is to adopt it
+ * rather than file it here as somebody else's guess.
+ */
+export const trophyEstimateSchema = strict({
+  kind: z.enum(["platinum-time", "platinum-difficulty"]),
+  /** The figure as that source states it, in its own terms. */
+  label: z.string().min(1),
+  /** Validated against content/sources.json by collectContentIssues. */
+  sourceId: z.string().min(1),
+  /** What the source says the figure rests on. */
+  basis: z.string().min(1),
+  /** Why a reader should not treat it as settled. */
+  weakness: z.string().min(1),
+});
+
+/**
+ * The Xbox side of the same list.
+ *
+ * "GTA 6 achievements" is a different search from "GTA 6 trophies" and the
+ * answer is not quite the same: there is no platinum on Xbox. Totals only —
+ * we do not publish per-achievement Gamerscore, because we have not read it
+ * off a console ourselves and transcribing 55 values out of a competitor's
+ * table would be taking their work and calling it data.
+ */
+export const trophyXboxSchema = strict({
+  achievements: z.number().int().positive(),
+  gamerscore: z.number().int().positive(),
+  /** What stands in for the platinum, in a sentence. */
+  platinumEquivalent: z.string().min(1),
+  /** Whether any need online play or DLC. */
+  allOffline: z.boolean(),
+  sources: z.array(z.string().min(1)).min(1),
+});
+
 export const trophiesFileSchema = strict({
   note: z.string().min(1).nullable().optional().default(null),
   trophies: z.array(trophySchema),
+  estimates: z.array(trophyEstimateSchema).optional().default([]),
+  xbox: trophyXboxSchema.nullable().optional().default(null),
 });
 
 /* -------------------------------------------------------------------------- */
@@ -882,3 +929,5 @@ export type RequirementGroupRecord = z.output<typeof requirementGroupSchema>;
 export type TrophiesFile = z.output<typeof trophiesFileSchema>;
 export type TrophyRecord = z.output<typeof trophySchema>;
 export type TrophyTracksRecord = z.output<typeof trophyTracksSchema>;
+export type TrophyEstimate = z.output<typeof trophyEstimateSchema>;
+export type TrophyXbox = z.output<typeof trophyXboxSchema>;

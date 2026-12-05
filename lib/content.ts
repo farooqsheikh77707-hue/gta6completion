@@ -158,6 +158,20 @@ export function getTrophies() {
   return getContent().trophies;
 }
 
+/**
+ * Difficulty and time figures other guides publish.
+ *
+ * Kept apart from the trophies themselves because they are not our claims and
+ * never become them: each one carries whose it is and why to doubt it.
+ */
+export function getTrophyEstimates() {
+  return getContent().trophyEstimates;
+}
+
+export function getTrophyXbox() {
+  return getContent().trophyXbox;
+}
+
 export function getRegions() {
   return getContent().regions;
 }

@@ -1,5 +1,42 @@
 {
   "note": "All 55 trophies, compiled from three independent published lists that agree on every name and tier. The hidden flags come from two of those three; the third does not mark them. Several hidden trophies show only flavour text in game, so their requirement is left null rather than guessed at.",
+  "xbox": {
+    "achievements": 55,
+    "gamerscore": 1000,
+    "platinumEquivalent": "There is no platinum on Xbox. The equivalent is a Mythic achievement worth 0 Gamerscore, so the most you can add to your score is 1,000 either way.",
+    "allOffline": true,
+    "sources": ["timesaver", "leonidaverse-trophies"]
+  },
+  "estimates": [
+    {
+      "kind": "platinum-time",
+      "label": "About 200 hours",
+      "sourceId": "timesaver",
+      "basis": "Given as the answer to \"How long does the GTA 6 Platinum take?\", attributed to \"the launch-week trophy guides\", with the 100% checklist put at the other 100-plus hours.",
+      "weakness": "No guide is named and no playtime is shown, so the figure cannot be checked. The same page sells GTA 6 completion and hourly play services, so a large number supports what it is selling."
+    },
+    {
+      "kind": "platinum-time",
+      "label": "200 hours",
+      "sourceId": "keengamer-trophies",
+      "basis": "Printed in a stats table as \"Estimated Platinum Time\", split into 60 to 80 hours of story, around 100 for the 100% checklist and 10 to 20 for clean-up.",
+      "weakness": "No method and no playtime data. The total matches Timesaver's figure exactly, so these two are not necessarily two independent estimates."
+    },
+    {
+      "kind": "platinum-difficulty",
+      "label": "4 out of 10",
+      "sourceId": "keengamer-trophies",
+      "basis": "Printed in a stats table as \"Estimated Difficulty\", alongside the note that the platinum is manageable but the open-world requirements take time.",
+      "weakness": "Nothing says what the scale is, what a 4 means, or what it is being compared against. No other guide we read publishes a rating to compare it with."
+    },
+    {
+      "kind": "platinum-difficulty",
+      "label": "No skill wall, just time",
+      "sourceId": "timesaver",
+      "basis": "States that none of the trophies are skill walls, that they are time sinks, and that the game has no difficulty-based trophies.",
+      "weakness": "A judgement rather than a rating, so it cannot be lined up against a score out of ten. It also comes from a seller of time-saving services."
+    }
+  ],
   "trophies": [
     { "id": "t-vice-got-a-price", "status": "active", "name": "Vice Got a Price!", "tier": "platinum", "requirement": "Earn every other trophy in the game.", "addedIn": 3, "verification": { "status": "community-reported", "verifiedAt": null }, "evidence": { "sources": ["press-start", "insider-gaming", "timesaver"], "agreement": 3 } },
 

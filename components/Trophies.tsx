@@ -134,9 +134,11 @@ export function Trophies({
               className="scroll-mt-32 overflow-hidden rounded-lg border border-line bg-surface"
             >
               <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line px-3 py-2.5">
-                <h2 className="text-base font-semibold">
+                {/* h3: the tiers sit under the page's "All 55 trophies"
+                    heading, so making them h2 flattened the outline. */}
+                <h3 className="text-base font-semibold">
                   {TIER_LABEL[tier]}
-                </h2>
+                </h3>
                 <span className="text-xs tabular-nums text-muted">
                   {tierSummary?.earned ?? 0} of {tierSummary?.total ?? 0}
                 </span>

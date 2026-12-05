@@ -443,6 +443,92 @@ describe("the platinum roadmap", () => {
   });
 });
 
+describe("borrowed difficulty and time figures", () => {
+  /*
+   * Two competitors publish a platinum time and one publishes a difficulty
+   * score. We publish neither as our own, but staying silent read as never
+   * having looked — so each claim is recorded with whose it is and why to
+   * doubt it. These tests keep that shape.
+   */
+  const estimates = bundle.trophyEstimates;
+  const sourceIds = new Set(bundle.sources.map((source) => source.id));
+
+  it("records claims for both time and difficulty", () => {
+    expect(estimates.filter((e) => e.kind === "platinum-time")).toHaveLength(2);
+    expect(
+      estimates.filter((e) => e.kind === "platinum-difficulty"),
+    ).toHaveLength(2);
+  });
+
+  it("names a real source for every claim", () => {
+    for (const estimate of estimates) {
+      expect(sourceIds.has(estimate.sourceId)).toBe(true);
+    }
+  });
+
+  it("gives every claim a basis and a weakness", () => {
+    // A claim with no stated weakness is one nobody examined, and an
+    // unexamined figure on this page is indistinguishable from an invented one.
+    for (const estimate of estimates) {
+      expect(estimate.basis.length).toBeGreaterThan(20);
+      expect(estimate.weakness.length).toBeGreaterThan(20);
+    }
+  });
+
+  it("flags the commercial interest behind the time figure", () => {
+    const timesaver = bundle.sources.find((s) => s.id === "timesaver");
+    expect(timesaver?.independenceNote).toMatch(/sell/i);
+    expect(timesaver?.independentOrigin).toBe("not-established");
+  });
+
+  it("treats the two matching 200-hour figures as possibly one", () => {
+    const keengamer = bundle.sources.find((s) => s.id === "keengamer-trophies");
+    expect(keengamer?.independenceNote).toMatch(/share an origin|not necessarily/i);
+    expect(keengamer?.independentOrigin).toBe("not-established");
+  });
+
+  it("never stores a borrowed figure as a number we could print bare", () => {
+    // `label` is a string in the source's own words on purpose. A numeric
+    // field would invite a template that renders "200 hours" with no
+    // attribution and no caveat attached.
+    for (const estimate of estimates) {
+      expect(typeof estimate.label).toBe("string");
+      expect(estimate).not.toHaveProperty("hours");
+      expect(estimate).not.toHaveProperty("rating");
+    }
+  });
+});
+
+describe("the Xbox side of the list", () => {
+  it("records 55 achievements for 1,000 Gamerscore", () => {
+    expect(bundle.trophyXbox?.achievements).toBe(55);
+    expect(bundle.trophyXbox?.gamerscore).toBe(1000);
+  });
+
+  it("matches the trophy count, because it is the same list", () => {
+    expect(bundle.trophyXbox?.achievements).toBe(live.length);
+  });
+
+  it("says there is no platinum on Xbox", () => {
+    expect(bundle.trophyXbox?.platinumEquivalent).toMatch(/no platinum/i);
+    expect(bundle.trophyXbox?.platinumEquivalent).toMatch(/Mythic/);
+  });
+
+  it("cites more than one source for the totals", () => {
+    const ids = new Set(bundle.sources.map((source) => source.id));
+    const cited = bundle.trophyXbox?.sources ?? [];
+    expect(cited.length).toBeGreaterThanOrEqual(2);
+    for (const id of cited) expect(ids.has(id)).toBe(true);
+  });
+
+  it("publishes no per-achievement Gamerscore, which we have not read", () => {
+    for (const trophy of live) {
+      expect(trophy).not.toHaveProperty("gamerscore");
+      expect(trophy).not.toHaveProperty("points");
+    }
+  });
+});
+
 describe("what the data does not support", () => {
   /*
    * Guard rails, not features. The audit asked for difficulty ratings and

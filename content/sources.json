@@ -108,8 +108,28 @@
       "id": "timesaver",
       "name": "Timesaver — GTA 6 Trophy List",
       "url": "https://timesaver.gg/blog/gta-6-trophy-list",
-      "accessedAt": "2026-11-20",
-      "publishedAt": "2026-11-19"
+      "accessedAt": "2026-12-05",
+      "publishedAt": "2026-12-01",
+      "independentOrigin": "not-established",
+      "independenceNote": "Sells GTA 6 completion and hourly play services from the same page, so its ~200 hour platinum estimate supports what it is selling. It attributes that figure to unnamed \"launch-week trophy guides\" rather than to a playthrough of its own."
+    },
+    {
+      "id": "keengamer-trophies",
+      "name": "KeenGamer — GTA 6 Trophy Guide & Platinum Roadmap",
+      "url": "https://www.keengamer.com/articles/guides/gta-6-trophy-guide-platinum-roadmap-all-55-trophies/",
+      "accessedAt": "2026-12-05",
+      "publishedAt": "2026-11-19",
+      "independentOrigin": "not-established",
+      "independenceNote": "Publishes an \"Estimated Platinum Time\" of 200 hours and an \"Estimated Difficulty\" of 4/10 in a stats table with no method, playtime log or scale definition. The 200 figure matches Timesaver's exactly, so the two may share an origin."
+    },
+    {
+      "id": "leonidaverse-trophies",
+      "name": "Leonida Verse — GTA 6 Trophies & Achievements: full list",
+      "url": "https://leonidaverse.com/en/codex/gta-6-trophies",
+      "accessedAt": "2026-12-05",
+      "publishedAt": null,
+      "independentOrigin": "not-established",
+      "independenceNote": "A list page with per-trophy Gamerscore and PSN rarity percentages. Publishes no difficulty, time, missable or prerequisite data, and pushes progress tracking to its own app."
     },
     {
       "id": "games-gg-flamingos",

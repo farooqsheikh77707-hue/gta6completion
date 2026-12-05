@@ -23,7 +23,12 @@ import type { RequirementGroup } from "./requirements";
 import type { MapMarker, MapRegion } from "./map";
 import { isPubliclyVisible } from "./map";
 import type { Trophy } from "./trophies";
-import type { ContentGroup, SizesFile } from "./schema";
+import type {
+  ContentGroup,
+  SizesFile,
+  TrophyEstimate,
+  TrophyXbox,
+} from "./schema";
 import { isConfirmed, itemNoun } from "./types";
 import type {
   CardsData,
@@ -78,6 +83,10 @@ export type ContentBundle = {
   requirementGroups: RequirementGroup[];
   /** The third completion system, out of 55. */
   trophies: Trophy[];
+  /** Difficulty and time figures other guides publish, and we do not. */
+  trophyEstimates: TrophyEstimate[];
+  /** The Xbox side of the same list, where there is no platinum. */
+  trophyXbox: TrophyXbox | null;
   /** Schematic region outlines for the atlas. Not real geography. */
   regions: MapRegion[];
   /**
@@ -418,6 +427,8 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
     sources: sourcesFile.sources,
     requirementGroups: requirementsFile.groups,
     trophies: trophiesFile.trophies,
+    trophyEstimates: trophiesFile.estimates,
+    trophyXbox: trophiesFile.xbox,
     regions: regionsFile.regions,
     cards: cardsFile,
     vehicles: vehiclesFile,
@@ -971,6 +982,30 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
           `trophy "${trophy.id}" missable claim cites unknown source "${sourceId}"`,
         );
       }
+    }
+  }
+
+  /*
+   * Every borrowed estimate has to name a source we actually hold.
+   *
+   * These are the only figures on the trophy page we did not derive, so they
+   * are the ones most in need of a name attached. An estimate citing a source
+   * that is not in sources.json would render as an unattributed number, which
+   * is indistinguishable from us having made it up.
+   */
+  for (const estimate of bundle.trophyEstimates) {
+    if (!knownSources.has(estimate.sourceId)) {
+      issues.push(
+        `trophy estimate "${estimate.label}" cites unknown source "${estimate.sourceId}" — add it to content/sources.json`,
+      );
+    }
+  }
+
+  for (const sourceId of bundle.trophyXbox?.sources ?? []) {
+    if (!knownSources.has(sourceId)) {
+      issues.push(
+        `trophy Xbox totals cite unknown source "${sourceId}" — add it to content/sources.json`,
+      );
     }
   }
 
