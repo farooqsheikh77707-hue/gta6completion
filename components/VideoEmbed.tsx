@@ -77,7 +77,11 @@ export function VideoEmbed({
           <button
             type="button"
             onClick={() => setStartAt(0)}
-            className="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-surface-2 p-6 text-center transition-colors hover:bg-elevated"
+            // `hover:bg-surface`, not an "elevated" token — there is no such
+            // token, and Tailwind drops an unknown utility silently, so the
+            // hover did nothing. On a surface-2 element the house pair is
+            // surface-2 -> surface (see ItemRow, PlaythroughSwitcher).
+            className="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-surface-2 p-6 text-center transition-colors hover:bg-surface"
           >
             <span className="flex size-14 items-center justify-center rounded-full border-2 border-accent text-accent">
               <svg
