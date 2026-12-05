@@ -10,6 +10,7 @@ import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { VehicleScanButton } from "@/components/VehicleScanButton";
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { getManifest, getVehicles } from "@/lib/content";
+import { mapAreaHref, resolveMapArea } from "@/lib/map-areas";
 import {
   relatedStandouts,
   standoutHref,
@@ -90,6 +91,7 @@ export default async function StandoutPage({
     : undefined;
   const related = relatedStandouts(data, entry);
   const tab = data.classes.find((each) => each.slug === entry.tab);
+  const mapArea = resolveMapArea(entry.area);
 
   const faq = [
     {
@@ -139,7 +141,35 @@ export default async function StandoutPage({
         <h2 className="text-base font-semibold text-ink">Where to find it</h2>
 
         {entry.area ? (
-          <p className="mt-2 text-sm text-ink">{entry.area}</p>
+          <p className="mt-2 text-sm text-ink">
+            {entry.area}
+            {/* "Ambrosia" means nothing to somebody who has not played forty
+                hours, so where the name resolves to a region the map has a
+                rectangle for, it becomes a place you can look at. Where it
+                does not resolve, it stays plain text rather than guessing. */}
+            {mapArea?.region ? (
+              <>
+                {" — "}
+                <Link
+                  href={mapAreaHref(mapArea.region)}
+                  className="text-accent hover:underline"
+                >
+                  {/* Naming the region twice reads as a stutter when the
+                      area already is the region, which it is for 14 of the
+                      30 that resolve. */}
+                  {mapArea.region === entry.area
+                    ? "see it on the map"
+                    : `see ${mapArea.region} on the map`}
+                </Link>
+                {mapArea.landmarks !== null ? (
+                  <span className="text-muted">
+                    {" "}
+                    ({mapArea.landmarks.toLocaleString("en-GB")} places marked)
+                  </span>
+                ) : null}
+              </>
+            ) : null}
+          </p>
         ) : null}
 
         <p className="mt-1 text-sm text-ink">

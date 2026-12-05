@@ -11,6 +11,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { clusterPoints } from "@/lib/cluster";
+import { matchBoxedRegion, regionBox } from "@/lib/map-areas";
 import boxes from "@/lib/region-boxes.json";
 import regionsData from "@/lib/regions-data.json";
 
@@ -142,6 +143,16 @@ export function LeonidaMap() {
   const [zoom, setZoom] = useState(0);
   /** Mobile only: the filter sheet. Desktop keeps the sidebar open. */
   const [sheetOpen, setSheetOpen] = useState(false);
+  /**
+   * True once Leaflet has loaded and the instance exists.
+   *
+   * The map is built inside a dynamic import, so an effect that wants to move
+   * the view cannot assume `map.current` is there yet. The other effects lean
+   * on `data` arriving as a rough proxy for that; this one needs to be right,
+   * because a missed `?area=` leaves somebody looking at the whole island
+   * wondering what the link did.
+   */
+  const [ready, setReady] = useState(false);
 
   /*
    * `?show=guns,safehouse` opens the map on those categories alone.
@@ -157,6 +168,17 @@ export function LeonidaMap() {
    */
   const searchParams = useSearchParams();
   const showParam = searchParams.get("show");
+
+  /*
+   * `?area=Ambrosia` opens the map framed on that region.
+   *
+   * Added for the standout vehicles: each one carries a reported area, and
+   * "Ambrosia" means nothing to somebody who has not played forty hours. The
+   * link turns the name into a place. Matched against the 28 regions that
+   * have a rectangle and ignored otherwise, so a hand-edited URL cannot send
+   * the map somewhere that does not exist.
+   */
+  const areaParam = matchBoxedRegion(searchParams.get("area"));
 
   /* Fetched rather than bundled: 564KB of JSON, 68KB once compressed, which
      is not something to put in front of the rest of the site's first paint. */
@@ -285,6 +307,7 @@ export function LeonidaMap() {
       instance.on("zoomend", () => setZoom(instance.getZoom()));
       setZoom(instance.getZoom());
       map.current = instance;
+      setReady(true);
     });
 
     return () => {
@@ -293,8 +316,35 @@ export function LeonidaMap() {
       map.current = null;
       zoneLayer.current = null;
       markerLayer.current = null;
+      setReady(false);
     };
   }, []);
+
+  /*
+   * Frame the map on `?area=`, once there is a map to frame.
+   *
+   * Re-runs when the link changes so that moving between two area links
+   * moves the view, rather than the first one winning — the same reason
+   * `?show=` is read through the hook instead of from window.location.
+   */
+  useEffect(() => {
+    const instance = map.current;
+    const L = leaflet.current;
+    if (!ready || !instance || !L || areaParam === null) return;
+
+    const box = regionBox(areaParam);
+    if (!box) return;
+
+    instance.fitBounds(
+      L.latLngBounds(
+        L.latLng(-box.y2 * HEIGHT, box.x1 * WIDTH),
+        L.latLng(-box.y1 * HEIGHT, box.x2 * WIDTH),
+      ),
+      // Room around the edge, so the region is not flush against the frame
+      // and its neighbours stay visible for orientation.
+      { padding: [24, 24] },
+    );
+  }, [ready, areaParam]);
 
   /* Region overlay toggle, separate so it does not rebuild the map. */
   useEffect(() => {
@@ -568,6 +618,20 @@ export function LeonidaMap() {
         </aside>
 
         <div className="min-w-0 flex-1">
+          {/* Says why the map opened here rather than on the whole island,
+              and offers the way back out. Without it an area link looks
+              like a map that failed to zoom out. */}
+          {areaParam !== null ? (
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-card border border-accent/40 bg-surface-2 px-3 py-2 text-sm">
+              <span className="text-ink">
+                Framed on <span className="font-semibold">{areaParam}</span>
+              </span>
+              <a href="/map" className="text-accent hover:underline">
+                Show all of Leonida
+              </a>
+            </div>
+          ) : null}
+
           <div
             ref={holder}
             /* Taller than it was, and sized against the viewport rather than

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { useVehicleProgress } from "@/components/useVehicleProgress";
 import { agreementLabel } from "@/lib/agreement";
+import { mapAreaHref, resolveMapArea } from "@/lib/map-areas";
 import { countScanned, vehicleKey } from "@/lib/vehicle-progress";
 import { standoutHref } from "@/lib/vehicles";
 import type { StandoutVehicle } from "@/lib/types";
@@ -116,7 +117,10 @@ export function StandoutChecklist({
         </p>
       ) : null}
 
-      {shown.map((area) => (
+      {shown.map((area) => {
+        const onMap = resolveMapArea(area.name);
+
+        return (
         <section key={area.name} className="mt-8">
           <h2 className="flex flex-wrap items-baseline justify-between gap-2 text-section font-bold tracking-tight">
             {area.name}
@@ -124,6 +128,21 @@ export function StandoutChecklist({
               {area.entries.length}
             </span>
           </h2>
+
+          {/* One link per area rather than one per row: somebody working
+              through Port Gellhorn wants the map open once, not twenty
+              times. Absent where the name does not resolve to a region the
+              map has. */}
+          {onMap?.region ? (
+            <p className="mt-1 text-xs">
+              <Link
+                href={mapAreaHref(onMap.region)}
+                className="text-accent hover:underline"
+              >
+                Open the map on {onMap.region} →
+              </Link>
+            </p>
+          ) : null}
 
           <ul className="mt-3 space-y-2">
             {area.entries.map((entry) => {
@@ -234,7 +253,8 @@ export function StandoutChecklist({
             })}
           </ul>
         </section>
-      ))}
+        );
+      })}
 
       <p className="mt-6 text-xs text-muted">
         Ticks are kept in this browser only. They are separate from your 100%
