@@ -121,7 +121,7 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
                 width={BOX_W}
                 height={BOX_H}
                 rx={8}
-                className={here ? "fill-accent-2/15 stroke-accent-2" : "stroke-border-strong"}
+                className={here ? "fill-accent-2/15 stroke-accent-2" : "stroke-line-strong"}
                 fill={here ? undefined : "none"}
                 strokeWidth={here ? 2 : 1.5}
               />
@@ -205,7 +205,7 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
             y1={156}
             x2={x(index) + BOX_W / 2}
             y2={192}
-            className="stroke-border-strong"
+            className="stroke-line-strong"
             strokeWidth={1}
             strokeDasharray="3 3"
             opacity={0.5}

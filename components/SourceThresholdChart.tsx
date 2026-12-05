@@ -208,7 +208,7 @@ export function SourceThresholdChart({
           y1={BASE_Y}
           x2={650}
           y2={BASE_Y}
-          className="stroke-border-strong"
+          className="stroke-line-strong"
           strokeWidth={1.5}
           opacity={0.6}
         />

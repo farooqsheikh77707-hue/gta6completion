@@ -179,7 +179,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
           y1={TOP + windows.length * ROW + 14}
           x2={WIDTH - RIGHT}
           y2={TOP + windows.length * ROW + 14}
-          className="stroke-border-strong"
+          className="stroke-line-strong"
           strokeWidth={1.5}
           opacity={0.6}
         />

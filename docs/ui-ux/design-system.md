@@ -309,3 +309,12 @@ Step 2 is the one that gets missed. The Ink & Gold change found
 `app/api/og/route.tsx` and `lib/overlay.ts` still painting in the **first**
 palette — two generations behind, because neither was on the checked-files list
 when the second shipped. Both are on it now.
+
+**Renaming a token is a separate hazard.** Tailwind silently drops a class it
+does not recognise, so `bg-elevated` and `stroke-border-strong` both compiled
+to nothing — no warning, no build failure, just an element with no hover and
+four SVG baselines that never drew. `tests/tailwind-classes.test.ts` builds a
+design system from the shipped `app/globals.css` and asks Tailwind whether each
+class in `app/` and `components/` generates any CSS at all, so a token renamed
+in `@theme` fails at every stale call site by name and line. Run it after any
+change to the `@theme` blocks.
