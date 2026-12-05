@@ -128,14 +128,8 @@ export default function RequirementsPage() {
           <ul className="mt-2 space-y-1">
             {sources.map((source) => (
               <li key={source.id} className="text-muted">
-                <a
-                  href={source.url}
-                  rel="nofollow noopener"
-                  target="_blank"
-                  className="hover:text-accent"
-                >
-                  {source.name}
-                </a>
+                {/* Named, not linked. See scripts/audit-html.ts. */}
+                <span className="text-ink">{source.name}</span>
                 <span className="text-muted/70">
                   {source.publishedAt
                     ? ` · dated ${formatDate(source.publishedAt)}`

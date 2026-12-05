@@ -180,10 +180,18 @@ export default function TermsPage() {
 
       <LegalSection heading="Links and other sites">
         <p>
-          This site links out to guides, wikis and videos so you can check our
-          working, and those links are the point rather than an afterthought. We
-          do not control those sites and are not responsible for what they say
-          or do.
+          Every source is <strong>named</strong> on the page that uses it, with
+          the date it was published and the date we checked it. Those names are
+          not links. You can still check our working — search the name and the
+          claim — but this site does not send you to another one.
+        </p>
+        <p>
+          The few outbound links that remain are there because something
+          requires them: the photographs and map data are used under a Creative
+          Commons licence that asks for credit, embedded videos belong to the
+          people who made them, and the privacy and cookie pages link to
+          Google&rsquo;s own policies and opt-outs. We do not control any of
+          those sites and are not responsible for what they say or do.
         </p>
         {ADS_ENABLED ? (
           <p>

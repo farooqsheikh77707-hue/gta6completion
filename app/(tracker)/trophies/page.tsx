@@ -476,14 +476,9 @@ export default function TrophiesPage() {
           <ul className="mt-2 space-y-1">
             {sources.map((source) => (
               <li key={source.id} className="text-muted">
-                <a
-                  href={source.url}
-                  rel="nofollow noopener"
-                  target="_blank"
-                  className="hover:text-accent"
-                >
-                  {source.name}
-                </a>
+                {/* Named, not linked. See scripts/audit-html.ts for the rule
+                    and the reasoning. */}
+                <span className="text-ink">{source.name}</span>
                 <span className="text-muted/70">
                   {source.publishedAt
                     ? ` · dated ${formatDate(source.publishedAt)}`
@@ -589,18 +584,7 @@ function ClaimList({
               {claim.label}
               <span className="font-normal text-muted">
                 {" — "}
-                {source ? (
-                  <a
-                    href={source.url}
-                    rel="nofollow noopener"
-                    target="_blank"
-                    className="hover:text-accent"
-                  >
-                    {source.name}
-                  </a>
-                ) : (
-                  claim.sourceId
-                )}
+                {source ? source.name : claim.sourceId}
               </span>
             </p>
             <p className="mt-1 text-xs text-muted">{claim.basis}</p>

@@ -148,10 +148,20 @@ export default function DisclaimerPage() {
         </p>
       </LegalSection>
 
-      <LegalSection heading="Links out, and ads">
+      <LegalSection heading="Sources, links out, and ads">
         <p>
-          Links to other guides, wikis and videos are there so you can check our
-          working. We do not control those sites, cannot vouch for them, and are
+          Every guide we used is named on the page that uses it, with the date
+          it was published and the date we checked it. Those names are not
+          links. You can still check any claim — search the name and the claim
+          — and naming the source is what makes a label like &ldquo;2 guides
+          agree&rdquo; mean anything.
+        </p>
+        <p>
+          The outbound links still here exist because something requires them:
+          photographs and map data used under a Creative Commons licence that
+          asks for credit, embedded videos that belong to the people who made
+          them, and the policy and opt-out links on the privacy and cookie
+          pages. We do not control those sites, cannot vouch for them, and are
           not responsible for their content or their privacy practices.
         </p>
         <p>

@@ -22,6 +22,42 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const APP_DIR = path.join(ROOT, ".next", "server", "app");
 
+/**
+ * The only hosts this site may link out to, and why each one is unavoidable.
+ *
+ * Everything else is named in text instead. See the outbound-links check in
+ * `auditPage` for the reasoning; the short version is that the ~300 guide
+ * sites this site cites are the same ones it competes with, and naming a
+ * source is enough for a reader to check it.
+ *
+ * Do not add a host here to make a page nicer. Add one only when leaving the
+ * link out would breach a licence, strip credit from someone whose work is
+ * displayed, or break a disclosure Google's AdSense terms require.
+ */
+const OUTBOUND_ALLOWED: ReadonlyArray<{ host: string; why: string }> = [
+  // CC BY 4.0 on the map tiles, the landmark coordinates and every photo.
+  // The licence requires credit, with a link to the source and the licence.
+  { host: "map.gtadb.org", why: "CC BY attribution — map tiles, data, photos" },
+  { host: "gtadb.org", why: "CC BY attribution" },
+  { host: "creativecommons.org", why: "the licence deed the credit points at" },
+
+  // Embedded video belongs to whoever made it. The player is click-to-load on
+  // a nocookie host, and the credit link is how the creator is paid in kind.
+  { host: "youtube.com", why: "credit for an embedded video" },
+  { host: "youtube-nocookie.com", why: "the embed host itself" },
+
+  // Required by Google's AdSense policies on /privacy and /cookies: the
+  // vendor disclosure, both opt-outs, and Google's own policies.
+  { host: "google.com", why: "AdSense: Ads Settings opt-out" },
+  { host: "policies.google.com", why: "AdSense: Google's privacy policies" },
+  { host: "aboutads.info", why: "AdSense: the aboutads.info opt-out" },
+  { host: "youronlinechoices.eu", why: "AdSense: the EU opt-out" },
+
+  // Named in the privacy policy as processors, so a reader can check them.
+  { host: "plausible.io", why: "named as the analytics processor" },
+  { host: "vercel.com", why: "named as the host" },
+];
+
 type Finding = { page: string; level: "error" | "warn"; message: string };
 
 const findings: Finding[] = [];
@@ -198,6 +234,49 @@ function auditLayoutStability(page: string, html: string): void {
   }
 }
 
+/**
+ * Every external host must be on OUTBOUND_ALLOWED.
+ *
+ * Sources are named on the page but not linked. This site cites around 300 GTA
+ * guide sites, which are the same sites it competes with for every search, and
+ * there is no reason to hand them the click. Naming a source still lets a
+ * reader check the claim, and still makes "2 guides agree" mean something,
+ * which is the part that carries the weight.
+ *
+ * The allowlist is not a style preference, it is a list of obligations:
+ * licence attribution, credit for embedded work, and the policy links Google's
+ * AdSense terms require. Dropping one of those is a breach rather than a
+ * tidy-up. Checking it here, against every prerendered page, is what stops the
+ * rule from being a convention that somebody quietly breaks by adding an <a>
+ * to a component.
+ */
+function auditOutboundLinks(page: string, html: string): void {
+  for (const tag of tagsOf(html, "a")) {
+    const href = attr(tag, "href");
+    if (!href || !/^https?:\/\//i.test(href)) continue;
+
+    let host: string;
+    try {
+      host = new URL(href).hostname.replace(/^www\./, "").toLowerCase();
+    } catch {
+      report(page, "error", `unparseable outbound href: ${href}`);
+      continue;
+    }
+
+    const allowed = OUTBOUND_ALLOWED.some(
+      (entry) => host === entry.host || host.endsWith(`.${entry.host}`),
+    );
+
+    if (!allowed) {
+      report(
+        page,
+        "error",
+        `outbound link to ${host} — sources are named, not linked. Add it to OUTBOUND_ALLOWED in scripts/audit-html.ts only if something requires the link.`,
+      );
+    }
+  }
+}
+
 function auditPage(page: string, html: string): void {
   auditResponsive(page, html);
   auditLayoutStability(page, html);
@@ -280,6 +359,8 @@ function auditPage(page: string, html: string): void {
   if (noindex && robots?.includes("nofollow")) {
     report(page, "error", "noindex combined with nofollow");
   }
+
+  auditOutboundLinks(page, html);
 
   /* --- Language and viewport ------------------------------------------ */
 
@@ -397,20 +478,78 @@ function selfTest(): string[] {
   const broken: string[] = [];
   const before = findings.length;
 
-  const cases: [string, string, RegExp][] = [
-    ["inline width", '<div style="width: 900px"></div>', /inline width/],
-    ["arbitrary width", '<div class="w-[800px]"></div>', /w-\[800px\]/],
-    ["unscrollable table", "<div><table><tr><td>x</td></tr></table></div>", /table/],
-    ["unsized image", '<img src="/a.jpg">', /without width\/height/],
+  /*
+   * `want: "finding"` is markup that must be reported; `want: "silence"` is
+   * markup that must not be. The negative cases matter as much here: an
+   * allowlist check that fired on everything would also show up as a passing
+   * positive test, and would then condemn every legitimate credit link.
+   */
+  const cases: {
+    name: string;
+    html: string;
+    want: "finding" | "silence";
+    expected?: RegExp;
+  }[] = [
+    {
+      name: "inline width",
+      html: '<div style="width: 900px"></div>',
+      want: "finding",
+      expected: /inline width/,
+    },
+    {
+      name: "arbitrary width",
+      html: '<div class="w-[800px]"></div>',
+      want: "finding",
+      expected: /w-\[800px\]/,
+    },
+    {
+      name: "unscrollable table",
+      html: "<div><table><tr><td>x</td></tr></table></div>",
+      want: "finding",
+      expected: /table/,
+    },
+    {
+      name: "unsized image",
+      html: '<img src="/a.jpg">',
+      want: "finding",
+      expected: /without width\/height/,
+    },
+    {
+      name: "outbound link to a source site",
+      html: '<a href="https://www.powerpyx.com/gta-6-trophy-guide/">PowerPyx</a>',
+      want: "finding",
+      expected: /outbound link to powerpyx\.com/,
+    },
+    {
+      name: "outbound link to a licence credit",
+      html: '<a href="https://map.gtadb.org">gtadb.org</a>',
+      want: "silence",
+    },
+    {
+      name: "outbound link to a subdomain of an allowed host",
+      html: '<a href="https://policies.google.com/privacy">Google</a>',
+      want: "silence",
+    },
+    {
+      name: "internal link",
+      html: '<a href="/trophies">Trophies</a>',
+      want: "silence",
+    },
   ];
 
-  for (const [name, html, expected] of cases) {
+  for (const { name, html, want, expected } of cases) {
     const mark = findings.length;
     auditResponsive("(self-test)", html);
     auditLayoutStability("(self-test)", html);
-    const produced = findings.slice(mark).map((f) => f.message);
-    if (!produced.some((message) => expected.test(message))) {
-      broken.push(name);
+    auditOutboundLinks("(self-test)", html);
+    const produced = findings.slice(mark).map((message) => message.message);
+
+    if (want === "finding") {
+      if (!produced.some((message) => expected!.test(message))) {
+        broken.push(name);
+      }
+    } else if (produced.some((message) => /outbound link/.test(message))) {
+      broken.push(`${name} (reported when it should not)`);
     }
   }
 
@@ -423,8 +562,8 @@ function main(): void {
   const broken = selfTest();
   if (broken.length > 0) {
     console.error(
-      `Responsive checks are not working: ${broken.join(", ")}.\n` +
-        "Fix them before trusting this audit's result.",
+      `Self-test failed: ${broken.join(", ")}.\n` +
+        "Fix these before trusting this audit's result.",
     );
     process.exitCode = 1;
     return;

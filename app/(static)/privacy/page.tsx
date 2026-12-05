@@ -340,9 +340,17 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Links to other sites">
         <p>
-          This site cites and links to other guides, wikis and videos so you
-          can check our working. Those sites have their own privacy policies and
-          their own cookies, and we are not responsible for either.
+          Sources are named on the page, not linked, so reading this site does
+          not hand your visit to anyone else. The outbound links that remain
+          are the ones something requires: credit for photographs and map data
+          used under a Creative Commons licence, embedded videos, and the
+          policy and opt-out pages listed above.
+        </p>
+        <p>
+          Those sites have their own privacy policies and their own cookies,
+          and we are not responsible for either. An embedded video is the one
+          to know about: it does not load until you press play, and when you do,
+          the video host will see that request.
         </p>
       </LegalSection>
 

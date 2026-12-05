@@ -83,16 +83,8 @@ export function CategoryGuide({
           </summary>
           <ul className="mt-2 space-y-1 pl-4">
             {cited.map((source) => (
-              <li key={source.id}>
-                <a
-                  href={source.url}
-                  rel="nofollow noopener"
-                  target="_blank"
-                  className="underline hover:text-ink"
-                >
-                  {source.name}
-                </a>
-              </li>
+              // Named, not linked. See scripts/audit-html.ts.
+              <li key={source.id}>{source.name}</li>
             ))}
           </ul>
         </details>
