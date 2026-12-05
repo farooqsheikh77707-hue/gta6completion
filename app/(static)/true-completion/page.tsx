@@ -42,7 +42,7 @@ export default function TrueCompletionPage() {
 
   return (
     <Container>
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         Two different numbers
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">
@@ -54,7 +54,7 @@ export default function TrueCompletionPage() {
       <div className="grid gap-3 sm:grid-cols-2">
         <section className="rounded-lg border border-line bg-surface p-4">
           <h2 className="text-base font-semibold">Official 100%</h2>
-          <p className="mt-1 text-3xl font-bold tabular-nums">
+          <p className="mt-1 figure text-3xl font-bold">
             {requirements.length}
             <span className="ml-1 text-sm font-normal text-muted">
               requirements
@@ -75,7 +75,7 @@ export default function TrueCompletionPage() {
 
         <section className="rounded-lg border border-line bg-surface p-4">
           <h2 className="text-base font-semibold">Everything else</h2>
-          <p className="mt-1 text-3xl font-bold tabular-nums">
+          <p className="mt-1 figure text-3xl font-bold">
             {trackable}
             <span className="ml-1 text-sm font-normal text-muted">
               entries so far

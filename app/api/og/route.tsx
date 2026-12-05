@@ -25,14 +25,17 @@ import { siteConfig } from "@/lib/site-config";
 
 const SIZE = { width: 1200, height: 630 };
 
+// Mirrors the dark theme in app/globals.css. Hardcoded because ImageResponse
+// resolves no CSS variables; tests/contrast.test.ts asserts these equal the
+// tokens, which is how this file was caught two palettes behind.
 const COLORS = {
-  bg: "#0a0d12",
-  surface: "#121722",
-  line: "#262f3f",
-  ink: "#e8edf5",
-  muted: "#93a1b5",
-  accent: "#34d399",
-  warn: "#fbbf24",
+  bg: "#0d0d10",
+  surface: "#201f26",
+  line: "#2c2b34",
+  ink: "#f5f2ec",
+  muted: "#aaa6a0",
+  accent: "#e3a84a",
+  warn: "#e8d479",
 };
 
 // Payload-keyed and deterministic, so it can be cached hard.

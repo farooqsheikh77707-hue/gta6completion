@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="py-16 text-center">
-      <h1 className="text-2xl font-bold">That page isn&rsquo;t here</h1>
+      <h1 className="text-page-title">That page isn&rsquo;t here</h1>
       <p className="mt-2 text-sm text-muted">
         The category may have been renamed, or it isn&rsquo;t published yet.
         Your saved progress is untouched.

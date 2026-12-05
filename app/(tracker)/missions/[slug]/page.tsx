@@ -121,7 +121,7 @@ export default async function MissionPage({
         · {chapter.name}
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 {mission.name} walkthrough
       </h1>
 

@@ -50,7 +50,7 @@ export default function CollectiblesPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         GTA 6 Collectibles Checklist &amp; Tracker
       </h1>
       <p className="mt-2 text-sm text-muted">

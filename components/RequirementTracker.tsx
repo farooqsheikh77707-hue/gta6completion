@@ -39,7 +39,7 @@ export function RequirementTracker({
           This one follows from the mission tracker: it is met once every
           mission marked as required is checked off.
         </p>
-        <p className="mt-3 text-2xl font-bold tabular-nums">
+        <p className="mt-3 figure text-2xl font-bold">
           {ready ? (met ? "Met" : "Not met") : "—"}
         </p>
         {ready && ticked && !storyComplete ? (
@@ -92,7 +92,7 @@ export function RequirementTracker({
   return (
     <section className="rounded-lg border border-line bg-surface p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-2xl font-bold tabular-nums">
+        <p className="figure text-2xl font-bold">
           {ready ? format(value) : "—"}
           <span className="ml-1 text-sm font-normal text-muted">
             of {format(requirement.required)}

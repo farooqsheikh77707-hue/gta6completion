@@ -53,7 +53,7 @@ export function VideoEmbed({
 
   return (
     <section className="mt-8">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         Watch it played
       </h2>
       <p className="mt-1 text-sm text-muted">

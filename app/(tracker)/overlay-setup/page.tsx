@@ -22,7 +22,7 @@ export default function OverlaySetupPage() {
 
   return (
     <Container>
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         Stream overlay
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">

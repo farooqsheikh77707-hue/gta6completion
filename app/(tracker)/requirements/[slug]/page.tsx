@@ -250,7 +250,7 @@ export default async function RequirementPage({
         <span>{group.name}</span>
       </nav>
 
-      <h1 className="mt-1 text-2xl font-bold tracking-tight">
+      <h1 className="mt-1 text-page-title">
         GTA 6 {requirement.name}
       </h1>
 

@@ -87,7 +87,7 @@ export function SetSizeChart({
 
   return (
     <figure className="mt-8">
-      <figcaption className="text-section font-bold tracking-tight text-ink">
+      <figcaption className="text-section text-ink">
         Which sets to do, and which to skip
       </figcaption>
       <p className="mt-1 text-sm text-muted">{caption}</p>

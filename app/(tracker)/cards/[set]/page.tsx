@@ -137,7 +137,7 @@ export default async function CardSetPage({
         / <span className="text-ink">{set.name}</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 {set.name} Card Locations
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -269,7 +269,7 @@ export default async function CardSetPage({
       <Faq entries={faq} heading={`${set.name} questions`} />
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Where these locations come from
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
@@ -291,7 +291,7 @@ export default async function CardSetPage({
       />
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">Other sets</h2>
+        <h2 className="text-section">Other sets</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {others.map((other) => (
             <li key={other.slug}>
@@ -344,7 +344,7 @@ function Stat({
   return (
     <div className="rounded-card border border-line bg-surface p-3">
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-0.5 font-display text-xl font-semibold tabular-nums text-ink">
+      <dd className="mt-0.5 figure text-xl font-medium text-ink">
         {value}
       </dd>
       {note ? <dd className="mt-0.5 text-[11px] text-muted">{note}</dd> : null}

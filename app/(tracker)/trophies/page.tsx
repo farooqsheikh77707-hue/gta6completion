@@ -194,7 +194,7 @@ export default function TrophiesPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         GTA 6 trophies &amp; achievements
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -260,7 +260,7 @@ export default function TrophiesPage() {
         requiredMissionIds={getRequiredMissionIds()}
       />
 
-      <h2 className="mt-10 text-section font-bold tracking-tight">
+      <h2 className="mt-10 text-section">
         All {active.length} GTA 6 trophies and how to unlock them
       </h2>
       <p className="mt-2 mb-4 text-sm text-muted">
@@ -272,7 +272,7 @@ export default function TrophiesPage() {
       <Trophies trophies={trophies} rows={rows} />
 
       <section className="mt-10 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Which trophies come with 100% completion, and which do not
         </h2>
         <p className="mt-2 text-muted">
@@ -322,7 +322,7 @@ export default function TrophiesPage() {
       </section>
 
       <section className="mt-8 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           How long does the GTA 6 platinum take?
         </h2>
         <p className="mt-2 text-muted">
@@ -349,7 +349,7 @@ export default function TrophiesPage() {
       </section>
 
       <section className="mt-8 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           How hard is the GTA 6 platinum?
         </h2>
         <p className="mt-2 text-muted">
@@ -365,7 +365,7 @@ export default function TrophiesPage() {
       </section>
 
       <section className="mt-8 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Which GTA 6 trophies can be missed?
         </h2>
         <p className="mt-2 text-muted">
@@ -396,7 +396,7 @@ export default function TrophiesPage() {
       </section>
 
       <section className="mt-8 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Which trophies are tied to the story?
         </h2>
         <p className="mt-2 text-muted">
@@ -425,7 +425,7 @@ export default function TrophiesPage() {
 
       {xbox ? (
         <section className="mt-8 text-sm">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             GTA 6 achievements on Xbox
           </h2>
           <p className="mt-2 text-muted">
@@ -449,7 +449,7 @@ export default function TrophiesPage() {
       ) : null}
 
       <section className="mt-8 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Why some trophies say nothing
         </h2>
         <p className="mt-2 text-muted">

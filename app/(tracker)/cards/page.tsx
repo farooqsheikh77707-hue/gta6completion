@@ -105,7 +105,7 @@ export default async function CardsHubPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         All {totals.cards} GTA 6 Collectible Cards
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -171,7 +171,7 @@ export default async function CardsHubPage() {
         than in the sentence.
       */}
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           The quickest trophy
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-muted">
@@ -227,7 +227,7 @@ export default async function CardsHubPage() {
       <CardSetGrid sets={cards.sets} required={REQUIRED_SETS} />
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Shortcuts worth having
         </h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -250,7 +250,7 @@ export default async function CardsHubPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Where these locations come from
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">{cards.provenance}</p>
@@ -302,7 +302,7 @@ function Stat({
   return (
     <div className="rounded-card border border-line bg-surface p-3">
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-0.5 font-display text-xl font-semibold tabular-nums text-ink">
+      <dd className="mt-0.5 figure text-xl font-medium text-ink">
         {value}
       </dd>
       {note ? <dd className="mt-0.5 text-[11px] text-muted">{note}</dd> : null}

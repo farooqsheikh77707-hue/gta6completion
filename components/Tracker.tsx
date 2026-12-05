@@ -445,7 +445,7 @@ function StickyHeader({
           "0% of N" — which is the true state for a new visitor, and is what a
           crawler reads instead of a placeholder dash.
         */}
-        <span className="w-[4.5rem] shrink-0 text-3xl leading-none font-bold tabular-nums">
+        <span className="w-[4.5rem] shrink-0 figure text-3xl leading-none font-bold">
           {overall.percent}%
         </span>
 

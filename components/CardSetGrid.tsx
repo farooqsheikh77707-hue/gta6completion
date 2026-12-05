@@ -51,7 +51,7 @@ export function CardSetGrid({
   return (
     <section className="mt-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           All {sets.length} sets
         </h2>
         <p className="text-sm text-muted tabular-nums" aria-live="polite">

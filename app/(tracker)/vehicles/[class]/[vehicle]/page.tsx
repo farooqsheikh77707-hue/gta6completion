@@ -165,7 +165,7 @@ export default async function VehiclePage({
         / <span className="text-ink">{vehicle.name}</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 {vehicle.name}
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -265,7 +265,7 @@ export default async function VehiclePage({
 
       {standouts.length > 0 ? (
         <section className="mt-8">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             {standouts.length} standout version
             {standouts.length === 1 ? "" : "s"} of this
           </h2>
@@ -329,7 +329,7 @@ export default async function VehiclePage({
 
       {siblings.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Other {inSentence(vehicle.gameClass)}
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">

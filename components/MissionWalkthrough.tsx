@@ -59,7 +59,7 @@ export function MissionWalkthrough({
 
   return (
     <section className="mt-8">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         {missionName} walkthrough, step by step
       </h2>
 

@@ -58,7 +58,7 @@ export function RequirementMarginChart({
 
   return (
     <figure className="mt-8">
-      <figcaption className="text-section font-bold tracking-tight text-ink">
+      <figcaption className="text-section text-ink">
         What official 100% lets you skip
       </figcaption>
       <p className="mt-1 text-sm text-muted">

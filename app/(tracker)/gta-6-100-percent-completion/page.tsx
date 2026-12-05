@@ -62,7 +62,7 @@ export default function RequirementsPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         See your GTA 6 100% progress before the game shows it
       </h1>
       {/* Plain words, short sentences. This is the page most people land on,
@@ -90,7 +90,7 @@ export default function RequirementsPage() {
         total={total}
       />
 
-      <h2 className="mt-10 text-section font-bold tracking-tight">
+      <h2 className="mt-10 text-section">
         The full checklist
       </h2>
       <p className="mt-1 mb-4 text-sm text-muted">

@@ -51,7 +51,7 @@ export function CategoryGuide({
 
   return (
     <section className="mt-6">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         How to find {categoryName.toLowerCase()}
       </h2>
 

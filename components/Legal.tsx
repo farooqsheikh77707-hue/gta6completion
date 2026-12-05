@@ -22,7 +22,7 @@ export function LegalHeader({
 }) {
   return (
     <>
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">{title}</h1>
+      <h1 className="pt-6 text-page-title">{title}</h1>
       <p className="mt-2 text-sm text-muted">{summary}</p>
       <p className="mt-3 text-xs text-muted">
         Last updated {formatDate(LEGAL_UPDATED)}.

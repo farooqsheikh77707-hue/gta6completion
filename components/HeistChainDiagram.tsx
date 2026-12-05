@@ -59,7 +59,7 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
 
   return (
     <figure className="mt-8">
-      <figcaption className="text-section font-bold tracking-tight text-ink">
+      <figcaption className="text-section text-ink">
         This mission is part of a chain
       </figcaption>
       <p className="mt-1 text-sm text-muted">

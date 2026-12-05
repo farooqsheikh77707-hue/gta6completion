@@ -91,7 +91,7 @@ export default async function CollectibleCategoryPage({
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         GTA 6 {group.name} Locations &amp; Checklist
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">
@@ -178,7 +178,7 @@ export default async function CollectibleCategoryPage({
         />
       )}
 
-      <h2 className="mt-10 text-section font-bold tracking-tight">
+      <h2 className="mt-10 text-section">
         Track your {group.name.toLowerCase()}
       </h2>
 

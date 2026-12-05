@@ -42,7 +42,7 @@ export function CardPlanner({
 
   return (
     <section className="mt-10">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         The cheapest way to {required} sets
       </h2>
       <p className="mt-1 max-w-2xl text-sm text-muted">

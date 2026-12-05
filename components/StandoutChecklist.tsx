@@ -122,7 +122,7 @@ export function StandoutChecklist({
 
         return (
         <section key={area.name} className="mt-8">
-          <h2 className="flex flex-wrap items-baseline justify-between gap-2 text-section font-bold tracking-tight">
+          <h2 className="flex flex-wrap items-baseline justify-between gap-2 text-section">
             {area.name}
             <span className="text-sm font-normal text-muted tabular-nums">
               {area.entries.length}

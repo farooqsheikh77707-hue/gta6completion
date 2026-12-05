@@ -36,7 +36,7 @@ export default function MissablesPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         What you can miss
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -76,7 +76,7 @@ export default function MissablesPage() {
             .length >= 2,
       ) ? (
         <section className="mb-6">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             How long you have, chapter by chapter
           </h2>
           <p className="mt-1 text-sm text-muted">

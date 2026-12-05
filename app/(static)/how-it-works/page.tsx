@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
 
   return (
     <Container>
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         How this tracker works
       </h1>
       <p className="mt-2 mb-6 text-sm text-muted">

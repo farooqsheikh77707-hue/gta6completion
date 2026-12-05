@@ -37,7 +37,7 @@ export default function WhatNextPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         What should I do next?
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">

@@ -225,6 +225,13 @@ describe("hardcoded colours still match the tokens", () => {
     ["components/RegionMap.tsx", ["bg", "accent"]],
     ["app/opengraph-image.tsx", ["bg", "surface-2", "text", "muted", "accent", "accent-2", "warn"]],
     ["app/layout.tsx", ["bg"]],
+    // Added after the Ink & Gold change, which found both of these still
+    // painting in the *first* palette — two generations behind, because
+    // neither was on this list when the pink one shipped.
+    ["app/api/og/route.tsx", ["bg", "surface-2", "border", "text", "muted", "accent", "warn"]],
+    ["lib/overlay.ts", ["bg", "text", "muted", "accent"]],
+    ["app/icon.svg", ["accent"]],
+    ["app/apple-icon.tsx", ["bg", "accent"]],
   ])("%s", (file, tokens) => {
     const source = read(file).toLowerCase();
     for (const token of tokens) {
@@ -235,16 +242,39 @@ describe("hardcoded colours still match the tokens", () => {
     }
   });
 
-  it("leaves no colour from the previous palette anywhere", () => {
-    // The hexes the Leonida Night palette used before 29 November. If one
-    // reappears, something was copied from an old file rather than a token.
-    const RETIRED = ["#0b1020", "#121b2b", "#1b293b", "#ff6482", "#42d6ce", "#f4c66a", "#aab7ca", "#f5f7fb"];
+  it("leaves no colour from any previous palette anywhere", () => {
+    /*
+     * Every hex this site has retired, newest generation first. If one
+     * reappears, something was copied from an old file rather than read from a
+     * token.
+     *
+     * All three generations are listed rather than just the last, because the
+     * Ink & Gold change found app/api/og/route.tsx and lib/overlay.ts still on
+     * generation one: they had been missed when generation two shipped, and a
+     * list holding only generation two would have missed them again.
+     */
+    const RETIRED = [
+      // 2 — Vice City / Neon Night, 29 Nov to 5 Dec
+      "#10131d", "#191e2b", "#222839", "#2b3245", "#78839a", "#f1f3f8",
+      "#a1a9b9", "#ff4fa3", "#ff5aa9", "#36d6cf", "#ff8057", "#5fd68a",
+      "#f5c95d", "#f0a63c", "#ff5c6c", "#b53874", "#1d7470",
+      // 1 — Leonida Night, to 29 Nov
+      "#0b1020", "#121b2b", "#1b293b", "#ff6482", "#42d6ce", "#f4c66a",
+      "#aab7ca", "#f5f7fb",
+      // 0 — the original green, which survived in two files until 5 Dec
+      "#0a0d12", "#121722", "#262f3f", "#e8edf5", "#93a1b5", "#34d399",
+      "#fbbf24", "#0f9d6e", "#f6f8fb", "#0f1623", "#55657a",
+    ];
     for (const file of [
       "components/LeonidaMap.tsx",
       "components/RegionMap.tsx",
       "app/opengraph-image.tsx",
+      "app/api/og/route.tsx",
+      "app/apple-icon.tsx",
+      "app/icon.svg",
       "app/layout.tsx",
       "app/globals.css",
+      "lib/overlay.ts",
     ]) {
       const source = read(file).toLowerCase();
       for (const hex of RETIRED) {

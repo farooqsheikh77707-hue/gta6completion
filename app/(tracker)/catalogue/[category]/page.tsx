@@ -146,7 +146,7 @@ export default async function CatalogueCategoryPage({
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         GTA 6 {group.name}
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">

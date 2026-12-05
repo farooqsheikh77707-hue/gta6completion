@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
 
 import { GlobalSearch } from "@/components/GlobalSearch";
+import { LogoLockup } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cx } from "@/lib/cx";
 import { NAV_SECTIONS, activeSectionId, isActiveLink } from "@/lib/nav";
@@ -53,11 +54,11 @@ export function GlobalHeader() {
 
       <header className="z-30 border-b border-line bg-bg/95 backdrop-blur-sm md:sticky md:top-0">
         <div className="mx-auto flex h-[var(--header-h)] w-full max-w-wide items-center gap-3 px-4">
-          <Link
-            href="/"
-            className="shrink-0 font-display font-bold tracking-tight"
-          >
-            {siteConfig.brand}
+          {/* The lockup, not the brand string in a bold weight. The display
+              face has one weight, so `font-bold` here was asking the browser
+              to synthesise one — which thickens the serifs unevenly. */}
+          <Link href="/" className="shrink-0" aria-label={`${siteConfig.brand} home`}>
+            <LogoLockup />
           </Link>
 
           <nav aria-label="Sections" className="hidden min-w-0 md:block">

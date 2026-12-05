@@ -61,29 +61,31 @@ export type OverlayColors = {
  */
 export const THEME_COLORS: Record<OverlayTheme, OverlayColors> = {
   dark: {
-    bg: "#0a0d12",
-    panel: "rgba(18, 23, 34, 0.92)",
-    ink: "#e8edf5",
-    muted: "#93a1b5",
-    accent: "#34d399",
-    border: "rgba(38, 47, 63, 0.9)",
+    bg: "#0d0d10",
+    panel: "rgba(32, 31, 38, 0.92)",
+    ink: "#f5f2ec",
+    muted: "#aaa6a0",
+    accent: "#e3a84a",
+    border: "rgba(44, 43, 52, 0.9)",
   },
   light: {
-    bg: "#f6f8fb",
+    bg: "#faf8f3",
     panel: "rgba(255, 255, 255, 0.92)",
-    ink: "#0f1623",
-    muted: "#55657a",
-    accent: "#0f9d6e",
-    border: "rgba(15, 22, 35, 0.12)",
+    ink: "#14141a",
+    muted: "#58544a",
+    accent: "#8a5e0f",
+    border: "rgba(20, 20, 26, 0.12)",
   },
   transparent: {
     bg: "transparent",
     // Still slightly opaque: white text over bright gameplay is unreadable
     // without something behind it.
-    panel: "rgba(10, 13, 18, 0.72)",
+    panel: "rgba(13, 13, 16, 0.72)",
     ink: "#ffffff",
     muted: "rgba(255, 255, 255, 0.72)",
-    accent: "#34d399",
+    // The dark-theme gold rather than the light one: this panel is always
+    // dark, whatever the stream behind it is doing.
+    accent: "#e3a84a",
     border: "rgba(255, 255, 255, 0.18)",
   },
 };

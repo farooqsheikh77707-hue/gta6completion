@@ -111,7 +111,7 @@ export default async function VehiclesHubPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         Every GTA 6 vehicle, by name
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -155,7 +155,7 @@ export default async function VehiclesHubPage() {
       </div>
 
       <section className="mt-8">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Browse by Progress tab
         </h2>
         <p className="mt-1 text-sm text-muted">
@@ -208,7 +208,7 @@ export default async function VehiclesHubPage() {
 
       {requests.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Cars somebody asks you for
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
@@ -237,7 +237,7 @@ export default async function VehiclesHubPage() {
 
       {packs.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Not in the standard game
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
@@ -259,7 +259,7 @@ export default async function VehiclesHubPage() {
       ) : null}
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           What we are least sure about
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
@@ -290,7 +290,7 @@ export default async function VehiclesHubPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Where these come from
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">{data.provenance}</p>
@@ -340,7 +340,7 @@ function Stat({
   return (
     <div className="rounded-card border border-line bg-surface p-3">
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-0.5 font-display text-xl font-semibold tabular-nums text-ink">
+      <dd className="mt-0.5 figure text-xl font-medium text-ink">
         {value}
       </dd>
       {note ? <dd className="mt-0.5 text-[11px] text-muted">{note}</dd> : null}

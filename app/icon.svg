@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <!-- Our own mark: a checklist tick. No Rockstar and no framework branding. -->
-  <rect width="32" height="32" rx="7" fill="#0a0d12"/>
-  <rect x="5.5" y="5.5" width="21" height="21" rx="5" fill="none" stroke="#34d399" stroke-width="2.5"/>
-  <path d="M10.5 16.3l4 4 7.5-8.2" fill="none" stroke="#34d399" stroke-width="3.2"
-        stroke-linecap="round" stroke-linejoin="round"/>
+  <!--
+    Completion Atlas: a tick knocked out of a map pin. Our own mark - no
+    Rockstar artwork, no framework branding.
+
+    Transparent background on purpose. The gold is 9.21 on our ink and 5.36 on
+    our paper, so one file is legible in both light and dark browser chrome;
+    a filled plate would need two. Geometry matches components/Logo.tsx - edit
+    both together, and tests/logo.test.ts fails if they drift apart.
+
+    The tick is a hole (fill-rule="evenodd"), not a second colour, so it shows
+    whatever the tab strip is painted.
+  -->
+  <path fill="#e3a84a" fill-rule="evenodd"
+        d="M16 2.667 C10.84 2.667, 6.667 6.84, 6.667 12 c0 7, 9.333 17.333, 9.333 17.333 s9.333-10.333, 9.333-17.333 c0-5.16, -4.173-9.333, -9.333-9.333 z
+           M10.13 12.88 L14.39 17.13 L22.16 9.36 L20.25 7.45 L14.39 13.32 L12.04 10.97 z"/>
 </svg>

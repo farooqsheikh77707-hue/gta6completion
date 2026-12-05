@@ -118,7 +118,7 @@ export function VehicleTable({
   return (
     <section className="mt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-section font-bold tracking-tight">{heading}</h2>
+        <h2 className="text-section">{heading}</h2>
 
         {/* Suppressed until storage has been read, so the count does not
             start at zero and jump. */}

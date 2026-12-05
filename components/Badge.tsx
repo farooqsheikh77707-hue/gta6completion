@@ -7,21 +7,28 @@ import type { RequiredFor100, VerificationStatus } from "@/lib/types";
  */
 
 /*
- * Status tones are deliberately NOT the brand accent. Coral is identity and
+ * Status tones are deliberately NOT the brand accent. Gold is identity and
  * calls to action; using it for "confirmed in game" would make a verified
- * item read as an alert. Teal means settled, gold means reported, amber means
- * contested, grey means nobody has checked.
+ * item read as an alert. Green means settled, pale yellow means reported,
+ * amber means contested, grey means nobody has checked.
  *
  * Every tone is paired with a text label at the call site, so none of this
  * information is carried by colour alone.
+ *
+ * The fills are gone. Each tone used to be a tinted pill with a coloured
+ * border, and a page like a requirement detail carries eight or nine of them —
+ * which read as nine competing buttons rather than as annotations. They are
+ * now a text colour, a hairline, and no fill, so a badge sits in the page the
+ * way a margin note sits beside a paragraph. The tone still differs, so
+ * nothing about the information changes.
  */
 const TONE = {
-  neutral: "border-line bg-surface-2 text-muted",
-  done: "border-done/40 bg-done/10 text-done",
-  warn: "border-warn/40 bg-warn/10 text-warn",
-  disputed: "border-disputed/40 bg-disputed/10 text-disputed",
-  accent: "border-accent/40 bg-accent/10 text-accent",
-  danger: "border-danger/40 bg-danger/10 text-danger",
+  neutral: "border-line text-muted",
+  done: "border-done/35 text-done",
+  warn: "border-warn/35 text-warn",
+  disputed: "border-disputed/35 text-disputed",
+  accent: "border-accent/35 text-accent",
+  danger: "border-danger/35 text-danger",
 } as const;
 
 export type BadgeTone = keyof typeof TONE;
@@ -39,7 +46,10 @@ export function Badge({
     <span
       title={title}
       className={cx(
-        "inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap",
+        // Uppercase and tracked out, at 10px. A badge is a label, and setting
+        // it in small caps rather than in sentence case stops it reading as
+        // part of the sentence it sits next to.
+        "inline-flex items-center rounded-sm border px-1.5 py-px text-[10px] leading-[1.45] font-semibold tracking-[0.06em] uppercase whitespace-nowrap",
         TONE[tone],
       )}
     >

@@ -80,7 +80,7 @@ export default async function MostValuableCardsPage() {
         / <span className="text-ink">Prices</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 most valuable collectible cards
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -101,7 +101,7 @@ export default async function MostValuableCardsPage() {
       </div>
 
       <section className="mt-8">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           Dearest first
         </h2>
         <ul className="mt-3 space-y-2">
@@ -138,7 +138,7 @@ export default async function MostValuableCardsPage() {
       </section>
 
       <section className="mt-10 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           The {unpriced} cards with no price
         </h2>
         <p className="mt-2 max-w-2xl text-muted">

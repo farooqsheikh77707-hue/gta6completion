@@ -44,7 +44,7 @@ export function JourneyPanel({
 
   return (
     <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         {resuming ? "Continue your completion journey" : "Start your completion journey"}
       </h2>
 

@@ -117,7 +117,7 @@ export default async function VehicleClassPage({
         / <span className="text-ink">{entry.name}</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 {entry.name}
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -161,7 +161,7 @@ export default async function VehicleClassPage({
       />
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           How the {entry.total} break down
         </h2>
         <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-surface text-sm">
@@ -185,7 +185,7 @@ export default async function VehicleClassPage({
 
       {standouts.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             {standouts.length} standout {lower} as well
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
@@ -214,7 +214,7 @@ export default async function VehicleClassPage({
       />
 
       <section className="mt-10">
-        <h2 className="text-section font-bold tracking-tight">Other tabs</h2>
+        <h2 className="text-section">Other tabs</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {others.map((other) => (
             <li key={other.slug}>
@@ -263,7 +263,7 @@ function Stat({
   return (
     <div className="rounded-card border border-line bg-surface p-3">
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-0.5 font-display text-xl font-semibold tabular-nums text-ink">
+      <dd className="mt-0.5 figure text-xl font-medium text-ink">
         {value}
       </dd>
       {note ? <dd className="mt-0.5 text-[11px] text-muted">{note}</dd> : null}

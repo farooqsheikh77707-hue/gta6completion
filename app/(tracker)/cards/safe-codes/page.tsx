@@ -68,7 +68,7 @@ export default async function SafeCodesPage() {
         / <span className="text-ink">Safes</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 card safe codes
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -79,7 +79,7 @@ export default async function SafeCodesPage() {
 
       {withCode.length > 0 ? (
         <section className="mt-8">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Published codes
           </h2>
           <ul className="mt-3 space-y-2">
@@ -118,7 +118,7 @@ export default async function SafeCodesPage() {
 
       {withoutCode.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             In a safe, no published code
           </h2>
           <p className="mt-1 text-sm text-muted">

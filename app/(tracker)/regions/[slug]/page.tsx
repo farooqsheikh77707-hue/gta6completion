@@ -76,7 +76,7 @@ export default async function RegionPage({
         </Link>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 {region.name}
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -104,7 +104,7 @@ export default async function RegionPage({
 
       {rest.length > 0 ? (
         <section className="mt-8">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             More of {region.name}
           </h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -151,7 +151,7 @@ export default async function RegionPage({
 
       {others.length > 0 ? (
         <section className="mt-8">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Other parts of Leonida
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">

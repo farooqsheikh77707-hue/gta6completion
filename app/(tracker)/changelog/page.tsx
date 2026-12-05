@@ -36,7 +36,7 @@ export default function ChangelogPage() {
 
   return (
     <Container width="reading">
-      <h1 className="pt-6 text-page-title font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         What has changed
       </h1>
 

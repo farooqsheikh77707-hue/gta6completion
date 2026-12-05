@@ -77,7 +77,7 @@ export function CategoryBreakdown({
 
   return (
     <section className="mt-8 text-sm">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         {heading ?? "What the total is made of"}
       </h2>
 

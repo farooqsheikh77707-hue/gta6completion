@@ -47,7 +47,7 @@ export default function MissionsPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         GTA 6 Mission List &amp; Progress Tracker
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -90,7 +90,7 @@ export default function MissionsPage() {
           these pages, so they were unreachable except by URL. */}
       {withWalkthroughs.length > 0 ? (
         <section className="mb-8">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Mission walkthroughs
           </h2>
           <p className="mt-1 text-sm text-muted">

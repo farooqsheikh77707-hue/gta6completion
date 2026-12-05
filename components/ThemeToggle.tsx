@@ -47,10 +47,55 @@ export function ThemeToggle() {
       type="button"
       onClick={apply}
       aria-label={`Switch to ${next} theme`}
-      className="row-tap w-11 rounded border border-line text-sm text-muted transition-colors hover:text-ink"
+      className="row-tap flex w-11 items-center justify-center rounded border border-line text-muted transition-colors hover:text-ink"
     >
-      <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+      {theme === "dark" ? <SunIcon /> : <MoonIcon />}
     </button>
+  );
+}
+
+/*
+ * Drawn, not typed.
+ *
+ * This used to be the characters ☀ and ☾. On Windows those resolve to Segoe UI
+ * Emoji, which paints ☀ as a full-colour orange sun — so the least important
+ * control in the header rendered as the only solid block of colour on the
+ * page, reading like a primary button. It only showed up in a screenshot;
+ * the markup looked innocent.
+ *
+ * currentColor, so both icons take the button's own muted-to-ink transition.
+ */
+function SunIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[1.125rem] w-[1.125rem]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[1.125rem] w-[1.125rem]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" />
+    </svg>
   );
 }
 

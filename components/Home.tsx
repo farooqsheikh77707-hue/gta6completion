@@ -65,7 +65,10 @@ export function Hero({ children }: { children?: React.ReactNode }) {
       <div className="mx-auto w-full max-w-content py-12 md:py-16">
         <div className="gap-10 lg:grid lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-center">
           <div>
-        <p className="font-display text-sm font-medium tracking-[0.2em] text-accent-2 uppercase">
+        {/* The eyebrow is set in the body face, not the display serif: a
+            12px serif tracked out to 0.2em loses its serifs entirely and
+            just looks like a slightly wrong sans. */}
+        <p className="text-xs font-semibold tracking-[0.2em] text-accent-2 uppercase">
           Completion Atlas
         </p>
 
@@ -81,11 +84,16 @@ export function Hero({ children }: { children?: React.ReactNode }) {
         {/* Non-breaking space: in the two-column hero the line broke between
             "GTA" and "6", which reads as a typo at a glance. Seen in a
             screenshot, not in the markup. */}
-        <h1 className="mt-3 max-w-3xl text-hero leading-[1.05] font-bold tracking-tight text-balance">
+        {/* No font-bold and no tracking-tight: the display face has one
+            weight, and it is already tightly fitted. Both were written for a
+            grotesk. */}
+        <h1 className="mt-3 max-w-3xl text-hero text-balance">
           The complete GTA&nbsp;6 100% completion tracker and world database
         </h1>
 
-        <p className="mt-4 font-display text-xl text-ink md:text-2xl">
+        {/* Italic, which is the one bit of flourish in the system. A serif
+            italic reads as a byline under a headline, which is what this is. */}
+        <p className="mt-4 font-display text-xl text-accent italic md:text-2xl">
           Explore Leonida. Discover everything.
         </p>
 
@@ -225,7 +233,7 @@ export type SystemCard = {
 export function ThreeSystems({ cards }: { cards: SystemCard[] }) {
   return (
     <section className="mt-10">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         Three different totals, kept apart
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
@@ -240,7 +248,7 @@ export function ThreeSystems({ cards }: { cards: SystemCard[] }) {
               href={card.href}
               className="flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
             >
-              <span className="font-display text-3xl font-bold tabular-nums">
+              <span className="figure text-3xl font-bold">
                 {card.count}
               </span>
               <span className="mt-0.5 text-xs text-muted">{card.unit}</span>
@@ -306,7 +314,7 @@ export function CardsFeature({
           New in the database
         </p>
 
-        <h2 className="mt-2 text-section font-bold tracking-tight">
+        <h2 className="mt-2 text-section">
           All {cards} collectible cards, with directions to each one
         </h2>
 
@@ -353,7 +361,7 @@ function Figure({ value, label }: { value: number; label: string }) {
     <div>
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="block font-display text-2xl font-bold tabular-nums text-ink">
+        <span className="block figure text-2xl font-bold text-ink">
           {value}
         </span>
         <span className="mt-0.5 block text-xs text-muted">{label}</span>
@@ -365,7 +373,7 @@ function Figure({ value, label }: { value: number; label: string }) {
 export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
   return (
     <section className="mt-10">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         Explore the database
       </h2>
 
@@ -450,7 +458,7 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
 
   return (
     <section className="mt-10">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         What is in the database, and how fresh
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
@@ -532,7 +540,7 @@ export function MapPreview({
 }) {
   return (
     <section className="mt-10">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         The map of Leonida
       </h2>
 
@@ -556,7 +564,7 @@ export function MapPreview({
 
         <span className="flex flex-wrap gap-x-8 gap-y-3">
           <span className="block">
-            <span className="block font-display text-2xl font-bold tabular-nums text-ink">
+            <span className="block figure text-2xl font-bold text-ink">
               {landmarkCount.toLocaleString("en-GB")}
             </span>
             <span className="mt-0.5 block text-sm text-muted">
@@ -565,7 +573,7 @@ export function MapPreview({
           </span>
 
           <span className="block">
-            <span className="block font-display text-2xl font-bold tabular-nums text-ink">
+            <span className="block figure text-2xl font-bold text-ink">
               {markerCount.toLocaleString("en-GB")}
             </span>
             <span className="mt-0.5 block text-sm text-muted">

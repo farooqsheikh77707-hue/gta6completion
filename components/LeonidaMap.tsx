@@ -286,9 +286,9 @@ export function LeonidaMap() {
             // Literal hex, not var(--accent-2): Leaflet hands these to a
             // canvas context, which resolves no CSS variables. The contrast
             // test asserts they match the tokens.
-            color: "#36d6cf",
+            color: "#86b8a8",
             weight: 1,
-            fillColor: "#36d6cf",
+            fillColor: "#86b8a8",
             fillOpacity: 0.05,
             interactive: false,
           },
@@ -402,8 +402,8 @@ export function LeonidaMap() {
             L.circleMarker(at, {
               radius: 4,
               weight: 1,
-              color: "#ff4fa3",
-              fillColor: "#ff4fa3",
+              color: "#e3a84a",
+              fillColor: "#e3a84a",
               fillOpacity: 0.85,
             }),
           );
@@ -440,8 +440,8 @@ export function LeonidaMap() {
         {
           radius: 4,
           weight: doubted ? 1.5 : 1,
-          color: doubted ? "#f5c95d" : "#ff4fa3",
-          fillColor: doubted ? "#f5c95d" : "#ff4fa3",
+          color: doubted ? "#e8d479" : "#e3a84a",
+          fillColor: doubted ? "#e8d479" : "#e3a84a",
           fillOpacity: doubted ? 0.25 : 0.85,
           // A dashed outline so the doubt survives being read in greyscale.
           dashArray: doubted ? "2 2" : undefined,

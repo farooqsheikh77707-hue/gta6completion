@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/site-config";
  *
  * Until now every shared link — Discord, Reddit, X, WhatsApp — rendered as
  * bare text, because there was no `og:image` anywhere on the site. Competitors
- * all have one. This is drawn by us from the Leonida Night tokens, so there is
+ * all have one. This is drawn by us from the Ink & Gold tokens, so there is
  * no question about where the artwork came from.
  *
  * Sitting at `app/` means it applies to every route that does not define its
@@ -27,13 +27,16 @@ export const contentType = "image/png";
 // variables. tests/contrast.test.ts asserts these equal the tokens, so a
 // palette change that misses this file fails the suite rather than shipping
 // a social card in last season's colours.
-const BG = "#10131d";
-const SURFACE_2 = "#222839";
-const TEXT = "#f1f3f8";
-const MUTED = "#a1a9b9";
-const CORAL = "#ff4fa3";
-const TEAL = "#36d6cf";
-const GOLD = "#f5c95d";
+const BG = "#0d0d10";
+const SURFACE_2 = "#201f26";
+const TEXT = "#f5f2ec";
+const MUTED = "#aaa6a0";
+const ACCENT = "#e3a84a";
+const SAGE = "#86b8a8";
+const WARN = "#e8d479";
+
+/* The mark, as a data URI: see app/apple-icon.tsx for why it is an <img>. */
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="44" height="44"><path fill="${ACCENT}" fill-rule="evenodd" d="M16 2.667 C10.84 2.667, 6.667 6.84, 6.667 12 c0 7, 9.333 17.333, 9.333 17.333 s9.333-10.333, 9.333-17.333 c0-5.16, -4.173-9.333, -9.333-9.333 z M10.13 12.88 L14.39 17.13 L22.16 9.36 L20.25 7.45 L14.39 13.32 L12.04 10.97 z"/></svg>`;
 
 export default function OpengraphImage() {
   // Read from the content bundle, like every other figure on the site. The
@@ -70,17 +73,27 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              fontSize: 26,
-              letterSpacing: 6,
-              color: TEAL,
-              textTransform: "uppercase",
-            }}
-          >
-            {siteConfig.brand}
+          {/* The mark earns its place here: a share card is the one surface
+              where the brand has to identify itself without a header. */}
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              width={44}
+              height={44}
+              alt=""
+              src={`data:image/svg+xml;base64,${Buffer.from(MARK).toString("base64")}`}
+            />
+            <div
+              style={{
+                display: "flex",
+                fontSize: 26,
+                letterSpacing: 5,
+                color: ACCENT,
+                textTransform: "uppercase",
+              }}
+            >
+              {siteConfig.brand}
+            </div>
           </div>
 
           <div
@@ -88,7 +101,6 @@ export default function OpengraphImage() {
               marginTop: 28,
               fontSize: 76,
               lineHeight: 1.05,
-              fontWeight: 700,
               color: TEXT,
               maxWidth: 940,
             }}
@@ -113,17 +125,17 @@ export default function OpengraphImage() {
             <Stat
               value={String(requirements)}
               label="100% requirements"
-              accent={CORAL}
+              accent={ACCENT}
             />
             <Stat
               value={String(items)}
               label="tracked items"
-              accent={TEAL}
+              accent={SAGE}
             />
             <Stat
               value={String(trophies)}
               label="trophies"
-              accent={GOLD}
+              accent={WARN}
             />
           </div>
 
@@ -148,7 +160,7 @@ function Stat({
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
-      <div style={{ fontSize: 54, fontWeight: 700, color: accent }}>
+      <div style={{ fontSize: 54, fontWeight: 600, color: accent }}>
         {value}
       </div>
       <div style={{ fontSize: 22, color: MUTED }}>{label}</div>

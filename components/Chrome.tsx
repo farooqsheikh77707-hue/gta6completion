@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LogoLockup } from "@/components/Logo";
 import { LEGAL_PAGES } from "@/lib/legal";
 import { NAV_SECTIONS } from "@/lib/nav";
 import { formatDate } from "@/lib/seo";
@@ -127,6 +128,13 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
         </nav>
 
         <div className="mt-8 space-y-2 border-t border-line pt-6 text-xs text-muted">
+          {/* The mark signs the page off. It is the one place the footer says
+              who made this, which is also what the three notes below are
+              about. */}
+          <LogoLockup
+            className="mb-3"
+            wordmarkClassName="text-[0.9375rem]"
+          />
           {/* Not "verified": see components/InfoSections.tsx. Nothing here
               has been tested in game by us. */}
           <p>Sources last reviewed {formatDate(updatedAt)}.</p>

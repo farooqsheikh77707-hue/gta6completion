@@ -95,7 +95,7 @@ export default async function StandoutVehiclesPage() {
         / <span className="text-ink">Standout one-offs</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 standout vehicles
       </h1>
       <p className="mt-2 text-sm text-muted">

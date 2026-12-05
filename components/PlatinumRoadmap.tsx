@@ -291,7 +291,7 @@ function Stat({
     <div className="rounded-card border border-line bg-surface p-3">
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="text-xl font-bold tabular-nums text-ink">{value}</span>
+        <span className="figure text-xl font-bold text-ink">{value}</span>
         <span className="mt-0.5 block text-xs text-muted">{label}</span>
         <span className="mt-1 block text-[11px] leading-snug text-muted/80">
           {help}

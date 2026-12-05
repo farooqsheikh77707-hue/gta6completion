@@ -39,7 +39,7 @@ export function CompletionStrategyPanel({
 
   return (
     <section className="mt-8">
-      <h2 className="text-section font-bold tracking-tight">
+      <h2 className="text-section">
         Plan which to do first
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">

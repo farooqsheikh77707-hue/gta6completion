@@ -50,7 +50,7 @@ export default function MapPage() {
 
   return (
     <Container width="wide">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         GTA 6 interactive map
       </h1>
 

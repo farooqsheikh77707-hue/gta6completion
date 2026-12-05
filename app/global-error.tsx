@@ -35,8 +35,8 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           padding: "1.5rem",
           fontFamily:
             "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-          background: "#0b0b0c",
-          color: "#f4f4f5",
+          background: "#0d0d10",
+          color: "#f5f2ec",
         }}
       >
         <main style={{ maxWidth: "32rem", textAlign: "center" }}>
@@ -65,8 +65,8 @@ export default function GlobalError({ reset }: { reset: () => void }) {
                 minHeight: "2.75rem",
                 padding: "0 1.25rem",
                 borderRadius: "0.375rem",
-                border: "1px solid #3f3f46",
-                background: "#18181b",
+                border: "1px solid #7e7c89",
+                background: "#201f26",
                 color: "inherit",
                 font: "inherit",
                 cursor: "pointer",
@@ -87,7 +87,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
                 alignItems: "center",
                 padding: "0 1.25rem",
                 borderRadius: "0.375rem",
-                border: "1px solid #3f3f46",
+                border: "1px solid #7e7c89",
                 color: "inherit",
                 textDecoration: "none",
               }}

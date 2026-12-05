@@ -79,7 +79,7 @@ export default async function MissableCardsPage() {
         / <span className="text-ink">Missable</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 missable collectible cards
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -104,7 +104,7 @@ export default async function MissableCardsPage() {
 
       {risky.length > 0 ? (
         <section className="mt-8">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Can be lost for the playthrough
           </h2>
           <p className="mt-1 text-sm text-muted">
@@ -151,7 +151,7 @@ export default async function MissableCardsPage() {
 
       {safe.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             Looks missable, is not
           </h2>
           <p className="mt-1 text-sm text-muted">
@@ -203,7 +203,7 @@ export default async function MissableCardsPage() {
       ) : null}
 
       <section className="mt-10 text-sm">
-        <h2 className="text-section font-bold tracking-tight">
+        <h2 className="text-section">
           How we decided which is which
         </h2>
         <p className="mt-2 max-w-2xl text-muted">

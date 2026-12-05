@@ -33,7 +33,7 @@ export default async function SearchPage({
 
   return (
     <Container width="wide">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">Search</h1>
+      <h1 className="pt-6 text-page-title">Search</h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         Everything published on the site, in one place. Partial words and
         misspellings both work, and each result shows whether you have already

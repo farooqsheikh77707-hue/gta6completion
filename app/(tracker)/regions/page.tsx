@@ -28,7 +28,7 @@ export default function RegionsPage() {
 
   return (
     <Container width="content">
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         The regions of Leonida
       </h1>
       <p className="mt-2 text-sm text-muted">

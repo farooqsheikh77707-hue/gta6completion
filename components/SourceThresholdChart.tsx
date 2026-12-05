@@ -54,7 +54,7 @@ export function SourceThresholdChart({
 
   return (
     <figure className="mt-8">
-      <figcaption className="text-section font-bold tracking-tight text-ink">
+      <figcaption className="text-section text-ink">
         Neither half gets you there
       </figcaption>
       <p className="mt-1 text-sm text-muted">{caption}</p>

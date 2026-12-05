@@ -92,7 +92,7 @@ export default async function SharePage({
     return (
       <Container>
         <div className="py-16 text-center">
-          <h1 className="text-2xl font-bold">This link is damaged</h1>
+          <h1 className="text-page-title">This link is damaged</h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
             {shareErrorMessage(decoded.reason)}
           </p>
@@ -111,7 +111,7 @@ export default async function SharePage({
 
   return (
     <Container>
-      <h1 className="pt-6 text-2xl font-bold tracking-tight">
+      <h1 className="pt-6 text-page-title">
         Shared GTA 6 progress
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">

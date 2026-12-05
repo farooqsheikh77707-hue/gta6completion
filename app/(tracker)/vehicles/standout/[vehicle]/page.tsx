@@ -127,7 +127,7 @@ export default async function StandoutPage({
         / <span className="text-ink">{entry.name}</span>
       </nav>
 
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">
+      <h1 className="mt-2 text-page-title">
         GTA 6 {entry.name}
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -263,7 +263,7 @@ export default async function StandoutPage({
           {/* Only claim "also around here" when every one of them is. The
               list falls back to same base model and same kind, and those can
               sit on the other side of the map. */}
-          <h2 className="text-section font-bold tracking-tight">
+          <h2 className="text-section">
             {entry.area !== null &&
             related.every((other) => other.area === entry.area)
               ? `Also around ${entry.area}`
