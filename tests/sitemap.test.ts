@@ -82,6 +82,7 @@ describe("the sitemap sections", () => {
       "vehicles",
       "catalogue",
       "activities",
+      "legal",
       "trophies",
     ]);
   });

@@ -9,6 +9,7 @@ import {
   getRequirementGroups,
   getTrophies,
 } from "@/lib/content";
+import { LEGAL_PAGES } from "@/lib/legal";
 import {
   aggregateIsIndexable,
   catalogueGroupIsIndexable,
@@ -226,6 +227,27 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
         priority: 0.8,
       },
     ],
+  },
+  {
+    id: "legal",
+    label: "Policies",
+    /*
+     * Original writing about this specific site, so these do not wait on item
+     * counts the way a database page does.
+     *
+     * Indexed rather than hidden, on purpose: a reader deciding whether to
+     * trust a tracker with forty hours of ticking should be able to find the
+     * privacy policy from a search box, and an ad reviewer looking for the
+     * policies should not have to guess the URLs.
+     *
+     * Low priority. They are the furniture, not the reason anybody came.
+     */
+    entries: () =>
+      LEGAL_PAGES.map((page) => ({
+        path: page.path,
+        indexable: true,
+        priority: 0.3,
+      })),
   },
   {
     id: "trophies",

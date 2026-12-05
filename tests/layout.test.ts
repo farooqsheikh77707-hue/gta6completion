@@ -61,6 +61,13 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "requirements/[slug]/page.tsx": "reading",
   "stuck-at-99/page.tsx": "reading",
   "true-completion/page.tsx": "reading",
+  // The legal pages are prose, read top to bottom, so they take the narrow
+  // measure like every other prose page here.
+  "privacy/page.tsx": "reading",
+  "cookies/page.tsx": "reading",
+  "terms/page.tsx": "reading",
+  "disclaimer/page.tsx": "reading",
+  "contact/page.tsx": "reading",
   "map/page.tsx": "wide",
   "search/page.tsx": "wide",
   "share/page.tsx": "reading",

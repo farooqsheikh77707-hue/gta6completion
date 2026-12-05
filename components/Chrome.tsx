@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LEGAL_PAGES } from "@/lib/legal";
 import { NAV_SECTIONS } from "@/lib/nav";
 import { formatDate } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -99,6 +100,28 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
                   What has changed
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          {/* Legal. A site that carries ads has to be able to show a reviewer
+              — and a reader — where its policies are, from any page. The
+              columns above come from NAV_SECTIONS; these pages are
+              deliberately not in the header nav, so they are listed here. */}
+          <div className="mb-6 break-inside-avoid">
+            <p className="text-xs font-semibold tracking-wide text-ink uppercase">
+              Legal
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              {LEGAL_PAGES.map((page) => (
+                <li key={page.path}>
+                  <Link
+                    href={page.path}
+                    className="text-sm text-muted hover:text-ink hover:underline"
+                  >
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </nav>
