@@ -513,6 +513,45 @@ export const trophyTierSchema = z.enum([
   "bronze",
 ]);
 
+/**
+ * The counter a trophy reads, where the tracker already counts the same thing.
+ *
+ * This is the one link in the trophy data that is authored rather than derived,
+ * and it is deliberately the weakest kind of claim: not "the game works this
+ * way" but "our stunts counter and this trophy's wording are about stunts". No
+ * source is cited because none is needed — both strings are published, and the
+ * UI shows them next to each other so a reader can check the reading in a
+ * glance. That is why there is no `agreement` here and never should be.
+ *
+ * Mission and chapter links are NOT authored here. Those are derived from the
+ * trophy's own wording in lib/trophy-roadmap.ts, because they can be, and a
+ * derived link cannot drift from the text the way a typed one can.
+ */
+export const trophyTracksSchema = strict({
+  /**
+   * One of the 35, by id. Exactly one of this and `groupId` is set, which
+   * collectContentIssues enforces — a `tracks` naming neither counts nothing.
+   */
+  requirementId: z.string().min(1).nullable().optional().default(null),
+  /**
+   * A tracked group instead, for the one trophy counted in items that no
+   * requirement counts: Strangers & Freaks strands are not part of 100%.
+   */
+  groupId: z.string().min(1).nullable().optional().default(null),
+  /**
+   * What the trophy itself asks for. Null where it asks for every one of
+   * them, which resolves against the group or requirement's own total rather
+   * than being written out, so the two cannot disagree.
+   */
+  need: z.number().int().positive().nullable().optional().default(null),
+  /**
+   * Where the two counters may not count exactly the same things. Shown to the
+   * reader, because a trophy that arrives earlier than our arithmetic says is
+   * a pleasant surprise, and one that arrives later is a wasted drive.
+   */
+  caveat: z.string().min(1).nullable().optional().default(null),
+});
+
 export const trophySchema = strict({
   id: itemId,
   status: itemStatusSchema,
@@ -533,6 +572,12 @@ export const trophySchema = strict({
    * source raises it, which is not the same as "safe" — it means unexamined.
    */
   missable: missableSchema.nullable().optional().default(null),
+  /**
+   * The counter this trophy reads, where the tracker counts the same thing.
+   * Null for the 27 that nothing here can follow — a one-off feat, or a
+   * requirement no source states at all.
+   */
+  tracks: trophyTracksSchema.nullable().optional().default(null),
   addedIn: z.number().int().positive(),
   verifiedIn: z.number().int().positive().nullable().optional().default(null),
   verification: verificationSchema,
@@ -836,3 +881,4 @@ export type RequirementRecord = z.output<typeof requirementSchema>;
 export type RequirementGroupRecord = z.output<typeof requirementGroupSchema>;
 export type TrophiesFile = z.output<typeof trophiesFileSchema>;
 export type TrophyRecord = z.output<typeof trophySchema>;
+export type TrophyTracksRecord = z.output<typeof trophyTracksSchema>;

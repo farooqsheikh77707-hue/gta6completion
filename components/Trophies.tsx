@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 import {
   Badge,
@@ -17,6 +18,8 @@ import {
   TIER_ORDER,
 } from "@/lib/trophies";
 import type { Trophy } from "@/lib/trophies";
+import { DEMAND_HELP, DEMAND_LABEL } from "@/lib/trophy-roadmap";
+import type { RoadmapRow } from "@/lib/trophy-roadmap";
 import {
   isConfirmed,
   isCrossChecked,
@@ -30,9 +33,26 @@ import type { VerificationStatus } from "@/lib/types";
  * Never folded into the official 100% figure or the Atlas catalogue. The
  * platinum is shown as following from the other 54 rather than as something
  * to tick separately.
+ *
+ * Each row carries what the trophy is counted through and where to go for it,
+ * derived server-side in lib/trophy-roadmap.ts. That detail only renders once
+ * a row is revealed: for a hidden trophy the walkthrough link names a mission,
+ * and a link is as much of a spoiler as the text beside it.
  */
-export function Trophies({ trophies }: { trophies: Trophy[] }) {
+export function Trophies({
+  trophies,
+  rows = [],
+}: {
+  trophies: Trophy[];
+  /** Derived links, by trophy id. Empty is fine; the rows just show less. */
+  rows?: RoadmapRow[];
+}) {
   const { checked, settings } = useProgress();
+
+  const rowById = useMemo(
+    () => new Map(rows.map((row) => [row.trophyId, row])),
+    [rows],
+  );
 
   const summary = summariseTrophies(trophies, checked);
   const platinumDone = isPlatinumEarned(trophies, checked);
@@ -127,6 +147,7 @@ export function Trophies({ trophies }: { trophies: Trophy[] }) {
                   <TrophyRow
                     key={trophy.id}
                     trophy={trophy}
+                    row={rowById.get(trophy.id) ?? null}
                     spoilersOn={settings.spoilers}
                     derivedDone={tier === "platinum" && platinumDone}
                   />
@@ -142,10 +163,12 @@ export function Trophies({ trophies }: { trophies: Trophy[] }) {
 
 function TrophyRow({
   trophy,
+  row,
   spoilersOn,
   derivedDone,
 }: {
   trophy: Trophy;
+  row: RoadmapRow | null;
   spoilersOn: boolean;
   derivedDone: boolean;
 }) {
@@ -227,6 +250,99 @@ function TrophyRow({
           </button>
         ) : null}
       </div>
+
+      {/* Outside the label on purpose: a link inside it would toggle the
+          checkbox instead of following. Hidden rows show nothing, because the
+          walkthrough link names the mission the trophy is hiding. */}
+      {row && !hiddenNow ? <TrophyDetail row={row} /> : null}
     </li>
+  );
+}
+
+function TrophyDetail({ row }: { row: RoadmapRow }) {
+  const hasLinks = row.where !== null || row.category !== null;
+  if (!hasLinks && row.caveat === null && row.risk === null && !row.dependsOn) {
+    return null;
+  }
+
+  return (
+    <div className="border-t border-line/60 bg-surface-2/40 px-3 py-2 pl-11">
+      {row.dependsOn && row.ask ? (
+        <p className="text-[11px] text-muted">
+          Counted through <span className="text-ink">{row.dependsOn}</span> ·
+          trophy asks <span className="text-ink">{row.ask}</span>
+          {row.hundredAsk ? (
+            <>
+              {" "}
+              · 100% asks <span className="text-ink">{row.hundredAsk}</span>
+            </>
+          ) : null}
+          {row.demand ? (
+            <>
+              {" · "}
+              <span
+                title={DEMAND_HELP[row.demand]}
+                className={
+                  row.demand === "beyond-100" ? "text-warn" : "text-muted"
+                }
+              >
+                {DEMAND_LABEL[row.demand]}
+              </span>
+            </>
+          ) : null}
+        </p>
+      ) : null}
+
+      {row.caveat ? (
+        <p className="mt-1 text-[11px] text-muted/90">
+          <span className="font-semibold text-ink">Careful: </span>
+          {row.caveat}
+        </p>
+      ) : null}
+
+      {/* A risk note never comes from a counter expiring — see trophyRisk. */}
+      {row.risk ? (
+        <p
+          className={cx(
+            "mt-1 text-[11px]",
+            row.risk.level === "permanent" ? "text-warn" : "text-muted/90",
+          )}
+        >
+          <span className="font-semibold">
+            {row.risk.level === "permanent"
+              ? "Can be missed: "
+              : row.risk.level === "disputed"
+                ? "Sources disagree: "
+                : "Warned about, but not missable: "}
+          </span>
+          {row.risk.note}
+        </p>
+      ) : null}
+
+      {row.why ? (
+        <p className="text-[11px] text-muted/90">{row.why}</p>
+      ) : null}
+
+      {hasLinks ? (
+        <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+          {row.where ? (
+            <Link
+              href={row.where.href}
+              className="font-medium text-accent hover:underline"
+            >
+              {row.where.label} →
+            </Link>
+          ) : null}
+          {row.category ? (
+            <Link
+              href={row.category.href}
+              className="text-accent hover:underline"
+            >
+              {row.category.label} →
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
+    </div>
   );
 }

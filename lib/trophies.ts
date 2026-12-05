@@ -1,3 +1,4 @@
+import type { TrophyTracksRecord } from "./schema";
 import type { Evidence, Missable } from "./types";
 
 /**
@@ -24,6 +25,11 @@ export type Trophy = {
    * raises it, which means unexamined rather than safe.
    */
   missable: Missable | null;
+  /**
+   * The tracked counter this trophy reads, where one counts the same thing.
+   * See trophyTracksSchema for why this is authored and mission links are not.
+   */
+  tracks: TrophyTracksRecord | null;
   addedIn: number;
   verifiedIn: number | null;
   verification: { status: string; verifiedAt: string | null };

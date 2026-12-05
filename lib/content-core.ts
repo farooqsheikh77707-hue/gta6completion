@@ -974,6 +974,75 @@ export function collectContentIssues(bundle: ContentBundle): string[] {
     }
   }
 
+  /*
+   * A trophy's counter link has to point at a counter that exists.
+   *
+   * The whole value of the platinum roadmap is that it reads live numbers out
+   * of somebody's tracker, so a link to a requirement id that was renamed does
+   * not produce a visible error — it produces a trophy that silently never
+   * progresses, which is worse. These checks make that a build failure.
+   */
+  const requirementById = new Map(
+    bundle.requirementGroups.flatMap((group) =>
+      group.requirements.map((requirement) => [requirement.id, requirement]),
+    ),
+  );
+  const groupById = new Map(bundle.allGroups.map((group) => [group.id, group]));
+
+  for (const trophy of bundle.trophies) {
+    const tracks = trophy.tracks;
+    if (trophy.status !== "active" || !tracks) continue;
+
+    const named = [tracks.requirementId, tracks.groupId].filter(
+      (value) => value !== null,
+    );
+    if (named.length !== 1) {
+      issues.push(
+        `trophy "${trophy.id}" tracks ${named.length === 0 ? "neither a requirement nor a group" : "both a requirement and a group"} — it must name exactly one`,
+      );
+      continue;
+    }
+
+    // A trophy that reads a counter has to say what it reads it for. Without
+    // the wording on screen beside the counter the reader cannot check our
+    // reading, which is the only thing making an authored link acceptable.
+    if (trophy.requirement === null) {
+      issues.push(
+        `trophy "${trophy.id}" tracks a counter but states no requirement, so there is nothing for a reader to check the link against`,
+      );
+    }
+
+    const total = tracks.requirementId
+      ? requirementById.get(tracks.requirementId)?.totalAvailable ?? null
+      : groupById.get(tracks.groupId ?? "")?.total ?? null;
+
+    if (tracks.requirementId && !requirementById.has(tracks.requirementId)) {
+      issues.push(
+        `trophy "${trophy.id}" tracks unknown requirement "${tracks.requirementId}"`,
+      );
+    }
+    if (tracks.groupId && !groupById.has(tracks.groupId)) {
+      issues.push(
+        `trophy "${trophy.id}" tracks unknown group "${tracks.groupId}"`,
+      );
+    }
+
+    // Asking for more than exists is either a typo or a misread requirement.
+    if (tracks.need !== null && total !== null && tracks.need > total) {
+      issues.push(
+        `trophy "${trophy.id}" needs ${tracks.need} but only ${total} exist`,
+      );
+    }
+
+    // `need: null` means "every one of them", so a group with no agreed total
+    // leaves the trophy unmeasurable while looking measurable.
+    if (tracks.need === null && total === null) {
+      issues.push(
+        `trophy "${trophy.id}" needs all of them, but no total is published for what it tracks`,
+      );
+    }
+  }
+
   for (const entry of bundle.changelog) {
     if (entry.contentVersion > contentVersion) {
       issues.push(

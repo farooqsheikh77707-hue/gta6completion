@@ -25,6 +25,7 @@ function trophy(
     hidden: false,
     requirement: "Do the thing.",
     missable: null,
+    tracks: null,
     addedIn: 1,
     verifiedIn: null,
     verification: { status: "community-reported", verifiedAt: null },
