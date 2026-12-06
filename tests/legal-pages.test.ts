@@ -4,9 +4,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { LEGAL_PAGES } from "@/lib/legal";
-import { awaitingTranslation, PENDING_LEGAL_PATHS } from "@/lib/paths";
+import { awaitingTranslation, PATHS } from "@/lib/paths";
 import { indexableEntries, sectionById } from "@/lib/sitemap-entries";
 import { LEGAL_UPDATED } from "@/lib/site-config";
+import { ui } from "@/lib/ui";
 
 /**
  * Guards the policy pages.
@@ -25,6 +26,14 @@ import { LEGAL_UPDATED } from "@/lib/site-config";
  * something a public page should carry unless they decided it should. So the
  * address has to come from the environment, and a literal one in the source
  * fails this file.
+ *
+ * The pages are in Spanish now, so the pinned sentences are too. Translation
+ * is where a required disclosure is most likely to go missing — it is the one
+ * edit that touches every sentence at once — which is the whole reason this
+ * file checks the disclosures by content rather than trusting that a
+ * translated page kept them. The storage keys and the opt-out URLs are
+ * deliberately *not* translated: a key is an identifier a reader compares
+ * against their own browser, and a URL is a URL.
  */
 
 const ROOT = join(process.cwd(), "app", "(static)");
@@ -39,8 +48,8 @@ const sources = new Map(
   LEGAL_PAGES.map((page) => [page.path, pageSource(page.path)] as const),
 );
 
-const privacy = sources.get("/privacy") ?? "";
-const cookies = sources.get("/cookies") ?? "";
+const privacy = sources.get(PATHS.privacy) ?? "";
+const cookies = sources.get(PATHS.cookies) ?? "";
 
 describe("the legal pages", () => {
   it("all exist and are listed in one place", () => {
@@ -58,15 +67,14 @@ describe("the legal pages", () => {
   /*
    * These pages want to be findable in search — a reader weighing up whether
    * to trust the tracker should be able to reach the privacy policy without
-   * knowing the URL, and a reviewer should not have to guess either. They are
-   * still written in English, and the site is now Spanish, so for the moment
-   * that intent is overruled by `awaitingTranslation()`: a privacy policy a
-   * Spanish reader cannot read earns nothing by being indexed.
+   * knowing the URL, and a reviewer should not have to guess either.
    *
-   * The assertion is the invariant rather than either era's answer, so it
-   * holds before and after the pages are translated and needs no edit when
-   * they are. What it rules out is the state that would actually be wrong:
-   * listed in the sitemap while carrying a noindex tag.
+   * For one commit they were not, because they were still English on a
+   * Spanish site and `awaitingTranslation()` held them back. Now that they are
+   * translated they are listed again, with no edit to this assertion: it tests
+   * the invariant rather than either era's answer, and what it rules out is
+   * the state that would actually be wrong — listed in the sitemap while
+   * carrying a noindex tag.
    */
   it("are listed in the sitemap exactly when their copy is ready", () => {
     const listed = indexableEntries(sectionById("legal")).map(
@@ -82,14 +90,25 @@ describe("the legal pages", () => {
     }
   });
 
-  it("has no stale or misspelled entry in the pending-translation list", () => {
-    // lib/paths.ts repeats these five paths because lib/legal.ts owns their
-    // labels and ordering. A typo there would silently stop gating a page, so
-    // the duplication is allowed only with this check next to it.
-    const real = LEGAL_PAGES.map((page) => page.path);
-    for (const path of PENDING_LEGAL_PATHS) {
-      expect(real, `${path} is not a legal page`).toContain(path);
-    }
+  it("are all translated, so all five are published", () => {
+    // The pair above is satisfied by both pages being held back and pages
+    // being published. This says which of the two we are in, so a regression
+    // that quietly re-gated the policies would fail rather than pass.
+    const listed = indexableEntries(sectionById("legal")).map(
+      (entry) => entry.path,
+    );
+    expect(listed.sort()).toEqual(LEGAL_PAGES.map((page) => page.path).sort());
+  });
+
+  it("uses Spanish URLs, with cookies left alone", () => {
+    expect(LEGAL_PAGES.map((page) => page.path)).toEqual([
+      "/privacidad",
+      // Not "galletas". It is the word Spanish uses, and the searched one.
+      "/cookies",
+      "/terminos",
+      "/aviso-legal",
+      "/contacto",
+    ]);
   });
 
   it("are reachable from the footer of every page", () => {
@@ -106,10 +125,11 @@ describe("the legal pages", () => {
 
   it("carry the advertising disclosures Google requires", () => {
     const required: Array<[string, string]> = [
-      ["third-party vendors", "the vendors-use-cookies sentence"],
+      ["proveedores externos", "the vendors-use-cookies sentence"],
       ["Google", "a mention of Google as the ad vendor"],
       ["google.com/settings/ads", "the Google Ads Settings opt-out link"],
       ["aboutads.info", "the aboutads.info opt-out link"],
+      ["youronlinechoices.eu", "the European opt-out link"],
       [
         "policies.google.com/technologies/partner-sites",
         "the link to how Google uses data from sites using its services",
@@ -117,7 +137,7 @@ describe("the legal pages", () => {
       ["policies.google.com/privacy", "a link to Google's privacy policy"],
     ];
 
-    // Case-insensitively: "Third-party vendors" opens a sentence on the page,
+    // Case-insensitively: "Proveedores externos" opens a sentence on the page,
     // and a test that fails on a capital letter teaches nothing.
     const haystack = privacy.toLowerCase();
     for (const [needle, what] of required) {
@@ -142,19 +162,23 @@ describe("the legal pages", () => {
   });
 
   it("covers consent, California and children", () => {
-    expect(privacy).toContain("consent");
+    expect(privacy).toContain("consentimiento");
     expect(privacy).toContain("CCPA");
-    expect(privacy).toMatch(/under 13/);
+    expect(privacy).toContain("CPRA");
+    expect(privacy).toMatch(/menor de 13/);
     // The game is rated for adults, which is the reason this is not a site
-    // directed at children. Stating it is what makes the COPPA claim credible.
-    expect(privacy).toMatch(/\bM for Mature\b/);
+    // directed at children. Stating it is what makes the COPPA claim credible,
+    // and the rating letter has to survive translation — "M (para adultos)".
+    expect(privacy).toMatch(/\bESRB\b/);
+    expect(privacy).toMatch(/\bPEGI\b/);
+    expect(privacy).toMatch(/clasificado M/);
   });
 
   it("tells the truth about where progress is stored", () => {
     // The strongest privacy claim this site has is that it holds nothing. It
     // is only worth making while it stays true.
     expect(privacy).toContain("IndexedDB");
-    expect(privacy).toMatch(/never sent to us|travels to a server/);
+    expect(privacy).toMatch(/no se nos envía|viaja a un servidor/);
   });
 
   it("lists the real storage keys, not a category summary", () => {
@@ -198,8 +222,24 @@ describe("the legal pages", () => {
   });
 
   it("claims no affiliation with Rockstar", () => {
-    for (const path of ["/terms", "/disclaimer"]) {
-      expect(sources.get(path)).toContain("siteConfig.disclaimer");
+    // From the dictionary, not retyped per page. There was an English copy in
+    // lib/site-config.ts and a Spanish one here while the pages were being
+    // translated; it is one statement in one place again, which is the only
+    // arrangement where editing the wording cannot leave half the site saying
+    // something different.
+    for (const path of [PATHS.terms, PATHS.disclaimer, PATHS.contact]) {
+      expect(sources.get(path), path).toContain("ui.footer.disclaimer");
     }
+    expect(ui.footer.disclaimer).toMatch(/Rockstar Games/);
+    expect(ui.footer.disclaimer).toMatch(/Take-Two/);
+  });
+
+  it("reaches the privacy and cookie pages from the others", () => {
+    // A reader who lands on the contact page with a data question should not
+    // have to go hunting through the footer for the policy that answers it.
+    const contact = sources.get(PATHS.contact) ?? "";
+    expect(contact).toContain("PATHS.privacy");
+    expect(contact).toContain("PATHS.cookies");
+    expect(privacy).toContain("PATHS.cookies");
   });
 });

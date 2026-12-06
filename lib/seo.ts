@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { DATE_LOCALE } from "./locale";
 import { awaitingTranslation } from "./paths";
 import { absoluteUrl, SITE_INDEXING_ENABLED, siteConfig } from "./site-config";
 import type { TrackedGroup } from "./types";
@@ -199,7 +200,7 @@ export function homeTitle(updatedAt: string): string {
   const parsed = new Date(`${updatedAt}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return base;
 
-  const month = parsed.toLocaleDateString("en-GB", {
+  const month = parsed.toLocaleDateString(DATE_LOCALE, {
     month: "short",
     year: "numeric",
     timeZone: "UTC",
@@ -212,7 +213,7 @@ export function formatDate(isoDate: string): string {
   const parsed = new Date(`${isoDate}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return isoDate;
 
-  return parsed.toLocaleDateString("en-GB", {
+  return parsed.toLocaleDateString(DATE_LOCALE, {
     day: "numeric",
     month: "long",
     year: "numeric",

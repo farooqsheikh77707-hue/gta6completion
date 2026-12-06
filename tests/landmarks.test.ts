@@ -46,14 +46,26 @@ describe("landmark dataset", () => {
   it("has points, and every one carries a usable position", () => {
     expect(points.length).toBeGreaterThan(4000);
 
-    for (const p of points) {
-      expect(Number.isFinite(p.x), `${p.id} x`).toBe(true);
-      expect(Number.isFinite(p.y), `${p.id} y`).toBe(true);
-      expect(p.x, `${p.id} x in range`).toBeGreaterThanOrEqual(0);
-      expect(p.x, `${p.id} x in range`).toBeLessThanOrEqual(1);
-      expect(p.y, `${p.id} y in range`).toBeGreaterThanOrEqual(0);
-      expect(p.y, `${p.id} y in range`).toBeLessThanOrEqual(1);
-    }
+    /*
+     * Collected, not asserted per point. Six expects across 4,000+ points is
+     * 25,000 assertions, each building its own message string whether or not
+     * it fails — which took this test over the 5s timeout. Checking in plain
+     * JS and asserting once is far quicker, and names every bad point instead
+     * of stopping at the first.
+     */
+    const bad = points
+      .filter(
+        (p) =>
+          !Number.isFinite(p.x) ||
+          !Number.isFinite(p.y) ||
+          p.x < 0 ||
+          p.x > 1 ||
+          p.y < 0 ||
+          p.y > 1,
+      )
+      .map((p) => `${p.id} (${p.x}, ${p.y})`);
+
+    expect(bad, "points outside the 0-1 unit square").toEqual([]);
   });
 
   it("keeps ids unique, since the map keys markers by them", () => {

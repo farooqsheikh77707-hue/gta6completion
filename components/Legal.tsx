@@ -11,6 +11,11 @@ import { CONTACT_EMAIL, LEGAL_UPDATED } from "@/lib/site-config";
  * yet". Four pages repeating the same facts in four slightly different forms
  * is how a privacy policy ends up contradicting a cookie policy, and a reader
  * who spots that stops believing either.
+ *
+ * The correction form is described rather than quoted. Its own heading is
+ * still English — components/SubmitEvidence.tsx is phase 3 — and quoting a
+ * Spanish label a reader will not find on the page would be a small lie on
+ * the one set of pages that cannot afford any.
  */
 
 export function LegalHeader({
@@ -25,7 +30,7 @@ export function LegalHeader({
       <h1 className="pt-6 text-page-title">{title}</h1>
       <p className="mt-2 text-sm text-muted">{summary}</p>
       <p className="mt-3 text-xs text-muted">
-        Last updated {formatDate(LEGAL_UPDATED)}.
+        Última actualización: {formatDate(LEGAL_UPDATED)}.
       </p>
     </>
   );
@@ -77,27 +82,27 @@ export function ContactLine() {
   if (CONTACT_EMAIL === "") {
     return (
       <p>
-        There is no published email address yet. Until there is, the quickest
-        route is the &ldquo;Something wrong?&rdquo; form at the bottom of any
-        requirement, mission, collectible, card, vehicle or trophy page. It
-        builds a tidy report of what you think is wrong, which you can copy and
-        send wherever you like.
+        Todavía no hay una dirección de correo publicada. Mientras no la haya,
+        la vía más rápida es el formulario de correcciones que encontrarás al
+        final de cualquier página de requisito, misión, coleccionable, carta,
+        vehículo o trofeo. Prepara un informe ordenado de lo que crees que está
+        mal, y tú decides a dónde lo envías.
       </p>
     );
   }
 
   return (
     <p>
-      Email{" "}
+      Escribe a{" "}
       <a
         href={`mailto:${CONTACT_EMAIL}`}
         className="text-accent hover:underline"
       >
         {CONTACT_EMAIL}
       </a>
-      . For a correction to one page, the &ldquo;Something wrong?&rdquo; form
-      at the bottom of that page is faster. It gathers the page, the item and
-      the content version for you.
+      . Para corregir algo de una página concreta, el formulario de
+      correcciones del final de esa página es más rápido: incluye por ti la
+      página, el elemento y la versión de los datos.
     </p>
   );
 }
@@ -108,7 +113,7 @@ export function LegalFooterNav({ current }: { current: string }) {
   return (
     <nav className="mt-10 border-t border-line pt-5 text-sm">
       <p className="text-xs text-muted/70 uppercase tracking-wide">
-        Also here
+        También aquí
       </p>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {pages.map((page) => (

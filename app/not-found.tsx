@@ -1,37 +1,42 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { ui } from "@/lib/ui";
+
 /**
  * No canonical link here on purpose: a 404 should not nominate itself, or any
  * other page, as the canonical version of a URL that does not exist. `follow`
  * stays on so the links out are still crawled.
+ *
+ * This is the one page nobody chooses to visit, which is why it was still in
+ * English after the rest of the chrome was translated — nothing links to it,
+ * so reading the site never shows it. It is reached by every mistyped or
+ * retired URL, so it is as much a first impression as the header.
  */
 export const metadata: Metadata = {
-  title: "Page not found",
-  description:
-    "That page is not here. The category may have been renamed, or it may not be published yet. Your saved progress is untouched.",
+  title: ui.notFound.title,
+  description: `${ui.notFound.heading}. ${ui.notFound.body}`,
   robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
+  // Paths, not literals: a retired English URL redirects, but a slug that
+  // moves again should not leave three dead links on the 404 page itself.
+  const ways = [
+    { href: PATHS.home, label: ui.nav.sections.overview },
+    { href: PENDING_PATHS.search, label: ui.search.label },
+    { href: PATHS.completion, label: ui.search.kinds.requirement },
+  ];
+
   return (
     <div className="py-16 text-center">
-      <h1 className="text-page-title">That page isn&rsquo;t here</h1>
-      <p className="mt-2 text-sm text-muted">
-        The category may have been renamed, or it isn&rsquo;t published yet.
-        Your saved progress is untouched.
-      </p>
+      <h1 className="text-page-title">{ui.notFound.heading}</h1>
+      <p className="mt-2 text-sm text-muted">{ui.notFound.body}</p>
 
-      <nav aria-label="Where to go instead" className="mt-5">
+      <nav aria-label={ui.notFound.ariaNav} className="mt-5">
         <ul className="flex flex-wrap justify-center gap-2 text-sm">
-          {[
-            { href: "/", label: "Overview" },
-            { href: "/search", label: "Search" },
-            {
-              href: "/gta-6-100-por-ciento",
-              label: "100% requirements",
-            },
-          ].map((entry) => (
+          {ways.map((entry) => (
             <li key={entry.href}>
               <Link
                 href={entry.href}

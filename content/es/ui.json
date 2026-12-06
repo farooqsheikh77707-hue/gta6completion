@@ -4,6 +4,8 @@
     "ariaMain": "Principal",
     "ariaSections": "Secciones",
     "ariaAllSections": "Todas las secciones",
+    "ariaHome": "{brand}, inicio",
+    "ariaSectionPages": "Páginas de {section}",
     "menu": "Menú",
     "close": "Cerrar",
     "sections": {
@@ -51,6 +53,35 @@
     "reviewed": "Fuentes revisadas por última vez el {date}.",
     "disclaimer": "Herramienta no oficial hecha por aficionados. Sin relación con Rockstar Games ni Take-Two Interactive, y sin su respaldo.",
     "provenance": "Todo lo que ves aquí lo escribimos nosotros, comparando guías publicadas entre sí y comprobándolas por nuestra cuenta. Nada viene de filtraciones ni de datos extraídos del juego, y no copiamos texto de otras webs."
+  },
+
+  "search": {
+    "label": "Buscar",
+    "ariaDialog": "Buscar en Completion Atlas",
+    "ariaQuery": "Texto de búsqueda",
+    "placeholder": "Busca misiones, coleccionables, requisitos…",
+    "hint": "Escribe al menos dos caracteres. Pulsa Escape para cerrar.",
+    "searching": "Buscando…",
+    "unavailable": "La búsqueda no está disponible ahora mismo.",
+    "openPage": "Abrir la página de búsqueda",
+    "noMatch": "No hay resultados. Los nombres que ocultamos por spoilers no se encuentran por su nombre real.",
+    "seeAll": "Ver todos los resultados de «{term}»",
+    "hidden": "Oculto por spoilers",
+    "kinds": {
+      "mission": "Misiones",
+      "collectible": "Coleccionables",
+      "activity": "Actividades",
+      "catalogue": "Catálogo",
+      "requirement": "Requisitos del 100%",
+      "trophy": "Trofeos"
+    }
+  },
+
+  "notFound": {
+    "title": "Página no encontrada",
+    "heading": "Esa página no está aquí",
+    "body": "Puede que la categoría haya cambiado de nombre o que todavía no esté publicada. Tu progreso guardado no se ha tocado.",
+    "ariaNav": "Adónde ir en su lugar"
   },
 
   "legal": {

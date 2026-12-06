@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { cx } from "@/lib/cx";
 import { NAV_SECTIONS, activeSectionId, isActiveLink } from "@/lib/nav";
 import { siteConfig } from "@/lib/site-config";
-import { ui } from "@/lib/ui";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * One header, on every route. There has only ever been one — the thing that
@@ -50,7 +50,7 @@ export function GlobalHeader() {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-ink"
       >
-        Skip to content
+        {ui.common.skipToContent}
       </a>
 
       <header className="z-30 border-b border-line bg-bg/95 backdrop-blur-sm md:sticky md:top-0">
@@ -58,7 +58,11 @@ export function GlobalHeader() {
           {/* The lockup, not the brand string in a bold weight. The display
               face has one weight, so `font-bold` here was asking the browser
               to synthesise one — which thickens the serifs unevenly. */}
-          <Link href="/" className="shrink-0" aria-label={`${siteConfig.brand} home`}>
+          <Link
+            href="/"
+            className="shrink-0"
+            aria-label={fill(ui.nav.ariaHome, { brand: siteConfig.brand })}
+          >
             <LogoLockup />
           </Link>
 
@@ -112,7 +116,9 @@ export function GlobalHeader() {
       {secondary.length > 0 ? (
         <div className="hidden border-b border-line bg-surface md:block">
           <nav
-            aria-label={`${current?.label ?? ""} pages`}
+            aria-label={fill(ui.nav.ariaSectionPages, {
+              section: current?.label ?? "",
+            })}
             className="mx-auto w-full max-w-wide px-4"
           >
             <ul className="flex flex-wrap items-center gap-x-1 gap-y-0.5 py-1.5 text-sm">

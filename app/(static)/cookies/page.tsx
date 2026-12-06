@@ -10,13 +10,14 @@ import {
   LegalSection,
   Out,
 } from "@/components/Legal";
+import { PATHS } from "@/lib/paths";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { ADS_ENABLED, ANALYTICS_ENABLED, siteConfig } from "@/lib/site-config";
 
-const TITLE = "Cookie Policy";
+const TITLE = "Política de cookies";
 const DESCRIPTION =
-  "Every cookie and browser storage key this GTA 6 tracker can set, what each one is for, and how to clear or refuse them. The tracker itself sets no cookies.";
-const PATH = "/cookies";
+  "Todas las cookies y claves de almacenamiento que este rastreador de GTA 6 puede usar, para qué sirve cada una y cómo borrarlas o rechazarlas.";
+const PATH = PATHS.cookies;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${TITLE} – ${siteConfig.brand}`,
@@ -32,6 +33,10 @@ export const metadata: Metadata = buildPageMetadata({
  * name below is one this codebase actually writes, which means the page can be
  * checked against the source — and when a key is added or renamed, the honest
  * thing is to change this page in the same commit.
+ *
+ * The key names stay in English because they are identifiers, not prose: a
+ * reader comparing this table against their browser's storage inspector has to
+ * see the same string in both places. Everything describing them is Spanish.
  *
  * The distinction the page keeps making — cookie versus local storage — is not
  * pedantry. Cookies travel with every request; these keys never leave the
@@ -50,56 +55,56 @@ type Row = {
 const OWN_STORAGE: readonly Row[] = [
   {
     name: "gta6-progress",
-    kind: "IndexedDB (database gta6-tracker), with local storage as a fallback",
+    kind: "IndexedDB (base de datos gta6-tracker), con el almacenamiento local como respaldo",
     purpose:
-      "Your ticked items, counter values, playthroughs and settings — including spoiler protection. This is the tracker.",
-    life: "Until you delete it",
+      "Los elementos que has marcado, los contadores, tus partidas y tus ajustes, incluida la protección contra spoilers. Esto es el rastreador.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-progress-backup",
-    kind: "Local storage",
+    kind: "Almacenamiento local",
     purpose:
-      "A rolling copy of the above, so a failed save or a bad import can be undone.",
-    life: "Until you delete it",
+      "Una copia rotativa de lo anterior, para poder deshacer un guardado fallido o una importación que haya salido mal.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-progress-replaced",
-    kind: "Local storage",
+    kind: "Almacenamiento local",
     purpose:
-      "The progress that an import replaced, kept so the import can be reversed.",
-    life: "Until you delete it",
+      "El progreso que sustituyó una importación, guardado para poder revertirla.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-cards",
-    kind: "Local storage",
-    purpose: "Which collectible cards you have ticked.",
-    life: "Until you delete it",
+    kind: "Almacenamiento local",
+    purpose: "Qué cartas coleccionables has marcado.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-vehicles",
-    kind: "Local storage",
-    purpose: "Which vehicles you have ticked.",
-    life: "Until you delete it",
+    kind: "Almacenamiento local",
+    purpose: "Qué vehículos has marcado.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-theme",
-    kind: "Local storage",
+    kind: "Almacenamiento local",
     purpose:
-      "Light or dark. Read before the page paints, so the site does not flash the wrong colour at you.",
-    life: "Until you delete it",
+      "Tema claro u oscuro. Se lee antes de dibujar la página, para que el sitio no te muestre un color y luego otro.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-backup-reminder",
-    kind: "Local storage",
-    purpose: "When you were last reminded to export a backup.",
-    life: "Until you delete it",
+    kind: "Almacenamiento local",
+    purpose: "Cuándo se te recordó por última vez que exportaras una copia.",
+    life: "Hasta que lo borres",
   },
   {
     name: "gta6-storage-probe",
-    kind: "Local storage",
+    kind: "Almacenamiento local",
     purpose:
-      "A one-off test write, used to find out whether saving works in your browser before the tracker promises that it does. Removed immediately.",
-    life: "Deleted the moment it is read",
+      "Una escritura de prueba, para comprobar si guardar funciona en tu navegador antes de que el rastreador te prometa que sí. Se elimina al instante.",
+    life: "Se borra en el momento en que se lee",
   },
 ];
 
@@ -107,53 +112,55 @@ export default function CookiesPage() {
   return (
     <Container>
       <LegalHeader
-        title="Cookie policy"
-        summary="The full list of what this site stores in your browser, name by name, and how to get rid of any of it."
+        title="Política de cookies"
+        summary="La lista completa de lo que este sitio guarda en tu navegador, nombre por nombre, y cómo deshacerte de cualquiera de esas cosas."
       />
 
-      <LegalSection heading="The short version">
+      <LegalSection heading="Lo esencial">
         <p>
-          The tracker sets <strong>no cookies</strong>. It saves your progress
-          using local storage and IndexedDB, which stay on your device and are
-          never sent with a web request.
+          El rastreador no usa <strong>ninguna cookie</strong>. Guarda tu
+          progreso con el almacenamiento local y con IndexedDB, que se quedan
+          en tu dispositivo y nunca se envían con una petición web.
         </p>
         <p>
           {ADS_ENABLED
-            ? "Cookies on this site come from Google, which serves the ads."
-            : "Cookies will appear here only when advertising is switched on, and they will be Google's, not ours."}{" "}
+            ? "Las cookies de este sitio vienen de Google, que es quien sirve la publicidad."
+            : "Aquí solo aparecerán cookies cuando se active la publicidad, y serán de Google, no nuestras."}{" "}
           {ANALYTICS_ENABLED
-            ? "The visit counter is cookieless."
-            : "No measurement script is loaded at the moment."}
+            ? "El contador de visitas no usa cookies."
+            : "Ahora mismo no se carga ninguna herramienta de medición."}
         </p>
       </LegalSection>
 
-      <LegalSection heading="Cookies versus browser storage">
+      <LegalSection heading="Cookies y almacenamiento del navegador no son lo mismo">
+        <p>Son dos cosas distintas, y la diferencia importa.</p>
         <p>
-          These are two different things, and the difference matters.
+          Una <strong>cookie</strong> se adjunta a cada petición que tu
+          navegador hace a un sitio, así que el servidor la ve. Eso es
+          justamente lo que hace que las cookies sirvan para seguir a la gente.
         </p>
         <p>
-          A <strong>cookie</strong> is attached to every request your browser
-          makes to a site, so a server sees it. That is what makes cookies
-          useful for tracking people.
-        </p>
-        <p>
-          <strong>Local storage</strong> and <strong>IndexedDB</strong> are a
-          private drawer in your browser. Code running on the page can read
-          them; nothing is attached to a request, and no server receives them
-          unless a page deliberately sends them. This tracker does not send
-          them.
+          El <strong>almacenamiento local</strong> e <strong>IndexedDB</strong>{" "}
+          son como un cajón privado dentro de tu navegador. El código que se
+          ejecuta en la página puede leerlos, pero no se adjuntan a ninguna
+          petición y ningún servidor los recibe a menos que una página los
+          envíe a propósito. Este rastreador no los envía.
         </p>
       </LegalSection>
 
-      <LegalSection heading="What this site stores itself">
+      <LegalSection heading="Lo que este sitio guarda por su cuenta">
+        <p className="text-xs text-muted/70">
+          Los nombres van en inglés porque son identificadores: son la misma
+          cadena que verás si abres el almacenamiento de tu navegador.
+        </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-line text-ink">
-                <th className="py-2 pr-3 font-semibold">Name</th>
-                <th className="py-2 pr-3 font-semibold">Kind</th>
-                <th className="py-2 pr-3 font-semibold">What it is for</th>
-                <th className="py-2 font-semibold">How long</th>
+                <th className="py-2 pr-3 font-semibold">Nombre</th>
+                <th className="py-2 pr-3 font-semibold">Tipo</th>
+                <th className="py-2 pr-3 font-semibold">Para qué sirve</th>
+                <th className="py-2 font-semibold">Cuánto dura</th>
               </tr>
             </thead>
             <tbody>
@@ -171,110 +178,114 @@ export default function CookiesPage() {
           </table>
         </div>
         <p className="mt-3">
-          Every one of these is needed for the tracker to do its job. None of
-          them is used to advertise to you or to recognise you on another site.
+          Cada una de estas cosas hace falta para que el rastreador funcione.
+          Ninguna se usa para mostrarte publicidad ni para reconocerte en otro
+          sitio.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Advertising cookies">
+      <LegalSection heading="Cookies de publicidad">
         <p>
           {ADS_ENABLED
-            ? "Ads here are served by Google AdSense, and Google sets cookies to do that."
-            : "When advertising is switched on it will be Google AdSense, and Google will set cookies to serve the ads. Nothing of the kind is set today."}{" "}
-          Those cookies are Google&rsquo;s, not ours: we cannot read them and we
-          cannot list them, because Google can change them at any time.
+            ? "Los anuncios de aquí los sirve Google AdSense, y Google pone cookies para hacerlo."
+            : "Cuando se active la publicidad será con Google AdSense, y Google pondrá cookies para servir los anuncios. Hoy no se pone nada de eso."}{" "}
+          Esas cookies son de Google, no nuestras: no podemos leerlas ni
+          enumerarlas, porque Google puede cambiarlas en cualquier momento.
         </p>
-        <p>What they are used for:</p>
+        <p>Para qué se usan:</p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>choosing which ad to show you;</li>
+          <li>elegir qué anuncio mostrarte;</li>
           <li>
-            choosing ads based on your earlier visits to this site or other
-            sites, which is what &ldquo;personalised&rdquo; means;
+            elegir anuncios según tus visitas anteriores a este sitio o a otros,
+            que es lo que significa &laquo;personalizado&raquo;;
           </li>
-          <li>limiting how often you see the same ad;</li>
-          <li>spotting invalid clicks and fraud.</li>
+          <li>limitar cuántas veces ves el mismo anuncio;</li>
+          <li>detectar clics no válidos y fraude.</li>
         </ul>
         <p>
-          You can turn personalisation off without leaving the site working any
-          less well:
+          Puedes desactivar la personalización sin que el sitio funcione peor:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
             <Out href="https://www.google.com/settings/ads">
-              Google Ads Settings
+              Configuración de anuncios de Google
             </Out>{" "}
-            — turn off personalised ads across Google&rsquo;s services.
+            — desactiva los anuncios personalizados en todos los servicios de
+            Google.
           </li>
           <li>
             <Out href="https://www.aboutads.info/choices/">
               aboutads.info/choices
             </Out>{" "}
-            — opt out of many ad networks at once.
+            — para darte de baja de muchas redes de publicidad a la vez.
           </li>
           <li>
             <Out href="https://www.youronlinechoices.eu/">
               youronlinechoices.eu
             </Out>{" "}
-            — the same thing, for Europe.
+            — lo mismo, para Europa.
           </li>
           <li>
             <Out href="https://policies.google.com/technologies/partner-sites">
-              How Google uses information from sites that use its services
+              Cómo usa Google la información de los sitios que utilizan sus
+              servicios
             </Out>{" "}
-            — Google&rsquo;s own explanation.
+            — la explicación de Google.
           </li>
         </ul>
       </LegalSection>
 
-      <LegalSection heading="Consent, if the law where you are requires it">
+      <LegalSection heading="Consentimiento, si la ley de donde estás lo exige">
         <p>
-          In Europe, the UK and anywhere else with the same rule, a notice is
-          shown before any advertising or personalisation cookie is set, and
-          nothing of that kind is set until you choose. You can change your mind
-          later from the same notice.
+          En Europa, en el Reino Unido y en cualquier otro lugar con la misma
+          norma, se muestra un aviso antes de poner cualquier cookie de
+          publicidad o de personalización, y no se pone ninguna de ese tipo
+          hasta que tú elijas. Puedes cambiar de opinión más tarde desde el
+          mismo aviso.
         </p>
         <p>
-          Refusing costs you nothing here. Every feature — the checklist, the
-          map, share links, exports — works without a single cookie, because
-          your progress is kept by your own browser.
+          Rechazarlas no te cuesta nada aquí. Todo —la lista, el mapa, los
+          enlaces para compartir, las exportaciones— funciona sin una sola
+          cookie, porque tu progreso lo guarda tu propio navegador.
         </p>
       </LegalSection>
 
-      <LegalSection heading="How to clear or block all of it">
+      <LegalSection heading="Cómo borrarlo o bloquearlo todo">
         <p>
-          <strong>Clearing what this site stored.</strong> Use your
-          browser&rsquo;s &ldquo;clear site data&rdquo; or &ldquo;cookies and
-          site data&rdquo; option for this site. That deletes everything in the
-          table above.
+          <strong>Borrar lo que ha guardado este sitio.</strong> Usa la opción
+          de tu navegador para eliminar los datos del sitio, o las cookies y
+          datos de sitios, en el caso de esta página. Eso borra todo lo de la
+          tabla de arriba.
         </p>
         <p>
-          One warning worth reading twice: that also deletes your progress, and
-          there is no copy of it anywhere else.{" "}
-          <Link href="/" className="text-accent hover:underline">
-            Export a backup
+          Un aviso que conviene leer dos veces: eso borra también tu progreso,
+          y no hay ninguna copia en ningún otro sitio.{" "}
+          <Link href={PATHS.home} className="text-accent hover:underline">
+            Exporta una copia de seguridad
           </Link>{" "}
-          first if you want to keep it.
+          antes si quieres conservarlo.
         </p>
         <p>
-          <strong>Blocking cookies.</strong> Every browser can block
-          third-party cookies, and most now do by default. Blocking them does
-          not break anything on this site.
+          <strong>Bloquear las cookies.</strong> Todos los navegadores pueden
+          bloquear las cookies de terceros, y casi todos ya lo hacen por
+          defecto. Bloquearlas no rompe nada de este sitio.
         </p>
         <p>
-          Private or incognito windows throw all of it away when you close
-          them, progress included.
+          Las ventanas privadas o de incógnito tiran todo esto cuando las
+          cierras, tu progreso incluido.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Changes">
+      <LegalSection heading="Cambios">
         <p>
-          If a storage key is added, renamed or dropped, this table changes with
-          it, and the date at the top moves. The list is meant to be checkable
-          against the site, not a summary of it.
+          Si se añade, se renombra o se elimina una clave de almacenamiento,
+          esta tabla cambia con ella y la fecha de arriba se mueve. La lista
+          está pensada para que puedas comprobarla contra el sitio, no para ser
+          un resumen de él.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Contact">
+      <LegalSection heading="Contacto">
         <ContactLine />
       </LegalSection>
 

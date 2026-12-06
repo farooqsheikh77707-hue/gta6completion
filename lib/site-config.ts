@@ -91,18 +91,14 @@ export const siteConfig = {
    * the freshness cue is wanted back.
    */
   showUpdatedInHomeTitle: false,
-  /**
-   * The required disclaimer, in English.
-   *
-   * There is now a Spanish one too, in `content/es/ui.json` as
-   * `footer.disclaimer`, and the footer uses that. This one is still here
-   * because the four legal pages that render it are still in English. That is
-   * two copies of the same statement, which is one too many: delete this and
-   * point those pages at the dictionary as part of translating them. Until
-   * then, a change to the wording has to be made in both places.
+  /*
+   * The required disclaimer used to live here, in English, and is now the
+   * single Spanish copy in `content/es/ui.json` as `footer.disclaimer`. It was
+   * duplicated across both for exactly as long as the legal pages were still
+   * English; with those translated there is one statement in one place again,
+   * which is the only arrangement where a change to the wording cannot leave
+   * half the site saying something else.
    */
-  disclaimer:
-    "Unofficial fan-made tool. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.",
 } as const;
 
 export function absoluteUrl(path: string): string {

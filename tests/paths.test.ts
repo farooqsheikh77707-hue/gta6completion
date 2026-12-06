@@ -7,7 +7,6 @@ import { LEGAL_PAGES } from "@/lib/legal";
 import {
   awaitingTranslation,
   PATHS,
-  PENDING_LEGAL_PATHS,
   PENDING_PATHS,
   RENAMED,
   RETIRED_PREFIXES,
@@ -165,12 +164,18 @@ describe("the translation gate", () => {
   });
 
   it("holds back everything still in English", () => {
-    for (const value of [
-      ...Object.values(PENDING_PATHS),
-      ...PENDING_LEGAL_PATHS,
-    ]) {
+    for (const value of Object.values(PENDING_PATHS)) {
       expect(awaitingTranslation(value), value).toBe(true);
       expect(awaitingTranslation(`${value}/anything`), value).toBe(true);
+    }
+  });
+
+  it("no longer holds back the policy pages", () => {
+    // They were the first entries on the pending list and came off it by
+    // being translated, which is what coming off the list means. A reader
+    // cannot consent to a cookie policy they cannot read.
+    for (const page of LEGAL_PAGES) {
+      expect(awaitingTranslation(page.path), page.path).toBe(false);
     }
   });
 
@@ -186,10 +191,25 @@ describe("the translation gate", () => {
     expect(awaitingTranslation("/missions-faq")).toBe(false);
   });
 
-  it("keeps its legal list in step with lib/legal.ts", () => {
-    const real = LEGAL_PAGES.map((page) => page.path);
-    for (const value of PENDING_LEGAL_PATHS) {
-      expect(real, `${value} is not a legal page`).toContain(value);
+  it("gates nothing that does not exist", () => {
+    // A pending prefix with no page behind it would gate nothing while looking
+    // like it gated something — the failure mode that is invisible until the
+    // day somebody wonders why a translated page is still not indexed.
+    for (const value of Object.values(PENDING_PATHS)) {
+      expect(
+        fs.existsSync(path.join(ROOT, "app")),
+        "app/ is missing",
+      ).toBe(true);
+      const found = sources(APP).some((file) => {
+        const url = path
+          .relative(APP, file)
+          .replace(/\\/g, "/")
+          .replace(/\/page\.tsx$/, "")
+          .replace(/\([^/]+\)\//g, "")
+          .replace(/\/\[.*$/, "");
+        return `/${url}` === value;
+      });
+      expect(found, `${value} is gated but has no page`).toBe(true);
     }
   });
 });

@@ -45,6 +45,17 @@ export const PATHS = {
 
   completion: "/gta-6-100-por-ciento",
   trophies: "/trofeos",
+
+  /*
+   * The policy pages. `/cookies` keeps its slug because "cookies" is the word
+   * Spanish uses too — translating it to "galletas" would be both wrong and
+   * unsearchable.
+   */
+  privacy: "/privacidad",
+  cookies: "/cookies",
+  terms: "/terminos",
+  disclaimer: "/aviso-legal",
+  contact: "/contacto",
 } as const;
 
 /** Routes still in English, each one a later phase. Listed so nothing is lost. */
@@ -67,21 +78,6 @@ export const PENDING_PATHS = {
 } as const;
 
 /**
- * The legal pages, which are still in English.
- *
- * `lib/legal.ts` owns their order and their labels; this is only the list of
- * paths whose *copy* has not been translated yet, and
- * `tests/paths.test.ts` fails if the two lists drift apart.
- */
-const PENDING_LEGAL = [
-  "/privacy",
-  "/cookies",
-  "/terms",
-  "/disclaimer",
-  "/contact",
-] as const;
-
-/**
  * True while a route's copy is still English.
  *
  * `buildPageMetadata` reads this and refuses to mark the page indexable, even
@@ -91,23 +87,16 @@ const PENDING_LEGAL = [
  * A page comes off this list by being translated, which is what makes the list
  * a to-do rather than a permanent exclusion.
  *
- * The legal pages are the most pressing entry. A reader cannot consent to a
- * cookie policy they cannot read, and AdSense review expects the policies to
- * be in the language of the site.
+ * The five policy pages were the first entries here and are now translated,
+ * so they have come off the list — which is what coming off the list is for.
  */
 export function awaitingTranslation(path: string): boolean {
   const clean = path.replace(/[?#].*$/, "").replace(/\/+$/, "") || "/";
-  const pending: readonly string[] = [
-    ...Object.values(PENDING_PATHS),
-    ...PENDING_LEGAL,
-  ];
+  const pending: readonly string[] = Object.values(PENDING_PATHS);
   return pending.some(
     (prefix) => clean === prefix || clean.startsWith(`${prefix}/`),
   );
 }
-
-/** Exported for the test that keeps this in step with lib/legal.ts. */
-export const PENDING_LEGAL_PATHS: readonly string[] = PENDING_LEGAL;
 
 export function cardSetPath(slug: string): string {
   return `${PATHS.cards}/${slug}`;
@@ -156,6 +145,10 @@ export const RENAMED: readonly { from: string; to: string }[] = [
   { from: OLD("/vehi", "cles"), to: PATHS.vehicles },
   { from: OLD("/gta-6-100", "-percent-completion"), to: PATHS.completion },
   { from: OLD("/trop", "hies"), to: PATHS.trophies },
+  { from: OLD("/priv", "acy"), to: PATHS.privacy },
+  { from: OLD("/ter", "ms"), to: PATHS.terms },
+  { from: OLD("/discl", "aimer"), to: PATHS.disclaimer },
+  { from: OLD("/con", "tact"), to: PATHS.contact },
 ] as const;
 
 /**

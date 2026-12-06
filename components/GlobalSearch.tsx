@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cx } from "@/lib/cx";
+import { PENDING_PATHS } from "@/lib/paths";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The command palette. Ctrl+K (or ⌘K) and `/` from anywhere.
@@ -33,14 +35,7 @@ type ApiResult = {
   url: string;
 };
 
-const KIND_LABEL: Record<string, string> = {
-  mission: "Missions",
-  collectible: "Collectibles",
-  activity: "Activities",
-  catalogue: "Catalogue",
-  requirement: "100% requirements",
-  trophy: "Trophies",
-};
+const KIND_LABEL: Record<string, string> = ui.search.kinds;
 
 /** Stable order, so results do not reshuffle between keystrokes. */
 const KIND_ORDER = [
@@ -170,7 +165,7 @@ export function GlobalSearch() {
       if (flat.length > 0) go(flat[cursor]);
       else if (term !== "") {
         hide();
-        router.push(`/search?q=${encodeURIComponent(term)}`);
+        router.push(`${PENDING_PATHS.search}?q=${encodeURIComponent(term)}`);
       }
     }
   }
@@ -183,7 +178,7 @@ export function GlobalSearch() {
         className="row-tap flex min-w-0 flex-1 items-center gap-2 rounded-card border border-line-strong bg-surface px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink md:max-w-xs"
       >
         <SearchIcon />
-        <span className="truncate">Search</span>
+        <span className="truncate">{ui.search.label}</span>
         <kbd className="ml-auto hidden shrink-0 rounded border border-line px-1.5 py-0.5 text-[10px] text-muted md:inline">
           Ctrl K
         </kbd>
@@ -192,7 +187,7 @@ export function GlobalSearch() {
       <dialog
         ref={dialogRef}
         onClose={() => setOpen(false)}
-        aria-label="Search Completion Atlas"
+        aria-label={ui.search.ariaDialog}
         className={cx(
           "m-0 w-full max-w-xl rounded-card border border-line-strong bg-surface p-0 text-ink",
           // Centred near the top, where a palette belongs, and full-width on
@@ -210,8 +205,8 @@ export function GlobalSearch() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onInputKeyDown}
-            placeholder="Search missions, collectibles, requirements…"
-            aria-label="Search query"
+            placeholder={ui.search.placeholder}
+            aria-label={ui.search.ariaQuery}
             // 16px minimum, or iOS Safari zooms the whole page on focus.
             className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none placeholder:text-muted"
           />
@@ -220,33 +215,30 @@ export function GlobalSearch() {
             onClick={hide}
             className="row-tap shrink-0 rounded px-2 text-xs text-muted hover:text-ink"
           >
-            Close
+            {ui.nav.close}
           </button>
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto overscroll-contain p-2">
           {!searchable ? (
-            <p className="px-2 py-3 text-sm text-muted">
-              Type at least two characters. Press Escape to close.
-            </p>
+            <p className="px-2 py-3 text-sm text-muted">{ui.search.hint}</p>
           ) : failed ? (
             <p className="px-2 py-3 text-sm text-danger">
-              Search is unavailable right now.{" "}
+              {ui.search.unavailable}{" "}
               <a
                 className="underline"
-                href={`/search?q=${encodeURIComponent(term)}`}
+                href={`${PENDING_PATHS.search}?q=${encodeURIComponent(term)}`}
               >
-                Open the search page
+                {ui.search.openPage}
               </a>
               .
             </p>
           ) : loading && flat.length === 0 ? (
-            <p className="px-2 py-3 text-sm text-muted">Searching…</p>
-          ) : flat.length === 0 ? (
             <p className="px-2 py-3 text-sm text-muted">
-              Nothing matched. Names we hide for spoilers will not match on
-              their real name.
+              {ui.search.searching}
             </p>
+          ) : flat.length === 0 ? (
+            <p className="px-2 py-3 text-sm text-muted">{ui.search.noMatch}</p>
           ) : (
             <>
               {ordered.map((group) => (
@@ -288,10 +280,10 @@ export function GlobalSearch() {
               ))}
 
               <a
-                href={`/search?q=${encodeURIComponent(term)}`}
+                href={`${PENDING_PATHS.search}?q=${encodeURIComponent(term)}`}
                 className="row-tap flex items-center rounded px-2 text-sm text-accent hover:underline"
               >
-                See all results for “{term}”
+                {fill(ui.search.seeAll, { term })}
               </a>
             </>
           )}
@@ -308,7 +300,7 @@ export function GlobalSearch() {
  */
 function displayName(result: ApiResult): string {
   if (!result.spoiler) return result.name;
-  return result.placeholder ?? "Hidden for spoilers";
+  return result.placeholder ?? ui.search.hidden;
 }
 
 function groupResults(

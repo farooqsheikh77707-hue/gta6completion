@@ -11,6 +11,7 @@
  * people actually come looking for, contact last because it is the exit.
  */
 
+import { PATHS } from "./paths";
 import { ui } from "./ui";
 
 export type LegalPage = {
@@ -19,19 +20,10 @@ export type LegalPage = {
   label: string;
 };
 
-/*
- * Labels are Spanish; the pages themselves are not yet.
- *
- * That is a deliberate interim state, not an oversight. The paths are listed
- * in `awaitingTranslation()` in lib/paths.ts, so none of them can be indexed
- * while their copy is English, and a Spanish label on a Spanish site is the
- * right half of the job to do first — the footer has to read as one language.
- * Translating the five page bodies is the next phase's first task.
- */
 export const LEGAL_PAGES: readonly LegalPage[] = [
-  { path: "/privacy", label: ui.legal.privacy },
-  { path: "/cookies", label: ui.legal.cookies },
-  { path: "/terms", label: ui.legal.terms },
-  { path: "/disclaimer", label: ui.legal.disclaimer },
-  { path: "/contact", label: ui.legal.contact },
+  { path: PATHS.privacy, label: ui.legal.privacy },
+  { path: PATHS.cookies, label: ui.legal.cookies },
+  { path: PATHS.terms, label: ui.legal.terms },
+  { path: PATHS.disclaimer, label: ui.legal.disclaimer },
+  { path: PATHS.contact, label: ui.legal.contact },
 ] as const;

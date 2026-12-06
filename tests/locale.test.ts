@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { HTML_LANG, LOCALES, OG_LOCALE } from "@/lib/locale";
+import { formatDate } from "@/lib/seo";
 import type { SourceAgreement } from "@/lib/types";
 import { fill, term, termWithGloss, ui, unconfirmedTerms } from "@/lib/ui";
 
@@ -64,6 +65,21 @@ describe("the interface copy", () => {
     expect(empties).toEqual([]);
   });
 
+  /*
+   * The footer sentence was Spanish and the date inside it was not.
+   *
+   * formatDate hardcoded "en-GB", so every page — the privacy policy
+   * included — read "Fuentes revisadas por última vez el 5 December 2026".
+   * DATE_LOCALE existed and nothing used it. A half-translated sentence is
+   * worse than an English one: it reads as a bug rather than a language.
+   */
+  it("formats dates in the site's language", () => {
+    expect(formatDate("2026-12-05")).toBe("5 de diciembre de 2026");
+    expect(formatDate("2026-12-05")).not.toMatch(/December/);
+    // A bad date passes through rather than rendering "Invalid Date".
+    expect(formatDate("not-a-date")).toBe("not-a-date");
+  });
+
   it("fills placeholders, and leaves an unknown one visible", () => {
     expect(fill(ui.footer.reviewed, { date: "5 de diciembre de 2026" })).toContain(
       "5 de diciembre de 2026",
@@ -73,15 +89,30 @@ describe("the interface copy", () => {
     expect(fill("Hola {nombre}", {})).toBe("Hola {nombre}");
   });
 
+  /*
+   * The chrome is every page's first impression, so English left in it is
+   * worth more than a typo on one page.
+   *
+   * GlobalSearch.tsx is on this list because it was missed the first time
+   * round: the header, footer and bottom bar were translated and the search
+   * palette still said "Search", "Close" and "Type at least two characters"
+   * on all 774 pages. It was found by reading the built HTML, not by anything
+   * failing — which is the gap this test exists to close.
+   */
   it("carries no leftover English in the chrome", () => {
-    // The three components in the root layout, so these strings are on every
-    // page. Checked by name because a general English detector would fire on
-    // the game's own vocabulary, which stays English on purpose.
-    for (const file of ["Chrome.tsx", "BottomNav.tsx", "GlobalHeader.tsx"]) {
+    for (const file of [
+      "components/Chrome.tsx",
+      "components/BottomNav.tsx",
+      "components/GlobalHeader.tsx",
+      "components/GlobalSearch.tsx",
+      // Nothing links here, so reading the site never surfaces it. It is
+      // reached by every mistyped and every retired URL.
+      "app/not-found.tsx",
+    ]) {
       // Comments stripped first. Chrome.tsx explains an old layout bug by
       // quoting the column it happened to — "Explore" — and a check that
       // cannot tell prose from markup would make that comment unwritable.
-      const source = read("components", file)
+      const source = read(...file.split("/"))
         .replace(/\/\*[\s\S]*?\*\//g, " ")
         .replace(/^\s*\/\/.*$/gm, " ");
 
@@ -98,6 +129,28 @@ describe("the interface copy", () => {
         '"Sections"',
         '"All sections"',
         '"What has changed"',
+        '"Skip to content"',
+        '"Search Completion Atlas"',
+        '"Search query"',
+        "Type at least two characters",
+        "Searching…",
+        "Nothing matched",
+        "Open the search page",
+        "Search missions, collectibles, requirements",
+        "See all results for",
+        "Hidden for spoilers",
+        "home`",
+        "pages`",
+        '"Collectibles"',
+        '"Activities"',
+        '"Catalogue"',
+        '"Trophies"',
+        '"100% requirements"',
+        '"Overview"',
+        "Page not found",
+        "may have been renamed",
+        "isn&rsquo;t here",
+        "Where to go instead",
       ]) {
         expect(source, `${file} still has ${english}`).not.toContain(english);
       }
