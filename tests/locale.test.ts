@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { HTML_LANG, LOCALES, OG_LOCALE } from "@/lib/locale";
 import { formatDate } from "@/lib/seo";
+import { submissionBody, submissionTitle } from "@/lib/submission";
+import type { Submission } from "@/lib/submission";
 import type { SourceAgreement, VerificationStatus } from "@/lib/types";
 import { fill, term, termWithGloss, ui, unconfirmedTerms } from "@/lib/ui";
 
@@ -22,6 +24,16 @@ const read = (...parts: string[]) =>
   fs.readFileSync(path.join(ROOT, ...parts), "utf8");
 
 const AGREEMENTS: SourceAgreement[] = ["three-plus", "two", "one", "conflict"];
+
+const SAMPLE: Submission = {
+  entityId: "flamencos",
+  entityName: "Flamencos",
+  path: "/cartas",
+  kind: "correction",
+  platform: "ps5",
+  note: "Está detrás del puerto, no delante.",
+  contentVersion: 53,
+};
 
 describe("the site language", () => {
   it("is Spanish, with no second locale pretending to exist", () => {
@@ -189,6 +201,105 @@ describe("the agreement wording", () => {
   it("gives every level a distinct label", () => {
     const labels = AGREEMENTS.map(agreementLabel);
     expect(new Set(labels).size).toBe(labels.length);
+  });
+});
+
+describe("the tracker machinery", () => {
+  /*
+   * The controls a visitor actually touches, on every high-intent page.
+   *
+   * These were found with a scanner over components/, not by reading: the
+   * filter dropdowns, the quantity stepper's aria-labels, the playthrough
+   * manager and the correction form were all still English after the chrome
+   * was done, and nothing failed. The needles below are the strings that
+   * were there, so a revert is caught rather than re-discovered.
+   */
+  it("carries no leftover English in the controls", () => {
+    for (const file of [
+      "components/Tracker.tsx",
+      "components/Requirements.tsx",
+      "components/ItemRow.tsx",
+      "components/PlaythroughSwitcher.tsx",
+      "components/SubmitEvidence.tsx",
+      "components/Notices.tsx",
+      "components/BackupReminder.tsx",
+      // On 767 of 773 pages, and it links to /how-it-works from every one of
+      // them -- so leaving it English sent Spanish readers into English.
+      "components/InfoSections.tsx",
+    ]) {
+      const source = read(...file.split("/"))
+        .replace(/\/\*[\s\S]*?\*\//g, " ")
+        .replace(/^\s*\/\/.*$/gm, " ");
+
+      for (const english of [
+        '"Show all"',
+        '"Remaining only"',
+        '"Completed only"',
+        '"Sources disagree"',
+        '"Any character"',
+        '"Not recorded"',
+        '"Not met yet"',
+        '"Set by hand"',
+        '"From your missions"',
+        '"Search by name"',
+        '"Filter items"',
+        '"Filter requirements"',
+        '"Filter by character"',
+        '"Spoiler-free mode"',
+        '"Do this first"',
+        '"Locks after"',
+        '"Permanent"',
+        '"Alternative"',
+        '"Removed"',
+        '"Switch to this"',
+        '"Rename"',
+        '"Archive"',
+        '"Unarchive"',
+        '"Copy the report"',
+        '"What you found"',
+        "One fewer for",
+        "One more for",
+        "Progress for",
+        "Reveal the name of",
+        "Nothing here matches your search",
+        "Everything here is checked off",
+        "Worth knowing",
+        "Removed since you checked",
+        "Overall completion of known items",
+        "Start another playthrough",
+        "You cannot archive your only playthrough",
+        "Something wrong, or confirmed it yourself",
+        "No account needed and nothing is stored",
+        "Progress can&rsquo;t be saved in this browser",
+        "Export a backup",
+        "Not now",
+        "Sources last reviewed",
+        "Compiled from published guides",
+        "spoilers and verification work",
+        "Recently updated",
+        "Related categories",
+        "content version",
+        "What counts toward 100%",
+        "How spoilers work",
+        "Where your progress lives",
+        "Unclear if it counts",
+      ]) {
+        expect(source, `${file} still has ${english}`).not.toContain(english);
+      }
+    }
+  });
+
+  it("keeps the report's machine-readable handle in English", () => {
+    // The visitor reads the body, so it is Spanish. The title's `kind` is a
+    // slug we triage by, and translating it would break that silently.
+    expect(submissionTitle(SAMPLE)).toBe("[correction] Flamencos");
+  });
+
+  it("writes the report the visitor sends in Spanish", () => {
+    const body = submissionBody(SAMPLE);
+    expect(body).toContain(ui.submit.report.entity);
+    expect(body).toContain(ui.submit.report.page);
+    expect(body).not.toMatch(/\bEntity:|\bPage:|\bContent version:/);
   });
 });
 

@@ -28,6 +28,7 @@ import {
   needsVerificationBadge,
 } from "@/lib/types";
 import type { VerificationStatus } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The in-game 100% checklist.
@@ -54,10 +55,10 @@ import type { VerificationStatus } from "@/lib/types";
 type RequirementFilter = "all" | "unmet" | "met" | "disputed";
 
 const FILTER_LABEL: Record<RequirementFilter, string> = {
-  all: "Show all",
-  unmet: "Not met yet",
-  met: "Met",
-  disputed: "Sources disagree",
+  all: ui.requirements.showAll,
+  unmet: ui.requirements.notMetYet,
+  met: ui.requirements.met,
+  disputed: ui.requirements.conflictsOnly,
 };
 
 function requirementDisagrees(requirement: Requirement): boolean {
@@ -122,8 +123,7 @@ export function Requirements({
   if (summary.total === 0) {
     return (
       <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-        The 100% requirements aren&rsquo;t published yet. They appear here once
-        each one has been cross-checked against several published sources.
+        {ui.requirements.notPublished}
       </p>
     );
   }
@@ -140,7 +140,7 @@ export function Requirements({
           <div className="min-w-0 flex-1">
             <div
               role="progressbar"
-              aria-label="Completion requirements met"
+              aria-label={ui.requirements.ariaMet}
               aria-valuemin={0}
               aria-valuemax={summary.total}
               aria-valuenow={summary.met}
@@ -154,13 +154,12 @@ export function Requirements({
               />
             </div>
             <p className="mt-1 text-xs text-muted">
-              requirements met. This is not the game&rsquo;s own completion
-              percentage.
+              {ui.requirements.metSuffix}
             </p>
           </div>
 
           <label className="shrink-0">
-            <span className="sr-only">Filter requirements</span>
+            <span className="sr-only">{ui.requirements.filterLabel}</span>
             <select
               value={filter}
               onChange={(event) =>
@@ -184,10 +183,10 @@ export function Requirements({
       {visibleGroups.length === 0 ? (
         <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
           {filter === "met"
-            ? "Nothing is met yet."
+            ? ui.requirements.noneMet
             : filter === "unmet"
-              ? "Every requirement here is met."
-              : "No requirement here has sources that disagree."}
+              ? ui.requirements.allMet
+              : ui.requirements.noConflicts}
         </p>
       ) : null}
 
@@ -269,7 +268,9 @@ function RequirementRow({ state }: { state: RequirementState }) {
           disabled={derived && met && !manuallyOverridden}
           style={{ accentColor: "var(--accent)" }}
           className="row-tap mt-0.5 size-5 shrink-0 cursor-pointer disabled:opacity-60"
-          aria-label={`${requirement.name}: mark as met`}
+          aria-label={fill(ui.requirements.markAsMet, {
+            name: requirement.name,
+          })}
         />
 
         <div className="min-w-0 flex-1">
@@ -300,8 +301,10 @@ function RequirementRow({ state }: { state: RequirementState }) {
                 <ConflictBadge conflicts={requirement.evidence.conflicts} />
               ) : null}
               {derived ? (
-                <Badge title="Follows from your mission checklist. Tick it by hand if you finished the story without tracking every mission.">
-                  {manuallyOverridden ? "Set by hand" : "From your missions"}
+                <Badge title={ui.requirements.fromMissionsHint}>
+                  {manuallyOverridden
+                    ? ui.requirements.setByHand
+                    : ui.requirements.fromMissions}
                 </Badge>
               ) : null}
             </span>
@@ -355,7 +358,7 @@ function AmountInput({
             type="button"
             onClick={() => onChange(value - 1)}
             disabled={value <= 0}
-            aria-label={`One fewer for ${requirement.name}`}
+            aria-label={fill(ui.item.oneFewer, { label: requirement.name })}
             className="row-tap w-9 shrink-0 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
           >
             <span aria-hidden="true">−</span>
@@ -364,7 +367,10 @@ function AmountInput({
 
         <label className="flex items-center gap-1">
           <span className="sr-only">
-            Amount for {requirement.name}, needs {requirement.required}
+            {fill(ui.requirements.amountFor, {
+              name: requirement.name,
+              required: String(requirement.required),
+            })}
           </span>
           {isCurrency ? (
             <span aria-hidden="true" className="text-sm text-muted">
@@ -387,7 +393,7 @@ function AmountInput({
             type="button"
             onClick={() => onChange(value + 1)}
             disabled={value >= requirement.required}
-            aria-label={`One more for ${requirement.name}`}
+            aria-label={fill(ui.item.oneMore, { label: requirement.name })}
             className="row-tap w-9 shrink-0 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
           >
             <span aria-hidden="true">+</span>

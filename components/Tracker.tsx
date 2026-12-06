@@ -17,8 +17,10 @@ import {
   computeCompletion,
 } from "@/lib/completion";
 import type { CompletionGroupInput, GroupCompletion } from "@/lib/completion";
+import { PENDING_PATHS } from "@/lib/paths";
 import { isDisputed } from "@/lib/types";
 import type { TrackedGroup } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The checklist itself.
@@ -60,7 +62,7 @@ export function Tracker({
   // Not "Being mapped — check back": that promised a list we had no date
   // for, in the most valuable space on the page.
   collapseGroups = false,
-  emptyMessage = "No full list has been published anywhere yet, so there is nothing to tick here.",
+  emptyMessage = ui.tracker.emptyDefault,
 }: {
   allGroups: CompletionGroupInput[];
   displayGroups: TrackedGroup[];
@@ -330,7 +332,7 @@ export function Tracker({
                         {section.conflict ? (
                           <p className="mt-1 border-l-2 border-disputed pl-2 text-[11px] text-muted">
                             <strong className="text-disputed">
-                              Worth knowing:
+                              {ui.tracker.worthKnowing}
                             </strong>{" "}
                             {section.conflict}
                           </p>
@@ -352,12 +354,12 @@ export function Tracker({
               ) : visible.length === 0 ? (
                 <p className="px-3 py-6 text-center text-sm text-muted">
                   {query !== ""
-                    ? "Nothing here matches your search."
+                    ? ui.tracker.noSearchMatch
                     : filter === "remaining"
-                      ? "Everything here is checked off."
+                      ? ui.tracker.allChecked
                       : filter === "disputed"
-                        ? "Nothing in this group has sources that disagree."
-                        : "Nothing here is checked off yet."}
+                        ? ui.tracker.noConflicts
+                        : ui.tracker.noneChecked}
                 </p>
               ) : (
                 <ul>
@@ -375,7 +377,7 @@ export function Tracker({
               {removedButChecked.length > 0 ? (
                 <div className="border-t border-line bg-surface-2/40">
                   <h3 className="px-3 pt-2 text-xs font-semibold text-muted uppercase">
-                    Removed since you checked them
+                    {ui.tracker.removedSince}
                   </h3>
                   <ul className="mt-1">
                     {removedButChecked.map((item) => (
@@ -452,7 +454,7 @@ function StickyHeader({
         <div className="min-w-0 flex-1">
           <div
             role="progressbar"
-            aria-label="Overall completion of known items"
+            aria-label={ui.tracker.ariaOverall}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={overall.percent}
@@ -481,28 +483,29 @@ function StickyHeader({
            * badge above stay site-wide, which is what they are for.
            */}
           <p className="mt-1 truncate text-xs text-muted">
-            {scoped.requiredTotal > 0 ? (
-              <>
-                {scoped.requiredCompleted} of {scoped.requiredTotal} counted{" "}
-                {noun}
-              </>
-            ) : (
-              <>No {noun} here count toward 100%</>
-            )}
+            {scoped.requiredTotal > 0
+              ? fill(ui.tracker.counted, {
+                  done: String(scoped.requiredCompleted),
+                  total: String(scoped.requiredTotal),
+                  noun,
+                })
+              : fill(ui.tracker.noneCount, { noun })}
             {scoped.unclear > 0 ? (
               <>
                 {" · "}
-                <span title="Guides disagree about whether these count toward 100%, so they are listed and tickable but left out of the percentage.">
-                  {scoped.unclear} disputed
+                <span title={ui.tracker.unclearTitle}>
+                  {fill(ui.tracker.disputedCount, {
+                    count: String(scoped.unclear),
+                  })}
                 </span>
               </>
             ) : null}
-            {scoped.optionalTotal > 0 ? (
-              <>
-                {" · "}Optional: {scoped.optionalCompleted} of{" "}
-                {scoped.optionalTotal}
-              </>
-            ) : null}
+            {scoped.optionalTotal > 0
+              ? ` · ${fill(ui.tracker.optionalCount, {
+                  done: String(scoped.optionalCompleted),
+                  total: String(scoped.optionalTotal),
+                })}`
+              : null}
           </p>
         </div>
 
@@ -512,7 +515,7 @@ function StickyHeader({
             title={
               overall.provisional
                 ? overall.provisionalReasons.slice(0, 6).join("\n")
-                : "Every required total is confirmed and no item is unclear."
+                : ui.tracker.allTotalsConfirmed
             }
           >
             {COMPLETION_LABEL_TEXT[overall.label]}
@@ -530,19 +533,19 @@ function StickyHeader({
 
       <div className="mt-2 flex gap-2">
         <label className="min-w-0 flex-1">
-          <span className="sr-only">Search by name</span>
+          <span className="sr-only">{ui.tracker.searchLabel}</span>
           <input
             type="search"
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Search by name"
+            placeholder={ui.tracker.searchLabel}
             /* 16px keeps iOS Safari from zooming in on focus. */
             className="row-tap w-full rounded border border-line bg-surface px-2.5 text-[16px]"
           />
         </label>
 
         <label className="shrink-0">
-          <span className="sr-only">Filter items</span>
+          <span className="sr-only">{ui.tracker.filterLabel}</span>
           <select
             value={filter}
             onChange={(event) =>
@@ -550,11 +553,11 @@ function StickyHeader({
             }
             className="row-tap rounded border border-line bg-surface px-2 text-sm"
           >
-            <option value="all">Show all</option>
-            <option value="remaining">Remaining only</option>
-            <option value="completed">Completed only</option>
+            <option value="all">{ui.tracker.showAll}</option>
+            <option value="remaining">{ui.tracker.remainingOnly}</option>
+            <option value="completed">{ui.tracker.completedOnly}</option>
             {hasDisputed ? (
-              <option value="disputed">Sources disagree</option>
+              <option value="disputed">{ui.tracker.conflictsOnly}</option>
             ) : null}
           </select>
         </label>
@@ -567,19 +570,19 @@ function StickyHeader({
          */}
         {characters.length > 0 ? (
           <label className="shrink-0">
-            <span className="sr-only">Filter by character</span>
+            <span className="sr-only">{ui.tracker.characterLabel}</span>
             <select
               value={character}
               onChange={(event) => onCharacterChange(event.target.value)}
               className="row-tap rounded border border-line bg-surface px-2 text-sm capitalize"
             >
-              <option value="all">Any character</option>
+              <option value="all">{ui.tracker.anyCharacter}</option>
               {characters.map((name) => (
                 <option key={name} value={name}>
                   {name}
                 </option>
               ))}
-              <option value="unknown">Not recorded</option>
+              <option value="unknown">{ui.tracker.notRecorded}</option>
             </select>
           </label>
         ) : null}
@@ -610,16 +613,16 @@ function GroupCounts({
   return (
     <div className="text-right text-xs text-muted">
       <span className="tabular-nums">
-        {optional ? "Optional: " : ""}
-        {completed} of {shownTotal}
-        {totalIsAClaim ? " (not all mapped yet)" : ""}
+        {optional ? `${ui.tracker.optional} ` : ""}
+        {completed} {ui.common.of} {shownTotal}
+        {totalIsAClaim ? ui.tracker.notAllMapped : ""}
       </span>
 
       {totalIsAClaim ? (
         <span className="block text-[11px] text-muted/80">
           {known === 0
-            ? "The total is sourced, but none are listed here yet, so none count toward the percentage."
-            : `The percentage counts the ${known} mapped so far.`}
+            ? ui.tracker.totalSourcedNoneListed
+            : fill(ui.tracker.percentCountsMapped, { known: String(known) })}
         </span>
       ) : null}
 
@@ -631,8 +634,9 @@ function GroupCounts({
        */}
       {result.unclearCount > 0 ? (
         <span className="block text-[11px] text-warn/90">
-          {result.unclearCount} more here, left out until sources agree they
-          count
+          {fill(ui.tracker.unclearMore, {
+            count: String(result.unclearCount),
+          })}
         </span>
       ) : null}
     </div>
@@ -649,19 +653,19 @@ function GroupCounts({
  */
 function trackedNoun(groups: readonly TrackedGroup[]): string {
   const kinds = new Set(groups.map((group) => group.kind));
-  if (kinds.size !== 1) return "entries";
+  if (kinds.size !== 1) return ui.tracker.noun.entries;
 
   switch ([...kinds][0]) {
     case "chapter":
-      return "missions";
+      return ui.tracker.noun.missions;
     case "collectible":
-      return "collectibles";
+      return ui.tracker.noun.collectibles;
     case "activity":
-      return "activities";
+      return ui.tracker.noun.activities;
     case "catalogue":
-      return "entries";
+      return ui.tracker.noun.entries;
     default:
-      return "entries";
+      return ui.tracker.noun.entries;
   }
 }
 
@@ -674,11 +678,11 @@ function categoryHref(group: TrackedGroup): string | null {
 
   switch (group.kind) {
     case "collectible":
-      return `/collectibles/${group.slug}`;
+      return `${PENDING_PATHS.collectibles}/${group.slug}`;
     case "activity":
-      return `/activities`;
+      return PENDING_PATHS.activities;
     case "catalogue":
-      return `/catalogue/${group.slug}`;
+      return `${PENDING_PATHS.catalogue}/${group.slug}`;
     case "chapter":
       return null;
   }
@@ -714,18 +718,18 @@ function EmptyGroup({
     <div className="px-3 py-6 text-center">
       {hasGuide && href ? (
         <>
-          <p className="text-sm text-ink">
-            No one has published a full list of every one yet, so there is
-            nothing to tick here.
-          </p>
-          <p className="mt-1 text-sm text-muted">
-            The guide covers how to spot them and how the counter works.
-          </p>
+          <p className="text-sm text-ink">{ui.tracker.noFullListYet}</p>
+          <p className="mt-1 text-sm text-muted">{ui.tracker.guideCovers}</p>
           <Link
             href={href}
             className="row-tap mt-3 inline-flex items-center rounded-card border border-line-strong px-3 text-sm font-medium text-accent hover:border-accent"
           >
-            Read the {name ? name.toLowerCase() : ""} guide →
+            {/* Spanish needs "de {name}", so an empty name would leave a
+                dangling preposition. Two phrasings rather than one with a
+                blank in it. */}
+            {name
+              ? fill(ui.tracker.readGuide, { name: name.toLowerCase() })
+              : ui.tracker.readGuideBare}
           </Link>
         </>
       ) : (
@@ -734,7 +738,7 @@ function EmptyGroup({
 
       {lastVerified ? (
         <p className="mt-2 text-xs text-muted/70">
-          Last updated {lastVerified}
+          {fill(ui.tracker.lastUpdated, { date: lastVerified })}
         </p>
       ) : null}
     </div>
@@ -756,8 +760,8 @@ export function TrackerControls() {
         <Switch
           checked={settings.spoilers}
           onChange={(value) => setSetting({ spoilers: value })}
-          label="Spoiler-free mode"
-          hint="Hides unchecked mission names until you reveal them"
+          label={ui.tracker.spoilerLabel}
+          hint={ui.tracker.spoilerHint}
         />
       </div>
     </div>

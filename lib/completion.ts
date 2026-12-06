@@ -1,4 +1,5 @@
 import type { GroupKind, ItemStatus, RequiredFor100 } from "./types";
+import { ui } from "./ui";
 
 /**
  * The completion engine.
@@ -36,11 +37,14 @@ export type CompletionLabel =
   | "requirements-confirmed"
   | "verified-100";
 
-export const COMPLETION_LABEL_TEXT: Record<CompletionLabel, string> = {
-  provisional: "Provisional",
-  "requirements-confirmed": "Requirements confirmed",
-  "verified-100": "Verified 100%",
-};
+/*
+ * "100% confirmado", not "100% verificado". This label is only reached when
+ * every required total is confirmed and nothing is left unclear, so the
+ * stronger word is the accurate one -- and it keeps the loose "verificado"
+ * out of a place where it would blur into the badge vocabulary.
+ */
+export const COMPLETION_LABEL_TEXT: Record<CompletionLabel, string> =
+  ui.completion;
 
 export type GroupCompletion = {
   groupId: string;

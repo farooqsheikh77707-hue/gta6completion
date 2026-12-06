@@ -10,6 +10,7 @@ import {
   validateSubmission,
 } from "../lib/submission";
 import type { Submission } from "../lib/submission";
+import { ui } from "../lib/ui";
 
 import { fixtureContent, productionContent } from "./helpers";
 
@@ -60,14 +61,20 @@ describe("the report body", () => {
     expect(body).toContain("cocaine-flamingos");
     expect(body).toContain("Cocaine Flamingos");
     expect(body).toContain("/collectibles/cocaine-flamingos");
+    // Platform names are products, so they are not translated.
     expect(body).toContain("PlayStation 5");
-    expect(body).toContain("Content version: 7");
+    // Read through the dictionary rather than hardcoded: the label is
+    // Spanish now, and the thing worth pinning is that the version reaches
+    // the report at all, not how the line is worded.
+    expect(body).toContain(`${ui.submit.report.contentVersion}: 7`);
     expect(body).toContain("behind the marina");
   });
 
   it("says so when no platform was given, rather than guessing one", () => {
+    // The point is that it states the absence instead of defaulting to a
+    // console the person never named.
     expect(submissionBody(submission({ platform: null }))).toContain(
-      "Platform: not stated",
+      `${ui.submit.report.platform}: ${ui.submit.report.platformNotStated}`,
     );
   });
 

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useProgress } from "@/components/ProgressProvider";
 import { track } from "@/lib/analytics";
 import { cx } from "@/lib/cx";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * Switching, naming, archiving and resetting playthroughs.
@@ -51,13 +52,24 @@ export function PlaythroughSwitcher() {
     <section className="rounded-lg border border-line bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
         <div className="min-w-0">
-          <p className="text-[11px] text-muted/70 uppercase">Playthrough</p>
+          <p className="text-[11px] text-muted/70 uppercase">
+            {ui.playthrough.heading}
+          </p>
           <p className="truncate text-sm font-medium">
             {active?.name ?? "—"}
             {playthroughs.length > 1 ? (
               <span className="ml-1.5 text-xs font-normal text-muted">
-                {live.length} active
-                {archived.length > 0 ? `, ${archived.length} archived` : ""}
+                {/* "en curso" and "en archivo" rather than "activas" and
+                    "archivadas": both are invariant, so neither needs a
+                    singular form for the one-playthrough case. */}
+                {fill(ui.playthrough.activeCount, {
+                  count: String(live.length),
+                })}
+                {archived.length > 0
+                  ? fill(ui.playthrough.archivedCount, {
+                      count: String(archived.length),
+                    })
+                  : ""}
               </span>
             ) : null}
           </p>
@@ -69,16 +81,17 @@ export function PlaythroughSwitcher() {
           aria-expanded={open}
           className="row-tap shrink-0 rounded border border-line px-3 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
         >
-          {open ? "Done" : playthroughs.length > 1 ? "Switch" : "Manage"}
+          {open
+            ? ui.playthrough.done
+            : playthroughs.length > 1
+              ? ui.playthrough.switch
+              : ui.playthrough.manage}
         </button>
       </div>
 
       {open ? (
         <div className="border-t border-line px-3 py-2.5">
-          <p className="text-xs text-muted">
-            Each playthrough keeps its own progress. They are never merged, and
-            switching never changes what is in the other one.
-          </p>
+          <p className="text-xs text-muted">{ui.playthrough.blurb}</p>
 
           <ul className="mt-2 space-y-1.5">
             {[...live, ...archived].map((entry) => {
@@ -99,7 +112,7 @@ export function PlaythroughSwitcher() {
                     <div className="flex items-center gap-2">
                       <label className="min-w-0 flex-1">
                         <span className="sr-only">
-                          New name for {entry.name}
+                          {fill(ui.playthrough.newName, { name: entry.name })}
                         </span>
                         <input
                           autoFocus
@@ -118,7 +131,7 @@ export function PlaythroughSwitcher() {
                         onClick={() => commitRename(entry.id)}
                         className="row-tap shrink-0 rounded border border-line px-2 text-xs hover:bg-surface"
                       >
-                        Save
+                        {ui.playthrough.save}
                       </button>
                     </div>
                   ) : (
@@ -128,12 +141,14 @@ export function PlaythroughSwitcher() {
                           {entry.name}
                           {entry.archived ? (
                             <span className="ml-1.5 text-xs font-normal text-muted">
-                              archived
+                              {ui.playthrough.archivedTag}
                             </span>
                           ) : null}
                         </span>
                         <span className="shrink-0 text-xs tabular-nums text-muted">
-                          {checkedCount} ticked
+                          {fill(ui.playthrough.ticked, {
+                            count: String(checkedCount),
+                          })}
                         </span>
                       </div>
 
@@ -145,7 +160,7 @@ export function PlaythroughSwitcher() {
                               track("playthrough_switched");
                             }}
                           >
-                            Switch to this
+                            {ui.playthrough.switchTo}
                           </Action>
                         ) : null}
 
@@ -155,7 +170,7 @@ export function PlaythroughSwitcher() {
                             setDraft(entry.name);
                           }}
                         >
-                          Rename
+                          {ui.playthrough.rename}
                         </Action>
 
                         <Action
@@ -165,11 +180,13 @@ export function PlaythroughSwitcher() {
                           }
                           title={
                             !entry.archived && live.length <= 1
-                              ? "You cannot archive your only playthrough."
+                              ? ui.playthrough.cannotArchive
                               : undefined
                           }
                         >
-                          {entry.archived ? "Unarchive" : "Archive"}
+                          {entry.archived
+                            ? ui.playthrough.unarchive
+                            : ui.playthrough.archive}
                         </Action>
 
                         {confirmReset === entry.id ? (
@@ -181,10 +198,12 @@ export function PlaythroughSwitcher() {
                                 setConfirmReset(null);
                               }}
                             >
-                              Yes, clear {checkedCount}
+                              {fill(ui.playthrough.confirmClear, {
+                                count: String(checkedCount),
+                              })}
                             </Action>
                             <Action onClick={() => setConfirmReset(null)}>
-                              Cancel
+                              {ui.playthrough.cancel}
                             </Action>
                           </>
                         ) : (
@@ -193,18 +212,23 @@ export function PlaythroughSwitcher() {
                             onClick={() => setConfirmReset(entry.id)}
                             disabled={checkedCount === 0}
                           >
-                            Reset
+                            {ui.playthrough.reset}
                           </Action>
                         )}
                       </div>
 
                       {confirmReset === entry.id ? (
                         <p className="mt-1.5 text-xs text-muted">
-                          This clears {checkedCount} ticked{" "}
-                          {checkedCount === 1 ? "item" : "items"} in{" "}
-                          <strong className="text-ink">{entry.name}</strong>{" "}
-                          only. A backup is taken first, and the other
-                          playthroughs are untouched.
+                          {/* Split around the name so it keeps its emphasis;
+                              Spanish puts the name last, so the sentence
+                              cannot be one template with a placeholder. */}
+                          {checkedCount === 1
+                            ? ui.playthrough.resetLeadOne
+                            : fill(ui.playthrough.resetLeadMany, {
+                                count: String(checkedCount),
+                              })}
+                          <strong className="text-ink">{entry.name}</strong>
+                          {ui.playthrough.resetTail}
                         </p>
                       ) : null}
                     </>
@@ -223,12 +247,11 @@ export function PlaythroughSwitcher() {
             }}
             className="row-tap mt-2.5 w-full rounded border border-dashed border-line px-3 text-xs text-muted transition-colors hover:border-accent/50 hover:text-ink"
           >
-            + Start another playthrough
+            {ui.playthrough.add}
           </button>
 
           <p className="mt-2 text-xs text-muted/70">
-            Archiving keeps a playthrough and its progress; it just moves it out
-            of the way. Nothing here is ever deleted.
+            {ui.playthrough.archiveNote}
           </p>
         </div>
       ) : null}

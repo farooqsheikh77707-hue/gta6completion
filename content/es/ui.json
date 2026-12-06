@@ -77,6 +77,201 @@
     }
   },
 
+  "info": {
+    "summary": "El porcentaje solo cuenta los elementos obligatorios confirmados. Todo aquello cuyo requisito o total siga sin confirmar lleva la etiqueta {provisional}, y cada elemento indica de dónde viene su información.",
+    "provisional": "Provisional",
+    "summaryLink": "Cómo funcionan el completado, los spoilers y la verificación →",
+    "compiled": "Recopilado de guías publicadas y comparado entre sí. No lo hemos probado nosotros en el juego.",
+    "partlyGameplay": "Parte de esta página se ha leído de vídeos de juego publicados; el resto está recopilado de guías.",
+    "recentlyUpdated": "Actualizado hace poco",
+    "contentVersion": "versión de contenido {version}",
+    "allUpdates": "Las {count} actualizaciones →",
+    "relatedCategories": "Categorías relacionadas",
+    "method": {
+      "countsHeading": "Qué cuenta para el 100%",
+      "countsBody": "El porcentaje es el número de elementos obligatorios que has marcado, dividido entre el total de obligatorios. Las categorías y la cifra global usan el mismo denominador, así que nunca pueden contradecirse, y los porcentajes de categoría no se promedian nunca entre sí.",
+      "countsList": [
+        "Cuando el total completo de una categoría está confirmado, ese total es el denominador, aunque todavía solo hayamos localizado una parte.",
+        "Cuando no está confirmado, solo cuentan los elementos que podemos listar, y el resultado lleva la etiqueta {provisional}.",
+        "Los elementos que nadie ha confirmado como obligatorios llevan la etiqueta {unclear} y quedan fuera del porcentaje por completo; nunca los damos por opcionales sin decirlo.",
+        "El contenido opcional se cuenta en su propia línea y nunca se mezcla con el porcentaje principal.",
+        "Si resulta que un elemento no existe, deja de contar, pero sigue a la vista para quien ya lo hubiera marcado.",
+        "Hasta que se publiquen los elementos obligatorios, el resultado sigue siendo {provisional}. No saber nada no es lo mismo que haber confirmado que no hace falta nada."
+      ],
+      "spoilersHeading": "Cómo funcionan los spoilers",
+      "spoilersBody": "El modo sin spoilers está activado por defecto. Los nombres de misión que podrían destripar la historia se esconden detrás de un marcador tipo «Capítulo 3 · Misión 4» hasta que muestras uno, o hasta que lo marcas. El interruptor que hay encima de la lista lo desactiva para toda la web, y tu elección se recuerda en este navegador.",
+      "verifiedHeading": "Cómo se comprueban los elementos",
+      "verifiedBody": "Cada elemento indica de dónde viene su información. Todo lo que no llegue a confirmado lleva una etiqueta en su fila, así que siempre sabes de qué te estás fiando. Aquí no se publica nada solo porque otra web lo diga: las guías publicadas ya se contradicen entre sí en algunas cifras.",
+      "progressHeading": "Dónde vive tu progreso",
+      "progressBody": "En tu navegador, y en ningún otro sitio. No hay cuenta ni copia en un servidor, así que borrar los datos de navegación borra tu progreso; exporta una copia si te importa. Un enlace para compartir lleva dentro los elementos que has marcado; abrir el enlace de otra persona nunca cambia tu propio progreso."
+    }
+  },
+
+  "completion": {
+    "provisional": "Provisional",
+    "requirements-confirmed": "Requisitos confirmados",
+    "verified-100": "100% confirmado"
+  },
+
+  "tracker": {
+    "emptyDefault": "Todavía no se ha publicado una lista completa en ningún sitio, así que aquí no hay nada que marcar.",
+    "noSearchMatch": "Nada de aquí coincide con tu búsqueda.",
+    "allChecked": "Aquí ya está todo marcado.",
+    "noConflicts": "En este grupo no hay nada con fuentes que no coincidan.",
+    "noneChecked": "Aquí todavía no has marcado nada.",
+    "worthKnowing": "Merece la pena saberlo:",
+    "removedSince": "Eliminados desde que los marcaste",
+    "ariaOverall": "Avance total de lo que se conoce",
+    "unclearTitle": "Las guías no se ponen de acuerdo sobre si esto cuenta para el 100%, así que aparece y se puede marcar, pero queda fuera del porcentaje.",
+    "noun": {
+      "missions": "misiones",
+      "collectibles": "coleccionables",
+      "activities": "actividades",
+      "entries": "entradas"
+    },
+    "notAllMapped": " (todavía no están todos localizados)",
+    "percentCountsMapped": "El porcentaje cuenta los {known} localizados hasta ahora.",
+    "unclearMore": "{count} más aquí, fuera del cálculo hasta que las fuentes coincidan en que cuentan",
+    "counted": "{done} de {total} {noun} que cuentan",
+    "noneCount": "Aquí no hay {noun} que cuenten para el 100%",
+    "disputedCount": "{count} en disputa",
+    "optional": "Opcional:",
+    "optionalCount": "Opcional: {done} de {total}",
+    "allTotalsConfirmed": "Todos los totales obligatorios están confirmados y no hay nada sin aclarar.",
+    "searchLabel": "Buscar por nombre",
+    "filterLabel": "Filtrar elementos",
+    "showAll": "Mostrar todo",
+    "remainingOnly": "Solo lo que falta",
+    "completedOnly": "Solo lo hecho",
+    "conflictsOnly": "Las fuentes no coinciden",
+    "characterLabel": "Filtrar por personaje",
+    "anyCharacter": "Cualquier personaje",
+    "notRecorded": "Sin registrar",
+    "totalSourcedNoneListed": "El total tiene fuente, pero aquí todavía no hay ninguno listado, así que ninguno cuenta para el porcentaje.",
+    "noFullListYet": "Todavía nadie ha publicado una lista completa de todos, así que aquí no hay nada que marcar.",
+    "guideCovers": "La guía explica cómo reconocerlos y cómo funciona el contador.",
+    "readGuide": "Leer la guía de {name} →",
+    "readGuideBare": "Leer la guía →",
+    "lastUpdated": "Última actualización: {date}",
+    "spoilerLabel": "Modo sin spoilers",
+    "spoilerHint": "Oculta los nombres de las misiones que no has marcado hasta que los muestres"
+  },
+
+  "requirements": {
+    "ariaMet": "Requisitos de completado cumplidos",
+    "allMet": "Aquí está cumplido todo.",
+    "filterLabel": "Filtrar requisitos",
+    "fromMissionsHint": "Se deduce de tu lista de misiones. Márcalo a mano si terminaste la historia sin ir anotando cada misión.",
+    "fromMissions": "De tus misiones",
+    "noConflicts": "Aquí no hay ningún requisito con fuentes que no coincidan.",
+    "notMetYet": "Todavía sin cumplir",
+    "met": "Cumplidos",
+    "markAsMet": "{name}: marcar como cumplido",
+    "amountFor": "Cantidad de {name}, hacen falta {required}",
+    "noneMet": "Todavía no has cumplido nada.",
+    "setByHand": "Marcado a mano",
+    "showAll": "Mostrar todo",
+    "conflictsOnly": "Las fuentes no coinciden",
+    "notPublished": "Los requisitos del 100% todavía no se han publicado. Aparecerán aquí en cuanto cada uno se haya contrastado con varias fuentes publicadas.",
+    "metSuffix": "requisitos cumplidos. Este no es el porcentaje de completado del propio juego."
+  },
+
+  "playthrough": {
+    "heading": "Partida",
+    "activeCount": "{count} en curso",
+    "archivedCount": ", {count} en archivo",
+    "done": "Listo",
+    "switch": "Cambiar",
+    "manage": "Gestionar",
+    "blurb": "Cada partida guarda su propio progreso. Nunca se mezclan, y cambiar de una a otra no toca lo que hay en la otra.",
+    "newName": "Nombre nuevo para {name}",
+    "save": "Guardar",
+    "archivedTag": "archivada",
+    "ticked": "{count} marcados",
+    "switchTo": "Cambiar a esta",
+    "rename": "Renombrar",
+    "archive": "Archivar",
+    "unarchive": "Desarchivar",
+    "cannotArchive": "No puedes archivar tu única partida.",
+    "confirmClear": "Sí, borrar {count}",
+    "cancel": "Cancelar",
+    "reset": "Reiniciar",
+    "resetLeadOne": "Esto borra solo el elemento marcado en ",
+    "resetLeadMany": "Esto borra solo los {count} elementos marcados en ",
+    "resetTail": ". Antes se hace una copia de seguridad, y las demás partidas no se tocan.",
+    "add": "+ Empezar otra partida",
+    "archiveNote": "Archivar conserva la partida y su progreso; solo la quita de en medio. Aquí nunca se borra nada."
+  },
+
+  "item": {
+    "done": "hecho",
+    "left": "quedan {count}",
+    "oneFewer": "Uno menos en {label}",
+    "oneMore": "Uno más en {label}",
+    "progressFor": "Progreso de {label}, sobre {target}",
+    "reveal": "Mostrar el nombre de {placeholder}",
+    "guide": "Guía",
+    "guideTitle": "Guía de {steps} pasos para {label}",
+    "missable": "Se puede perder: qué hacer antes",
+    "doFirst": "Haz esto antes",
+    "locksAfter": "Se cierra tras",
+    "permanent": "Permanente",
+    "permanentYes": "Sí, no se puede recuperar en esta partida",
+    "permanentNo": "No, se puede hacer más tarde",
+    "alternative": "Alternativa",
+    "removed": "Eliminado",
+    "removedNote": "Eliminado: era incorrecto. Ya no cuenta para tu porcentaje.",
+    "clear": "Quitar"
+  },
+
+  "submit": {
+    "heading": "¿Hay algo mal, o lo has confirmado tú?",
+    "intro": "No hace falta cuenta y nosotros no guardamos nada. Tu informe se revisa a mano, y solo puede marcar algo como confirmado quien lo haya comprobado en el juego.",
+    "legendReport": "Informe",
+    "legendPlatform": "Plataforma",
+    "noteLabel": "Qué has encontrado",
+    "notePlaceholder": "Qué has visto, dónde, y cómo lo sabes. Si tienes una captura, adjúntala al enviarlo.",
+    "openPrefilled": "Abrir un informe rellenado →",
+    "copy": "Copiar el informe",
+    "copied": "Copiado",
+    "noDestination": "Todavía no hay una dirección de envío configurada, así que esto solo copia el informe para que lo mandes tú. Al pulsar el botón no se envía a ningún sitio.",
+    "hasDestination": "Esto abre un informe público al que puedes adjuntar una captura. No incluyas nada que no quieras que se publique.",
+    "kind": {
+      "confirmation": "Lo he confirmado en el juego",
+      "correction": "Aquí hay algo mal",
+      "location": "Sé dónde está esto",
+      "missing": "Falta algo"
+    },
+    "problem": {
+      "no-kind": "Elige de qué tipo es el informe.",
+      "note-too-short": "Escribe al menos {min} caracteres, para que quien lo revise pueda hacer algo con ello.",
+      "note-too-long": "No te pases de {max} caracteres."
+    },
+    "report": {
+      "entity": "Elemento",
+      "page": "Página",
+      "kind": "Informe",
+      "platform": "Plataforma",
+      "platformNotStated": "sin indicar",
+      "contentVersion": "Versión del contenido",
+      "footer": "Adjunta una captura si tienes una. Un informe sin pruebas puede servir como pista, pero no se marcará como confirmado."
+    }
+  },
+
+  "notice": {
+    "checked": "Marcado",
+    "unchecked": "Desmarcado",
+    "undo": "Deshacer",
+    "dismiss": "Descartar",
+    "storage": "En este navegador no se puede guardar el progreso: o es modo privado, o el almacenamiento está lleno. Puedes seguir marcando cosas, pero no sobrevivirán a una recarga."
+  },
+
+  "backup": {
+    "body": "Has marcado {count} elementos. Solo viven en este navegador: si borras los datos de navegación, se van con ellos.",
+    "export": "Exportar una copia",
+    "later": "Ahora no"
+  },
+
   "badge": {
     "verification": {
       "label": {

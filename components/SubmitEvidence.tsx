@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { cx } from "@/lib/cx";
+import { ui } from "@/lib/ui";
 import {
   MAX_NOTE_LENGTH,
   PLATFORM_LABEL,
@@ -76,17 +77,15 @@ export function SubmitEvidence({
   return (
     <details className="mt-8 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm">
       <summary className="row-tap flex cursor-pointer items-center font-medium">
-        Something wrong, or confirmed it yourself?
+        {ui.submit.heading}
       </summary>
 
-      <p className="mt-2 text-xs text-muted">
-        No account needed and nothing is stored by us. Your report is reviewed
-        by hand, and only a reviewer who has checked it in game can mark
-        anything as confirmed.
-      </p>
+      <p className="mt-2 text-xs text-muted">{ui.submit.intro}</p>
 
       <fieldset className="mt-3">
-        <legend className="text-xs text-muted/70 uppercase">Report</legend>
+        <legend className="text-xs text-muted/70 uppercase">
+          {ui.submit.legendReport}
+        </legend>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {(Object.keys(SUBMISSION_KIND_LABEL) as SubmissionKind[]).map(
             (value) => (
@@ -110,7 +109,9 @@ export function SubmitEvidence({
       </fieldset>
 
       <fieldset className="mt-2.5">
-        <legend className="text-xs text-muted/70 uppercase">Platform</legend>
+        <legend className="text-xs text-muted/70 uppercase">
+          {ui.submit.legendPlatform}
+        </legend>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {(Object.keys(PLATFORM_LABEL) as Platform[]).map((value) => (
             <button
@@ -132,7 +133,9 @@ export function SubmitEvidence({
       </fieldset>
 
       <label htmlFor={`note-${entityId}`} className="mt-2.5 block">
-        <span className="text-xs text-muted/70 uppercase">What you found</span>
+        <span className="text-xs text-muted/70 uppercase">
+          {ui.submit.noteLabel}
+        </span>
         <textarea
           id={`note-${entityId}`}
           value={note}
@@ -142,7 +145,7 @@ export function SubmitEvidence({
           }}
           maxLength={MAX_NOTE_LENGTH}
           rows={4}
-          placeholder="What you saw, where, and how you know. If you have a screenshot, attach it when you send this."
+          placeholder={ui.submit.notePlaceholder}
           className="mt-1 w-full rounded border border-line bg-surface-2/40 px-2 py-1.5 text-[16px] outline-none focus:border-accent/60"
         />
       </label>
@@ -166,7 +169,7 @@ export function SubmitEvidence({
             }}
             className="row-tap rounded border border-accent/50 bg-accent/10 px-3 text-xs font-medium hover:bg-accent/20"
           >
-            Open a prefilled report →
+            {ui.submit.openPrefilled}
           </a>
         ) : null}
 
@@ -175,21 +178,13 @@ export function SubmitEvidence({
           onClick={() => void copy()}
           className="row-tap rounded border border-line px-3 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
         >
-          {copied ? "Copied" : "Copy the report"}
+          {copied ? ui.submit.copied : ui.submit.copy}
         </button>
       </div>
 
-      {!destination ? (
-        <p className="mt-2 text-xs text-muted">
-          There is no submission address set up yet, so this copies the report
-          for you to send. It is not submitted anywhere by pressing the button.
-        </p>
-      ) : (
-        <p className="mt-2 text-xs text-muted">
-          This opens a public report you can attach a screenshot to. Do not
-          include anything you would not want published.
-        </p>
-      )}
+      <p className="mt-2 text-xs text-muted">
+        {destination ? ui.submit.hasDestination : ui.submit.noDestination}
+      </p>
     </details>
   );
 }

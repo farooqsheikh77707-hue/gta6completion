@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { useProgress } from "@/components/ProgressProvider";
 import { backupThreshold, BACKUP_REMINDER_KEY } from "@/lib/progress";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * Prompts for a backup after 25 checked items, then every 50 (75, 125, ...).
@@ -53,8 +54,7 @@ export function BackupReminder({
       className="mb-4 rounded-lg border border-warn/40 bg-warn/10 p-3"
     >
       <p className="text-sm text-warn">
-        You&rsquo;ve checked off {checkedCount} items. They live only in this
-        browser — clearing your browser data would wipe them.
+        {fill(ui.backup.body, { count: String(checkedCount) })}
       </p>
 
       <div className="mt-2 flex flex-wrap gap-2">
@@ -66,14 +66,14 @@ export function BackupReminder({
           }}
           className="row-tap rounded bg-warn px-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
         >
-          Export a backup
+          {ui.backup.export}
         </button>
         <button
           type="button"
           onClick={dismiss}
           className="row-tap rounded border border-line px-3 text-sm text-muted transition-colors hover:text-ink"
         >
-          Not now
+          {ui.backup.later}
         </button>
       </div>
     </div>

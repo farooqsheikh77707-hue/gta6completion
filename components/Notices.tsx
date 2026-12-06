@@ -1,6 +1,7 @@
 "use client";
 
 import { useProgress } from "@/components/ProgressProvider";
+import { ui } from "@/lib/ui";
 
 /**
  * A 5-second Undo after each check. Fat-finger taps are common when the phone
@@ -19,7 +20,7 @@ export function UndoToast() {
     >
       <span className="min-w-0 flex-1 truncate text-sm">
         <span className="text-muted">
-          {undo.nowChecked ? "Checked" : "Unchecked"}:{" "}
+          {undo.nowChecked ? ui.notice.checked : ui.notice.unchecked}:{" "}
         </span>
         {undo.label}
       </span>
@@ -29,13 +30,13 @@ export function UndoToast() {
         onClick={undoLast}
         className="row-tap shrink-0 rounded border border-accent/50 px-3 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
       >
-        Undo
+        {ui.notice.undo}
       </button>
 
       <button
         type="button"
         onClick={dismissUndo}
-        aria-label="Dismiss"
+        aria-label={ui.notice.dismiss}
         className="row-tap w-8 shrink-0 text-muted transition-colors hover:text-ink"
       >
         <span aria-hidden="true">×</span>
@@ -58,9 +59,7 @@ export function StorageBanner() {
       role="status"
       className="border-b border-warn/40 bg-warn/10 px-4 py-2 text-center text-sm text-warn"
     >
-      Progress can&rsquo;t be saved in this browser — private mode or full
-      storage. You can still tick things off, but they won&rsquo;t survive a
-      reload.
+      {ui.notice.storage}
     </div>
   );
 }

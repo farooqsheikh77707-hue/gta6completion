@@ -17,18 +17,16 @@
  * uploading needs a bucket. Every channel we support takes attachments.
  */
 
+import { fill, ui } from "./ui";
+
 export type SubmissionKind =
   | "confirmation"
   | "correction"
   | "location"
   | "missing";
 
-export const SUBMISSION_KIND_LABEL: Record<SubmissionKind, string> = {
-  confirmation: "I confirmed this in game",
-  correction: "Something here is wrong",
-  location: "I know where this is",
-  missing: "Something is missing",
-};
+export const SUBMISSION_KIND_LABEL: Record<SubmissionKind, string> =
+  ui.submit.kind;
 
 export type Platform = "ps5" | "xbox-series" | "pc";
 
@@ -73,9 +71,13 @@ export function validateSubmission(
 }
 
 export const PROBLEM_MESSAGE: Record<SubmissionProblem, string> = {
-  "no-kind": "Pick what kind of report this is.",
-  "note-too-short": `Please write at least ${MIN_NOTE_LENGTH} characters, so a reviewer can act on it.`,
-  "note-too-long": `Please keep it under ${MAX_NOTE_LENGTH} characters.`,
+  "no-kind": ui.submit.problem["no-kind"],
+  "note-too-short": fill(ui.submit.problem["note-too-short"], {
+    min: String(MIN_NOTE_LENGTH),
+  }),
+  "note-too-long": fill(ui.submit.problem["note-too-long"], {
+    max: String(MAX_NOTE_LENGTH),
+  }),
 };
 
 export function submissionTitle(submission: Submission): string {
@@ -87,20 +89,26 @@ export function submissionTitle(submission: Submission): string {
  * into an issue, an email or a message without turning into mush.
  */
 export function submissionBody(submission: Submission): string {
+  // Spanish, because the person who copies this and sends it is the visitor,
+  // not us. The machine-readable part is the title's `kind` slug, which stays
+  // an English identifier so reports can still be triaged by it.
+  const r = ui.submit.report;
+
   const lines = [
-    `Entity: ${submission.entityName} (${submission.entityId})`,
-    `Page: ${submission.path}`,
-    `Report: ${SUBMISSION_KIND_LABEL[submission.kind]}`,
-    `Platform: ${
-      submission.platform ? PLATFORM_LABEL[submission.platform] : "not stated"
+    `${r.entity}: ${submission.entityName} (${submission.entityId})`,
+    `${r.page}: ${submission.path}`,
+    `${r.kind}: ${SUBMISSION_KIND_LABEL[submission.kind]}`,
+    `${r.platform}: ${
+      submission.platform
+        ? PLATFORM_LABEL[submission.platform]
+        : r.platformNotStated
     }`,
-    `Content version: ${submission.contentVersion}`,
+    `${r.contentVersion}: ${submission.contentVersion}`,
     "",
     submission.note.trim(),
     "",
     "---",
-    "Please attach a screenshot if you have one. A report without evidence",
-    "can still be useful as a lead, but it will not be marked as confirmed.",
+    r.footer,
   ];
 
   return lines.join("\n");

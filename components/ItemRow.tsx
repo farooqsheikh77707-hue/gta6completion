@@ -15,12 +15,14 @@ import { useProgress } from "@/components/ProgressProvider";
 import { Walkthrough } from "@/components/Walkthrough";
 import { cx } from "@/lib/cx";
 import { isSpoilerHidden, spoilerPlaceholder } from "@/lib/item-label";
+import { PENDING_PATHS } from "@/lib/paths";
 import {
   isConfirmed,
   isCrossChecked,
   needsVerificationBadge,
 } from "@/lib/types";
 import type { GroupKind, TrackedItem } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * One checklist row.
@@ -122,11 +124,14 @@ export function ItemRow({
          */}
         {!hidden && item.walkthrough && item.walkthrough.steps.length > 0 ? (
           <Link
-            href={`/missions/${item.id.replace(/^m-/, "")}`}
+            href={`${PENDING_PATHS.missions}/${item.id.replace(/^m-/, "")}`}
             className="row-tap flex shrink-0 items-center gap-1 border-l border-line px-3 text-xs font-medium text-accent transition-colors hover:bg-surface-2"
-            title={`${item.walkthrough.steps.length}-step walkthrough for ${label}`}
+            title={fill(ui.item.guideTitle, {
+              steps: String(item.walkthrough.steps.length),
+              label,
+            })}
           >
-            Guide
+            {ui.item.guide}
             <span className="text-[10px] text-muted tabular-nums">
               {item.walkthrough.steps.length}
             </span>
@@ -138,7 +143,7 @@ export function ItemRow({
             type="button"
             onClick={() => setRevealed(true)}
             className="row-tap w-11 shrink-0 border-l border-line text-muted transition-colors hover:bg-surface-2 hover:text-ink"
-            aria-label={`Reveal the name of ${placeholder}`}
+            aria-label={fill(ui.item.reveal, { placeholder })}
           >
             <span aria-hidden="true">👁</span>
           </button>
@@ -191,10 +196,12 @@ function QuantityRow({
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2 text-xs">
           <span className="tabular-nums text-muted">
-            {value} of {target}
+            {value} {ui.common.of} {target}
           </span>
           <span className="tabular-nums text-muted/80">
-            {remaining === 0 ? "done" : `${remaining} left`}
+            {remaining === 0
+              ? ui.item.done
+              : fill(ui.item.left, { count: String(remaining) })}
           </span>
         </div>
         <div className="mt-1 h-1 overflow-hidden rounded-full bg-surface">
@@ -210,7 +217,7 @@ function QuantityRow({
           type="button"
           onClick={() => onChange(value - 1)}
           disabled={value <= 0}
-          aria-label={`One fewer for ${label}`}
+          aria-label={fill(ui.item.oneFewer, { label })}
           className="row-tap w-9 rounded border border-line text-sm transition-colors hover:bg-surface disabled:opacity-40"
         >
           <span aria-hidden="true">−</span>
@@ -223,7 +230,10 @@ function QuantityRow({
           max={target}
           value={value}
           onChange={(event) => onChange(Number(event.target.value))}
-          aria-label={`Progress for ${label}, out of ${target}`}
+          aria-label={fill(ui.item.progressFor, {
+            label,
+            target: String(target),
+          })}
           className="row-tap w-16 rounded border border-line bg-surface px-1 text-center text-[16px] tabular-nums"
         />
 
@@ -231,7 +241,7 @@ function QuantityRow({
           type="button"
           onClick={() => onChange(value + 1)}
           disabled={value >= target}
-          aria-label={`One more for ${label}`}
+          aria-label={fill(ui.item.oneMore, { label })}
           className="row-tap w-9 rounded border border-line text-sm transition-colors hover:bg-surface disabled:opacity-40"
         >
           <span aria-hidden="true">+</span>
@@ -256,25 +266,23 @@ function MissablePanel({
         <span className="mr-1.5" aria-hidden="true">
           ⚠
         </span>
-        Missable — what to do first
+        {ui.item.missable}
       </summary>
 
       <dl className="mt-1 space-y-1.5 pb-1 text-xs text-muted">
-        <Row label="Do this first">{missable.doBefore}</Row>
-        <Row label="Locks after">
+        <Row label={ui.item.doFirst}>{missable.doBefore}</Row>
+        <Row label={ui.item.locksAfter}>
           {missable.lockedAfterLabel ?? missable.lockedAfter}
         </Row>
-        <Row label="Permanent">
+        <Row label={ui.item.permanent}>
           {missable.permanent ? (
-            <span className="text-danger">
-              Yes — it cannot be recovered in this save
-            </span>
+            <span className="text-danger">{ui.item.permanentYes}</span>
           ) : (
-            "No — it can still be done later"
+            ui.item.permanentNo
           )}
         </Row>
         {missable.alternative ? (
-          <Row label="Alternative">{missable.alternative}</Row>
+          <Row label={ui.item.alternative}>{missable.alternative}</Row>
         ) : null}
       </dl>
     </details>
@@ -311,18 +319,18 @@ export function RemovedItemRow({ item }: { item: TrackedItem }) {
           {item.name}
         </span>
         <span className="mt-0.5 block text-xs text-muted/80">
-          Removed: was incorrect. It no longer counts toward your percentage.
+          {ui.item.removedNote}
         </span>
       </span>
 
-      <Badge tone="danger">Removed</Badge>
+      <Badge tone="danger">{ui.item.removed}</Badge>
 
       <button
         type="button"
         onClick={() => uncheck(item.id)}
         className="row-tap shrink-0 rounded border border-line px-2 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
       >
-        Clear
+        {ui.item.clear}
       </button>
     </li>
   );
