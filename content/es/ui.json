@@ -77,6 +77,39 @@
     }
   },
 
+  "badge": {
+    "verification": {
+      "label": {
+        "confirmed-in-game": "Confirmado en el juego",
+        "officially-confirmed": "Confirmado oficialmente",
+        "gameplay-verified": "Comprobado en vídeo",
+        "community-reported": "Según los jugadores",
+        "unverified": "Sin verificar",
+        "disputed": "En disputa"
+      },
+      "help": {
+        "confirmed-in-game": "Lo hemos comprobado nosotros en el juego.",
+        "officially-confirmed": "Lo confirma una fuente oficial.",
+        "gameplay-verified": "Lo hemos leído en una captura o un vídeo público del juego. No lo hemos comprobado en nuestra propia partida.",
+        "community-reported": "Lo cuentan los jugadores, pero nadie lo ha confirmado en el juego, así que puede estar mal.",
+        "unverified": "Todavía sin verificar. Tómalo como una pista, no como un dato firme.",
+        "disputed": "Hay vídeos públicos que lo contradicen. Dejamos las dos versiones a la vista en lugar de adivinar cuál es la correcta."
+      }
+    },
+    "requirement": {
+      "optional": "Opcional",
+      "optionalHelp": "Se cuenta por separado. Nunca afecta al porcentaje principal.",
+      "unclear": "No se sabe si cuenta",
+      "unclearHelp": "Nadie ha confirmado si esto cuenta para el 100%, así que queda fuera del porcentaje."
+    },
+    "crossChecked": {
+      "label": "Contrastado ×{count}",
+      "helpOne": "Lo dice 1 fuente publicada. No hemos comprobado que su origen sea independiente, ni lo hemos confirmado nosotros en el juego.",
+      "helpMany": "Lo dicen {count} fuentes publicadas que coinciden. No hemos comprobado que su origen sea independiente, ni lo hemos confirmado nosotros en el juego."
+    },
+    "conflict": "Las fuentes no coinciden"
+  },
+
   "notFound": {
     "title": "Página no encontrada",
     "heading": "Esa página no está aquí",

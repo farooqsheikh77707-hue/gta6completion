@@ -6,14 +6,27 @@ evidence model is how that happens.
 
 ## The claim each level makes
 
-| `verification.status` | What it claims | On screen |
+| `verification.status` | What it claims | On screen (Spanish) |
 | --- | --- | --- |
-| `confirmed-in-game` | We did this ourselves and saw it | *(no badge)* |
-| `officially-confirmed` | An official source states it | Officially confirmed |
-| `gameplay-verified` | Public footage shows it, and we read the value off that footage | Verified from gameplay footage |
-| `community-reported` | Players report it; not verified, may be wrong | Community-reported |
-| `unverified` | A lead, not a fact | Unverified |
-| `disputed` | Public footage contradicts what we publish | Disputed |
+| `confirmed-in-game` | We did this ourselves and saw it | *(no row badge)* — "Confirmado en el juego" in the legend |
+| `officially-confirmed` | An official source states it | Confirmado oficialmente |
+| `gameplay-verified` | Public footage shows it, and we read the value off that footage | Comprobado en vídeo |
+| `community-reported` | Players report it; not verified, may be wrong | Según los jugadores |
+| `unverified` | A lead, not a fact | Sin verificar |
+| `disputed` | Public footage contradicts what we publish | En disputa |
+
+The on-screen column is Spanish because the site is. The wording lives in
+`content/es/ui.json` under `badge`, and `components/Badge.tsx` only reads it.
+
+Two translation choices carry the model, and `tests/locale.test.ts` pins both:
+
+- **`gameplay-verified` is "Comprobado en vídeo", not "Verificado".** Spanish
+  uses *verificado* and *confirmado* as everyday synonyms, so the plain
+  "Verificado" would assert the first-hand check this status exists to deny.
+  Naming the video says where the value came from.
+- **Cross-checking is "Contrastado ×N", never "Verificado ×N".** *Contrastar*
+  is what Spanish calls checking a claim against other published sources, and
+  it implies nothing about anyone having tested it.
 
 Everything except our own in-game check is **labelled on screen**. That label
 is the product: the large guide sites do not show it, and it is the reason to

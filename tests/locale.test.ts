@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { HTML_LANG, LOCALES, OG_LOCALE } from "@/lib/locale";
 import { formatDate } from "@/lib/seo";
-import type { SourceAgreement } from "@/lib/types";
+import type { SourceAgreement, VerificationStatus } from "@/lib/types";
 import { fill, term, termWithGloss, ui, unconfirmedTerms } from "@/lib/ui";
 
 /**
@@ -189,6 +189,92 @@ describe("the agreement wording", () => {
   it("gives every level a distinct label", () => {
     const labels = AGREEMENTS.map(agreementLabel);
     expect(new Set(labels).size).toBe(labels.length);
+  });
+});
+
+describe("the badge vocabulary", () => {
+  /*
+   * Two vocabularies that must not merge.
+   *
+   * lib/agreement.ts counts how many guides say the same thing. Badge.tsx
+   * says who checked. In English the words keep them apart by accident
+   * ("cross-checked" vs "confirmed in game"); in Spanish "verificado" and
+   * "confirmado" are everyday synonyms, so the distinction only survives if
+   * something holds it.
+   */
+  const STATUSES: VerificationStatus[] = [
+    "confirmed-in-game",
+    "officially-confirmed",
+    "gameplay-verified",
+    "community-reported",
+    "unverified",
+    "disputed",
+  ];
+
+  it("labels and explains every status", () => {
+    // Keys, not just presence: a status added to the type with no label
+    // renders `undefined` in a badge, which looks like a styling bug.
+    expect(Object.keys(ui.badge.verification.label).sort()).toEqual(
+      [...STATUSES].sort(),
+    );
+    expect(Object.keys(ui.badge.verification.help).sort()).toEqual(
+      [...STATUSES].sort(),
+    );
+    const labels = STATUSES.map((s) => ui.badge.verification.label[s]);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
+  it("says confirmed only where somebody actually confirmed it", () => {
+    for (const status of ["confirmed-in-game", "officially-confirmed"] as const) {
+      expect(ui.badge.verification.label[status].toLowerCase()).toMatch(
+        /confirmad/,
+      );
+    }
+    // Read off someone else's footage. Not our save, so not "confirmado",
+    // and not the bare "verificado" that would read as the same claim.
+    const footage = ui.badge.verification.label["gameplay-verified"];
+    expect(footage.toLowerCase()).not.toMatch(/confirmad|verificad/);
+    expect(footage.toLowerCase()).toMatch(/v[ií]deo/);
+  });
+
+  it("never lets agreement masquerade as verification", () => {
+    // The badge that only counts sources.
+    expect(ui.badge.crossChecked.label.toLowerCase()).not.toMatch(
+      /verificad|confirmad/,
+    );
+    expect(ui.badge.conflict.toLowerCase()).not.toMatch(/verificad|confirmad/);
+
+    // Its help may use the word, but only to deny it.
+    for (const help of [
+      ui.badge.crossChecked.helpOne,
+      ui.badge.crossChecked.helpMany,
+    ]) {
+      expect(help.toLowerCase()).toMatch(/\bni\b|\bno\b/);
+      expect(help.toLowerCase()).toMatch(/confirmad/);
+    }
+  });
+
+  it("counts sources without claiming they are independent", () => {
+    expect(fill(ui.badge.crossChecked.label, { count: "3" })).toContain("3");
+    // The overclaim the product audit called out: three publications
+    // agreeing is not three independent investigations.
+    expect(ui.badge.crossChecked.helpMany.toLowerCase()).toMatch(
+      /independiente/,
+    );
+    expect(ui.badge.crossChecked.helpOne.toLowerCase()).toMatch(
+      /independiente/,
+    );
+  });
+
+  it("keeps the badge labels short enough not to wrap", () => {
+    // Badges are `whitespace-nowrap`, and Spanish runs longer than English.
+    // A label past ~26 characters pushes a row's layout around on a phone.
+    for (const status of STATUSES) {
+      const label = ui.badge.verification.label[status];
+      expect(label.length, `${status}: "${label}"`).toBeLessThanOrEqual(26);
+    }
+    expect(ui.badge.requirement.unclear.length).toBeLessThanOrEqual(26);
+    expect(ui.badge.conflict.length).toBeLessThanOrEqual(26);
   });
 });
 
