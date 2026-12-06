@@ -25,6 +25,7 @@ import {
   nameListJsonLd,
 } from "@/lib/seo";
 import type { CardSet } from "@/lib/types";
+import { ui } from "@/lib/ui";
 
 /**
  * One page per set: the cards, where they are, and how well attested each is.
@@ -273,10 +274,15 @@ export default async function CardSetPage({
           Where these locations come from
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
+          {/* The label comes from the dictionary, not a second copy of it:
+              this sentence tells the reader which control to tap, so quoting
+              English at a Spanish button would send them looking for
+              something that is not on the page. The prose around it is
+              translated with the page bodies. */}
           Each card above credits the guides that describe its spot. Tap
-          &ldquo;Details and sources&rdquo; on any card to see which. We did not
-          go and look ourselves, and nothing here claims the guides checked
-          independently of one another.
+          &ldquo;{ui.cards.detailsAndSources}&rdquo; on any card to see which.
+          We did not go and look ourselves, and nothing here claims the guides
+          checked independently of one another.
         </p>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           {cards.videoNote}

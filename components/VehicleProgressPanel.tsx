@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { useVehicleProgress } from "@/components/useVehicleProgress";
+import { PATHS, vehicleClassPath } from "@/lib/paths";
+import { fill, ui } from "@/lib/ui";
 import {
   countScanned,
   orphanedVehicleKeys,
@@ -67,11 +69,13 @@ export function VehicleProgressPanel({
     <section className="mt-5 rounded-card border border-line-strong bg-surface-2 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-base font-semibold text-ink">
-          {started ? "Your vehicles" : "Track the ones you have scanned"}
+          {started ? ui.vehicles.yourVehicles : ui.vehicles.trackScanned}
         </h2>
         <p className="text-sm text-muted tabular-nums" aria-live="polite">
-          <span className="font-semibold text-ink">{summary.scanned}</span> of{" "}
-          {summary.required} needed
+          {fill(ui.vehicles.neededCount, {
+            scanned: String(summary.scanned),
+            required: String(summary.required),
+          })}
           {summary.scanned > 0 ? ` · ${summary.percent}%` : ""}
         </p>
       </div>
@@ -92,50 +96,60 @@ export function VehicleProgressPanel({
         {summary.met ? (
           <>
             <span className="font-medium text-ink">
-              That is the requirement met.
+              {ui.vehicles.metLead}
             </span>{" "}
-            You have scanned {summary.scanned} of the {summary.total} base
-            models and only needed {summary.required}, so tick the vehicle box
-            on the{" "}
+            {fill(ui.vehicles.metBody, {
+              scanned: String(summary.scanned),
+              total: String(summary.total),
+              required: String(summary.required),
+            })}
             <Link
-              href="/gta-6-100-por-ciento"
+              href={PATHS.completion}
               className="text-accent hover:underline"
             >
-              100% checklist
+              {ui.vehicles.checklist100}
             </Link>
             .
           </>
         ) : started ? (
           <>
             <span className="font-medium text-ink">
-              {summary.remaining} more to go.
+              {fill(ui.vehicles.startedLead, {
+                remaining: String(summary.remaining),
+              })}
             </span>{" "}
-            There are {summary.total} base models and you need {summary.required}
-            , so {summary.spare} of them you never have to touch — pick
-            whichever {summary.remaining} are easiest.
+            {fill(ui.vehicles.startedBody, {
+              total: String(summary.total),
+              required: String(summary.required),
+              spare: String(summary.spare),
+              remaining: String(summary.remaining),
+            })}
           </>
         ) : (
-          <>
-            The 100% checklist has one box for vehicles: scan {summary.required}{" "}
-            of the {summary.total} base models. Tick them off as you go and this
-            tells you how many are left, rather than leaving you to count a
-            menu.
-          </>
+          fill(ui.vehicles.notStarted, {
+            required: String(summary.required),
+            total: String(summary.total),
+          })
         )}
       </p>
 
       <p className="mt-2 text-sm text-muted">
-        Standout one-offs:{" "}
+        {ui.vehicles.standoutsLabel}{" "}
         <span className="text-ink tabular-nums">
-          {standoutsFound} of {standoutKeys.length}
+          {fill(ui.vehicles.standoutsCount, {
+            found: String(standoutsFound),
+            total: String(standoutKeys.length),
+          })}
         </span>{" "}
-        found. None of those count toward 100% — they are their own tab in the
-        Progress menu.
+        {ui.vehicles.standoutsTail}
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-        <Link href="/vehiculos/cars" className="text-accent hover:underline">
-          Start ticking →
+        <Link
+          href={vehicleClassPath("cars")}
+          className="text-accent hover:underline"
+        >
+          {ui.vehicles.startTicking}
         </Link>
 
         {started ? (
@@ -150,14 +164,14 @@ export function VehicleProgressPanel({
                 }}
                 className="font-medium text-accent underline hover:text-ink"
               >
-                Yes, clear
+                {ui.vehicles.yesClear}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirming(false)}
                 className="underline hover:text-ink"
               >
-                Keep them
+                {ui.vehicles.keepThem}
               </button>
             </span>
           ) : (
@@ -168,7 +182,7 @@ export function VehicleProgressPanel({
               onClick={() => setConfirming(true)}
               className="underline hover:text-ink"
             >
-              Clear every tick
+              {ui.vehicles.clearEvery}
             </button>
           )
         ) : null}
@@ -176,24 +190,19 @@ export function VehicleProgressPanel({
 
       {!canSave ? (
         <p className="mt-3 rounded-card border border-line bg-surface p-3 text-xs text-muted">
-          This browser will not let the page save anything, so ticks will be
-          gone when you close the tab. Everything else works as normal.
+          {ui.ticks.noStorage}
         </p>
       ) : null}
 
       {orphans > 0 ? (
         <p className="mt-3 rounded-card border border-line bg-surface p-3 text-xs text-muted">
-          {orphans} saved {orphans === 1 ? "tick does" : "ticks do"} not match
-          any vehicle on the site any more, probably because one was renamed.
-          Nothing has been deleted, and they are not counted above.
+          {orphans === 1
+            ? ui.ticks.orphanVehicleOne
+            : fill(ui.ticks.orphanVehicleMany, { count: String(orphans) })}
         </p>
       ) : null}
 
-      <p className="mt-3 text-xs text-muted">
-        Ticks are kept in this browser only. They are separate from your 100%
-        tracker and are not yet included in its export, so moving browsers will
-        not bring them across.
-      </p>
+      <p className="mt-3 text-xs text-muted">{ui.ticks.localOnly}</p>
     </section>
   );
 }

@@ -3,6 +3,8 @@
 import Link from "next/link";
 
 import { useVehicleProgress } from "@/components/useVehicleProgress";
+import { PATHS, vehicleClassPath } from "@/lib/paths";
+import { fill, ui } from "@/lib/ui";
 import { isScanned, vehicleKey } from "@/lib/vehicle-progress";
 import type { VehicleKind } from "@/lib/vehicle-progress";
 
@@ -47,12 +49,14 @@ export function VehicleScanButton({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-base font-semibold text-ink">
-            {kind === "base" ? "Have you scanned it?" : "Have you found it?"}
+            {kind === "base"
+              ? ui.vehicles.haveYouScanned
+              : ui.vehicles.haveYouFound}
           </h2>
           <p className="mt-0.5 text-sm text-muted">
             {kind === "base"
-              ? "One of the 277 base models. The 100% requirement asks for 200 of them."
-              : "Standout one-offs are their own tab. Finding this one does not move the 100% counter."}
+              ? ui.vehicles.oneOfBase
+              : ui.vehicles.standoutNote}
           </p>
         </div>
 
@@ -63,7 +67,10 @@ export function VehicleScanButton({
           onClick={() => toggle(key)}
           disabled={!ready}
           aria-pressed={scanned}
-          aria-label={`${kind === "base" ? "Scanned" : "Found"} ${name}`}
+          aria-label={fill(
+            kind === "base" ? ui.vehicles.ariaScanned : ui.vehicles.ariaFound,
+            { name },
+          )}
           className={`row-tap shrink-0 rounded-card border px-4 text-sm font-medium transition-colors disabled:opacity-40 ${
             scanned
               ? "border-accent bg-accent/15 text-ink"
@@ -72,38 +79,37 @@ export function VehicleScanButton({
         >
           {scanned
             ? kind === "base"
-              ? "Scanned ✓"
-              : "Found ✓"
+              ? ui.vehicles.scanned
+              : ui.vehicles.found
             : kind === "base"
-              ? "Mark as scanned"
-              : "Mark as found"}
+              ? ui.vehicles.markScanned
+              : ui.vehicles.markFound}
         </button>
       </div>
 
       <p className="mt-3 text-xs text-muted">
         <Link
-          href={kind === "base" ? `/vehiculos/${tabSlug}` : "/coches-raros"}
+          href={
+            kind === "base"
+              ? vehicleClassPath(tabSlug)
+              : PATHS.rareCars
+          }
           className="text-accent hover:underline"
         >
           {kind === "base"
-            ? `See how many ${tabName.toLowerCase()} you have →`
-            : "See how many one-offs you have →"}
+            ? fill(ui.vehicles.seeHowMany, { tab: tabName.toLowerCase() })
+            : ui.vehicles.seeOneOffs}
         </Link>
       </p>
 
       {ready && !canSave ? (
-        <p className="mt-2 text-xs text-muted">
-          This browser will not let the page save anything, so this tick will
-          be gone when you close the tab. Everything else on the page works as
-          normal.
-        </p>
+        <p className="mt-2 text-xs text-muted">{ui.ticks.noStorageOne}</p>
       ) : null}
 
       <p className="mt-2 text-xs text-muted">
         {/* Said on the page rather than in a help article, because it matters
             before somebody ticks 200 things, not after. */}
-        Kept in this browser only, separate from your 100% tracker, and not yet
-        included in its export.
+        {ui.ticks.localOnlyShort}
       </p>
     </section>
   );

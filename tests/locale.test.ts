@@ -226,6 +226,14 @@ describe("the tracker machinery", () => {
       // On 767 of 773 pages, and it links to /how-it-works from every one of
       // them -- so leaving it English sent Spanish readers into English.
       "components/InfoSections.tsx",
+      // The high-intent pages: cards, vehicles, rare cars.
+      "components/CardChecklist.tsx",
+      "components/CardSetTable.tsx",
+      "components/CardPlanner.tsx",
+      "components/VehicleTable.tsx",
+      "components/VehicleProgressPanel.tsx",
+      "components/StandoutChecklist.tsx",
+      "components/VehicleScanButton.tsx",
     ]) {
       const source = read(...file.split("/"))
         .replace(/\/\*[\s\S]*?\*\//g, " ")
@@ -283,6 +291,41 @@ describe("the tracker machinery", () => {
         "How spoilers work",
         "Where your progress lives",
         "Unclear if it counts",
+        '"Hide found"',
+        '"Group by area"',
+        '"Dearest first"',
+        '"Clear this set"',
+        '"Clear all"',
+        '"Clear these"',
+        '"Clear this tab"',
+        '"Not scanned"',
+        '"Spawn reported"',
+        '"Named by 1 guide"',
+        '"On a request list"',
+        '"Guides disagree"',
+        '"Skippable"',
+        '"Unavoidable"',
+        '"Needed for 100%"',
+        '"Safe codes →"',
+        "Can be missed",
+        "Details and sources",
+        "Hide details",
+        "Reported spots",
+        "Checked against",
+        "will not let the page save anything",
+        "Ticks are kept in this browser only",
+        "Kept in this browser only",
+        "Have you scanned it",
+        "Mark as scanned",
+        "Looking for a single card",
+        "Safe to skip entirely",
+        "Every card, set by set",
+        "Area known, exact spot not reported",
+        "Base model not settled",
+        "Nobody has published one",
+        "No spawn published",
+        "Not branded in the Progress menu",
+        "Nothing matches that",
       ]) {
         expect(source, `${file} still has ${english}`).not.toContain(english);
       }

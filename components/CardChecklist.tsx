@@ -17,6 +17,7 @@ import {
 } from "@/lib/cards";
 import { cardKey, countFound, orphanedKeys } from "@/lib/card-progress";
 import type { Card, CardGuide, CardSet } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The checklist for one set: every card, where it is, and a box to tick.
@@ -44,10 +45,14 @@ import type { Card, CardGuide, CardSet } from "@/lib/types";
 type Sort = "default" | "region" | "value";
 
 const AGREEMENT_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "solid", label: "2+ guides agree" },
-  { id: "thin", label: "1 guide only" },
-  { id: "conflict", label: "Guides disagree" },
+  { id: "all", label: ui.cards.all },
+  // "2+" has no agreement level of its own -- agreementLabel("two") means
+  // exactly two -- so it carries its own string. The other two ARE the
+  // agreement levels, so they read from there rather than being a third copy
+  // of wording the whole site depends on.
+  { id: "solid", label: ui.cards.filterSolid },
+  { id: "thin", label: agreementLabel("one") },
+  { id: "conflict", label: agreementLabel("conflict") },
 ] as const;
 
 type AgreementFilter = (typeof AGREEMENT_FILTERS)[number]["id"];
@@ -176,17 +181,17 @@ export function CardChecklist({
         <Toggle
           pressed={hideFound}
           onClick={() => setHideFound((on) => !on)}
-          label="Hide found"
+          label={ui.cards.hideFound}
         />
         <Toggle
           pressed={sort === "region"}
           onClick={() => setSort((s) => (s === "region" ? "default" : "region"))}
-          label="Group by area"
+          label={ui.cards.groupByArea}
         />
         <Toggle
           pressed={sort === "value"}
           onClick={() => setSort((s) => (s === "value" ? "default" : "value"))}
-          label="Dearest first"
+          label={ui.cards.dearestFirst}
         />
 
         <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
@@ -214,15 +219,15 @@ export function CardChecklist({
           onClick={() => setMany(keys, false)}
           className="underline hover:text-ink"
         >
-          Clear this set
+          {ui.cards.clearSet}
         </button>
       </div>
 
       {visible.length === 0 ? (
         <p className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm text-muted">
           {hideFound && found === set.cards.length
-            ? "Every card in this set is ticked."
-            : "No cards match those filters."}
+            ? ui.cards.allTicked
+            : ui.cards.noMatch}
         </p>
       ) : (
         <ul className="mt-4 space-y-2">
@@ -248,26 +253,20 @@ export function CardChecklist({
       <div className="mt-4 space-y-2 text-xs text-muted">
         {!canSave ? (
           <p className="rounded-card border border-line-strong bg-surface-2 p-3">
-            This browser will not let the page save anything, so your ticks will
-            be gone when you close the tab. Everything else on the page works
-            as normal.
+            {ui.ticks.noStorage}
           </p>
         ) : null}
 
         {orphans > 0 ? (
           <p className="rounded-card border border-line-strong bg-surface-2 p-3">
-            {orphans} saved {orphans === 1 ? "tick does" : "ticks do"} not match
-            any card in this set any more, probably because a card was renamed.
-            Nothing has been deleted.
+            {orphans === 1
+              ? ui.cards.orphanOne
+              : fill(ui.cards.orphanMany, { count: String(orphans) })}
           </p>
         ) : null}
 
         {/* Said here rather than discovered on a second device. */}
-        <p>
-          Ticks are kept in this browser only. They are separate from your 100%
-          tracker and are not yet included in its export, so moving browsers
-          will not bring them across.
-        </p>
+        <p>{ui.ticks.localOnly}</p>
       </div>
     </section>
   );
@@ -349,10 +348,12 @@ function CardRow({
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <AgreementTag agreement={card.agreement} />
             {missable ? (
-              <Tag tone="warn">Can be missed</Tag>
+              <Tag tone="warn">{ui.cards.canBeMissed}</Tag>
             ) : null}
             {card.safeCode !== null ? (
-              <Tag tone="plain">Safe code {card.safeCode}</Tag>
+              <Tag tone="plain">
+                {fill(ui.cards.safeCode, { code: String(card.safeCode) })}
+              </Tag>
             ) : null}
             {sortAccess(card.access)
               .filter((tag) => tag !== "time_limited")
@@ -373,7 +374,7 @@ function CardRow({
             aria-controls={detailId}
             className="mt-2 text-xs text-accent underline hover:text-ink"
           >
-            {expanded ? "Hide details" : "Details and sources"}
+            {expanded ? ui.cards.hideDetails : ui.cards.detailsAndSources}
           </button>
 
           {expanded ? (
@@ -382,14 +383,18 @@ function CardRow({
 
               {note ? (
                 <p className="text-muted">
-                  <span className="font-semibold text-ink">Note: </span>
+                  <span className="font-semibold text-ink">
+                    {ui.cards.note}{" "}
+                  </span>
                   {note}
                 </p>
               ) : null}
 
               {card.spawns.length > 1 ? (
                 <div>
-                  <p className="font-semibold text-ink">Reported spots</p>
+                  <p className="font-semibold text-ink">
+                    {ui.cards.reportedSpots}
+                  </p>
                   <ul className="mt-1 space-y-0.5 text-muted">
                     {card.spawns.map((spawn) => (
                       <li key={spawn.no}>
@@ -404,19 +409,25 @@ function CardRow({
               ) : null}
 
               <p className="text-muted">
-                <span className="font-semibold text-ink">When: </span>
+                <span className="font-semibold text-ink">
+                  {ui.cards.when}{" "}
+                </span>
                 {availability ?? defaultAvailability}
               </p>
 
               {card.priceNote !== null ? (
                 <p className="text-muted">
-                  <span className="font-semibold text-ink">Price: </span>
+                  <span className="font-semibold text-ink">
+                    {ui.cards.price}{" "}
+                  </span>
                   {card.priceNote}
                 </p>
               ) : null}
 
               <p className="text-muted">
-                <span className="font-semibold text-ink">Checked against: </span>
+                <span className="font-semibold text-ink">
+                  {ui.cards.checkedAgainst}{" "}
+                </span>
                 {card.guides
                   .map((id) => guidesById.get(id)?.label ?? id)
                   .join(", ")}

@@ -2,7 +2,9 @@ import Link from "next/link";
 
 import { skipPlan } from "@/lib/cards";
 import type { SetEffort } from "@/lib/cards";
+import { cardSetPath } from "@/lib/paths";
 import type { CardSet } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * Which sets you cannot avoid, which you can drop, and what that saves.
@@ -43,26 +45,39 @@ export function CardPlanner({
   return (
     <section className="mt-10">
       <h2 className="text-section">
-        The cheapest way to {required} sets
+        {fill(ui.cards.planHeading, { required: String(required) })}
       </h2>
       <p className="mt-1 max-w-2xl text-sm text-muted">
-        You need {required} of the {sets.length} sets, not all of them, and the
-        sets are not the same size. {plan.mandatory.length} of them have to be
-        done whatever route you take.{" "}
+        {fill(ui.cards.planLead, {
+          required: String(required),
+          total: String(sets.length),
+          mandatory: String(plan.mandatory.length),
+        })}
         {plan.tied.length > 0 ? (
           <>
-            The other {plan.tied.length} all hold {plan.tied[0].cards} cards, so
-            finish any {plan.chooseFromTied} of those and drop the rest. That is{" "}
+            {fill(ui.cards.planTiedBody, {
+              tied: String(plan.tied.length),
+              cards: String(plan.tied[0].cards),
+              choose: String(plan.chooseFromTied),
+            })}
             <strong className="font-semibold text-ink">
-              {plan.cheapestCards} cards instead of {plan.allCards}
-            </strong>{" "}
-            — {saved} you never have to look for.
+              {fill(ui.cards.planInsteadOf, {
+                cheapest: String(plan.cheapestCards),
+                all: String(plan.allCards),
+              })}
+            </strong>
+            {fill(ui.cards.planTiedTail, { saved: String(saved) })}
           </>
         ) : (
           <>
-            The {plan.skippable.length} largest can be dropped, which is{" "}
+            {fill(ui.cards.planNoTiedBody, {
+              skippable: String(plan.skippable.length),
+            })}
             <strong className="font-semibold text-ink">
-              {plan.cheapestCards} cards instead of {plan.allCards}
+              {fill(ui.cards.planInsteadOf, {
+                cheapest: String(plan.cheapestCards),
+                all: String(plan.allCards),
+              })}
             </strong>
             .
           </>
@@ -72,14 +87,13 @@ export function CardPlanner({
       {plan.tied.length > 0 ? (
         <div className="mt-4 rounded-card border border-accent/40 bg-surface-2 p-4">
           <h3 className="text-sm font-semibold text-ink">
-            Pick {plan.chooseFromTied} of these {plan.tied.length} — they are all{" "}
-            {plan.tied[0].cards} cards
+            {fill(ui.cards.planPick, {
+              choose: String(plan.chooseFromTied),
+              tied: String(plan.tied.length),
+              cards: String(plan.tied[0].cards),
+            })}
           </h3>
-          <p className="mt-1 text-xs text-muted">
-            It makes no difference to the count which you choose, so choose on
-            the figures: fewest areas to drive between, fewest rooftops, no
-            boat.
-          </p>
+          <p className="mt-1 text-xs text-muted">{ui.cards.noDifference}</p>
           <ul className="mt-3 space-y-2">
             {plan.tied.map((effort) => (
               <EffortRow key={effort.slug} effort={effort} />
@@ -91,12 +105,16 @@ export function CardPlanner({
       {plan.skippable.length > 0 ? (
         <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h3 className="text-sm font-semibold text-ink">
-            Safe to skip entirely
+            {ui.cards.safeToSkip}
           </h3>
           <p className="mt-1 text-xs text-muted">
             {plan.tied.length > 0
-              ? `Larger than the cut, so dropping ${plan.skippable.length === 1 ? "it" : "them"} costs you nothing.`
-              : `The ${plan.skippable.length} largest sets.`}
+              ? plan.skippable.length === 1
+                ? ui.cards.planDropCostsNothingOne
+                : ui.cards.planDropCostsNothingMany
+              : fill(ui.cards.planLargestSets, {
+                  count: String(plan.skippable.length),
+                })}
           </p>
           <ul className="mt-3 space-y-2">
             {plan.skippable.map((effort) => (
@@ -108,7 +126,9 @@ export function CardPlanner({
 
       <details className="mt-4 rounded-card border border-line bg-surface p-4">
         <summary className="cursor-pointer text-sm font-semibold text-ink">
-          The {plan.mandatory.length} sets you cannot avoid
+          {fill(ui.cards.planUnavoidable, {
+            count: String(plan.mandatory.length),
+          })}
         </summary>
         <ul className="mt-3 space-y-2">
           {plan.mandatory.map((effort) => (
@@ -121,27 +141,37 @@ export function CardPlanner({
 }
 
 function EffortRow({ effort }: { effort: SetEffort }) {
-  const notes: string[] = [`${effort.regions} areas`];
-  if (effort.access.climb > 0) notes.push(`${effort.access.climb} climbs`);
+  const note = (template: string, count: number) =>
+    fill(template, { count: String(count) });
+
+  const notes: string[] = [note(ui.cards.effortAreas, effort.regions)];
+  if (effort.access.climb > 0) {
+    notes.push(note(ui.cards.effortClimbs, effort.access.climb));
+  }
   if (effort.access.boat_or_islands > 0) {
-    notes.push(`${effort.access.boat_or_islands} by boat`);
+    notes.push(note(ui.cards.effortBoat, effort.access.boat_or_islands));
   }
-  if (effort.access.safe > 0) notes.push(`${effort.access.safe} in safes`);
+  if (effort.access.safe > 0) {
+    notes.push(note(ui.cards.effortSafes, effort.access.safe));
+  }
   if (effort.access.restricted_area > 0) {
-    notes.push(`${effort.access.restricted_area} restricted`);
+    notes.push(note(ui.cards.effortRestricted, effort.access.restricted_area));
   }
-  if (effort.missable > 0) notes.push(`${effort.missable} can be missed`);
+  if (effort.missable > 0) {
+    notes.push(note(ui.cards.effortMissable, effort.missable));
+  }
 
   return (
     <li className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
       <Link
-        href={`/cartas/${effort.slug}`}
+        href={cardSetPath(effort.slug)}
         className="font-medium text-accent hover:underline"
       >
         {effort.name}
       </Link>
       <span className="text-xs tabular-nums text-muted">
-        {effort.cards} cards · {notes.join(" · ")}
+        {fill(ui.cards.effortCards, { cards: String(effort.cards) })} ·{" "}
+        {notes.join(" · ")}
       </span>
     </li>
   );

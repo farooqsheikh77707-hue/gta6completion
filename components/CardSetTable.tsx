@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import { PATHS } from "@/lib/paths";
 import type { TrackedGroup } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The eighteen card sets, as a table you can actually plan from.
@@ -57,10 +59,16 @@ export function CardSetTable({
 
   const status = (row: Row & { total: number }) =>
     hasChoice && row.total === cutoff
-      ? { label: `Pick ${mustDoOfTied} of these ${tied.length}`, tone: "choice" as const }
+      ? {
+          label: fill(ui.cards.statusPick, {
+            choose: String(mustDoOfTied),
+            tied: String(tied.length),
+          }),
+          tone: "choice" as const,
+        }
       : row.total > cutoff
-        ? { label: "Skippable", tone: "skip" as const }
-        : { label: "Unavoidable", tone: "must" as const };
+        ? { label: ui.cards.statusSkippable, tone: "skip" as const }
+        : { label: ui.cards.statusUnavoidable, tone: "must" as const };
 
   return (
     <section className="mt-10">
@@ -95,23 +103,20 @@ export function CardSetTable({
           first time it ran against the new table. */}
       <div className="mt-4 hidden overflow-x-auto rounded-card border border-line sm:block">
         <table className="w-full border-collapse text-sm">
-          <caption className="sr-only">
-            Every collectible card set, its type, how many cards it holds and
-            whether it can be skipped.
-          </caption>
+          <caption className="sr-only">{ui.cards.tableCaption}</caption>
           <thead>
             <tr className="bg-surface-2 text-left">
               <th scope="col" className="px-3 py-2 font-semibold">
-                Card set
+                {ui.cards.cardSet}
               </th>
               <th scope="col" className="px-3 py-2 font-semibold">
-                Type
+                {ui.cards.colType}
               </th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">
-                Cards
+                {ui.cards.colCards}
               </th>
               <th scope="col" className="px-3 py-2 font-semibold">
-                Needed for 100%
+                {ui.cards.neededFor100}
               </th>
             </tr>
           </thead>
@@ -157,7 +162,7 @@ export function CardSetTable({
                 <span className="font-medium text-ink">{row.name}</span>
                 <span className="shrink-0 tabular-nums text-ink">
                   {row.total}
-                  <span className="text-muted"> cards</span>
+                  <span className="text-muted">{ui.cards.cardsSuffix}</span>
                 </span>
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -187,34 +192,28 @@ export function CardSetTable({
         imply the other.
       */}
       <div className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm">
-        <h3 className="font-semibold text-ink">
-          Looking for a single card?
-        </h3>
+        <h3 className="font-semibold text-ink">{ui.cards.lookingForOne}</h3>
         <p className="mt-1 text-muted">
-          All {totalCards} cards now have written directions — the area, the
-          building and the shelf — with the guides that describe each spot
-          credited on the card. What they do not have is map pins: no verifiable
-          coordinates have been published, and a pin in the wrong building costs
-          you more time than written directions do.
+          {fill(ui.cards.singleCardBody, { total: String(totalCards) })}
         </p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           <Link
-            href="/cartas"
+            href={PATHS.cards}
             className="font-medium text-accent hover:underline"
           >
-            Every card, set by set →
+            {ui.cards.everyCard}
           </Link>
           <Link
-            href="/cartas/codigos-de-cajas-fuertes"
+            href={PATHS.cardsSafeCodes}
             className="font-medium text-accent hover:underline"
           >
-            Safe codes →
+            {ui.cards.safeCodesLink}
           </Link>
           <Link
-            href="/cartas/que-se-pueden-perder"
+            href={PATHS.cardsMissable}
             className="font-medium text-accent hover:underline"
           >
-            What you can miss →
+            {ui.cards.whatYouCanMiss}
           </Link>
         </p>
       </div>

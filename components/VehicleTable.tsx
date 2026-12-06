@@ -8,6 +8,7 @@ import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { countScanned, vehicleKey } from "@/lib/vehicle-progress";
 import { vehicleHref } from "@/lib/vehicles";
 import type { BaseVehicle, CardGuide } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * A searchable, tickable list of vehicles — the thing the content audit asked
@@ -34,11 +35,11 @@ import type { BaseVehicle, CardGuide } from "@/lib/types";
 type Filter = "all" | "unscanned" | "located" | "thin" | "request";
 
 const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "unscanned", label: "Not scanned" },
-  { id: "located", label: "Spawn reported" },
-  { id: "thin", label: "Named by 1 guide" },
-  { id: "request", label: "On a request list" },
+  { id: "all", label: ui.vehicles.all },
+  { id: "unscanned", label: ui.vehicles.notScanned },
+  { id: "located", label: ui.vehicles.spawnReported },
+  { id: "thin", label: ui.vehicles.namedByOne },
+  { id: "request", label: ui.vehicles.onRequestList },
 ];
 
 export function VehicleTable({
@@ -139,8 +140,8 @@ export function VehicleTable({
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by name, maker or place"
-          aria-label="Search vehicles by name, manufacturer or place"
+          placeholder={ui.vehicles.searchPlaceholder}
+          aria-label={ui.vehicles.searchLabel}
           /* 16px minimum, or iOS Safari zooms the page on focus. */
           className="row-tap w-full rounded-card border border-line-strong bg-surface px-3 text-[16px] sm:max-w-xs"
         />
@@ -184,21 +185,16 @@ export function VehicleTable({
             onClick={() => setMany(shownKeys, false)}
             className="underline hover:text-ink"
           >
-            {filtered ? "Clear these" : "Clear this tab"}
+            {filtered ? ui.vehicles.clearThese : ui.vehicles.clearTab}
           </button>
         </div>
       ) : null}
 
       {rows.length === 0 ? (
         <p className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm text-muted">
-          {filter === "unscanned" && query.trim() === "" ? (
-            <>Every vehicle in this tab is ticked.</>
-          ) : (
-            <>
-              Nothing matches that. Try a maker like &ldquo;Declasse&rdquo;, or
-              a place like &ldquo;Capri&rdquo;.
-            </>
-          )}
+          {filter === "unscanned" && query.trim() === ""
+            ? ui.vehicles.allTicked
+            : ui.vehicles.noMatchHint}
         </p>
       ) : (
         <ul className="mt-4 space-y-2">
@@ -226,18 +222,12 @@ export function VehicleTable({
       <div className="mt-4 space-y-2 text-xs text-muted">
         {ready && !canSave ? (
           <p className="rounded-card border border-line-strong bg-surface-2 p-3">
-            This browser will not let the page save anything, so your ticks
-            will be gone when you close the tab. Everything else on the page
-            works as normal.
+            {ui.ticks.noStorage}
           </p>
         ) : null}
 
         {/* Said here rather than discovered on a second device. */}
-        <p>
-          Ticks are kept in this browser only. They are separate from your 100%
-          tracker and are not yet included in its export, so moving browsers
-          will not bring them across.
-        </p>
+        <p>{ui.ticks.localOnly}</p>
       </div>
     </section>
   );
@@ -300,9 +290,7 @@ function VehicleRow({
           */}
           <p className="mt-1 text-sm text-muted">
             {vehicle.whereFound ?? (
-              <span className="italic">
-                No spawn published — most are ordinary traffic
-              </span>
+              <span className="italic">{ui.vehicles.noSpawn}</span>
             )}
           </p>
 
@@ -312,13 +300,14 @@ function VehicleRow({
             </Tag>
             {vehicle.whereAgreement ? (
               <Tag tone={vehicle.whereAgreement === "one" ? "thin" : "good"}>
-                Spawn: {agreementLabel(vehicle.whereAgreement).toLowerCase()}
+                {ui.vehicles.spawn}{" "}
+                {agreementLabel(vehicle.whereAgreement).toLowerCase()}
               </Tag>
             ) : null}
             {vehicle.request ? (
               <Tag tone="warn">
                 {vehicle.request}
-                {vehicle.requestSoleSource ? " (1 guide)" : ""}
+                {vehicle.requestSoleSource ? ui.vehicles.oneGuide : ""}
               </Tag>
             ) : null}
             {vehicle.availability !== "Base game" ? (
@@ -333,7 +322,9 @@ function VehicleRow({
             aria-controls={detailId}
             className="mt-2 text-xs text-accent underline hover:text-ink"
           >
-            {expanded ? "Hide details" : "Details and sources"}
+            {expanded
+              ? ui.vehicles.hideDetails
+              : ui.vehicles.detailsAndSources}
           </button>
 
           {expanded ? (
@@ -342,13 +333,21 @@ function VehicleRow({
               className="mt-2 space-y-2 border-t border-line pt-2 text-xs text-muted"
             >
               <p>
-                <span className="font-semibold text-ink">Maker: </span>
-                {vehicle.manufacturer ?? "Not branded in the Progress menu"}
-                {vehicle.modelYear ? ` · model year ${vehicle.modelYear}` : ""}
+                <span className="font-semibold text-ink">
+                  {ui.vehicles.maker}{" "}
+                </span>
+                {vehicle.manufacturer ?? ui.vehicles.notBranded}
+                {vehicle.modelYear
+                  ? fill(ui.vehicles.modelYear, {
+                      year: String(vehicle.modelYear),
+                    })
+                  : ""}
               </p>
 
               <p>
-                <span className="font-semibold text-ink">Name: </span>
+                <span className="font-semibold text-ink">
+                  {ui.vehicles.name}{" "}
+                </span>
                 {agreementBlurb(vehicle.nameAgreement)}{" "}
                 {vehicle.nameGuides
                   .map((id) => guidesById.get(id)?.label ?? id)
@@ -357,7 +356,9 @@ function VehicleRow({
 
               {vehicle.whereFound !== null ? (
                 <p>
-                  <span className="font-semibold text-ink">Spawn: </span>
+                  <span className="font-semibold text-ink">
+                    {ui.vehicles.spawn}{" "}
+                  </span>
                   {vehicle.whereAgreement
                     ? agreementBlurb(vehicle.whereAgreement)
                     : ""}{" "}
@@ -367,15 +368,18 @@ function VehicleRow({
                 </p>
               ) : (
                 <p>
-                  <span className="font-semibold text-ink">Spawn: </span>
-                  Nobody has published one. We will not guess, so this stays
-                  empty until a guide or a player reports it.
+                  <span className="font-semibold text-ink">
+                    {ui.vehicles.spawn}{" "}
+                  </span>
+                  {ui.vehicles.noSpawnLong}
                 </p>
               )}
 
               {vehicle.whereNote ? (
                 <p>
-                  <span className="font-semibold text-ink">Note: </span>
+                  <span className="font-semibold text-ink">
+                    {ui.vehicles.note}{" "}
+                  </span>
                   {vehicle.whereNote}
                 </p>
               ) : null}

@@ -9,6 +9,7 @@ import { mapAreaHref, resolveMapArea } from "@/lib/map-areas";
 import { countScanned, vehicleKey } from "@/lib/vehicle-progress";
 import { standoutHref } from "@/lib/vehicles";
 import type { StandoutVehicle } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The standout one-offs, grouped by where they are, with a box to tick.
@@ -78,14 +79,14 @@ export function StandoutChecklist({
                 : "border-line text-muted hover:border-line-strong hover:text-ink"
             }`}
           >
-            Hide found
+            {ui.vehicles.hideFound}
           </button>
           <button
             type="button"
             onClick={() => setMany(keys, false)}
             className="text-xs text-muted underline hover:text-ink"
           >
-            Clear all
+            {ui.vehicles.clearAll}
           </button>
         </div>
 
@@ -105,15 +106,13 @@ export function StandoutChecklist({
 
       {ready && !canSave ? (
         <p className="mt-3 rounded-card border border-line-strong bg-surface-2 p-3 text-xs text-muted">
-          This browser will not let the page save anything, so your ticks will
-          be gone when you close the tab. Everything else on the page works as
-          normal.
+          {ui.ticks.noStorage}
         </p>
       ) : null}
 
       {shown.length === 0 ? (
         <p className="mt-6 rounded-card border border-line bg-surface-2 p-4 text-sm text-muted">
-          Every standout one-off is ticked. All {total} of them.
+          {fill(ui.vehicles.allStandoutsTicked, { total: String(total) })}
         </p>
       ) : null}
 
@@ -188,7 +187,7 @@ export function StandoutChecklist({
                         <p className="mt-1 text-muted">{entry.location}</p>
                       ) : (
                         <p className="mt-1 text-muted italic">
-                          Area known, exact spot not reported
+                          {ui.vehicles.areaKnown}
                         </p>
                       )}
 
@@ -235,8 +234,7 @@ export function StandoutChecklist({
                           </>
                         ) : (
                           <span className="italic">
-                            Base model not settled — the guides do not say
-                            which year variant
+                            {ui.vehicles.baseNotSettled}
                           </span>
                         )}
                       </p>
@@ -256,11 +254,7 @@ export function StandoutChecklist({
         );
       })}
 
-      <p className="mt-6 text-xs text-muted">
-        Ticks are kept in this browser only. They are separate from your 100%
-        tracker and are not yet included in its export, so moving browsers will
-        not bring them across.
-      </p>
+      <p className="mt-6 text-xs text-muted">{ui.ticks.localOnly}</p>
     </>
   );
 }
