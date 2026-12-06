@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { LEGAL_PAGES } from "@/lib/legal";
+import { awaitingTranslation, PENDING_LEGAL_PATHS } from "@/lib/paths";
 import { indexableEntries, sectionById } from "@/lib/sitemap-entries";
 import { LEGAL_UPDATED } from "@/lib/site-config";
 
@@ -54,19 +55,40 @@ describe("the legal pages", () => {
     }
   });
 
-  it("are offered to search engines", () => {
-    // A reader weighing up whether to trust the tracker should be able to find
-    // the privacy policy without knowing the URL, and a reviewer should not
-    // have to guess either.
+  /*
+   * These pages want to be findable in search — a reader weighing up whether
+   * to trust the tracker should be able to reach the privacy policy without
+   * knowing the URL, and a reviewer should not have to guess either. They are
+   * still written in English, and the site is now Spanish, so for the moment
+   * that intent is overruled by `awaitingTranslation()`: a privacy policy a
+   * Spanish reader cannot read earns nothing by being indexed.
+   *
+   * The assertion is the invariant rather than either era's answer, so it
+   * holds before and after the pages are translated and needs no edit when
+   * they are. What it rules out is the state that would actually be wrong:
+   * listed in the sitemap while carrying a noindex tag.
+   */
+  it("are listed in the sitemap exactly when their copy is ready", () => {
     const listed = indexableEntries(sectionById("legal")).map(
       (entry) => entry.path,
     );
 
     for (const page of LEGAL_PAGES) {
-      expect(listed, `${page.path} is missing from the sitemap`).toContain(
-        page.path,
-      );
       expect(sources.get(page.path)).toContain("indexable: true");
+      expect(
+        listed.includes(page.path),
+        `${page.path}: sitemap and robots tag disagree`,
+      ).toBe(!awaitingTranslation(page.path));
+    }
+  });
+
+  it("has no stale or misspelled entry in the pending-translation list", () => {
+    // lib/paths.ts repeats these five paths because lib/legal.ts owns their
+    // labels and ordering. A typo there would silently stop gating a page, so
+    // the duplication is allowed only with this check next to it.
+    const real = LEGAL_PAGES.map((page) => page.path);
+    for (const path of PENDING_LEGAL_PATHS) {
+      expect(real, `${path} is not a legal page`).toContain(path);
     }
   });
 

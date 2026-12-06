@@ -148,7 +148,7 @@ export default function MapPage() {
             Browse collectibles →
           </Link>
           <Link
-            href="/gta-6-100-percent-completion"
+            href="/gta-6-100-por-ciento"
             className="font-medium text-accent hover:underline"
           >
             Open the 100% tracker →

@@ -44,7 +44,7 @@ export function generateStaticParams(): RouteParams[] {
   return getCardSets().map((set) => ({ set: set.slug }));
 }
 
-/** The static shortcut pages under /cards own their own segments. */
+/** The static shortcut pages under /cartas own their own segments. */
 export const dynamicParams = false;
 
 function titleFor(set: CardSet): string {
@@ -69,7 +69,7 @@ export async function generateMetadata({
       `Where to find all ${set.cards.length} ${set.name} cards in GTA 6, across ` +
       `${effort.regions} areas. ${effort.agreement["three-plus"] + effort.agreement.two} of the ` +
       `${set.cards.length} locations are backed by two or more guides, and every card says which.`,
-    path: `/cards/${set.slug}`,
+    path: `/cartas/${set.slug}`,
     indexable: set.cards.length > 0,
   });
 }
@@ -131,7 +131,7 @@ export default async function CardSetPage({
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/cards" className="hover:text-ink">
+        <Link href="/cartas" className="hover:text-ink">
           Collectible cards
         </Link>{" "}
         / <span className="text-ink">{set.name}</span>
@@ -286,7 +286,7 @@ export default async function CardSetPage({
       <SubmitEvidence
         entityId={`card-set-${set.slug}`}
         entityName={`${set.name} card locations`}
-        path={`/cards/${set.slug}`}
+        path={`/cartas/${set.slug}`}
         contentVersion={manifest.contentVersion}
       />
 
@@ -296,7 +296,7 @@ export default async function CardSetPage({
           {others.map((other) => (
             <li key={other.slug}>
               <Link
-                href={`/cards/${other.slug}`}
+                href={`/cartas/${other.slug}`}
                 className="inline-flex rounded-card border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
               >
                 {other.name}{" "}
@@ -314,7 +314,7 @@ export default async function CardSetPage({
       <JsonLd
         data={nameListJsonLd(
           titleFor(set),
-          `/cards/${set.slug}`,
+          `/cartas/${set.slug}`,
           // Spoiler-free wording, matching what the page shows by default.
           set.cards.map(
             (card) =>
@@ -324,8 +324,8 @@ export default async function CardSetPage({
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Collectible cards", path: "/cards" },
-          { name: set.name, path: `/cards/${set.slug}` },
+          { name: "Collectible cards", path: "/cartas" },
+          { name: set.name, path: `/cartas/${set.slug}` },
         ])}
       />
     </Container>

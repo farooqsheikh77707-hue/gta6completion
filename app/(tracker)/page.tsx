@@ -125,7 +125,7 @@ export default function HomePage() {
   /*
    * The card figures, derived through the same helpers the card pages use.
    *
-   * Nothing here is typed in: the homepage quoting "480" while /cards derives
+   * Nothing here is typed in: the homepage quoting "480" while /cartas derives
    * a different number from the data is exactly the kind of drift this file's
    * header warns about, and the short-route figure is arithmetic on the set
    * sizes rather than a remembered 372.
@@ -137,7 +137,7 @@ export default function HomePage() {
 
   const systems: SystemCard[] = [
     {
-      href: "/gta-6-100-percent-completion",
+      href: "/gta-6-100-por-ciento",
       label: "Official in-game 100%",
       count: requirementCount,
       unit: "requirements",
@@ -156,7 +156,7 @@ export default function HomePage() {
       what: `Everything we can name and verify, which is more than 100% asks for. ${catalogueCounted} of them count toward the percentage below.`,
     },
     {
-      href: "/trophies",
+      href: "/trofeos",
       label: "Trophies",
       count: trophyCount,
       unit: "trophies",
@@ -184,7 +184,7 @@ export default function HomePage() {
       unit: "categories",
     },
     {
-      href: "/cards",
+      href: "/cartas",
       title: "Collectible cards",
       icon: "cards",
       blurb:
@@ -207,7 +207,7 @@ export default function HomePage() {
       unit: "groups",
     },
     {
-      href: "/trophies",
+      href: "/trofeos",
       title: "Trophies",
       icon: "trophy",
       blurb: "All trophies with grades, hidden ones kept hidden until asked.",
@@ -232,7 +232,7 @@ export default function HomePage() {
    */
   const datasets: DatasetRow[] = [
     {
-      href: "/cards",
+      href: "/cartas",
       name: "Collectible card locations",
       size: `${cardFigures.cards} cards in ${cardFigures.sets} sets`,
       freshness: formatDate(cardData.builtAt),

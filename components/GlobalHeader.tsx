@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { cx } from "@/lib/cx";
 import { NAV_SECTIONS, activeSectionId, isActiveLink } from "@/lib/nav";
 import { siteConfig } from "@/lib/site-config";
+import { ui } from "@/lib/ui";
 
 /**
  * One header, on every route. There has only ever been one — the thing that
@@ -61,7 +62,7 @@ export function GlobalHeader() {
             <LogoLockup />
           </Link>
 
-          <nav aria-label="Sections" className="hidden min-w-0 md:block">
+          <nav aria-label={ui.nav.ariaSections} className="hidden min-w-0 md:block">
             <ul className="flex items-center gap-0.5 text-sm">
               {NAV_SECTIONS.map((section) => (
                 <li key={section.id}>
@@ -100,7 +101,7 @@ export function GlobalHeader() {
               onClick={() => setMenuOpen((value) => !value)}
               className="row-tap shrink-0 rounded border border-line-strong px-2.5 text-sm text-muted md:hidden"
             >
-              {menuOpen ? "Close" : "Menu"}
+              {menuOpen ? ui.nav.close : ui.nav.menu}
             </button>
           </div>
         </div>
@@ -145,7 +146,7 @@ export function GlobalHeader() {
         hidden={!menuOpen}
         className="border-b border-line bg-surface md:hidden"
       >
-        <nav aria-label="All sections" className="px-4 py-2">
+        <nav aria-label={ui.nav.ariaAllSections} className="px-4 py-2">
           <ul className="space-y-1">
             {NAV_SECTIONS.map((section) => (
               <li key={section.id}>

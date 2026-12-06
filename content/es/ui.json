@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "ariaSite": "Sitio",
+    "ariaMain": "Principal",
+    "ariaSections": "Secciones",
+    "ariaAllSections": "Todas las secciones",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "sections": {
+      "overview": "Inicio",
+      "tracker": "Progreso al 100%",
+      "database": "Base de datos",
+      "missions": "Misiones",
+      "map": "Mapa",
+      "guides": "Guías"
+    },
+    "links": {
+      "official100": "El 100% oficial",
+      "catalogue": "Catálogo Atlas",
+      "catalogueShort": "Catálogo",
+      "trophies": "Trofeos",
+      "missables": "Lo que puedes perder",
+      "vehicles": "Vehículos",
+      "rareCars": "Coches raros",
+      "collectibles": "Coleccionables",
+      "cards": "Cartas coleccionables",
+      "activities": "Actividades",
+      "missions": "Misiones",
+      "map": "Mapa interactivo",
+      "regions": "Regiones de Leonida",
+      "stuckAt99": "¿Atascado en el 99%?",
+      "trueCompletion": "Dos cifras distintas",
+      "whatNext": "¿Y ahora qué?",
+      "overlaySetup": "Overlay para streaming",
+      "howItWorks": "Cómo funciona"
+    },
+    "bottom": {
+      "home": "Inicio",
+      "tracker": "Progreso",
+      "missions": "Misiones",
+      "map": "Mapa",
+      "search": "Buscar"
+    }
+  },
+
+  "footer": {
+    "explore": "Explorar",
+    "legal": "Legal",
+    "search": "Buscar",
+    "changelog": "Qué ha cambiado",
+    "reviewed": "Fuentes revisadas por última vez el {date}.",
+    "disclaimer": "Herramienta no oficial hecha por aficionados. Sin relación con Rockstar Games ni Take-Two Interactive, y sin su respaldo.",
+    "provenance": "Todo lo que ves aquí lo escribimos nosotros, comparando guías publicadas entre sí y comprobándolas por nuestra cuenta. Nada viene de filtraciones ni de datos extraídos del juego, y no copiamos texto de otras webs."
+  },
+
+  "legal": {
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "terms": "Términos de uso",
+    "disclaimer": "Aviso legal",
+    "contact": "Contacto"
+  },
+
+  "agreement": {
+    "label": {
+      "three-plus": "3+ guías coinciden",
+      "two": "2 guías coinciden",
+      "one": "Solo una guía",
+      "conflict": "Las guías se contradicen"
+    },
+    "blurb": {
+      "three-plus": "Al menos tres guías publicadas dicen lo mismo.",
+      "two": "Dos guías publicadas dicen lo mismo.",
+      "one": "Solo una guía lo ha publicado, así que tómalo como una pista y no como un dato firme.",
+      "conflict": "Las guías se contradicen. Mostramos todas las versiones publicadas; no sabemos cuál es la correcta."
+    },
+    "notReported": "Ubicación sin confirmar"
+  },
+
+  "common": {
+    "of": "de",
+    "unknown": "Sin datos",
+    "sources": "Fuentes",
+    "checked": "comprobado el",
+    "dated": "del",
+    "spoiler": "Spoiler",
+    "showSpoilers": "Mostrar spoilers",
+    "hideSpoilers": "Ocultar spoilers",
+    "skipToContent": "Ir al contenido"
+  }
+}

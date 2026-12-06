@@ -532,7 +532,7 @@ function selfTest(): string[] {
     },
     {
       name: "internal link",
-      html: '<a href="/trophies">Trophies</a>',
+      html: '<a href="/trofeos">Trophies</a>',
       want: "silence",
     },
   ];

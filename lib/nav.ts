@@ -22,6 +22,9 @@
  *     change; the data did.
  */
 
+import { PATHS, PENDING_PATHS } from "./paths";
+import { ui } from "./ui";
+
 export type NavLink = {
   href: string;
   label: string;
@@ -36,68 +39,74 @@ export type NavSection = {
   children: readonly NavLink[];
 };
 
+const { sections, links } = ui.nav;
+
 export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: "overview",
-    href: "/",
-    label: "Overview",
+    href: PATHS.home,
+    label: sections.overview,
     children: [],
   },
   {
     id: "tracker",
-    href: "/gta-6-100-percent-completion",
-    label: "100% Tracker",
+    href: PATHS.completion,
+    label: sections.tracker,
     children: [
-      { href: "/gta-6-100-percent-completion", label: "Official 100%" },
-      { href: "/catalogue", label: "Atlas catalogue" },
-      { href: "/trophies", label: "Trophies" },
-      { href: "/missables", label: "Missables" },
+      { href: PATHS.completion, label: links.official100 },
+      { href: PENDING_PATHS.catalogue, label: links.catalogue },
+      { href: PATHS.trophies, label: links.trophies },
+      { href: PENDING_PATHS.missables, label: links.missables },
     ],
   },
   {
     id: "database",
     // No /database hub exists yet; the catalogue is the broadest real page.
     // A hub is M4 work, and inventing one now would be an empty page.
-    href: "/catalogue",
-    label: "Database",
+    href: PENDING_PATHS.catalogue,
+    label: sections.database,
     children: [
-      { href: "/catalogue", label: "Catalogue" },
+      { href: PENDING_PATHS.catalogue, label: links.catalogueShort },
       // The 558 named vehicles, as opposed to the counts the catalogue
       // category tracks. Two different questions, two pages.
-      { href: "/vehicles", label: "Vehicles" },
-      { href: "/collectibles", label: "Collectibles" },
+      { href: PATHS.vehicles, label: links.vehicles },
+      // The 281 one-offs. They were a child page of /vehiculos until Spanish
+      // moved them to their own top-level route, and a top-level route with
+      // 281 pages under it belongs in the nav rather than only in body links.
+      { href: PATHS.rareCars, label: links.rareCars },
+      { href: PENDING_PATHS.collectibles, label: links.collectibles },
       // The 480 individual cards, as opposed to the eighteen sets the
       // collectibles category tracks. Two different questions, two pages.
-      { href: "/cards", label: "Collectible cards" },
-      { href: "/activities", label: "Activities" },
-      { href: "/trophies", label: "Trophies" },
+      { href: PATHS.cards, label: links.cards },
+      { href: PENDING_PATHS.activities, label: links.activities },
+      { href: PATHS.trophies, label: links.trophies },
     ],
   },
   {
     id: "missions",
-    href: "/missions",
-    label: "Missions",
+    href: PENDING_PATHS.missions,
+    label: sections.missions,
     children: [],
   },
   {
     id: "map",
-    href: "/map",
-    label: "Map",
+    href: PENDING_PATHS.map,
+    label: sections.map,
     children: [
-      { href: "/map", label: "Interactive map" },
-      { href: "/regions", label: "Regions of Leonida" },
+      { href: PENDING_PATHS.map, label: links.map },
+      { href: PENDING_PATHS.regions, label: links.regions },
     ],
   },
   {
     id: "guides",
-    href: "/how-it-works",
-    label: "Guides",
+    href: PENDING_PATHS.howItWorks,
+    label: sections.guides,
     children: [
-      { href: "/stuck-at-99", label: "Stuck at 99%?" },
-      { href: "/true-completion", label: "Two different numbers" },
-      { href: "/what-next", label: "What next?" },
-      { href: "/overlay-setup", label: "Stream overlay" },
-      { href: "/how-it-works", label: "How it works" },
+      { href: PENDING_PATHS.stuckAt99, label: links.stuckAt99 },
+      { href: PENDING_PATHS.trueCompletion, label: links.trueCompletion },
+      { href: PENDING_PATHS.whatNext, label: links.whatNext },
+      { href: PENDING_PATHS.overlaySetup, label: links.overlaySetup },
+      { href: PENDING_PATHS.howItWorks, label: links.howItWorks },
     ],
   },
 ] as const;

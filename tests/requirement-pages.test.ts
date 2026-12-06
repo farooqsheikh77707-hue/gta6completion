@@ -9,6 +9,7 @@ import {
   requirementSpare,
 } from "../lib/requirements";
 import type { Requirement } from "../lib/requirements";
+import { awaitingTranslation } from "../lib/paths";
 import { indexableEntries, sectionById } from "../lib/sitemap-entries";
 
 import { productionContent } from "./helpers";
@@ -204,16 +205,41 @@ describe("the per-requirement indexing gate", () => {
 describe("the requirements sitemap section", () => {
   const section = sectionById("requirements");
 
+  /*
+   * Membership is checked against the section's own entries, not against
+   * indexableEntries().
+   *
+   * The two used to be the same list. They are not any more: the checker, the
+   * explainer and all 35 requirement pages are still written in English, so
+   * `awaitingTranslation()` keeps them out of the published sitemap while
+   * leaving them in the section. Asserting on the raw entries keeps this test
+   * about what it was always about — that no requirement page is forgotten —
+   * and means it does not have to be rewritten again when the copy lands.
+   */
   it("lists the hub, the checker, the explainer and every requirement", () => {
-    const paths = indexableEntries(section).map((entry) => entry.path);
+    const paths = (section?.entries() ?? []).map((entry) => entry.path);
 
-    expect(paths).toContain("/gta-6-100-percent-completion");
+    expect(paths).toContain("/gta-6-100-por-ciento");
     expect(paths).toContain("/stuck-at-99");
     expect(paths).toContain("/true-completion");
 
     for (const entry of all) {
       expect(paths).toContain(`/requirements/${requirementSlug(entry.id)}`);
     }
+  });
+
+  it("publishes only the pages that are in Spanish", () => {
+    for (const entry of indexableEntries(section)) {
+      expect(
+        awaitingTranslation(entry.path),
+        `${entry.path} is published but not translated`,
+      ).toBe(false);
+    }
+    // The hub is translated, so the section must not be empty — otherwise
+    // this test would pass on a sitemap that had quietly lost everything.
+    expect(indexableEntries(section).map((entry) => entry.path)).toContain(
+      "/gta-6-100-por-ciento",
+    );
   });
 
   it("lists no page twice", () => {
@@ -225,7 +251,7 @@ describe("the requirements sitemap section", () => {
   it("ranks the hub above its requirement pages", () => {
     const entries = section?.entries() ?? [];
     const hub = entries.find(
-      (entry) => entry.path === "/gta-6-100-percent-completion",
+      (entry) => entry.path === "/gta-6-100-por-ciento",
     );
     const leaf = entries.find((entry) =>
       entry.path.startsWith("/requirements/"),

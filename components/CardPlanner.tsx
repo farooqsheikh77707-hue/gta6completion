@@ -135,7 +135,7 @@ function EffortRow({ effort }: { effort: SetEffort }) {
   return (
     <li className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
       <Link
-        href={`/cards/${effort.slug}`}
+        href={`/cartas/${effort.slug}`}
         className="font-medium text-accent hover:underline"
       >
         {effort.name}

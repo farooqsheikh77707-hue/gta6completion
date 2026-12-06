@@ -174,7 +174,7 @@ export function PlatinumRoadmap({
             {outstanding.length} to go. This reads your own tracker — your
             mission ticks and the counts you have entered on the{" "}
             <Link
-              href="/gta-6-100-percent-completion"
+              href="/gta-6-100-por-ciento"
               className="text-accent hover:underline"
             >
               100% checklist

@@ -104,10 +104,10 @@ describe("the sitemap", () => {
   });
 
   it("lists the hub and every tab", () => {
-    expect(paths).toContain("/vehicles");
-    expect(paths).toContain("/vehicles/standout");
+    expect(paths).toContain("/vehiculos");
+    expect(paths).toContain("/coches-raros");
     for (const entry of vehicles.classes) {
-      expect(paths).toContain(`/vehicles/${entry.slug}`);
+      expect(paths).toContain(`/vehiculos/${entry.slug}`);
     }
   });
 });
@@ -116,24 +116,37 @@ describe("page addresses", () => {
   it("nests a vehicle under its own tab", () => {
     for (const vehicle of vehicles.base) {
       expect(vehicleHref(vehicle)).toBe(
-        `/vehicles/${vehicle.tab}/${vehicle.slug}`,
+        `/vehiculos/${vehicle.tab}/${vehicle.slug}`,
       );
     }
   });
 
   it("never collides a vehicle page with a tab page", () => {
-    // /vehicles/cars is a tab; a vehicle slugged "cars" sitting at the same
-    // depth would shadow it. They are a level deeper, so this checks the
-    // assumption holds rather than trusting it.
+    // /vehiculos/cars is a tab; a vehicle slugged "cars" sitting at the same
+    // depth would shadow it. Base vehicles are a level deeper, so this checks
+    // the assumption holds rather than trusting it.
     const tabs = new Set(vehicles.classes.map((entry) => entry.slug));
-    const all = [
-      ...vehicles.base.map(vehicleHref),
-      ...vehicles.standout.map(standoutHref),
-    ];
 
-    for (const href of all) {
-      expect(href.split("/")).toHaveLength(4);
-      expect(tabs.has(href.split("/")[3])).toBe(false);
+    for (const vehicle of vehicles.base) {
+      const parts = vehicleHref(vehicle).split("/");
+      expect(parts).toHaveLength(4);
+      expect(tabs.has(parts[3])).toBe(false);
+    }
+  });
+
+  it("keeps the one-offs on their own top-level route", () => {
+    // The 281 standouts were /vehicles/standout/:slug, a static route sharing
+    // the /vehiculos/[class] segment. Spanish moved them to /coches-raros, one
+    // level shallower, which removes the shadowing question rather than
+    // answering it: there is no static child of /coches-raros to collide with.
+    const tabs = new Set(vehicles.classes.map((entry) => entry.slug));
+
+    for (const standout of vehicles.standout) {
+      const href = standoutHref(standout);
+      expect(href.startsWith("/coches-raros/")).toBe(true);
+      expect(href.split("/")).toHaveLength(3);
+      // And it must not have landed back under the vehicle tabs.
+      expect(tabs.has(href.split("/")[1])).toBe(false);
     }
   });
 

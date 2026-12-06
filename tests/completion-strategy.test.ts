@@ -148,10 +148,10 @@ describe("where to go and find them", () => {
   });
 
   it("sends the card sets to the page with the card locations", () => {
-    // The collectibles category lists eighteen sets; /cards lists the 480
+    // The collectibles category lists eighteen sets; /cartas lists the 480
     // cards inside them with directions, which is what this requirement
     // needs.
-    expect(finders.get("r-card-sets")).toBe("/cards");
+    expect(finders.get("r-card-sets")).toBe("/cartas");
   });
 
   it("offers no link for a requirement nothing tracks", () => {

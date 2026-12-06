@@ -200,7 +200,7 @@ export function CategoryTracking({
       ) : null}
       <p className="mt-2">
         <Link
-          href="/gta-6-100-percent-completion"
+          href="/gta-6-100-por-ciento"
           className="font-medium hover:text-accent"
         >
           Track it on the 100% requirements page →
@@ -223,7 +223,7 @@ export function CategoryTracking({
       </p>
       <ul className="mt-2 space-y-1">
         <li>
-          <Link href="/vehicles" className="font-medium hover:text-accent">
+          <Link href="/vehiculos" className="font-medium hover:text-accent">
             558 vehicles
           </Link>
           <span className="text-muted">
@@ -241,7 +241,7 @@ export function CategoryTracking({
           </span>
         </li>
         <li>
-          <Link href="/cards" className="font-medium hover:text-accent">
+          <Link href="/cartas" className="font-medium hover:text-accent">
             480 collectible cards
           </Link>
           <span className="text-muted">

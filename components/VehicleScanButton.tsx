@@ -82,7 +82,7 @@ export function VehicleScanButton({
 
       <p className="mt-3 text-xs text-muted">
         <Link
-          href={kind === "base" ? `/vehicles/${tabSlug}` : "/vehicles/standout"}
+          href={kind === "base" ? `/vehiculos/${tabSlug}` : "/coches-raros"}
           className="text-accent hover:underline"
         >
           {kind === "base"

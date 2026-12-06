@@ -27,7 +27,7 @@ import { Container } from "@/components/Container";
 const TITLE = "GTA 6 100% Completion Requirements – Full Checklist";
 const DESCRIPTION =
   "Every requirement for 100% completion in GTA 6, with the exact quantity each one needs, how many exist in total, and a tracker that remembers how far through each one you are.";
-const PATH = "/gta-6-100-percent-completion";
+const PATH = "/gta-6-100-por-ciento";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,

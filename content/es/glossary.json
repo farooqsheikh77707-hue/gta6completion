@@ -1,0 +1,66 @@
+{
+  "note": "Game menu labels. We have not seen GTA 6's own Spanish menus, so every term here is our wording, not Rockstar's. While confirmed is false the site may print the English label in brackets after the Spanish one, so a reader comparing the page against the game can see which menu we mean. Change a term here and it changes everywhere. Do not set confirmed to true from a guide or a video title: it takes a screenshot of the Spanish game menu.",
+  "terms": {
+    "progress": {
+      "en": "Progress",
+      "es": "Progreso",
+      "confirmed": false
+    },
+    "collections": {
+      "en": "Collections",
+      "es": "Colecciones",
+      "confirmed": false
+    },
+    "collectibleCards": {
+      "en": "Collectible Cards",
+      "es": "Cartas coleccionables",
+      "confirmed": false
+    },
+    "vehicles": {
+      "en": "Vehicles",
+      "es": "Vehículos",
+      "confirmed": false
+    },
+    "standout": {
+      "en": "Standout",
+      "es": "Standout",
+      "confirmed": false,
+      "keepEnglish": true
+    },
+    "trophies": {
+      "en": "Trophies",
+      "es": "Trofeos",
+      "confirmed": false
+    },
+    "awards": {
+      "en": "Awards",
+      "es": "Logros",
+      "confirmed": false
+    },
+    "activities": {
+      "en": "Activities",
+      "es": "Actividades",
+      "confirmed": false
+    },
+    "completion": {
+      "en": "Completion",
+      "es": "Completado",
+      "confirmed": false
+    },
+    "checklist": {
+      "en": "Checklist",
+      "es": "Lista de comprobación",
+      "confirmed": false
+    },
+    "stats": {
+      "en": "Stats",
+      "es": "Estadísticas",
+      "confirmed": false
+    },
+    "pawnShop": {
+      "en": "Pawn Shop",
+      "es": "Casa de empeños",
+      "confirmed": false
+    }
+  }
+}

@@ -155,11 +155,11 @@ export default async function VehiclePage({
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehicles" className="hover:text-ink">
+        <Link href="/vehiculos" className="hover:text-ink">
           Vehicles
         </Link>{" "}
         /{" "}
-        <Link href={`/vehicles/${vehicle.tab}`} className="hover:text-ink">
+        <Link href={`/vehiculos/${vehicle.tab}`} className="hover:text-ink">
           {tab?.name ?? vehicle.tab}
         </Link>{" "}
         / <span className="text-ink">{vehicle.name}</span>
@@ -346,7 +346,7 @@ export default async function VehiclePage({
           </ul>
           <p className="mt-3 text-sm">
             <Link
-              href={`/vehicles/${vehicle.tab}`}
+              href={`/vehiculos/${vehicle.tab}`}
               className="font-medium text-accent hover:underline"
             >
               All {tab?.total ?? ""} {(tab?.name ?? "vehicles").toLowerCase()} →
@@ -363,8 +363,8 @@ export default async function VehiclePage({
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Vehicles", path: "/vehicles" },
-          { name: tab?.name ?? vehicle.tab, path: `/vehicles/${vehicle.tab}` },
+          { name: "Vehicles", path: "/vehiculos" },
+          { name: tab?.name ?? vehicle.tab, path: `/vehiculos/${vehicle.tab}` },
           { name: vehicle.name, path: vehicleHref(vehicle) },
         ])}
       />

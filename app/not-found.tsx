@@ -28,7 +28,7 @@ export default function NotFound() {
             { href: "/", label: "Overview" },
             { href: "/search", label: "Search" },
             {
-              href: "/gta-6-100-percent-completion",
+              href: "/gta-6-100-por-ciento",
               label: "100% requirements",
             },
           ].map((entry) => (

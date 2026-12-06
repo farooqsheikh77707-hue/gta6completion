@@ -84,7 +84,7 @@ export default function StuckAt99Page() {
 
       <p className="mt-8 text-sm">
         <Link
-          href="/gta-6-100-percent-completion"
+          href="/gta-6-100-por-ciento"
           className="font-medium hover:text-accent"
         >
           Track all 35 requirements as you go →

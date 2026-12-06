@@ -11,16 +11,27 @@
  * people actually come looking for, contact last because it is the exit.
  */
 
+import { ui } from "./ui";
+
 export type LegalPage = {
   path: string;
   /** Footer and cross-link label. Short: it sits in a narrow column. */
   label: string;
 };
 
+/*
+ * Labels are Spanish; the pages themselves are not yet.
+ *
+ * That is a deliberate interim state, not an oversight. The paths are listed
+ * in `awaitingTranslation()` in lib/paths.ts, so none of them can be indexed
+ * while their copy is English, and a Spanish label on a Spanish site is the
+ * right half of the job to do first — the footer has to read as one language.
+ * Translating the five page bodies is the next phase's first task.
+ */
 export const LEGAL_PAGES: readonly LegalPage[] = [
-  { path: "/privacy", label: "Privacy" },
-  { path: "/cookies", label: "Cookies" },
-  { path: "/terms", label: "Terms of use" },
-  { path: "/disclaimer", label: "Disclaimer" },
-  { path: "/contact", label: "Contact" },
+  { path: "/privacy", label: ui.legal.privacy },
+  { path: "/cookies", label: ui.legal.cookies },
+  { path: "/terms", label: ui.legal.terms },
+  { path: "/disclaimer", label: ui.legal.disclaimer },
+  { path: "/contact", label: ui.legal.contact },
 ] as const;

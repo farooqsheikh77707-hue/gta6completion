@@ -66,7 +66,7 @@ export default function TrueCompletionPage() {
             finding everything.
           </p>
           <Link
-            href="/gta-6-100-percent-completion"
+            href="/gta-6-100-por-ciento"
             className="mt-2 inline-block text-sm font-medium hover:text-accent"
           >
             Track it →
@@ -198,7 +198,7 @@ export default function TrueCompletionPage() {
           either number above.
         </p>
         <Link
-          href="/trophies"
+          href="/trofeos"
           className="mt-1 inline-block font-medium hover:text-accent"
         >
           The full trophy list →

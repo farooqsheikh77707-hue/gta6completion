@@ -36,7 +36,7 @@ import {
  * two link to each other and neither repeats the other's job.
  */
 
-const PATH = "/vehicles";
+const PATH = "/vehiculos";
 
 function title(base: number, standout: number): string {
   return `All ${base + standout} GTA 6 Vehicles — Full List & Spawn Locations`;
@@ -171,7 +171,7 @@ export default async function VehiclesHubPage() {
             return (
               <li key={entry.slug}>
                 <Link
-                  href={`/vehicles/${entry.slug}`}
+                  href={`/vehiculos/${entry.slug}`}
                   className="block h-full rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent"
                 >
                   <span className="flex items-baseline justify-between gap-2">
@@ -189,7 +189,7 @@ export default async function VehiclesHubPage() {
           })}
           <li>
             <Link
-              href="/vehicles/standout"
+              href="/coches-raros"
               className="block h-full rounded-card border border-accent/40 bg-surface-2 p-4 transition-colors hover:border-accent"
             >
               <span className="flex items-baseline justify-between gap-2">
@@ -275,7 +275,7 @@ export default async function VehiclesHubPage() {
             {disputed.map((entry) => (
               <li key={entry.slug}>
                 <Link
-                  href={`/vehicles/standout#${entry.slug}`}
+                  href={`/coches-raros#${entry.slug}`}
                   className="text-accent hover:underline"
                 >
                   {entry.name}

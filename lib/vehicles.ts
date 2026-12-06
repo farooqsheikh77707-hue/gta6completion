@@ -227,11 +227,11 @@ export function editions(data: VehiclesData): { name: string; total: number }[] 
 /* -------------------------------------------------------------------------- */
 
 export function vehicleHref(vehicle: BaseVehicle): string {
-  return `/vehicles/${vehicle.tab}/${vehicle.slug}`;
+  return `/vehiculos/${vehicle.tab}/${vehicle.slug}`;
 }
 
 export function standoutHref(entry: StandoutVehicle): string {
-  return `/vehicles/standout/${entry.slug}`;
+  return `/coches-raros/${entry.slug}`;
 }
 
 /**

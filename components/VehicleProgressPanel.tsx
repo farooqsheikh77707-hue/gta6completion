@@ -98,7 +98,7 @@ export function VehicleProgressPanel({
             models and only needed {summary.required}, so tick the vehicle box
             on the{" "}
             <Link
-              href="/gta-6-100-percent-completion"
+              href="/gta-6-100-por-ciento"
               className="text-accent hover:underline"
             >
               100% checklist
@@ -134,7 +134,7 @@ export function VehicleProgressPanel({
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-        <Link href="/vehicles/cars" className="text-accent hover:underline">
+        <Link href="/vehiculos/cars" className="text-accent hover:underline">
           Start ticking →
         </Link>
 

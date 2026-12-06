@@ -98,7 +98,7 @@ export function collectMissables(bundle: ContentBundle): MissableClaim[] {
       entityId: trophy.id,
       entityName: trophy.name,
       kind: "trophy",
-      href: "/trophies",
+      href: "/trofeos",
       // Hidden trophies are story beats, so their names are spoilers.
       spoiler: trophy.hidden,
       missable: trophy.missable,

@@ -117,11 +117,11 @@ export default async function StandoutPage({
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehicles" className="hover:text-ink">
+        <Link href="/vehiculos" className="hover:text-ink">
           Vehicles
         </Link>{" "}
         /{" "}
-        <Link href="/vehicles/standout" className="hover:text-ink">
+        <Link href="/coches-raros" className="hover:text-ink">
           Standout one-offs
         </Link>{" "}
         / <span className="text-ink">{entry.name}</span>
@@ -289,7 +289,7 @@ export default async function StandoutPage({
           </ul>
           <p className="mt-3 text-sm">
             <Link
-              href="/vehicles/standout"
+              href="/coches-raros"
               className="font-medium text-accent hover:underline"
             >
               All {data.standout.length} standout one-offs →
@@ -302,8 +302,8 @@ export default async function StandoutPage({
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Vehicles", path: "/vehicles" },
-          { name: "Standout", path: "/vehicles/standout" },
+          { name: "Vehicles", path: "/vehiculos" },
+          { name: "Standout", path: "/coches-raros" },
           { name: entry.name, path: standoutHref(entry) },
         ])}
       />

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { LogoLockup } from "@/components/Logo";
 import { LEGAL_PAGES } from "@/lib/legal";
 import { NAV_SECTIONS } from "@/lib/nav";
+import { PENDING_PATHS } from "@/lib/paths";
 import { formatDate } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * The header moved to components/GlobalHeader.tsx in M2, because marking the
@@ -37,7 +38,7 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
          * unchanged, so the reading order is still the one that makes sense.
          */}
         <nav
-          aria-label="Site"
+          aria-label={ui.nav.ariaSite}
           className="columns-2 gap-6 sm:columns-3 lg:columns-4"
         >
           {columns.map((section) => (
@@ -66,41 +67,24 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
 
           <div className="mb-6 break-inside-avoid">
             <p className="text-xs font-semibold tracking-wide text-ink uppercase">
-              Explore
+              {ui.footer.explore}
             </p>
             <ul className="mt-2 space-y-1.5">
-              <li>
-                <Link
-                  href="/missions"
-                  className="text-sm text-muted hover:text-ink hover:underline"
-                >
-                  Missions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/map"
-                  className="text-sm text-muted hover:text-ink hover:underline"
-                >
-                  Map
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/search"
-                  className="text-sm text-muted hover:text-ink hover:underline"
-                >
-                  Search
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/changelog"
-                  className="text-sm text-muted hover:text-ink hover:underline"
-                >
-                  What has changed
-                </Link>
-              </li>
+              {[
+                { href: PENDING_PATHS.missions, label: ui.nav.links.missions },
+                { href: PENDING_PATHS.map, label: ui.nav.links.map },
+                { href: PENDING_PATHS.search, label: ui.footer.search },
+                { href: PENDING_PATHS.changelog, label: ui.footer.changelog },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted hover:text-ink hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -110,7 +94,7 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
               deliberately not in the header nav, so they are listed here. */}
           <div className="mb-6 break-inside-avoid">
             <p className="text-xs font-semibold tracking-wide text-ink uppercase">
-              Legal
+              {ui.footer.legal}
             </p>
             <ul className="mt-2 space-y-1.5">
               {LEGAL_PAGES.map((page) => (
@@ -135,23 +119,20 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
             className="mb-3"
             wordmarkClassName="text-[0.9375rem]"
           />
-          {/* Not "verified": see components/InfoSections.tsx. Nothing here
-              has been tested in game by us. */}
-          <p>Sources last reviewed {formatDate(updatedAt)}.</p>
+          {/* Not "verificado": see components/InfoSections.tsx. Nothing here
+              has been tested in game by us, and the Spanish must not claim
+              more than the English did — "revisadas", not "verificadas". */}
+          <p>{fill(ui.footer.reviewed, { date: formatDate(updatedAt) })}</p>
 
           {/* Required disclaimer. No Rockstar branding, logos or official art. */}
-          <p>{siteConfig.disclaimer}</p>
+          <p>{ui.footer.disclaimer}</p>
 
           {/* This used to read "written from our own play", which stopped
               being true the moment we published guides compiled from other
               people's. A false provenance claim is worse than a modest one,
               and it is the kind of thing that destroys trust when a reader
               notices. */}
-          <p>
-            Everything here is written by us, from published guides we compare
-            against each other and from our own checking. No leaked or
-            datamined content, and no text copied from other sites.
-          </p>
+          <p>{ui.footer.provenance}</p>
         </div>
       </div>
     </footer>

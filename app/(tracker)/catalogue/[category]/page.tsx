@@ -173,7 +173,7 @@ export default async function CatalogueCategoryPage({
         group={group}
         records={
           group.id === "vehicles"
-            ? { href: "/vehicles", label: "Browse all 558 vehicles by name" }
+            ? { href: "/vehiculos", label: "Browse all 558 vehicles by name" }
             : null
         }
       />

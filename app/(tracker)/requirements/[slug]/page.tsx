@@ -243,7 +243,7 @@ export default async function RequirementPage({
   return (
     <Container>
       <nav aria-label="Breadcrumb" className="pt-6 text-xs text-muted">
-        <Link href="/gta-6-100-percent-completion" className="hover:text-accent">
+        <Link href="/gta-6-100-por-ciento" className="hover:text-accent">
           100% requirements
         </Link>
         <span aria-hidden="true"> › </span>
@@ -375,7 +375,7 @@ export default async function RequirementPage({
 
       <p className="mt-8 text-sm">
         <Link
-          href="/gta-6-100-percent-completion"
+          href="/gta-6-100-por-ciento"
           className="font-medium hover:text-accent"
         >
           ← All 35 requirements
@@ -414,7 +414,7 @@ export default async function RequirementPage({
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "100% requirements", path: "/gta-6-100-percent-completion" },
+          { name: "100% requirements", path: "/gta-6-100-por-ciento" },
           { name: requirement.name, path: `/requirements/${slug}` },
         ])}
       />

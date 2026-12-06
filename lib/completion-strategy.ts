@@ -65,13 +65,13 @@ export type CompletionStrategy = {
 
 /**
  * `r-card-sets` points at the collectibles category by default, which lists
- * the eighteen sets. /cards lists the 480 cards inside them with directions,
+ * the eighteen sets. /cartas lists the 480 cards inside them with directions,
  * which is what somebody planning this requirement actually needs. The one
  * override is written here rather than in the content so the category keeps
  * its own canonical page.
  */
 const FIND_OVERRIDES: Record<string, string> = {
-  "r-card-sets": "/cards",
+  "r-card-sets": "/cartas",
 };
 
 function toEntry(

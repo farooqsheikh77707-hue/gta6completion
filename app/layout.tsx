@@ -6,6 +6,7 @@ import { Footer } from "@/components/Chrome";
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { getManifest } from "@/lib/content";
+import { HTML_LANG } from "@/lib/locale";
 import { siteConfig } from "@/lib/site-config";
 
 import "./globals.css";
@@ -49,9 +50,10 @@ const monoFont = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.baseUrl),
-  // Every page supplies its own complete title.
+  // Every page supplies its own complete title. This default only shows if a
+  // page forgets to, which tests/seo.test.ts does not allow.
   title: {
-    default: "GTA 6 100% Completion Tracker & Checklist",
+    default: "GTA 6: rastreador y lista del 100%",
     template: "%s",
   },
   applicationName: siteConfig.brand,
@@ -80,7 +82,7 @@ export default function RootLayout({
     // Dark by default; the inline script below applies a saved preference
     // before first paint, which is why hydration warnings are suppressed here.
     <html
-      lang="en"
+      lang={HTML_LANG}
       data-theme="dark"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
       suppressHydrationWarning

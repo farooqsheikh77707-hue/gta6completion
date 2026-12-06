@@ -21,6 +21,7 @@ import {
   trophiesPageIsIndexable,
 } from "@/lib/indexable";
 import { missablesPageIsIndexable } from "@/lib/missables";
+import { awaitingTranslation } from "@/lib/paths";
 import { requirementSlug } from "@/lib/requirements";
 import {
   standoutHref,
@@ -72,7 +73,7 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
 
       return [
         {
-          path: "/gta-6-100-percent-completion",
+          path: "/gta-6-100-por-ciento",
           indexable: hubIndexable,
           priority: 0.95,
         },
@@ -145,12 +146,12 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
       const hasCards = sets.some((set) => set.cards.length > 0);
 
       return [
-        { path: "/cards", indexable: hasCards, priority: 0.9 },
-        { path: "/cards/safe-codes", indexable: hasCards, priority: 0.7 },
-        { path: "/cards/missable", indexable: hasCards, priority: 0.7 },
-        { path: "/cards/most-valuable", indexable: hasCards, priority: 0.7 },
+        { path: "/cartas", indexable: hasCards, priority: 0.9 },
+        { path: "/cartas/codigos-de-cajas-fuertes", indexable: hasCards, priority: 0.7 },
+        { path: "/cartas/que-se-pueden-perder", indexable: hasCards, priority: 0.7 },
+        { path: "/cartas/mas-valiosas", indexable: hasCards, priority: 0.7 },
         ...sets.map((set) => ({
-          path: `/cards/${set.slug}`,
+          path: `/cartas/${set.slug}`,
           indexable: set.cards.length > 0,
           priority: 0.75,
         })),
@@ -165,14 +166,14 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
       const hasVehicles = data.base.length > 0;
 
       return [
-        { path: "/vehicles", indexable: hasVehicles, priority: 0.9 },
+        { path: "/vehiculos", indexable: hasVehicles, priority: 0.9 },
         {
-          path: "/vehicles/standout",
+          path: "/coches-raros",
           indexable: data.standout.length > 0,
           priority: 0.75,
         },
         ...data.classes.map((entry) => ({
-          path: `/vehicles/${entry.slug}`,
+          path: `/vehiculos/${entry.slug}`,
           indexable: entry.total > 0,
           priority: 0.8,
         })),
@@ -254,7 +255,7 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
     label: "Trophies",
     entries: () => [
       {
-        path: "/trophies",
+        path: "/trofeos",
         indexable: trophiesPageIsIndexable(getTrophies()).indexable,
         priority: 0.8,
       },
@@ -266,11 +267,21 @@ export function sectionById(id: string): SitemapSection | undefined {
   return SITEMAP_SECTIONS.find((section) => section.id === id);
 }
 
-/** The indexable entries of one section, or of every section. */
+/**
+ * The indexable entries of one section, or of every section.
+ *
+ * The translation gate is applied here and nowhere else in this file, for the
+ * same reason `buildPageMetadata` applies it in one place: a sitemap that
+ * lists a `noindex` page is a contradiction a crawler will report, and the
+ * only way to be sure the two never disagree is for both to read the same
+ * function. A section that is entirely untranslated therefore produces an
+ * empty sitemap file rather than being deleted — it comes back on its own when
+ * the copy lands, with no edit here.
+ */
 export function indexableEntries(section?: SitemapSection): SitemapEntry[] {
   const sections = section ? [section] : SITEMAP_SECTIONS;
 
   return sections
     .flatMap((each) => each.entries())
-    .filter((entry) => entry.indexable);
+    .filter((entry) => entry.indexable && !awaitingTranslation(entry.path));
 }

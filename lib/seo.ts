@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { awaitingTranslation } from "./paths";
 import { absoluteUrl, SITE_INDEXING_ENABLED, siteConfig } from "./site-config";
 import type { TrackedGroup } from "./types";
 
@@ -118,7 +119,11 @@ export function buildPageMetadata({
   image = SHARE_IMAGE,
 }: PageMetaInput): Metadata {
   // The whole-site switch wins: nothing is indexed until it is flipped on.
-  const index = SITE_INDEXING_ENABLED && indexable;
+  // A page whose copy is still English cannot be indexed on a Spanish site at
+  // all — see awaitingTranslation() for why that is a correctness rule and not
+  // a preference.
+  const index =
+    SITE_INDEXING_ENABLED && indexable && !awaitingTranslation(path);
   const clipped = clipDescription(description);
 
   return {
@@ -175,7 +180,7 @@ export function faqJsonLd(entries: readonly { q: string; a: string }[]) {
  * one job, plus a freshness signal. The content audit's reading is that the
  * homepage should carry the brand and the full utility rather than compete
  * for a single keyword that the dedicated pages target better: /map owns
- * "GTA 6 map", /cards owns the card queries, and the requirement pages own
+ * "GTA 6 map", /cartas owns the card queries, and the requirement pages own
  * the 100% long tail. So the homepage names tracker, map and database
  * together.
  *

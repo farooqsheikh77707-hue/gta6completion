@@ -11,7 +11,7 @@ import { NAV_SECTIONS, activeSectionId, isActiveLink } from "../lib/nav";
 /** Every path the flat nav linked to, before M2. */
 const PRE_M2_ENTRY_POINTS = [
   "/",
-  "/gta-6-100-percent-completion",
+  "/gta-6-100-por-ciento",
   "/what-next",
   "/stuck-at-99",
   "/missions",
@@ -19,7 +19,7 @@ const PRE_M2_ENTRY_POINTS = [
   "/collectibles",
   "/catalogue",
   "/activities",
-  "/trophies",
+  "/trofeos",
   "/map",
   "/how-it-works",
 ] as const;
@@ -82,7 +82,7 @@ describe("the navigation model", () => {
     // individual records, so linking to them would promise one that does not
     // exist.
     //
-    // /vehicles left this list when 277 base models and 281 standouts
+    // /vehiculos left this list when 277 base models and 281 standouts
     // arrived with names and sources. Weapons and animals have not: they are
     // still counts, and tests/vehicles.test.ts is what holds the vehicle
     // records to the same standard the nav entry now implies.
@@ -101,7 +101,7 @@ describe("the navigation model", () => {
   });
 
   it("links the vehicle database, which does have records", () => {
-    expect(allNavHrefs()).toContain("/vehicles");
+    expect(allNavHrefs()).toContain("/vehiculos");
   });
 
   it("uses each href at most once within a single section", () => {
@@ -138,9 +138,9 @@ describe("the active section", () => {
   });
 
   it("pins where a genuinely shared page lands", () => {
-    // /trophies is a child of both and the href of neither, so this is a tie
+    // /trofeos is a child of both and the href of neither, so this is a tie
     // broken by order. Asserted so the choice is deliberate and visible.
-    expect(activeSectionId("/trophies")).toBe("tracker");
+    expect(activeSectionId("/trofeos")).toBe("tracker");
   });
 
   it("ignores a trailing slash", () => {

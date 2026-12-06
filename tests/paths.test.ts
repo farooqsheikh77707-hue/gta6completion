@@ -1,0 +1,195 @@
+import fs from "node:fs";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { LEGAL_PAGES } from "@/lib/legal";
+import {
+  awaitingTranslation,
+  PATHS,
+  PENDING_LEGAL_PATHS,
+  PENDING_PATHS,
+  RENAMED,
+  RETIRED_PREFIXES,
+} from "@/lib/paths";
+
+/**
+ * The Spanish routes, and the English ones they replaced.
+ *
+ * Renaming a route is the kind of change that looks finished long before it
+ * is. A `<Link href="/cards">` is a string: nothing type-checks it, nothing
+ * fails on it, and the 404 only shows up when somebody clicks. There were 372
+ * such strings in 87 files when this phase started.
+ *
+ * So the completeness of the rename is asserted here rather than reviewed by
+ * eye, and so is the redirect table that catches whatever still points at the
+ * old addresses.
+ */
+
+const ROOT = process.cwd();
+const APP = path.join(ROOT, "app");
+
+function sources(dir: string, acc: string[] = []): string[] {
+  for (const name of fs.readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isDirectory()) sources(full, acc);
+    else if (/\.tsx?$/.test(name)) acc.push(full);
+  }
+  return acc;
+}
+
+const FILES = [
+  ...sources(APP),
+  ...sources(path.join(ROOT, "components")),
+  ...sources(path.join(ROOT, "lib")),
+];
+
+describe("the Spanish route table", () => {
+  it("uses ASCII slugs only", () => {
+    // "vehiculos", never "vehículos". A percent-encoded accent reads badly in
+    // a search result and travels badly when pasted.
+    for (const value of Object.values(PATHS)) {
+      expect(value, value).toMatch(/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/?)*$/);
+      expect(value.normalize("NFD"), value).toBe(value);
+    }
+  });
+
+  it("points every entry at a route that exists", () => {
+    for (const value of Object.values(PATHS)) {
+      if (value === "/") continue;
+      // Route groups are transparent in the URL, so the folder can be under
+      // any of them: find the page file wherever it lives.
+      const found = sources(APP).some((file) => {
+        const url = path
+          .relative(APP, file)
+          .replace(/\\/g, "/")
+          .replace(/\/page\.tsx$/, "")
+          .replace(/\([^/]+\)\//g, "");
+        return `/${url}` === value;
+      });
+      expect(found, `no page.tsx for ${value}`).toBe(true);
+    }
+  });
+});
+
+describe("the retired English routes", () => {
+  it("appear nowhere in the source", () => {
+    // The lookbehind drops module specifiers (`@/lib/cards`, `./trophies`) and
+    // `/catalogue/vehicles`, which is a different route whose category slug
+    // happens to be the English word.
+    const retired =
+      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|gta-6-100-percent-completion)(?![\w-])/;
+
+    const found: string[] = [];
+    for (const file of FILES) {
+      // lib/paths.ts is the register of what was retired, so it is the one
+      // file allowed to name the old paths — it does so in prose, explaining
+      // the redirect order. It holds no links of its own.
+      if (file.endsWith(`lib${path.sep}paths.ts`)) continue;
+
+      fs.readFileSync(file, "utf8")
+        .split("\n")
+        .forEach((line, i) => {
+          if (!retired.test(line)) return;
+          found.push(
+            `${path.relative(ROOT, file).replace(/\\/g, "/")}:${i + 1}  ${line.trim()}`,
+          );
+        });
+    }
+
+    expect(found, `still pointing at retired paths:\n${found.join("\n")}`).toEqual(
+      [],
+    );
+  });
+
+  it("each has a redirect", () => {
+    for (const prefix of RETIRED_PREFIXES) {
+      expect(
+        RENAMED.some((entry) => entry.from === prefix),
+        `${prefix} has no redirect`,
+      ).toBe(true);
+    }
+  });
+
+  /*
+   * The tripwire for a mistake already made once.
+   *
+   * The codemod that moved the other 149 call sites was run over the whole
+   * source tree, lib/paths.ts included, and rewrote this table's English
+   * sources into their Spanish replacements — turning every redirect into
+   * `/cartas -> /cartas`. It type-checks, it builds, and it sends a browser
+   * into a loop. Hence the split strings in lib/paths.ts, and hence this.
+   */
+  it("never redirects a path to itself", () => {
+    for (const { from, to } of RENAMED) {
+      expect(to, `${from} redirects to itself`).not.toBe(from);
+    }
+  });
+
+  it("orders redirects so the specific ones match first", () => {
+    // Next stops at the first matching redirect, so a general pattern placed
+    // above a specific one swallows it: `/cards/:set` before
+    // `/cards/safe-codes` would send the safe-codes page to /cartas/safe-codes.
+    RENAMED.forEach((entry, i) => {
+      for (const later of RENAMED.slice(i + 1)) {
+        expect(
+          later.from.startsWith(`${entry.from}/`),
+          `${later.from} is more specific than ${entry.from} and must come before it`,
+        ).toBe(false);
+      }
+    });
+  });
+
+  it("is what next.config.ts actually serves", async () => {
+    const config = (await import("../next.config")).default;
+    const redirects = await config.redirects!();
+
+    expect(redirects).toHaveLength(RENAMED.length);
+    for (const redirect of redirects) {
+      expect(redirect.permanent).toBe(true);
+      expect(redirect.destination).not.toBe(redirect.source);
+      expect(RENAMED.some((entry) => entry.from === redirect.source)).toBe(true);
+    }
+  });
+});
+
+describe("the translation gate", () => {
+  it("lets the translated routes through", () => {
+    for (const value of Object.values(PATHS)) {
+      expect(awaitingTranslation(value), value).toBe(false);
+    }
+    // And a child of one, since the gate matches on prefix.
+    expect(awaitingTranslation(`${PATHS.cards}/vice-city-flamingos`)).toBe(
+      false,
+    );
+  });
+
+  it("holds back everything still in English", () => {
+    for (const value of [
+      ...Object.values(PENDING_PATHS),
+      ...PENDING_LEGAL_PATHS,
+    ]) {
+      expect(awaitingTranslation(value), value).toBe(true);
+      expect(awaitingTranslation(`${value}/anything`), value).toBe(true);
+    }
+  });
+
+  it("is not fooled by a trailing slash or a query", () => {
+    expect(awaitingTranslation("/missions/")).toBe(true);
+    expect(awaitingTranslation("/missions?x=1")).toBe(true);
+    expect(awaitingTranslation("/missions#top")).toBe(true);
+    expect(awaitingTranslation(`${PATHS.cards}/`)).toBe(false);
+  });
+
+  it("does not catch a route that merely starts the same way", () => {
+    // /missions is pending; a hypothetical /missions-faq is not the same route.
+    expect(awaitingTranslation("/missions-faq")).toBe(false);
+  });
+
+  it("keeps its legal list in step with lib/legal.ts", () => {
+    const real = LEGAL_PAGES.map((page) => page.path);
+    for (const value of PENDING_LEGAL_PATHS) {
+      expect(real, `${value} is not a legal page`).toContain(value);
+    }
+  });
+});

@@ -157,11 +157,11 @@ function indexBlockers(bundle: ContentBundle) {
     rows.push({ page, ...decision });
 
   push(
-    "/gta-6-100-percent-completion",
+    "/gta-6-100-por-ciento",
     requirementsPageIsIndexable(bundle.requirementGroups),
   );
   push("/missions", missionsPageIsIndexable(bundle.missions));
-  push("/trophies", trophiesPageIsIndexable(bundle.trophies));
+  push("/trofeos", trophiesPageIsIndexable(bundle.trophies));
 
   for (const group of bundle.collectibles) {
     push(`/collectibles/${group.slug}`, groupIsIndexable(group));

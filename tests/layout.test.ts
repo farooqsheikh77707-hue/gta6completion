@@ -31,21 +31,22 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "collectibles/[category]/page.tsx": "content",
   // Card pages are checklists with filter rows and stat grids, so they take
   // the same measure as every other checklist rather than the prose width.
-  "cards/page.tsx": "content",
-  "cards/[set]/page.tsx": "content",
-  "cards/safe-codes/page.tsx": "content",
-  "cards/missable/page.tsx": "content",
-  "cards/most-valuable/page.tsx": "content",
+  "cartas/page.tsx": "content",
+  "cartas/[set]/page.tsx": "content",
+  "cartas/codigos-de-cajas-fuertes/page.tsx": "content",
+  "cartas/que-se-pueden-perder/page.tsx": "content",
+  "cartas/mas-valiosas/page.tsx": "content",
   // Vehicle pages are searchable lists with stat grids, same measure as
   // every other list on the site.
-  "vehicles/page.tsx": "content",
-  "vehicles/[class]/page.tsx": "content",
-  "vehicles/standout/page.tsx": "content",
+  "vehiculos/page.tsx": "content",
+  "vehiculos/[class]/page.tsx": "content",
+  // The 281 one-offs, moved out of the vehicles subtree to their own route.
+  "coches-raros/page.tsx": "content",
   // An individual vehicle page is a fact grid, a spawn, and lists of related
   // models — not prose — so it takes the list measure too.
-  "vehicles/[class]/[vehicle]/page.tsx": "content",
-  "vehicles/standout/[vehicle]/page.tsx": "content",
-  "gta-6-100-percent-completion/page.tsx": "content",
+  "vehiculos/[class]/[vehicle]/page.tsx": "content",
+  "coches-raros/[vehicle]/page.tsx": "content",
+  "gta-6-100-por-ciento/page.tsx": "content",
   "missables/page.tsx": "content",
   "missions/page.tsx": "content",
   // Mission walkthroughs are prose to read while playing, so they take the
@@ -54,7 +55,7 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   // Region pages are image-led, so they need the room a gallery wants.
   "regions/page.tsx": "content",
   "regions/[slug]/page.tsx": "content",
-  "trophies/page.tsx": "content",
+  "trofeos/page.tsx": "content",
   "what-next/page.tsx": "content",
   "how-it-works/page.tsx": "reading",
   "overlay-setup/page.tsx": "reading",

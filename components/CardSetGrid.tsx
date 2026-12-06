@@ -89,7 +89,7 @@ export function CardSetGrid({
           return (
             <li key={set.slug}>
               <Link
-                href={`/cards/${set.slug}`}
+                href={`/cartas/${set.slug}`}
                 className={`block h-full rounded-card border bg-surface p-4 transition-colors hover:border-accent ${
                   complete ? "border-accent/50" : "border-line"
                 }`}

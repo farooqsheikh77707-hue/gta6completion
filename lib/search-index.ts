@@ -174,7 +174,7 @@ export function buildSearchIndex(bundle: ContentBundle): SearchDocument[] {
         placeholder: null,
         spoiler: false,
         text: proseFor([requirement.unlockNote, requirement.notes]),
-        href: "/gta-6-100-percent-completion",
+        href: "/gta-6-100-por-ciento",
         anchor: requirement.id,
         facets: {
           kind: "requirement",
@@ -206,7 +206,7 @@ export function buildSearchIndex(bundle: ContentBundle): SearchDocument[] {
       placeholder: trophy.hidden ? "Hidden trophy" : null,
       spoiler: trophy.hidden,
       text: proseFor([trophy.requirement]),
-      href: "/trophies",
+      href: "/trofeos",
       anchor: trophy.id,
       facets: {
         kind: "trophy",

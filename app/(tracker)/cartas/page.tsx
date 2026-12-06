@@ -30,7 +30,7 @@ import {
 const REQUIRED_SETS = 15;
 const TROPHY_SETS = 3;
 
-const PATH = "/cards";
+const PATH = "/cartas";
 
 function title(cards: number): string {
   return `All ${cards} GTA 6 Collectible Cards — Locations & Checklist`;
@@ -182,7 +182,7 @@ export default async function CardsHubPage() {
             <span key={set.slug}>
               {index > 0 ? (index === trophy.definite.length - 1 ? " and " : ", ") : ""}
               <Link
-                href={`/cards/${set.slug}`}
+                href={`/cartas/${set.slug}`}
                 className="text-accent hover:underline"
               >
                 {set.name}
@@ -212,7 +212,7 @@ export default async function CardsHubPage() {
               {trophy.choice.map((set) => (
                 <li key={set.slug}>
                   <Link
-                    href={`/cards/${set.slug}`}
+                    href={`/cartas/${set.slug}`}
                     className="text-accent hover:underline"
                   >
                     {set.name}
@@ -232,17 +232,17 @@ export default async function CardsHubPage() {
         </h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-3">
           <ShortcutCard
-            href="/cards/safe-codes"
+            href="/cartas/codigos-de-cajas-fuertes"
             title="Cards in safes"
             blurb={`${totals.safeCodes} published safe codes, and the other locked cards that need one.`}
           />
           <ShortcutCard
-            href="/cards/missable"
+            href="/cartas/que-se-pueden-perder"
             title="Cards you can miss"
             blurb="The four time-limited spots, and which three come back afterwards."
           />
           <ShortcutCard
-            href="/cards/most-valuable"
+            href="/cartas/mas-valiosas"
             title="Dearest duplicates"
             blurb={`What a pawn shop pays, for the ${totals.withPrice} cards where a guide published a figure.`}
           />

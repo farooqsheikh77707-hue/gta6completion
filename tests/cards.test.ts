@@ -119,8 +119,9 @@ describe("card data shape", () => {
   });
 
   it("never reserves a set page slug for a shortcut page", () => {
-    // /cards/safe-codes and friends are static routes under the same segment
-    // as /cards/[set]. A set that slugified to one of them would be shadowed.
+    // /cartas/codigos-de-cajas-fuertes and friends are static routes under the
+    // same segment as /cartas/[set]. A set that slugified to one of them would
+    // be shadowed.
     const reserved = ["safe-codes", "missable", "most-valuable"];
     for (const set of cards.sets) {
       expect(reserved).not.toContain(set.slug);

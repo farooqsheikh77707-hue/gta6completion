@@ -20,7 +20,7 @@ import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
  * alternative to.
  */
 
-const PATH = "/cards/most-valuable";
+const PATH = "/cartas/mas-valiosas";
 
 export async function generateMetadata(): Promise<Metadata> {
   const totals = cardTotals(getCards().sets);
@@ -74,7 +74,7 @@ export default async function MostValuableCardsPage() {
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/cards" className="hover:text-ink">
+        <Link href="/cartas" className="hover:text-ink">
           Collectible cards
         </Link>{" "}
         / <span className="text-ink">Prices</span>
@@ -125,7 +125,7 @@ export default async function MostValuableCardsPage() {
               </p>
               <p className="mt-1 text-xs text-muted">
                 <Link
-                  href={`/cards/${set.slug}#${card.slug}`}
+                  href={`/cartas/${set.slug}#${card.slug}`}
                   className="text-accent hover:underline"
                 >
                   {set.name}
@@ -157,7 +157,7 @@ export default async function MostValuableCardsPage() {
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Collectible cards", path: "/cards" },
+          { name: "Collectible cards", path: "/cartas" },
           { name: "Most valuable", path: PATH },
         ])}
       />

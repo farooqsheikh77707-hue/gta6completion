@@ -128,7 +128,7 @@ export default function MissablesPage() {
           Worth knowing if official completion is what you are chasing: none of
           the{" "}
           <Link
-            href="/gta-6-100-percent-completion"
+            href="/gta-6-100-por-ciento"
             className="font-medium hover:text-accent"
           >
             35 requirements

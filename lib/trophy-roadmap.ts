@@ -716,7 +716,7 @@ export function roadmapRows(
             ...base,
             dependsOn: "The official 100% checklist",
             ask: "All 35 requirements",
-            where: { label: "Open the checklist", href: "/gta-6-100-percent-completion" },
+            where: { label: "Open the checklist", href: "/gta-6-100-por-ciento" },
           };
 
         case "mission":

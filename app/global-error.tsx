@@ -11,18 +11,23 @@
  * It says the one thing a person in this situation needs to hear, which is
  * that their progress is still there. It is stored in their browser, so a
  * server error cannot have touched it.
+ *
+ * `lang="es"` is a literal rather than HTML_LANG from lib/locale.ts, because
+ * the whole point of this file is to need nothing — an import is one more
+ * thing that can be the failure. `tests/locale.test.ts` checks the literal
+ * still matches HTML_LANG, so the two cannot drift.
  */
 export default function GlobalError({ reset }: { reset: () => void }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, follow" />
-        <title>Something went wrong</title>
+        <title>Algo ha salido mal</title>
         <meta
           name="description"
-          content="Something went wrong loading this page. Your saved progress is stored in your browser and has not been affected."
+          content="No se ha podido cargar la página. Tu progreso se guarda en el navegador, así que sigue intacto."
         />
       </head>
       <body
@@ -40,13 +45,11 @@ export default function GlobalError({ reset }: { reset: () => void }) {
         }}
       >
         <main style={{ maxWidth: "32rem", textAlign: "center" }}>
-          <h1 style={{ fontSize: "1.5rem", margin: 0 }}>
-            Something went wrong
-          </h1>
+          <h1 style={{ fontSize: "1.5rem", margin: 0 }}>Algo ha salido mal</h1>
 
           <p style={{ marginTop: "0.75rem", lineHeight: 1.5, opacity: 0.8 }}>
-            This page failed to load. Your progress is saved in this browser,
-            not on a server, so none of it has been lost.
+            Esta página no se ha podido cargar. Tu progreso se guarda en este
+            navegador y no en un servidor, así que no has perdido nada.
           </p>
 
           <div
@@ -72,7 +75,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
                 cursor: "pointer",
               }}
             >
-              Try again
+              Volver a intentarlo
             </button>
 
             {/* A plain anchor on purpose: this boundary catches a failure of
@@ -92,7 +95,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
                 textDecoration: "none",
               }}
             >
-              Back to the tracker
+              Volver al inicio
             </a>
           </div>
         </main>

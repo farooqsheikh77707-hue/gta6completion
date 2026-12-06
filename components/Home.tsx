@@ -107,7 +107,7 @@ export function Hero({ children }: { children?: React.ReactNode }) {
           <HeroAction href="/map" tone="primary">
             Explore the map
           </HeroAction>
-          <HeroAction href="/gta-6-100-percent-completion">
+          <HeroAction href="/gta-6-100-por-ciento">
             Start the 100% tracker
           </HeroAction>
           <HeroAction href="/catalogue">Browse the database</HeroAction>
@@ -333,19 +333,19 @@ export function CardsFeature({
 
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link
-            href="/cards"
+            href="/cartas"
             className="row-tap inline-flex items-center rounded-card bg-accent px-4 font-medium text-bg transition-colors hover:bg-accent-strong"
           >
             Browse all {cards} cards
           </Link>
           <Link
-            href="/cards/safe-codes"
+            href="/cartas/codigos-de-cajas-fuertes"
             className="row-tap inline-flex items-center text-accent hover:underline"
           >
             Safe codes →
           </Link>
           <Link
-            href="/cards/missable"
+            href="/cartas/que-se-pueden-perder"
             className="row-tap inline-flex items-center text-accent hover:underline"
           >
             What you can miss →

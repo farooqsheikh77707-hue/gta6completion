@@ -35,7 +35,12 @@ export function generateStaticParams(): RouteParams[] {
   return getVehicles().classes.map((entry) => ({ class: entry.slug }));
 }
 
-/** /vehicles/standout is a static route and owns its own segment. */
+/**
+ * Only the real class slugs resolve; anything else is a 404 rather than a
+ * rendered page. The 281 standout one-offs used to be a static route sharing
+ * this segment, which is why this guard was first written; they now live at
+ * /coches-raros, so this only has to keep typos out.
+ */
 export const dynamicParams = false;
 
 function titleFor(name: string, total: number): string {
@@ -60,7 +65,7 @@ export async function generateMetadata({
     description:
       `Every one of the ${entry.total} ${entry.name.toLowerCase()} in GTA 6, by name and maker. ` +
       `${evidence.located} have a spawn somebody has published; the rest say so rather than guessing.`,
-    path: `/vehicles/${slug}`,
+    path: `/vehiculos/${slug}`,
     indexable: entry.total > 0,
   });
 }
@@ -111,7 +116,7 @@ export default async function VehicleClassPage({
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehicles" className="hover:text-ink">
+        <Link href="/vehiculos" className="hover:text-ink">
           Vehicles
         </Link>{" "}
         / <span className="text-ink">{entry.name}</span>
@@ -195,7 +200,7 @@ export default async function VehicleClassPage({
           </p>
           <p className="mt-2">
             <Link
-              href="/vehicles/standout"
+              href="/coches-raros"
               className="font-medium text-accent hover:underline"
             >
               See the standout one-offs →
@@ -209,7 +214,7 @@ export default async function VehicleClassPage({
       <SubmitEvidence
         entityId={`vehicle-class-${slug}`}
         entityName={`the ${lower} list`}
-        path={`/vehicles/${slug}`}
+        path={`/vehiculos/${slug}`}
         contentVersion={manifest.contentVersion}
       />
 
@@ -219,7 +224,7 @@ export default async function VehicleClassPage({
           {others.map((other) => (
             <li key={other.slug}>
               <Link
-                href={`/vehicles/${other.slug}`}
+                href={`/vehiculos/${other.slug}`}
                 className="inline-flex rounded-card border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
               >
                 {other.name}{" "}
@@ -237,14 +242,14 @@ export default async function VehicleClassPage({
       <JsonLd
         data={nameListJsonLd(
           titleFor(entry.name, entry.total),
-          `/vehicles/${slug}`,
+          `/vehiculos/${slug}`,
           vehicles.map((vehicle) => vehicle.name),
         )}
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Vehicles", path: "/vehicles" },
-          { name: entry.name, path: `/vehicles/${slug}` },
+          { name: "Vehicles", path: "/vehiculos" },
+          { name: entry.name, path: `/vehiculos/${slug}` },
         ])}
       />
     </Container>

@@ -179,7 +179,7 @@ export function CardSetTable({
       {/*
         This panel used to explain why there were no per-card locations here.
         There are now: all 480 have one, compiled from published guides and
-        credited per card, on their own pages under /cards.
+        credited per card, on their own pages under /cartas.
 
         It still is not a map. Nobody has published coordinates we can check,
         so the locations are written directions rather than pins, and the panel
@@ -199,19 +199,19 @@ export function CardSetTable({
         </p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           <Link
-            href="/cards"
+            href="/cartas"
             className="font-medium text-accent hover:underline"
           >
             Every card, set by set →
           </Link>
           <Link
-            href="/cards/safe-codes"
+            href="/cartas/codigos-de-cajas-fuertes"
             className="font-medium text-accent hover:underline"
           >
             Safe codes →
           </Link>
           <Link
-            href="/cards/missable"
+            href="/cartas/que-se-pueden-perder"
             className="font-medium text-accent hover:underline"
           >
             What you can miss →

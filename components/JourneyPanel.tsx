@@ -91,7 +91,7 @@ export function JourneyPanel({
               number={1}
               title="See what 100% needs"
               blurb="The in-game checklist, and what each requirement actually asks for."
-              href="/gta-6-100-percent-completion"
+              href="/gta-6-100-por-ciento"
               action="Open the tracker"
             />
             <Step

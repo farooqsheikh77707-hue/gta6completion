@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { awaitingTranslation, PATHS } from "@/lib/paths";
 import {
   indexableEntries,
   sectionById,
@@ -88,11 +89,44 @@ describe("the sitemap sections", () => {
   });
 
   it("always keep the home page and how-it-works listed", () => {
-    const core = indexableEntries(sectionById("core")).map(
+    // Against the section's own entries, not the published ones: /how-it-works
+    // and /overlay-setup are still in English and so are held back by
+    // awaitingTranslation(). What this guards is that they are never dropped
+    // from the sitemap's definition, which is a different mistake.
+    const core = (sectionById("core")?.entries() ?? []).map(
       (entry) => entry.path,
     );
 
     expect(core).toContain("/");
     expect(core).toContain("/how-it-works");
+  });
+
+  it("never publish a URL whose page is still in English", () => {
+    // The rule that keeps the sitemap and the robots tag from contradicting
+    // each other. buildPageMetadata applies the same gate, so a page listed
+    // here while carrying noindex means the two have come apart.
+    const published = indexableEntries().map((entry) => entry.path);
+
+    expect(published.length).toBeGreaterThan(400);
+    for (const path of published) {
+      expect(awaitingTranslation(path), `${path} is not translated`).toBe(
+        false,
+      );
+    }
+  });
+
+  it("publishes the home page and the Spanish hubs", () => {
+    const published = indexableEntries().map((entry) => entry.path);
+
+    for (const path of [
+      "/",
+      PATHS.cards,
+      PATHS.vehicles,
+      PATHS.rareCars,
+      PATHS.completion,
+      PATHS.trophies,
+    ]) {
+      expect(published, `${path} should be published`).toContain(path);
+    }
   });
 });

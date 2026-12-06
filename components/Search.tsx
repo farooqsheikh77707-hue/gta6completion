@@ -307,7 +307,7 @@ function ResultRow({
         <p className="px-3 pb-2 text-[11px] text-muted/70">
           Counted through a 100% requirement —{" "}
           <Link
-            href={`/gta-6-100-percent-completion#${doc.trackedVia}`}
+            href={`/gta-6-100-por-ciento#${doc.trackedVia}`}
             className="underline hover:text-accent"
           >
             record your count there

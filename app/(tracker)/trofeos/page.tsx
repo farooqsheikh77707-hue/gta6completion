@@ -34,7 +34,7 @@ import { Container } from "@/components/Container";
 const TITLE = "GTA 6 Trophies & Achievements — All 55, Platinum Roadmap";
 const DESCRIPTION =
   "All 55 GTA 6 trophies and Xbox achievements with how each one unlocks, plus a platinum roadmap that reads your own tracker to say what is left. No invented difficulty ratings or completion times.";
-const PATH = "/trophies";
+const PATH = "/trofeos";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -338,7 +338,7 @@ export default function TrophiesPage() {
           independent estimates at all. What we can tell you instead is
           sourced: the{" "}
           <Link
-            href="/gta-6-100-percent-completion"
+            href="/gta-6-100-por-ciento"
             className="text-accent hover:underline"
           >
             35 requirements
@@ -494,7 +494,7 @@ export default function TrophiesPage() {
 
       <p className="mt-8 text-sm">
         <Link
-          href="/gta-6-100-percent-completion"
+          href="/gta-6-100-por-ciento"
           className="font-medium hover:text-accent"
         >
           Track the 35 official 100% requirements →

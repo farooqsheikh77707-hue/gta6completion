@@ -32,7 +32,7 @@ import {
  * of the 281 rest on exactly one guide having done so, which the rows say.
  */
 
-const PATH = "/vehicles/standout";
+const PATH = "/coches-raros";
 
 export async function generateMetadata(): Promise<Metadata> {
   const totals = vehicleTotals(getVehicles());
@@ -89,7 +89,7 @@ export default async function StandoutVehiclesPage() {
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehicles" className="hover:text-ink">
+        <Link href="/vehiculos" className="hover:text-ink">
           Vehicles
         </Link>{" "}
         / <span className="text-ink">Standout one-offs</span>
@@ -150,7 +150,7 @@ export default async function StandoutVehiclesPage() {
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Vehicles", path: "/vehicles" },
+          { name: "Vehicles", path: "/vehiculos" },
           { name: "Standout", path: PATH },
         ])}
       />

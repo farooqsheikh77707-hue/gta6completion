@@ -20,7 +20,7 @@ import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
  * groups are separated and the reasoning is shown.
  */
 
-const PATH = "/cards/missable";
+const PATH = "/cartas/que-se-pueden-perder";
 
 export async function generateMetadata(): Promise<Metadata> {
   const entries = timeLimitedCards(getCards().sets);
@@ -73,7 +73,7 @@ export default async function MissableCardsPage() {
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/cards" className="hover:text-ink">
+        <Link href="/cartas" className="hover:text-ink">
           Collectible cards
         </Link>{" "}
         / <span className="text-ink">Missable</span>
@@ -137,7 +137,7 @@ export default async function MissableCardsPage() {
                 ) : null}
                 <p className="mt-1 text-xs">
                   <Link
-                    href={`/cards/${entry.set.slug}#${entry.card.slug}`}
+                    href={`/cartas/${entry.set.slug}#${entry.card.slug}`}
                     className="text-accent hover:underline"
                   >
                     {entry.set.name}
@@ -190,7 +190,7 @@ export default async function MissableCardsPage() {
                 ) : null}
                 <p className="mt-1 text-xs">
                   <Link
-                    href={`/cards/${entry.set.slug}#${entry.card.slug}`}
+                    href={`/cartas/${entry.set.slug}#${entry.card.slug}`}
                     className="text-accent hover:underline"
                   >
                     {entry.set.name}
@@ -230,7 +230,7 @@ export default async function MissableCardsPage() {
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Collectible cards", path: "/cards" },
+          { name: "Collectible cards", path: "/cartas" },
           { name: "Missable", path: PATH },
         ])}
       />

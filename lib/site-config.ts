@@ -91,6 +91,16 @@ export const siteConfig = {
    * the freshness cue is wanted back.
    */
   showUpdatedInHomeTitle: false,
+  /**
+   * The required disclaimer, in English.
+   *
+   * There is now a Spanish one too, in `content/es/ui.json` as
+   * `footer.disclaimer`, and the footer uses that. This one is still here
+   * because the four legal pages that render it are still in English. That is
+   * two copies of the same statement, which is one too many: delete this and
+   * point those pages at the dictionary as part of translating them. Until
+   * then, a change to the wording has to be made in both places.
+   */
   disclaimer:
     "Unofficial fan-made tool. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.",
 } as const;

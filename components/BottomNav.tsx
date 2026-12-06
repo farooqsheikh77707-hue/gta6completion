@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/Icon";
 import { cx } from "@/lib/cx";
 import { activeSectionId } from "@/lib/nav";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { ui } from "@/lib/ui";
 
 /**
  * The mobile bottom bar, first item in the brief's mobile-first list.
@@ -43,16 +45,36 @@ type Destination = {
 
 /** Exported so a test can check each one is a real route, not a typo. */
 export const BOTTOM_NAV: readonly Destination[] = [
-  { href: "/", label: "Home", icon: "home", section: "overview" },
   {
-    href: "/gta-6-100-percent-completion",
-    label: "Tracker",
+    href: PATHS.home,
+    label: ui.nav.bottom.home,
+    icon: "home",
+    section: "overview",
+  },
+  {
+    href: PATHS.completion,
+    label: ui.nav.bottom.tracker,
     icon: "trophy",
     section: "tracker",
   },
-  { href: "/missions", label: "Missions", icon: "list", section: "missions" },
-  { href: "/map", label: "Map", icon: "map", section: "map" },
-  { href: "/search", label: "Search", icon: "search", section: "search" },
+  {
+    href: PENDING_PATHS.missions,
+    label: ui.nav.bottom.missions,
+    icon: "list",
+    section: "missions",
+  },
+  {
+    href: PENDING_PATHS.map,
+    label: ui.nav.bottom.map,
+    icon: "map",
+    section: "map",
+  },
+  {
+    href: PENDING_PATHS.search,
+    label: ui.nav.bottom.search,
+    icon: "search",
+    section: "search",
+  },
 ];
 
 export function BottomNav() {
@@ -61,7 +83,7 @@ export function BottomNav() {
 
   return (
     <nav
-      aria-label="Main"
+      aria-label={ui.nav.ariaMain}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
     >
       <ul className="mx-auto flex max-w-content items-stretch">

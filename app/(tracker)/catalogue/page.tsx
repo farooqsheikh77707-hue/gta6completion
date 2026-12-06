@@ -93,7 +93,7 @@ export default function CataloguePage() {
         </h2>
         <p className="mt-2 text-muted">
           Vehicles are a list.{" "}
-          <Link href="/vehicles" className="font-medium hover:text-accent">
+          <Link href="/vehiculos" className="font-medium hover:text-accent">
             All 558 are named
           </Link>{" "}
           — the 277 base models that count toward 100% and the 281 standout
@@ -112,7 +112,7 @@ export default function CataloguePage() {
             the map
           </Link>{" "}
           with 4,102 places,{" "}
-          <Link href="/cards" className="font-medium hover:text-accent">
+          <Link href="/cartas" className="font-medium hover:text-accent">
             the collectible cards
           </Link>{" "}
           with all 480 and directions to each, and{" "}
