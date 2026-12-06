@@ -205,9 +205,11 @@ export default async function CardSetPage({
           ))}
         </ul>
         <p className="mt-2 text-xs text-muted">
+          {/* Same reason as the quoted label below: this names a control the
+              reader has to find, so it reads from the dictionary. */}
           No set in the game clusters in one place, so there is no single trip
-          that finishes one. Use &ldquo;Group by area&rdquo; below to collect
-          whichever of these you are near.
+          that finishes one. Use &ldquo;{ui.cards.groupByArea}&rdquo; below to
+          collect whichever of these you are near.
         </p>
       </section>
 

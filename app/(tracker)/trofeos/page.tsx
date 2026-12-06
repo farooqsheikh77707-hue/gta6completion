@@ -23,6 +23,7 @@ import { trophiesPageIsIndexable } from "@/lib/indexable";
 import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import { TIER_LABEL, TIER_ORDER } from "@/lib/trophies";
+import { ui } from "@/lib/ui";
 import {
   genuinelyMissable,
   roadmapRows,
@@ -463,7 +464,7 @@ export default function TrophiesPage() {
         <p className="mt-2 text-muted">
           The tier and name of every trophy here is agreed by three independent
           lists. Individual unlock conditions are not always: where the sources
-          disagree, the row carries a &ldquo;sources disagree&rdquo; tag with
+          disagree, the row carries a &ldquo;{ui.badge.conflict}&rdquo; tag with
           the detail.
         </p>
       </section>

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { agreementLabel } from "@/lib/agreement";
 import { LastVerified } from "@/components/InfoSections";
 import { SubmitEvidence } from "@/components/SubmitEvidence";
 import { VehicleTable } from "@/components/VehicleTable";
@@ -153,8 +154,9 @@ export default async function VehicleClassPage({
           <p className="mt-1 text-muted">
             That guide reads the name out of the game&rsquo;s own Progress
             menu, so it is likely right — but nobody has checked the spelling
-            against a second list. Those rows are labelled &ldquo;1 guide
-            only&rdquo;, and the filter above the list will show just them.
+            against a second list. Those rows are labelled
+            &ldquo;{agreementLabel("one")}&rdquo;, and the filter above the
+            list will show just them.
           </p>
         </div>
       ) : null}

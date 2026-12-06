@@ -23,6 +23,20 @@ const ROOT = process.cwd();
 const read = (...parts: string[]) =>
   fs.readFileSync(path.join(ROOT, ...parts), "utf8");
 
+/** Every .tsx under a directory, as repo-relative forward-slash paths. */
+function tsxFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(path.join(ROOT, dir))) {
+    const rel = `${dir}/${entry}`;
+    if (fs.statSync(path.join(ROOT, rel)).isDirectory()) {
+      out.push(...tsxFiles(rel));
+    } else if (entry.endsWith(".tsx")) {
+      out.push(rel);
+    }
+  }
+  return out;
+}
+
 const AGREEMENTS: SourceAgreement[] = ["three-plus", "two", "one", "conflict"];
 
 const SAMPLE: Submission = {
@@ -343,6 +357,80 @@ describe("the tracker machinery", () => {
     expect(body).toContain(ui.submit.report.entity);
     expect(body).toContain(ui.submit.report.page);
     expect(body).not.toMatch(/\bEntity:|\bPage:|\bContent version:/);
+  });
+});
+
+describe("prose that names a control", () => {
+  /*
+   * Translating a button can silently falsify a sentence.
+   *
+   * /cartas/<set> told the reader to tap "Details and sources" and to use
+   * "Group by area". Both were hardcoded English while the controls they
+   * name had become "Detalles y fuentes" and "Agrupar por zona" -- so on 18
+   * pages the instructions pointed at things that were not on the screen.
+   * Nothing failed: the prose was valid English and the buttons were valid
+   * Spanish.
+   *
+   * So a quoted control label has to be interpolated from the dictionary.
+   * This is a tripwire rather than a needle list: a NEW hardcoded quote
+   * fails here and has to be justified in ALLOWED, instead of waiting to be
+   * noticed in a rendered page.
+   */
+  /*
+   * A quoted literal belongs here only when it is NOT a control the reader
+   * has to find on screen. These all sit inside English paragraphs that the
+   * page-body phase still has to translate, and each quotes a concept or
+   * illustrates what a figure looks like rather than naming a button or a
+   * tag -- so none of them can send anybody hunting for a control that is
+   * not there. They come out of this list as their pages are translated.
+   */
+  const ALLOWED: string[] = [
+    // The badge reads "Provisional" in both languages, so this one is
+    // accidentally right; it is interpolated when how-it-works is done.
+    "provisional",
+    // Illustrations of what a number looks like, not labels.
+    "20 of\n          35 met",
+    "57% complete",
+    "three weighted\n            groups",
+    "you are at\n          X%",
+    // Concepts, discussed in prose.
+    "no price reported",
+    "confirmed",
+    "reported but unconfirmed",
+    "the last one",
+    "do these together",
+    // A map category value from the content files, not a control.
+    "residential",
+  ];
+
+  function quotedLiterals(file: string): string[] {
+    const source = read(...file.split("/"))
+      .replace(/\/\*[\s\S]*?\*\//g, " ")
+      .replace(/^\s*\/\/.*$/gm, " ");
+
+    const found: string[] = [];
+    for (const match of source.matchAll(
+      /&ldquo;([^&]*)&rdquo;|&quot;([^&]*)&quot;/g,
+    )) {
+      const inner = (match[1] ?? match[2] ?? "").trim();
+      // Interpolated, so it tracks the dictionary. That is the fix.
+      if (inner.includes("{")) continue;
+      if (inner === "" || ALLOWED.includes(inner)) continue;
+      found.push(inner);
+    }
+    return found;
+  }
+
+  it("quotes control labels from the dictionary, not as English literals", () => {
+    const offenders: string[] = [];
+    for (const dir of ["app", "components"]) {
+      for (const file of tsxFiles(dir)) {
+        for (const quote of quotedLiterals(file)) {
+          offenders.push(`${file}: “${quote}”`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
   });
 });
 
