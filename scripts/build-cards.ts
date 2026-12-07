@@ -110,6 +110,40 @@ const SET_NAMES: Record<string, string> = {
 const DEFAULT_AVAILABILITY = "Available after 'Gone Fishing' (Chapter 1)";
 
 /**
+ * The Spanish the site prints for that shared note.
+ *
+ * Kept as a second constant rather than replacing the first, because the
+ * English value is still what the CSV column holds and what the "is this the
+ * default?" test compares against. Translating `DEFAULT_AVAILABILITY` in place
+ * would have made that test never match, and 474 cards would each have grown
+ * their own availability note instead of inheriting the shared one — a
+ * difference of 474 rendered lines that nothing would have failed on.
+ *
+ * "Gone Fishing" is left in English on purpose: it is a mission title, which
+ * is to say the game's own name for the thing.
+ */
+const DEFAULT_AVAILABILITY_ES =
+  "Disponible después de 'Gone Fishing' (capítulo 1)";
+
+/**
+ * The Spanish for a CSV column, falling back to the English beside it.
+ *
+ * Every prose column in `data/cards/*.csv` may have an `_es` sibling. The
+ * English column stays exactly where it is, which is the whole point: it is
+ * the wording the cited guides support, and the later English routes read it
+ * from here rather than having to be re-derived from the sources.
+ *
+ * A missing column reads as `undefined`, not `""`, because `parseCsv` builds
+ * its rows from whatever headers the file actually has. Both have to count as
+ * "no Spanish yet" or the first file translated would blank the rest.
+ */
+function es(row: Record<string, string>, column: string): string {
+  const spanish = row[`${column}_es`];
+  if (spanish !== undefined && spanish.trim() !== "") return spanish;
+  return row[column] ?? "";
+}
+
+/**
  * Replacement wording for any card text that names a mission we treat as a
  * spoiler, shown in place of the original while spoilers are hidden.
  *
@@ -128,6 +162,21 @@ const SPOILER_SAFE_TEXT: Record<string, string> = {
     "Collect during a Chapter 5 story mission — it cannot be picked up on free roam",
   "Port VC Terminal E baggage room: on the large wooden table (passed during 'Doggie Bag', Chapter 5)":
     "Port VC Terminal E baggage room: on the large wooden table — you walk past it during a Chapter 5 story mission",
+
+  /*
+   * The Spanish side of the same pair.
+   *
+   * Needed because `redact` is keyed by the exact string it is given, and it
+   * is now given the Spanish. The mission title inside the Spanish sentence is
+   * still 'Doggie Bag' — titles are not translated — so the leak detector
+   * still fires on it, correctly, and without an entry here the build would
+   * stop. That is the behaviour that caught this: the first run of the
+   * translated CSV failed with "names the spoiler-flagged mission(s) Doggie
+   * Bag and has no entry in SPOILER_SAFE_TEXT", rather than quietly shipping
+   * a card whose spoiler protection had evaporated.
+   */
+  "Recógela durante la misión 'Doggie Bag' (capítulo 5)":
+    "Recógela durante una misión de la historia del capítulo 5: no se puede coger en modo libre",
 };
 
 const AGREEMENT: Record<string, string> = {
@@ -504,7 +553,14 @@ function main(): void {
       if (!ACCESS_TAGS.has(tag)) problem(`${where}: unknown access tag "${tag}"`);
     }
 
-    const chapterNote = row.chapter_note;
+    /*
+     * Two values, deliberately. `chapterNote` is what gets printed, so it is
+     * the Spanish; `chapterNoteEn` is only ever compared against
+     * DEFAULT_AVAILABILITY, because that constant is the English the CSV
+     * column holds. Comparing the Spanish against it would never match.
+     */
+    const chapterNoteEn = row.chapter_note;
+    const chapterNote = es(row, "chapter_note");
 
     const menuOrder = row.menu_order === "" ? null : Number(row.menu_order);
     if (menuOrder !== null && !Number.isInteger(menuOrder)) {
@@ -524,20 +580,22 @@ function main(): void {
       location: row.location_en,
       safeLocation: redact(row.location_en, `${where} location`),
       agreement,
-      note: row.notes === "" ? null : row.notes,
+      note: es(row, "notes") === "" ? null : es(row, "notes"),
       safeNote:
-        row.notes === "" ? null : redact(row.notes, `${where} note`),
+        es(row, "notes") === ""
+          ? null
+          : redact(es(row, "notes"), `${where} note`),
       sellPrice: parsePrice(row.sell_price, where),
-      priceNote: row.price_note === "" ? null : row.price_note,
+      priceNote: es(row, "price_note") === "" ? null : es(row, "price_note"),
       priceGuides: toGuideIds(
         splitList(row.price_source),
         guides,
         `${where} price`,
       ),
       access,
-      safeCode: row.safe_code === "" ? null : row.safe_code,
+      safeCode: es(row, "safe_code") === "" ? null : es(row, "safe_code"),
       availability:
-        chapterNote === "" || chapterNote === DEFAULT_AVAILABILITY
+        chapterNoteEn === "" || chapterNoteEn === DEFAULT_AVAILABILITY
           ? null
           : {
               note: chapterNote,
@@ -594,22 +652,31 @@ function main(): void {
       "Every collectible card in GTA 6, with where each one sits and how well " +
       "that location is corroborated. Generated from data/cards/*.csv by " +
       "scripts/build-cards.ts — edit the CSVs, never this file.",
+    /*
+     * This one is reader-facing and prints on /cartas, which is why it is
+     * Spanish while `note` and `videoNote` above stay English: those two are
+     * notes to whoever maintains the CSVs and never reach a page.
+     *
+     * The backticked `guides` and `agreement` are field names and stay as
+     * they are — they name things in the file, not things in the game.
+     */
     provenance:
-      "Locations are compiled from the published guides listed in `guides` and " +
-      "credited per card. The wording is ours; the observations are theirs. " +
-      "`agreement` records how many of those guides say the same thing, and " +
-      "nothing here claims the guides investigated independently of one " +
-      "another — several launch-week checklists plausibly restate each other, " +
-      "which is why three agreeing is reported as three agreeing and not as " +
-      "proof. Prices are only present where a guide published one; 388 of the " +
-      "480 cards have no reported price and say so.",
+      "Las ubicaciones están recopiladas de las guías publicadas que figuran " +
+      "en `guides`, y se acreditan carta por carta. La redacción es nuestra; " +
+      "las observaciones son suyas. `agreement` registra cuántas de esas " +
+      "guías dicen lo mismo, y nada de esto da por hecho que lo comprobaran " +
+      "por separado: varias listas de la semana del lanzamiento podrían estar " +
+      "repitiéndose entre ellas, y por eso decimos que tres coinciden en vez " +
+      "de decir que está demostrado. Los precios solo están donde una guía ha " +
+      "publicado uno; 388 de las 480 cartas no tienen precio reportado, y lo " +
+      "dicen en vez de inventarlo.",
     videoNote:
       "data/cards/videos.csv holds a candidate YouTube walkthrough per set. " +
       "None is published yet: the CSV's own status column says to verify the " +
       "embed and its timestamps first, and the channel behind each video could " +
       "not be confirmed, so crediting a creator would be guesswork. Nothing is " +
       "embedded until both are settled.",
-    defaultAvailability: DEFAULT_AVAILABILITY,
+    defaultAvailability: DEFAULT_AVAILABILITY_ES,
     guides: [...guides.values()].sort((a, b) => a.id.localeCompare(b.id)),
     sets: [...published.keys()].map((name) => {
       const built = sets.get(name);

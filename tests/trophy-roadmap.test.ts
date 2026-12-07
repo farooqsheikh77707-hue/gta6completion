@@ -16,7 +16,10 @@ import {
 } from "../lib/trophy-roadmap";
 import type { RoadmapContent, RoadmapProgress } from "../lib/trophy-roadmap";
 
+import { fill, ui } from "../lib/ui";
 import { productionContent } from "./helpers";
+
+const COPY = ui.trophies.roadmap;
 
 const bundle = parseContentBundle(productionContent());
 const live = bundle.trophies.filter((trophy) => trophy.status === "active");
@@ -135,7 +138,16 @@ describe("what each trophy resolves to", () => {
       const target = targetOf(id);
       expect(target.kind).toBe("unfollowed");
       if (target.kind === "unfollowed") {
-        expect(target.why).toContain("order varies");
+        /*
+         * Checked against the dictionary rather than a substring, so the
+         * assertion follows the copy instead of holding a second copy of it.
+         * The regex stays as well: it is the part of the sentence that has to
+         * survive translation, because the reason we refuse to guess is that
+         * the published order changes between playthroughs. A Spanish
+         * rewrite that dropped that clause would still match the first line.
+         */
+        expect(target.why).toBe(COPY.whyLastMission);
+        expect(target.why).toMatch(/orden publicado cambia/);
       }
     }
   });
@@ -148,7 +160,8 @@ describe("what each trophy resolves to", () => {
       const target = trophyTarget(trophy, content);
       expect(target.kind).toBe("unfollowed");
       if (target.kind === "unfollowed") {
-        expect(target.why).toContain("No source states");
+        expect(target.why).toBe(COPY.whyNoSource);
+        expect(target.why).toMatch(/[Nn]inguna fuente/);
       }
     }
   });
@@ -331,7 +344,7 @@ describe("the platinum roadmap", () => {
     const checked = new Set(["t-sneakthief", "t-gunslinger"]);
     const plan = platinumRoadmap(live, content, emptyProgress({ checked }));
     const step = plan.steps.find((s) => s.target.kind === "platinum");
-    expect(step?.outstanding).toBe("52 other trophies to go");
+    expect(step?.outstanding).toBe(fill(COPY.outstandingOtherMany, { count: "52" }));
   });
 
   it("reads a partial count off the tracker", () => {
@@ -344,7 +357,14 @@ describe("the platinum roadmap", () => {
     );
     expect(step.earned).toBe(false);
     expect(step.percent).toBe(40);
-    expect(step.outstanding).toBe("150 more of 250");
+    // Built from the template so the assertion follows the copy, but the two
+    // numbers are still checked literally: they are the arithmetic this test
+    // exists for, and a template that dropped one would otherwise pass.
+    expect(step.outstanding).toBe(
+      fill(COPY.outstandingMoreOf, { remaining: "150", total: "250" }),
+    );
+    expect(step.outstanding).toMatch(/150/);
+    expect(step.outstanding).toMatch(/250/);
   });
 
   it("earns a counter trophy below the 100% threshold", () => {
@@ -382,7 +402,7 @@ describe("the platinum roadmap", () => {
       live,
     );
     expect(step.percent).toBe(50);
-    expect(step.outstanding).toBe("11 of 22 missions left in this chapter");
+    expect(step.outstanding).toBe(fill(COPY.outstandingChapterMissions, { count: "11", total: "22" }));
   });
 
   it("earns a mission trophy from the mission tick alone", () => {
@@ -405,7 +425,7 @@ describe("the platinum roadmap", () => {
       emptyProgress({ checked: new Set(ids) }),
       live,
     );
-    expect(step.outstanding).toBe("4 more of 8");
+    expect(step.outstanding).toBe(fill(COPY.outstandingMoreOf, { remaining: "4", total: "8" }));
     expect(step.percent).toBe(50);
   });
 
@@ -416,7 +436,7 @@ describe("the platinum roadmap", () => {
       emptyProgress(),
       live,
     );
-    expect(step.outstanding).toBe("35 of the 35 requirements still to meet");
+    expect(step.outstanding).toBe(fill(COPY.outstandingRequirements, { count: "35", total: "35" }));
     expect(step.earned).toBe(false);
   });
 
@@ -511,7 +531,9 @@ describe("the Xbox side of the list", () => {
   });
 
   it("says there is no platinum on Xbox", () => {
-    expect(bundle.trophyXbox?.platinumEquivalent).toMatch(/no platinum/i);
+    // "Mythic" is the achievement's own name on Xbox, so it survives the
+    // translation unchanged; the claim around it is now Spanish.
+    expect(bundle.trophyXbox?.platinumEquivalent).toMatch(/no hay platino/i);
     expect(bundle.trophyXbox?.platinumEquivalent).toMatch(/Mythic/);
   });
 

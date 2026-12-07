@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LogoLockup } from "@/components/Logo";
 import { LEGAL_PAGES } from "@/lib/legal";
 import { NAV_SECTIONS } from "@/lib/nav";
-import { PENDING_PATHS } from "@/lib/paths";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
 import { formatDate } from "@/lib/seo";
 import { fill, ui } from "@/lib/ui";
 
@@ -72,7 +72,7 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
             <ul className="mt-2 space-y-1.5">
               {[
                 { href: PENDING_PATHS.missions, label: ui.nav.links.missions },
-                { href: PENDING_PATHS.map, label: ui.nav.links.map },
+                { href: PATHS.map, label: ui.nav.links.map },
                 { href: PENDING_PATHS.search, label: ui.footer.search },
                 { href: PENDING_PATHS.changelog, label: ui.footer.changelog },
               ].map((link) => (

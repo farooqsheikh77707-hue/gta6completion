@@ -64,7 +64,7 @@ export const BOTTOM_NAV: readonly Destination[] = [
     section: "missions",
   },
   {
-    href: PENDING_PATHS.map,
+    href: PATHS.map,
     label: ui.nav.bottom.map,
     icon: "map",
     section: "map",

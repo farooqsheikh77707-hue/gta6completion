@@ -3,6 +3,21 @@
 import { useRef, useState } from "react";
 
 import { useProgress } from "@/components/ProgressProvider";
+import { formatCount } from "@/lib/locale";
+import { fill, ui } from "@/lib/ui";
+
+const COPY = ui.data;
+
+/*
+ * Singular and plural as separate strings, not a bolted-on "s".
+ *
+ * The English built five of these with `${n} item${n === 1 ? "" : "s"}`,
+ * which works in English and in almost no other language: Spanish inflects
+ * the verb and the adjective too, so "se borrará 1 elemento" and "se borrarán
+ * 3 elementos" differ in three places, not one.
+ */
+const plural = (count: number, one: string, many: string): string =>
+  count === 1 ? one : fill(many, { count: formatCount(count) });
 
 /**
  * Export, import and reset.
@@ -34,7 +49,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
       const result = await readImportFile(await file.text());
       if (!result.ok) setError(result.message);
     } catch {
-      setError("That file could not be read. Try exporting a fresh backup.");
+      setError(COPY.unreadable);
     }
   }
 
@@ -44,10 +59,17 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
       importCandidate.preview;
 
     const confirmed = window.confirm(
-      `Replace your progress?\n\n` +
-        `You'll go from ${currentCount} to ${replacedCount} checked items.\n` +
-        `${lostByReplace} checked item${lostByReplace === 1 ? "" : "s"} not in this file will be cleared.\n\n` +
-        `This cannot be undone.`,
+      `${COPY.confirmReplaceTitle}\n\n` +
+        `${fill(COPY.confirmReplaceCounts, {
+          from: formatCount(currentCount),
+          to: formatCount(replacedCount),
+        })}\n` +
+        `${plural(
+          lostByReplace,
+          COPY.confirmReplaceLostOne,
+          COPY.confirmReplaceLostMany,
+        )}\n\n` +
+        COPY.confirmUndone,
     );
 
     if (confirmed) commitImport("replace");
@@ -55,9 +77,13 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
 
   function onReset() {
     const confirmed = window.confirm(
-      `Clear all your progress?\n\n` +
-        `${checkedCount} checked item${checkedCount === 1 ? "" : "s"} will be removed from this browser.\n\n` +
-        `This cannot be undone. Export a backup first if you might want it back.`,
+      `${COPY.confirmResetTitle}\n\n` +
+        `${plural(
+          checkedCount,
+          COPY.confirmResetOne,
+          COPY.confirmResetMany,
+        )}\n\n` +
+        COPY.confirmResetUndone,
     );
 
     if (confirmed) reset();
@@ -65,16 +91,14 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
 
   return (
     <section id="your-progress" className="rounded-lg border border-line bg-surface p-4">
-      <h2 className="text-base font-semibold">Your progress</h2>
-      <p className="mt-1 text-sm text-muted">
-        Everything is saved in this browser only — no account, no sign-in.
-        Clearing your browser data clears your progress, so export a backup if
-        it matters to you.
-      </p>
+      <h2 className="text-base font-semibold">{COPY.heading}</h2>
+      <p className="mt-1 text-sm text-muted">{COPY.blurb}</p>
 
       <p className="mt-3 text-sm">
-        <span className="font-semibold tabular-nums">{checkedCount}</span>{" "}
-        <span className="text-muted">items checked</span>
+        <span className="font-semibold tabular-nums">
+          {formatCount(checkedCount)}
+        </span>{" "}
+        <span className="text-muted">{COPY.itemsChecked}</span>
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">
@@ -85,7 +109,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
           onClick={() => exportNow(contentVersion)}
           className="row-tap rounded border border-line bg-surface-2 px-3 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
         >
-          Export a backup
+          {COPY.export}
         </button>
 
         <button
@@ -93,7 +117,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
           onClick={() => fileInput.current?.click()}
           className="row-tap rounded border border-line bg-surface-2 px-3 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
         >
-          Import a backup
+          {COPY.import}
         </button>
 
         <button
@@ -101,7 +125,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
           onClick={onReset}
           className="row-tap rounded border border-line px-3 text-sm text-muted transition-colors hover:border-danger/50 hover:text-danger"
         >
-          Reset progress
+          {COPY.reset}
         </button>
 
         <input
@@ -110,7 +134,7 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
           accept="application/json,.json"
           onChange={onFileChosen}
           className="sr-only"
-          aria-label="Choose a progress backup file to import"
+          aria-label={COPY.fileLabel}
         />
       </div>
 
@@ -128,23 +152,37 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
       {importCandidate ? (
         <div className="mt-3 rounded border border-accent/40 bg-accent/5 p-3">
           <h3 className="text-sm font-semibold">
-            Import {importCandidate.preview.incomingCount} checked item
-            {importCandidate.preview.incomingCount === 1 ? "" : "s"}
+            {plural(
+              importCandidate.preview.incomingCount,
+              COPY.importHeadingOne,
+              COPY.importHeadingMany,
+            )}
           </h3>
 
           <ul className="mt-1.5 space-y-0.5 text-xs text-muted">
             <li>
-              Merge: you&rsquo;ll go from {importCandidate.preview.currentCount}{" "}
-              to {importCandidate.preview.mergedCount} checked.
+              {fill(COPY.mergePreview, {
+                from: formatCount(importCandidate.preview.currentCount),
+                to: formatCount(importCandidate.preview.mergedCount),
+              })}
             </li>
+            {/*
+              Two whole sentences rather than one with a clause tacked on.
+              The English appended ", losing N" to a finished sentence and
+              then added the full stop separately, which left the Spanish
+              with no way to put "y perderás N" before the period.
+            */}
             <li>
-              Replace: you&rsquo;ll go from{" "}
-              {importCandidate.preview.currentCount} to{" "}
-              {importCandidate.preview.replacedCount} checked
               {importCandidate.preview.lostByReplace > 0
-                ? `, losing ${importCandidate.preview.lostByReplace}`
-                : ""}
-              .
+                ? fill(COPY.replacePreviewLosing, {
+                    from: formatCount(importCandidate.preview.currentCount),
+                    to: formatCount(importCandidate.preview.replacedCount),
+                    lost: formatCount(importCandidate.preview.lostByReplace),
+                  })
+                : fill(COPY.replacePreview, {
+                    from: formatCount(importCandidate.preview.currentCount),
+                    to: formatCount(importCandidate.preview.replacedCount),
+                  })}
             </li>
           </ul>
 
@@ -154,21 +192,21 @@ export function DataPanel({ contentVersion }: { contentVersion: number }) {
               onClick={() => commitImport("merge")}
               className="row-tap rounded bg-accent px-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
             >
-              Merge (recommended)
+              {COPY.merge}
             </button>
             <button
               type="button"
               onClick={onReplace}
               className="row-tap rounded border border-line px-3 text-sm transition-colors hover:border-danger/50 hover:text-danger"
             >
-              Replace
+              {COPY.replace}
             </button>
             <button
               type="button"
               onClick={cancelImport}
               className="row-tap rounded border border-line px-3 text-sm text-muted transition-colors hover:text-ink"
             >
-              Cancel
+              {COPY.cancel}
             </button>
           </div>
         </div>
@@ -188,10 +226,10 @@ function ShareButton() {
       className="row-tap rounded border border-accent/50 bg-accent/10 px-3 text-sm font-medium text-accent transition-colors hover:bg-accent/20 disabled:opacity-50"
     >
       {shareLink.status === "building"
-        ? "Building a link…"
+        ? COPY.shareBuilding
         : ready && checkedCount > 0
-          ? `Share my progress (${checkedCount})`
-          : "Share my progress"}
+          ? fill(COPY.shareWithCount, { count: formatCount(checkedCount) })
+          : COPY.share}
     </button>
   );
 }
@@ -222,8 +260,7 @@ function ShareResult({ contentVersion }: { contentVersion: number }) {
   if (shareLink.status === "nothing-to-share") {
     return (
       <p className="mt-3 rounded border border-line bg-surface-2 px-3 py-2 text-sm text-muted">
-        Check something off first, then you&rsquo;ll have progress worth
-        sharing.
+        {COPY.nothingToShare}
       </p>
     );
   }
@@ -232,15 +269,14 @@ function ShareResult({ contentVersion }: { contentVersion: number }) {
     return (
       <div className="mt-3 rounded border border-warn/40 bg-warn/10 p-3 text-sm">
         <p className="text-warn">
-          You have more progress than fits in a link ({shareLink.chars}
-          &nbsp;characters).
+          {fill(COPY.tooLarge, { chars: formatCount(shareLink.chars) })}
         </p>
         <button
           type="button"
           onClick={() => exportNow(contentVersion)}
           className="row-tap mt-2 rounded border border-line px-3 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
         >
-          Export a backup file instead
+          {COPY.exportInstead}
         </button>
       </div>
     );
@@ -248,14 +284,14 @@ function ShareResult({ contentVersion }: { contentVersion: number }) {
 
   return (
     <div className="mt-3 rounded border border-accent/40 bg-accent/5 p-3">
-      <h3 className="text-sm font-semibold">Your share link</h3>
+      <h3 className="text-sm font-semibold">{COPY.linkHeading}</h3>
 
       <div className="mt-2 flex flex-wrap gap-2">
         <input
           readOnly
           value={shareLink.url}
           onFocus={(event) => event.currentTarget.select()}
-          aria-label="Your share link"
+          aria-label={COPY.linkLabel}
           className="row-tap min-w-0 flex-1 rounded border border-line bg-bg px-2 text-xs"
         />
         <button
@@ -263,22 +299,25 @@ function ShareResult({ contentVersion }: { contentVersion: number }) {
           onClick={() => void copy(shareLink.url)}
           className="row-tap shrink-0 rounded bg-accent px-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
         >
-          {copied ? "Copied" : "Copy"}
+          {copied ? COPY.copied : COPY.copy}
         </button>
         <button
           type="button"
           onClick={resetShareLink}
           className="row-tap shrink-0 rounded border border-line px-3 text-sm text-muted transition-colors hover:text-ink"
         >
-          Done
+          {COPY.done}
         </button>
       </div>
 
       <p className="mt-2 text-xs text-muted">
-        Anyone opening this sees a read-only copy of your progress. Their own
-        progress is never touched.
+        {COPY.readOnly}
         {shareLink.omittedCount > 0
-          ? ` ${shareLink.omittedCount} checked item${shareLink.omittedCount === 1 ? "" : "s"} couldn't be included, because they aren't published on this site.`
+          ? plural(
+              shareLink.omittedCount,
+              COPY.omittedOne,
+              COPY.omittedMany,
+            )
           : ""}
       </p>
     </div>

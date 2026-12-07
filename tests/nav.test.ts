@@ -20,7 +20,7 @@ const PRE_M2_ENTRY_POINTS = [
   "/catalogue",
   "/activities",
   "/trofeos",
-  "/map",
+  "/mapa",
   "/how-it-works",
 ] as const;
 

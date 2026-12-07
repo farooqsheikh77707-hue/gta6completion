@@ -102,10 +102,20 @@ describe("the home page title", () => {
     const title = homeTitle("2026-11-21");
 
     expect(title).toContain("GTA 6");
+    // The brand stays in English: it is the name, and the domain.
     expect(title).toContain("Completion Atlas");
-    expect(title).toContain("100% Tracker");
-    expect(title).toContain("Interactive Map");
-    expect(title).toContain("Database");
+    /*
+     * "mapa interactivo" is the phrase the Spanish results use -- both GTABase
+     * and VidaExtra lead their GTA 6 map pages with it -- and "seguimiento del
+     * 100%" is the tracker. The database is implied by the brand rather than
+     * named: Spanish runs long enough that spelling all three out and staying
+     * inside 65 characters is not possible.
+     */
+    expect(title).toContain("mapa interactivo");
+    expect(title).toContain("seguimiento del 100%");
+    // The English the title replaced, so a revert fails here.
+    expect(title).not.toContain("Interactive Map");
+    expect(title).not.toContain("Tracker");
   });
 
   it("is the same whatever the date, while the date suffix is off", () => {

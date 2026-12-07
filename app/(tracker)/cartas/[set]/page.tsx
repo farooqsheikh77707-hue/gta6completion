@@ -18,14 +18,16 @@ import {
   setRegions,
   sortAccess,
 } from "@/lib/cards";
+import { agreementLabel } from "@/lib/agreement";
 import { getCards, getCardSet, getCardSets, getManifest } from "@/lib/content";
+import { PATHS } from "@/lib/paths";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
   nameListJsonLd,
 } from "@/lib/seo";
 import type { CardSet } from "@/lib/types";
-import { ui } from "@/lib/ui";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * One page per set: the cards, where they are, and how well attested each is.
@@ -49,7 +51,7 @@ export function generateStaticParams(): RouteParams[] {
 export const dynamicParams = false;
 
 function titleFor(set: CardSet): string {
-  return `GTA 6 ${set.name} Card Locations — All ${set.cards.length}`;
+  return `Cartas de ${set.name} en GTA 6: las ${set.cards.length} ubicaciones`;
 }
 
 export async function generateMetadata({
@@ -60,16 +62,16 @@ export async function generateMetadata({
   const { set: slug } = await params;
   const set = getCardSet(slug);
 
-  if (!set) return { title: "Card set not found", robots: { index: false } };
+  if (!set) return { title: ui.notFound.title, robots: { index: false } };
 
   const effort = setEffort(set);
 
   return buildPageMetadata({
     title: titleFor(set),
     description:
-      `Where to find all ${set.cards.length} ${set.name} cards in GTA 6, across ` +
-      `${effort.regions} areas. ${effort.agreement["three-plus"] + effort.agreement.two} of the ` +
-      `${set.cards.length} locations are backed by two or more guides, and every card says which.`,
+      `Dónde encontrar las ${set.cards.length} cartas de ${set.name} en GTA 6, repartidas por ` +
+      `${effort.regions} zonas. ${effort.agreement["three-plus"] + effort.agreement.two} de las ` +
+      `${set.cards.length} ubicaciones las respaldan dos guías o más, y cada carta dice cuáles.`,
     path: `/cartas/${set.slug}`,
     indexable: set.cards.length > 0,
   });
@@ -102,77 +104,76 @@ export default async function CardSetPage({
 
   const faq = [
     {
-      q: `How many ${set.name} cards are there?`,
+      q: `¿Cuántas cartas de ${set.name} hay?`,
       a:
-        `${set.cards.length}, spread across ${effort.regions} areas of Leonida. ` +
-        `Finishing the set counts as one of the ${REQUIRED_SETS} you need for 100% completion.`,
+        `${set.cards.length}, repartidas por ${effort.regions} zonas de Leonida. ` +
+        `Terminar el set cuenta como uno de los ${REQUIRED_SETS} que necesitas para el 100%.`,
     },
     {
-      q: `Can I skip the ${set.name} set?`,
+      q: `¿Puedo saltarme el set de ${set.name}?`,
       a:
         set.cards.length >= 36
-          ? "Possibly. You need 15 of the 18 sets, and five sets hold 36 cards each — this is one " +
-            "of them. Finish any two of those five and you can drop the other three, so whether " +
-            "this one is skippable depends on which of the five you choose."
-          : `No. Only three of the eighteen sets can be skipped and they are the largest ones, ` +
-            `each holding 36 cards. At ${set.cards.length} cards this set has to be done.`,
+          ? "Puede. Necesitas 15 de los 18 sets, y cinco sets tienen 36 cartas cada uno: este es " +
+            "uno de ellos. Termina dos cualesquiera de esos cinco y puedes dejar los otros tres, " +
+            "así que si este se puede saltar depende de cuáles cinco elijas."
+          : `No. Solo se pueden saltar tres de los dieciocho sets, y son los más grandes, con 36 ` +
+            `cartas cada uno. Con ${set.cards.length} cartas, este set hay que hacerlo.`,
     },
     {
-      q: `Are any ${set.name} cards missable?`,
+      q: `¿Se puede perder alguna carta de ${set.name}?`,
       a:
         missable.length === 0
-          ? `No. Every card in this set can still be picked up after the story, so there is no ` +
+          ? `No. Todas las cartas de este set se pueden coger también después de la historia, así que no hay ` +
             `deadline on it.`
-          : `${missable.length === 1 ? "One is" : `${missable.length} are`}. ` +
-            `${missable.map((card) => card.name).join(", ")} sits somewhere that closes and has no ` +
-            `second spot reported, so collect it when you first pass through.`,
+          : `${missable.length === 1 ? "Una sí" : `${missable.length} sí`}. ` +
+            `${missable.map((card) => card.name).join(", ")} está en un sitio que se cierra y no ` +
+            `tiene un segundo sitio reportado, así que cógela la primera vez que pases por ahí.`,
     },
   ];
 
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/cartas" className="hover:text-ink">
-          Collectible cards
+        <Link href={PATHS.cards} className="hover:text-ink">
+          {ui.nav.links.cards}
         </Link>{" "}
         / <span className="text-ink">{set.name}</span>
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 {set.name} Card Locations
+        Cartas de {set.name} en GTA 6: ubicaciones
       </h1>
       <p className="mt-2 text-sm text-muted">
-        All {set.cards.length} cards in the set, across {effort.regions} areas.{" "}
-        {corroborationPercent(effort)}% of these locations are described the
-        same way by two or more guides.{" "}
-        {set.type ? `${set.type} cards.` : ""}
+        Las {set.cards.length} cartas del set, repartidas por {effort.regions} zonas.{" "}
+        El {corroborationPercent(effort)}% de estas ubicaciones las describen
+        igual dos guías o más.
       </p>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Cards" value={String(set.cards.length)} />
-        <Stat label="Areas" value={String(effort.regions)} />
+        <Stat label="Cartas" value={String(set.cards.length)} />
+        <Stat label="Zonas" value={String(effort.regions)} />
         <Stat
-          label="3+ guides agree"
+          label={agreementLabel("three-plus")}
           value={String(effort.agreement["three-plus"])}
         />
         <Stat
-          label="With a price"
+          label="Con precio"
           value={
             effort.priced === 0
-              ? "none"
+              ? "ninguna"
               : `${effort.priced}`
           }
           note={
             effort.priced > 0
-              ? `$${effort.pricedTotal.toLocaleString("en-GB")} reported in total`
-              : "no guide has published one"
+              ? `$${effort.pricedTotal.toLocaleString("en-GB")} reportados en total`
+              : "ninguna guía ha publicado uno"
           }
         />
       </dl>
 
       {accessSummary.length > 0 ? (
         <p className="mt-3 text-xs text-muted">
-          What this set asks of you:{" "}
+          Lo que te pide este set:{" "}
           {accessSummary
             .map((tag) => `${effort.access[tag]} × ${accessLabel(tag).toLowerCase()}`)
             .join(", ")}
@@ -191,7 +192,7 @@ export default async function CardSetPage({
       */}
       <section className="mt-6">
         <h2 className="text-sm font-semibold text-ink">
-          Spread across {effort.regions} areas
+          Repartidas por {effort.regions} zonas
         </h2>
         <ul className="mt-2 flex flex-wrap gap-1.5">
           {regions.map(({ region, cards: count }) => (
@@ -207,24 +208,25 @@ export default async function CardSetPage({
         <p className="mt-2 text-xs text-muted">
           {/* Same reason as the quoted label below: this names a control the
               reader has to find, so it reads from the dictionary. */}
-          No set in the game clusters in one place, so there is no single trip
-          that finishes one. Use &ldquo;{ui.cards.groupByArea}&rdquo; below to
-          collect whichever of these you are near.
+          Ningún set del juego se concentra en un solo sitio, así que no hay un
+          único viaje que termine uno. Usa &laquo;{ui.cards.groupByArea}&raquo;
+          más abajo para coger las que tengas cerca.
         </p>
       </section>
 
       {missable.length > 0 ? (
-        <Callout tone="warn" heading="Collect this one when you pass it">
+        <Callout tone="warn" heading="Cóge esta cuando pases por ahí">
           <p>
-            {missable.map((card) => card.name).join(", ")} sits somewhere that
-            closes during the story and has no second spot reported. Everything
-            else in this set can be picked up at any time.
+            {missable.map((card) => card.name).join(", ")} está en un sitio que
+            se cierra durante la historia y no tiene un segundo sitio
+            reportado. Todo lo demás de este set se puede coger en cualquier
+            momento.
           </p>
         </Callout>
       ) : null}
 
       {conflicts.length > 0 ? (
-        <Callout tone="warn" heading="Guides disagree about these">
+        <Callout tone="warn" heading={agreementLabel("conflict")}>
           <ul className="space-y-2">
             {conflicts.map(({ card }) => (
               <li key={card.slug}>
@@ -239,13 +241,13 @@ export default async function CardSetPage({
             ))}
           </ul>
           <p className="mt-2">
-            Both reported spots are listed on the card. We have not picked one.
+            Los dos sitios reportados están en la carta. No hemos elegido uno.
           </p>
         </Callout>
       ) : null}
 
       {safes.length > 0 ? (
-        <Callout tone="plain" heading={`${safes.length} of these are in safes`}>
+        <Callout tone="plain" heading={`${safes.length} de estas están en cajas fuertes`}>
           <ul className="space-y-1">
             {safes.map((card) => (
               <li key={card.slug}>
@@ -255,8 +257,8 @@ export default async function CardSetPage({
                 </span>
                 {" — "}
                 {card.safeCode
-                  ? `code ${card.safeCode}`
-                  : "code not published; rob the place or blow the safe"}
+                  ? `código ${card.safeCode}`
+                  : "sin código publicado; atraca el sitio o revienta la caja"}
               </li>
             ))}
           </ul>
@@ -269,22 +271,20 @@ export default async function CardSetPage({
         defaultAvailability={cards.defaultAvailability}
       />
 
-      <Faq entries={faq} heading={`${set.name} questions`} />
+      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: set.name })} />
 
       <section className="mt-10">
-        <h2 className="text-section">
-          Where these locations come from
-        </h2>
+        <h2 className="text-section">De dónde salen estas ubicaciones</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           {/* The label comes from the dictionary, not a second copy of it:
               this sentence tells the reader which control to tap, so quoting
               English at a Spanish button would send them looking for
               something that is not on the page. The prose around it is
               translated with the page bodies. */}
-          Each card above credits the guides that describe its spot. Tap
-          &ldquo;{ui.cards.detailsAndSources}&rdquo; on any card to see which.
-          We did not go and look ourselves, and nothing here claims the guides
-          checked independently of one another.
+          Cada carta de arriba acredita las guías que describen su sitio. Toca
+          &laquo;{ui.cards.detailsAndSources}&raquo; en cualquier carta para ver
+          cuáles. Nosotros no hemos ido a mirarlo, y aquí nada dice que esas
+          guías lo comprobaran de forma independiente.
         </p>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           {cards.videoNote}
@@ -332,7 +332,7 @@ export default async function CardSetPage({
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Collectible cards", path: "/cartas" },
+          { name: ui.nav.links.cards, path: PATHS.cards },
           { name: set.name, path: `/cartas/${set.slug}` },
         ])}
       />

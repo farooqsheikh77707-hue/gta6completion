@@ -174,8 +174,8 @@ export default function DisclaimerPage() {
           usa, con la fecha en que se publicó y la fecha en que la
           comprobamos. Esos nombres no son enlaces. Igualmente puedes revisar
           cualquier afirmación —busca el nombre y la afirmación—, y citar la
-          fuente es precisamente lo que hace que una etiqueta como &laquo;2
-          guías coinciden&raquo; signifique algo.
+          fuente es precisamente lo que hace que una etiqueta como
+          &laquo;{agreementLabel("two")}&raquo; signifique algo.
         </p>
         <p>
           Los enlaces externos que siguen aquí están porque algo los exige: las

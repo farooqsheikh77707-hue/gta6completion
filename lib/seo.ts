@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fill, ui } from "./ui";
 
 import { DATE_LOCALE } from "./locale";
 import { awaitingTranslation } from "./paths";
@@ -86,7 +87,7 @@ const SHARE_IMAGE: ShareImage = {
   url: absoluteUrl("/opengraph-image"),
   width: 1200,
   height: 630,
-  alt: "Completion Atlas — the GTA 6 100% completion tracker",
+  alt: ui.share.defaultImageAlt,
 };
 
 /**
@@ -108,7 +109,7 @@ export function vehicleCardImage(
     url: absoluteUrl(`/api/og?vehicle=${kind}/${encodeURIComponent(slug)}`),
     width: 1200,
     height: 630,
-    alt: `${name} — what it is and where it has been reported, from Completion Atlas`,
+    alt: fill(ui.share.vehicleImageAlt, { name }),
   };
 }
 
@@ -180,21 +181,27 @@ export function faqJsonLd(entries: readonly { q: string; a: string }[]) {
  * It used to be "GTA 6 100% Completion Tracker & Checklist (Nov 2026)" —
  * one job, plus a freshness signal. The content audit's reading is that the
  * homepage should carry the brand and the full utility rather than compete
- * for a single keyword that the dedicated pages target better: /map owns
+ * for a single keyword that the dedicated pages target better: /mapa owns
  * "GTA 6 map", /cartas owns the card queries, and the requirement pages own
  * the 100% long tail. So the homepage names tracker, map and database
  * together.
  *
- * The replacement is exactly 65 characters, which is the whole budget a
- * search result shows, so the "(Nov 2026)" suffix no longer fits. That is a
- * real loss of a freshness cue and the reason `showUpdatedInHomeTitle` is now
- * off rather than deleted: shorten the base title and the date comes back.
- * The date still appears in the page's own "last verified" line and in the
- * sitemap's lastmod, which is where crawlers actually read it.
+ * The Spanish is 63 characters, against a budget of 65, so the "(nov 2026)"
+ * suffix still does not fit — it would add 11. That is a real loss of a
+ * freshness cue and the reason `showUpdatedInHomeTitle` is off rather than
+ * deleted: shorten the base title and the date comes back. The date still
+ * appears in the page's own "last verified" line and in the sitemap's
+ * lastmod, which is where crawlers actually read it.
+ *
+ * "mapa interactivo" is the Spanish phrasing the results use — both GTABase
+ * and VidaExtra lead their GTA 6 map pages with it — and it is the one term
+ * the homepage can win that the dedicated pages are not already targeting.
+ * The en dash became a colon: Spanish results punctuate titles that way, and
+ * it buys two characters.
  */
 export function homeTitle(updatedAt: string): string {
   const base =
-    "GTA 6 Completion Atlas – 100% Tracker, Interactive Map & Database";
+    "GTA 6 Completion Atlas: mapa interactivo y seguimiento del 100%";
   if (!siteConfig.showUpdatedInHomeTitle) return base;
 
   const parsed = new Date(`${updatedAt}T00:00:00Z`);

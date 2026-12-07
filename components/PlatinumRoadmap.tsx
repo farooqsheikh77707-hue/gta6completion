@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
 import { evaluateRequirements } from "@/lib/requirements";
 import type { RequirementGroup } from "@/lib/requirements";
 import {
@@ -14,6 +15,10 @@ import {
   stepState,
 } from "@/lib/trophy-roadmap";
 import type { RoadmapRow, StepState } from "@/lib/trophy-roadmap";
+import { fill, ui } from "@/lib/ui";
+
+/** The roadmap's own strings. Shared ones come from ui.trophies directly. */
+const COPY = ui.trophies.roadmap;
 
 /**
  * "Show me what I need to do for the platinum."
@@ -117,23 +122,22 @@ export function PlatinumRoadmap({
 
   const buckets: { heading: string; blurb: string; steps: typeof listed }[] = [
     {
-      heading: "Already under way",
-      blurb: "You have made a start on these, so they are the cheapest to finish.",
+      heading: COPY.alreadyUnderWay,
+      blurb: COPY.madeAStart,
       steps: listed.filter(
         (step) => (step.state.percent ?? 0) > 0 && !step.state.unfollowed,
       ),
     },
     {
-      heading: "Not started",
-      blurb: "Tracked, but nothing ticked toward them yet.",
+      heading: COPY.notStarted,
+      blurb: COPY.trackedNothingTicked,
       steps: listed.filter(
         (step) => step.state.percent === 0 && !step.state.unfollowed,
       ),
     },
     {
-      heading: "Nothing to count",
-      blurb:
-        "One-off feats and trophies no source explains. You will know when you have done them; we cannot follow them for you.",
+      heading: COPY.nothingToCount,
+      blurb: COPY.nothingToCountBlurb,
       steps: listed.filter((step) => step.state.unfollowed),
     },
   ];
@@ -145,11 +149,11 @@ export function PlatinumRoadmap({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-base font-semibold text-ink">
-          What you need for the platinum
+          {COPY.whatYouNeed}
         </h2>
         <p className="text-sm tabular-nums text-muted" aria-live="polite">
-          <span className="font-semibold text-ink">{earned.length}</span> of{" "}
-          {steps.length} earned
+          <span className="font-semibold text-ink">{earned.length}</span>{" "}
+          {fill(COPY.earnedOf, { total: String(steps.length) })}
           {earned.length > 0 ? ` · ${percent}%` : ""}
         </p>
       </div>
@@ -165,21 +169,18 @@ export function PlatinumRoadmap({
       </div>
 
       {outstanding.length === 0 ? (
-        <p className="mt-3 text-sm text-ink">
-          That is all 55. Nothing left to do for the platinum.
-        </p>
+        <p className="mt-3 text-sm text-ink">{COPY.allDone}</p>
       ) : (
         <>
           <p className="mt-3 text-sm text-muted">
-            {outstanding.length} to go. This reads your own tracker — your
-            mission ticks and the counts you have entered on the{" "}
+            {fill(COPY.toGoLead, { count: String(outstanding.length) })}
             <Link
-              href="/gta-6-100-por-ciento"
+              href={PATHS.completion}
               className="text-accent hover:underline"
             >
-              100% checklist
-            </Link>{" "}
-            — so it is your roadmap rather than a general one.
+              {ui.common.checklist100}
+            </Link>
+            {COPY.toGoTail}
           </p>
 
           {/* The thing a trophy guide cannot tell you, because it does not
@@ -187,18 +188,18 @@ export function PlatinumRoadmap({
           <dl className="mt-3 grid gap-2 sm:grid-cols-3">
             <Stat
               value={freeWith100}
-              label="arrive on the way to 100%"
+              label={COPY.arriveOnWay}
               help={DEMAND_HELP["free-with-100"]}
             />
             <Stat
               value={beyond100}
-              label="ask for more than 100% does"
+              label={COPY.askMore}
               help={DEMAND_HELP["beyond-100"]}
             />
             <Stat
               value={unfollowed}
-              label="nothing here can follow"
-              help="A one-off feat, or a trophy no source explains. Counted so the roadmap does not look more complete than it is."
+              label={COPY.nothingCanFollow}
+              help={COPY.nothingCanFollowHelp}
             />
           </dl>
         </>
@@ -207,13 +208,11 @@ export function PlatinumRoadmap({
       {concealed.length > 0 ? (
         <p className="mt-4 rounded-card border border-line bg-surface px-3 py-2 text-xs text-muted">
           <span className="font-semibold text-ink">
-            {concealed.length} hidden{" "}
-            {concealed.length === 1 ? "trophy is" : "trophies are"} not listed
-            here.
+            {concealed.length === 1
+              ? COPY.concealedOne
+              : fill(COPY.concealedMany, { count: String(concealed.length) })}
           </span>{" "}
-          Nearly all are story beats, so spoiler-free mode keeps them out of
-          this roadmap. They are still counted above. Reveal them one at a time
-          on the list below, or turn spoiler protection off in the controls.
+          {COPY.concealedBody}
         </p>
       ) : null}
 
@@ -248,7 +247,9 @@ export function PlatinumRoadmap({
             aria-expanded={showEarned}
             className="text-xs font-medium text-accent underline hover:text-ink"
           >
-            {showEarned ? "Hide" : "Show"} the {earned.length} already earned
+            {fill(showEarned ? COPY.hideEarnedLabel : COPY.showEarnedLabel, {
+              count: String(earned.length),
+            })}
           </button>
           {showEarned ? (
             <ul className="mt-2 space-y-2">
@@ -266,11 +267,12 @@ export function PlatinumRoadmap({
       ) : null}
 
       <p className="mt-4 text-xs text-muted">
-        No difficulty ratings and no time estimates here, because no source we
-        hold states either for any trophy — and those are exactly the two
-        numbers somebody would plan a week around.{" "}
-        <Link href="/how-it-works" className="text-accent hover:underline">
-          How we decide what to publish
+        {COPY.noRatings}
+        <Link
+          href={PENDING_PATHS.howItWorks}
+          className="text-accent hover:underline"
+        >
+          {COPY.howWeDecide}
         </Link>
         .
       </p>
@@ -314,7 +316,7 @@ function RoadmapCard({
     <li className="rounded-card border border-line bg-surface p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="text-sm font-medium text-ink">
-          {concealName ? "Hidden trophy" : row.name}
+          {concealName ? ui.trophies.hidden : row.name}
         </span>
         <span className="flex flex-wrap items-center gap-1.5 text-[11px]">
           {row.demand ? (
@@ -335,7 +337,7 @@ function RoadmapCard({
           ) : null}
           {state.earned ? (
             <span className="inline-flex rounded border border-accent/40 px-1.5 py-0.5 text-accent">
-              Earned
+              {ui.trophies.earned}
             </span>
           ) : null}
         </span>
@@ -357,13 +359,15 @@ function RoadmapCard({
               reader can check our reading of both rather than take it. */}
           {row.dependsOn && row.ask ? (
             <p className="mt-1.5 text-[11px] text-muted">
-              Counted through{" "}
-              <span className="text-ink">{row.dependsOn}</span> · trophy asks{" "}
+              {ui.trophies.countedThrough}{" "}
+              <span className="text-ink">{row.dependsOn}</span> ·{" "}
+              {ui.trophies.trophyAsks}{" "}
               <span className="text-ink">{row.ask}</span>
               {row.hundredAsk ? (
                 <>
-                  {" "}
-                  · 100% asks <span className="text-ink">{row.hundredAsk}</span>
+                  {" · "}
+                  {ui.trophies.hundredAsks}{" "}
+                  <span className="text-ink">{row.hundredAsk}</span>
                 </>
               ) : null}
             </p>
@@ -371,7 +375,9 @@ function RoadmapCard({
 
           {row.caveat ? (
             <p className="mt-1.5 text-[11px] text-muted/90">
-              <span className="font-semibold text-ink">Careful: </span>
+              <span className="font-semibold text-ink">
+                {ui.trophies.careful}{" "}
+              </span>
               {row.caveat}
             </p>
           ) : null}
@@ -384,11 +390,15 @@ function RoadmapCard({
               )}
             >
               <span className="font-semibold">
+                {/* Same three-way split as Trophies.tsx, from the same
+                    strings: a warning on a trophy is not the same as the
+                    trophy being missable, and both places must keep saying
+                    so in the same words. */}
                 {row.risk.level === "permanent"
-                  ? "Can be missed: "
+                  ? `${ui.trophies.canBeMissed} `
                   : row.risk.level === "disputed"
-                    ? "Sources disagree: "
-                    : "Warned about, but not missable: "}
+                    ? `${ui.badge.conflict}: `
+                    : `${ui.trophies.warnedNotMissable} `}
               </span>
               {row.risk.note}
             </p>

@@ -1,4 +1,5 @@
 import type { TrophyTracksRecord } from "./schema";
+import { ui } from "./ui";
 import type { Evidence, Missable } from "./types";
 
 /**
@@ -20,6 +21,16 @@ export type Trophy = {
   hidden: boolean;
   /** How it unlocks, in our own words, or null where no source states one. */
   requirement: string | null;
+  /**
+   * The same sentence in English, kept because it is also an input.
+   *
+   * `trophyTarget` reads this one, not `requirement`: it matches the prose
+   * against English patterns to work out which chapter or mission a trophy
+   * points at. Translating `requirement` without this took the resolved count
+   * from 26 of 55 to zero. Optional because nothing outside that parser wants
+   * it, and null for the trophies whose requirement no source states.
+   */
+  requirementEn?: string | null;
   /**
    * Whether it can be locked out of a playthrough. Null means no source
    * raises it, which means unexamined rather than safe.
@@ -43,12 +54,13 @@ export const TIER_ORDER: TrophyTier[] = [
   "bronze",
 ];
 
-export const TIER_LABEL: Record<TrophyTier, string> = {
-  platinum: "Platinum",
-  gold: "Gold",
-  silver: "Silver",
-  bronze: "Bronze",
-};
+/*
+ * PlayStation's own Spanish names for the tiers. These are not a free
+ * translation choice -- the console shows "Platino", "Oro", "Plata" and
+ * "Bronce", and a tracker that invented its own words would not match what
+ * the player is looking at.
+ */
+export const TIER_LABEL: Record<TrophyTier, string> = ui.trophies.tier;
 
 export type TrophyTierSummary = {
   tier: TrophyTier;

@@ -1,5 +1,6 @@
 import districtData from "./landmark-districts.json";
 import boxData from "./region-boxes.json";
+import { PATHS } from "./paths";
 
 /**
  * Turning a reported place name into a link that opens the map there.
@@ -101,7 +102,7 @@ export function resolveMapArea(area: string | null): MapArea | null {
 
 /** Where a resolved area opens. */
 export function mapAreaHref(region: string): string {
-  return `/map?area=${encodeURIComponent(region)}`;
+  return `${PATHS.map}?area=${encodeURIComponent(region)}`;
 }
 
 /** Every region the map can be asked to frame. */

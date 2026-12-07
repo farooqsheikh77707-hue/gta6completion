@@ -3,6 +3,11 @@ import Link from "next/link";
 
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon";
+import { formatCount } from "@/lib/locale";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { fill, ui } from "@/lib/ui";
+
+const COPY = ui.home;
 
 /**
  * The homepage's static furniture. Server components on purpose: none of this
@@ -69,7 +74,7 @@ export function Hero({ children }: { children?: React.ReactNode }) {
             12px serif tracked out to 0.2em loses its serifs entirely and
             just looks like a slightly wrong sans. */}
         <p className="text-xs font-semibold tracking-[0.2em] text-accent-2 uppercase">
-          Completion Atlas
+          {COPY.eyebrow}
         </p>
 
         {/*
@@ -87,44 +92,46 @@ export function Hero({ children }: { children?: React.ReactNode }) {
         {/* No font-bold and no tracking-tight: the display face has one
             weight, and it is already tightly fitted. Both were written for a
             grotesk. */}
+        {/* The non-breaking space survives translation: "GTA 6" breaking
+            across two lines reads as a typo in any language. */}
         <h1 className="mt-3 max-w-3xl text-hero text-balance">
-          The complete GTA&nbsp;6 100% completion tracker and world database
+          {COPY.h1.replace("GTA 6", "GTA\u00a06")}
         </h1>
 
         {/* Italic, which is the one bit of flourish in the system. A serif
             italic reads as a byline under a headline, which is what this is. */}
         <p className="mt-4 font-display text-xl text-accent italic md:text-2xl">
-          Explore Leonida. Discover everything.
+          {COPY.tagline}
         </p>
 
         <p className="mt-3 max-w-2xl text-base text-muted">
-          The world database, interactive map and completion companion for
-          GTA&nbsp;6. Free, no signup, spoiler-free by default, and saved in
-          this browser.
+          {COPY.blurb.replace("GTA 6", "GTA\u00a06")}
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <HeroAction href="/map" tone="primary">
-            Explore the map
+          <HeroAction href={PATHS.map} tone="primary">
+            {COPY.actionMap}
           </HeroAction>
-          <HeroAction href="/gta-6-100-por-ciento">
-            Start the 100% tracker
+          <HeroAction href={PATHS.completion}>
+            {COPY.actionTracker}
           </HeroAction>
-          <HeroAction href="/catalogue">Browse the database</HeroAction>
+          <HeroAction href={PENDING_PATHS.catalogue}>
+            {COPY.actionDatabase}
+          </HeroAction>
         </div>
 
         {/* Desktop only: a phone has no Ctrl key, and the screenshot at
             390px showed this sitting under the buttons telling a thumb to
             press one. The search button in the header is the mobile path. */}
         <p className="mt-4 hidden text-xs text-muted md:block">
-          Or press{" "}
+          {COPY.searchHintLead}{" "}
           <kbd className="rounded border border-line-strong px-1.5 py-0.5">
             Ctrl
           </kbd>{" "}
           <kbd className="rounded border border-line-strong px-1.5 py-0.5">
             K
           </kbd>{" "}
-          to search everything.
+          {COPY.searchHintTail}
         </p>
 
           </div>
@@ -137,7 +144,7 @@ export function Hero({ children }: { children?: React.ReactNode }) {
           <figure className="mt-10 lg:mt-0">
             <Image
               src="/landmarks/hero-vice-city.jpg"
-              alt="The Vice City sign at sunset: giant weathered letters lit from below, palms silhouetted behind them, and a passenger jet passing low overhead."
+              alt={COPY.heroAlt}
               width={1600}
               height={900}
               priority
@@ -147,7 +154,7 @@ export function Hero({ children }: { children?: React.ReactNode }) {
 
             {/* CC BY asks for credit, and it belongs with the picture. */}
             <figcaption className="mt-2 text-[11px] text-muted">
-              Vice City sign, photographed by{" "}
+              {COPY.heroCreditLead}{" "}
               <a
                 href="https://map.gtadb.org"
                 rel="nofollow noopener"
@@ -156,7 +163,7 @@ export function Hero({ children }: { children?: React.ReactNode }) {
               >
                 gtadb.org
               </a>{" "}
-              under{" "}
+              {COPY.heroCreditMiddle}{" "}
               <a
                 href="https://creativecommons.org/licenses/by/4.0/"
                 rel="noopener license"
@@ -233,12 +240,9 @@ export type SystemCard = {
 export function ThreeSystems({ cards }: { cards: SystemCard[] }) {
   return (
     <section className="mt-10">
-      <h2 className="text-section">
-        Three different totals, kept apart
-      </h2>
+      <h2 className="text-section">{COPY.systemsHeading}</h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        These measure different things and deliberately never combine into one
-        percentage. Mixing them is the most common mistake on other checklists.
+        {COPY.systemsBlurb}
       </p>
 
       <ul className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -249,7 +253,7 @@ export function ThreeSystems({ cards }: { cards: SystemCard[] }) {
               className="flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
             >
               <span className="figure text-3xl font-bold">
-                {card.count}
+                {formatCount(card.count)}
               </span>
               <span className="mt-0.5 text-xs text-muted">{card.unit}</span>
               <span className="mt-3 font-medium text-ink">{card.label}</span>
@@ -311,44 +315,51 @@ export function CardsFeature({
         style={{ backgroundImage: "var(--gradient-night)" }}
       >
         <p className="font-display text-xs font-medium tracking-[0.18em] text-accent-2 uppercase">
-          New in the database
+          {COPY.cardsEyebrow}
         </p>
 
         <h2 className="mt-2 text-section">
-          All {cards} collectible cards, with directions to each one
+          {fill(COPY.cardsHeading, { cards: formatCount(cards) })}
         </h2>
 
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Every card in all {sets} sets: the area, the building and the shelf,
-          plus what a pawn shop pays for a duplicate. You only need{" "}
-          {shortRoute} of the {cards} if you skip the right sets, and the
-          pages work out which those are.
+          {fill(COPY.cardsBlurb, {
+            sets: formatCount(sets),
+            shortRoute: formatCount(shortRoute),
+            cards: formatCount(cards),
+          })}
         </p>
 
+        {/*
+          Worded apart from the agreement badges on purpose. These say
+          "respaldadas por 3 guías o más"; agreementLabel says "3+ guías
+          coinciden". Same fact, and neither is allowed to drift into
+          "verificado" or "confirmado" -- see lib/agreement.ts.
+        */}
         <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-          <Figure value={threePlus} label="backed by 3+ guides" />
-          <Figure value={two} label="backed by 2 guides" />
-          <Figure value={one} label="a single guide, and labelled so" />
+          <Figure value={threePlus} label={COPY.cardsThreePlus} />
+          <Figure value={two} label={COPY.cardsTwo} />
+          <Figure value={one} label={COPY.cardsOne} />
         </dl>
 
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link
-            href="/cartas"
+            href={PATHS.cards}
             className="row-tap inline-flex items-center rounded-card bg-accent px-4 font-medium text-bg transition-colors hover:bg-accent-strong"
           >
-            Browse all {cards} cards
+            {fill(COPY.cardsBrowse, { cards: formatCount(cards) })}
           </Link>
           <Link
-            href="/cartas/codigos-de-cajas-fuertes"
+            href={PATHS.cardsSafeCodes}
             className="row-tap inline-flex items-center text-accent hover:underline"
           >
-            Safe codes →
+            {COPY.cardsSafeCodes}
           </Link>
           <Link
-            href="/cartas/que-se-pueden-perder"
+            href={PATHS.cardsMissable}
             className="row-tap inline-flex items-center text-accent hover:underline"
           >
-            What you can miss →
+            {COPY.cardsMissable}
           </Link>
         </p>
       </div>
@@ -362,7 +373,7 @@ function Figure({ value, label }: { value: number; label: string }) {
       <dt className="sr-only">{label}</dt>
       <dd>
         <span className="block figure text-2xl font-bold text-ink">
-          {value}
+          {formatCount(value)}
         </span>
         <span className="mt-0.5 block text-xs text-muted">{label}</span>
       </dd>
@@ -373,9 +384,7 @@ function Figure({ value, label }: { value: number; label: string }) {
 export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
   return (
     <section className="mt-10">
-      <h2 className="text-section">
-        Explore the database
-      </h2>
+      <h2 className="text-section">{COPY.gridHeading}</h2>
 
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {entries.map((entry) => (
@@ -394,7 +403,7 @@ export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
                 </span>
                 {entry.count !== null ? (
                   <span className="shrink-0 text-sm text-muted tabular-nums">
-                    {entry.count}
+                    {formatCount(entry.count)}
                     {entry.unit ? ` ${entry.unit}` : ""}
                   </span>
                 ) : null}
@@ -410,12 +419,7 @@ export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
         Saying so is better than either omitting them silently or shipping
         empty pages. See docs/ui-ux/current-state-audit.md §5.
       */}
-      <p className="mt-4 text-xs text-muted">
-        Vehicles, animals and weapons have confirmed totals but no verified
-        per-item lists anywhere public yet, so there is nothing to browse —
-        only counts, which live under the 100% requirements. They become
-        database sections here the week real records exist.
-      </p>
+      <p className="mt-4 text-xs text-muted">{COPY.gridNothingYet}</p>
     </section>
   );
 }
@@ -458,13 +462,9 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
 
   return (
     <section className="mt-10">
-      <h2 className="text-section">
-        What is in the database, and how fresh
-      </h2>
+      <h2 className="text-section">{COPY.freshnessHeading}</h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        Each dataset, when it was last rebuilt, and how well stood up it is.
-        The dates are written by the scripts that generate the data, so they
-        cannot drift from it.
+        {COPY.freshnessBlurb}
       </p>
 
       <ul className="mt-5 space-y-3">
@@ -481,7 +481,9 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
                 </span>
               </span>
               <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-muted">
-                <span>Last rebuilt {row.freshness}</span>
+                <span>
+                  {fill(COPY.freshnessRebuilt, { date: row.freshness })}
+                </span>
                 <span>{row.evidence}</span>
               </span>
             </Link>
@@ -490,10 +492,13 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
       </ul>
 
       <p className="mt-3 text-xs text-muted">
-        <Link href="/changelog" className="underline hover:text-ink">
-          The full history of changes
+        <Link
+          href={PENDING_PATHS.changelog}
+          className="underline hover:text-ink"
+        >
+          {COPY.freshnessHistory}
         </Link>{" "}
-        · nothing here is published without the sources it rests on.
+        {COPY.freshnessTail}
       </p>
     </section>
   );
@@ -506,7 +511,7 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
 /**
  * Two counts, never added together.
  *
- * This section used to read "No locations placed yet" while /map reported
+ * This section used to read "No locations placed yet" while the map page
  * 4,102, and the design audit called that the most important consistency
  * problem on the site. Both statements were true and they were about
  * different things: the landmarks are gtadb's published coordinates, the pins
@@ -516,7 +521,7 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
  * would quietly tell a completionist that four thousand pickups are mapped.
  * So both are shown, each labelled with what it counts, and `landmarkCount`
  * comes from lib/landmark-summary.json — generated by the same script that
- * writes the dataset /map fetches, so the two figures cannot drift again.
+ * writes the dataset the map fetches, so the two figures cannot drift.
  */
 /**
  * The handful of categories worth offering as a one-tap entry.
@@ -540,12 +545,10 @@ export function MapPreview({
 }) {
   return (
     <section className="mt-10">
-      <h2 className="text-section">
-        The map of Leonida
-      </h2>
+      <h2 className="text-section">{COPY.mapHeading}</h2>
 
       <Link
-        href="/map"
+        href={PATHS.map}
         className="mt-5 flex flex-col gap-4 rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong sm:flex-row sm:items-center sm:justify-between"
       >
         {/* The island itself, from the same stitched zoom-0 tiles the mission
@@ -565,31 +568,29 @@ export function MapPreview({
         <span className="flex flex-wrap gap-x-8 gap-y-3">
           <span className="block">
             <span className="block figure text-2xl font-bold text-ink">
-              {landmarkCount.toLocaleString("en-GB")}
+              {formatCount(landmarkCount)}
             </span>
             <span className="mt-0.5 block text-sm text-muted">
-              places you can find on the map
+              {COPY.mapPlaces}
             </span>
           </span>
 
           <span className="block">
             <span className="block figure text-2xl font-bold text-ink">
-              {markerCount.toLocaleString("en-GB")}
+              {formatCount(markerCount)}
             </span>
             <span className="mt-0.5 block text-sm text-muted">
-              collectible pickups pinned
+              {COPY.mapPins}
             </span>
           </span>
 
           <span className="block w-full max-w-xl text-sm text-muted">
-            {markerCount > 0
-              ? "Shops, safehouses and transport are mapped. Pickup positions are only pinned where we could derive a coordinate."
-              : "Shops, gun stores, safehouses, barbers and marinas are all mapped. Nobody has published positions for the flamingos or the cards, and a pin in the wrong place is worse than none, so those stay off."}
+            {markerCount > 0 ? COPY.mapSomePinned : COPY.mapNonePinned}
           </span>
         </span>
 
         <span className="shrink-0 text-sm font-medium text-accent">
-          Open the map →
+          {COPY.mapOpen}
         </span>
       </Link>
 
@@ -605,18 +606,18 @@ export function MapPreview({
       {filters.length > 0 ? (
         <>
           <h3 className="mt-5 text-sm font-semibold text-ink">
-            Open the map on one kind of place
+            {COPY.mapFiltersHeading}
           </h3>
           <ul className="mt-2 flex flex-wrap gap-2">
             {filters.map((filter) => (
               <li key={filter.key}>
                 <Link
-                  href={`/map?show=${filter.key}`}
+                  href={`${PATHS.map}?show=${filter.key}`}
                   className="row-tap inline-flex items-center gap-1.5 rounded-card border border-line px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
                 >
                   {filter.label}
                   <span className="tabular-nums text-xs opacity-70">
-                    {filter.count}
+                    {formatCount(filter.count)}
                   </span>
                 </Link>
               </li>

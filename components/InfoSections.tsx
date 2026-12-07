@@ -262,3 +262,49 @@ export function LastVerified({
     </p>
   );
 }
+
+/**
+ * The cited sources, named with their dates.
+ *
+ * One component because the same markup sat in two pages already, and a
+ * source line is the sort of thing that drifts: one page would end up saying
+ * "comprobado el" and the other "revisado el" for the same act. `children` is
+ * the page's own paragraph about what the sources are for, which does differ.
+ */
+export function SourceList({
+  sources,
+  children,
+}: {
+  sources: readonly {
+    id: string;
+    name: string;
+    publishedAt?: string | null;
+    accessedAt: string;
+  }[];
+  children?: React.ReactNode;
+}) {
+  if (sources.length === 0) return null;
+
+  return (
+    <section className="mt-8 text-sm">
+      <h2 className="text-base font-semibold">{ui.common.sources}</h2>
+      {children}
+      <ul className="mt-2 space-y-1">
+        {sources.map((source) => (
+          <li key={source.id} className="text-muted">
+            {/* Named, not linked. See scripts/audit-html.ts for the rule
+                and the reasoning. */}
+            <span className="text-ink">{source.name}</span>
+            <span className="text-muted/70">
+              {source.publishedAt
+                ? ` · ${ui.common.dated} ${formatDate(source.publishedAt)}`
+                : ""}
+              {` · ${ui.common.checked} `}
+              {formatDate(source.accessedAt)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

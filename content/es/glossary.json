@@ -61,6 +61,11 @@
       "en": "Pawn Shop",
       "es": "Casa de empeños",
       "confirmed": false
+    },
+    "retryCheckpoint": {
+      "en": "Retry Checkpoint",
+      "es": "Reintentar desde el punto de control",
+      "confirmed": false
     }
   }
 }

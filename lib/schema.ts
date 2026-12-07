@@ -25,6 +25,26 @@ const slug = z
   .string()
   .regex(/^[a-z0-9][a-z0-9-]*$/, "expected a lowercase kebab-case id");
 
+/**
+ * The English a prose field used to hold, parked beside its Spanish.
+ *
+ * The site reads the Spanish field and nothing reads these. They exist so the
+ * Spanish conversion stays reversible: the English here is the wording the
+ * cited guides actually support, and the planned English routes read it from
+ * here instead of it having to be re-derived from the sources one claim at a
+ * time.
+ *
+ * Only `trophies.json` and `requirements.json` need these. `cards.json` and
+ * `vehicles.json` are generated from `data/*.csv`, whose columns were already
+ * named `location_en`, so their English sits in the CSV beside the `_es`
+ * column and never reaches the JSON at all.
+ *
+ * Declared rather than merely written in, because content schemas are strict:
+ * an undeclared key fails the build. That is the right default and it is why
+ * these are listed one by one below rather than waved through.
+ */
+const englishArchive = z.string().min(1).nullable().optional().default(null);
+
 /** Item and group ids are permanent; keep them boring and URL-safe. */
 const itemId = z
   .string()
@@ -471,6 +491,7 @@ export const requirementSchema = strict({
   menuPath: z.string().min(1).nullable().optional().default(null),
   /** Our own words on how the requirement unlocks or is satisfied. */
   unlockNote: z.string().min(1).nullable().optional().default(null),
+  unlockNoteEn: englishArchive,
   notes: z.string().min(1).nullable().optional().default(null),
   /**
    * Satisfied automatically from tracked items rather than entered by hand.
@@ -488,6 +509,7 @@ export const requirementGroupSchema = strict({
   id: slug,
   name: z.string().min(1),
   blurb: z.string().min(1).nullable().optional().default(null),
+  blurbEn: englishArchive,
   /**
    * The share of in-game completion this group is reported to carry. Shown
    * only as "reported", never used to compute a blended percentage: how the
@@ -550,6 +572,7 @@ export const trophyTracksSchema = strict({
    * a pleasant surprise, and one that arrives later is a wasted drive.
    */
   caveat: z.string().min(1).nullable().optional().default(null),
+  caveatEn: englishArchive,
 });
 
 export const trophySchema = strict({
@@ -567,6 +590,7 @@ export const trophySchema = strict({
    * requirement — several hidden trophies only show flavour text.
    */
   requirement: z.string().min(1).nullable().optional().default(null),
+  requirementEn: englishArchive,
   /**
    * Whether this trophy can be locked out of a playthrough. Absent means no
    * source raises it, which is not the same as "safe" — it means unexamined.
@@ -603,12 +627,15 @@ export const trophyEstimateSchema = strict({
   kind: z.enum(["platinum-time", "platinum-difficulty"]),
   /** The figure as that source states it, in its own terms. */
   label: z.string().min(1),
+  labelEn: englishArchive,
   /** Validated against content/sources.json by collectContentIssues. */
   sourceId: z.string().min(1),
   /** What the source says the figure rests on. */
   basis: z.string().min(1),
+  basisEn: englishArchive,
   /** Why a reader should not treat it as settled. */
   weakness: z.string().min(1),
+  weaknessEn: englishArchive,
 });
 
 /**
@@ -625,6 +652,7 @@ export const trophyXboxSchema = strict({
   gamerscore: z.number().int().positive(),
   /** What stands in for the platinum, in a sentence. */
   platinumEquivalent: z.string().min(1),
+  platinumEquivalentEn: englishArchive,
   /** Whether any need online play or DLC. */
   allOffline: z.boolean(),
   sources: z.array(z.string().min(1)).min(1),
@@ -632,6 +660,7 @@ export const trophyXboxSchema = strict({
 
 export const trophiesFileSchema = strict({
   note: z.string().min(1).nullable().optional().default(null),
+  noteEn: englishArchive,
   trophies: z.array(trophySchema),
   estimates: z.array(trophyEstimateSchema).optional().default([]),
   xbox: trophyXboxSchema.nullable().optional().default(null),

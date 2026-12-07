@@ -8,7 +8,8 @@ import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { countScanned, vehicleKey } from "@/lib/vehicle-progress";
 import { vehicleHref } from "@/lib/vehicles";
 import type { BaseVehicle, CardGuide } from "@/lib/types";
-import { fill, ui } from "@/lib/ui";
+import { formatCount } from "@/lib/locale";
+import { availabilityLabel, fill, ui } from "@/lib/ui";
 
 /**
  * A searchable, tickable list of vehicles — the thing the content audit asked
@@ -166,7 +167,10 @@ export function VehicleTable({
       </div>
 
       <p className="mt-2 text-sm text-muted tabular-nums" aria-live="polite">
-        Showing {rows.length} of {vehicles.length}
+        {fill(ui.ticks.showingOf, {
+          shown: formatCount(rows.length),
+          total: formatCount(vehicles.length),
+        })}
       </p>
 
       {rows.length > 0 ? (
@@ -177,8 +181,8 @@ export function VehicleTable({
             className="underline hover:text-ink"
           >
             {filtered
-              ? `Tick these ${rows.length}`
-              : `Tick all ${vehicles.length}`}
+              ? fill(ui.ticks.tickThese, { count: formatCount(rows.length) })
+              : fill(ui.ticks.tickAll, { count: formatCount(vehicles.length) })}
           </button>
           <button
             type="button"
@@ -311,7 +315,9 @@ function VehicleRow({
               </Tag>
             ) : null}
             {vehicle.availability !== "Base game" ? (
-              <Tag tone="warn">{vehicle.availability}</Tag>
+              <Tag tone="warn">
+                {availabilityLabel(vehicle.availability)}
+              </Tag>
             ) : null}
           </div>
 

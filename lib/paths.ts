@@ -46,6 +46,15 @@ export const PATHS = {
   completion: "/gta-6-100-por-ciento",
   trophies: "/trofeos",
 
+  /**
+   * The map. Renamed with its translation, like every other route here.
+   *
+   * "mapa" rather than "mapa-interactivo": the extra word is in the title and
+   * the h1, where a search result shows it, and a two-word slug buys nothing
+   * in the URL. The English path redirects.
+   */
+  map: "/mapa",
+
   /*
    * The policy pages. `/cookies` keeps its slug because "cookies" is the word
    * Spanish uses too — translating it to "galletas" would be both wrong and
@@ -65,7 +74,6 @@ export const PENDING_PATHS = {
   changelog: "/changelog",
   collectibles: "/collectibles",
   howItWorks: "/how-it-works",
-  map: "/map",
   missables: "/missables",
   missions: "/missions",
   overlaySetup: "/overlay-setup",
@@ -115,6 +123,18 @@ export function rareCarPath(slug: string): string {
 }
 
 /**
+ * A catalogue category, by slug.
+ *
+ * Exists because `${PENDING_PATHS.catalogue}/vehicles` written inline leaves a
+ * bare `/vehicles` in the source, which is indistinguishable from the retired
+ * English vehicle route — `tests/paths.test.ts` flags it, correctly. Passing
+ * the slug without a leading slash keeps the one literal unambiguous.
+ */
+export function cataloguePath(category: string): string {
+  return `${PENDING_PATHS.catalogue}/${category}`;
+}
+
+/**
  * Old path -> new path, for every route this phase moved.
  *
  * Order matters: the longest source first, so `/cards/safe-codes` is matched
@@ -145,6 +165,7 @@ export const RENAMED: readonly { from: string; to: string }[] = [
   { from: OLD("/vehi", "cles"), to: PATHS.vehicles },
   { from: OLD("/gta-6-100", "-percent-completion"), to: PATHS.completion },
   { from: OLD("/trop", "hies"), to: PATHS.trophies },
+  { from: OLD("/ma", "p"), to: PATHS.map },
   { from: OLD("/priv", "acy"), to: PATHS.privacy },
   { from: OLD("/ter", "ms"), to: PATHS.terms },
   { from: OLD("/discl", "aimer"), to: PATHS.disclaimer },
@@ -164,4 +185,11 @@ export const RETIRED_PREFIXES: readonly string[] = [
   OLD("/vehi", "cles"),
   OLD("/gta-6-100", "-percent-completion"),
   OLD("/trop", "hies"),
+  /*
+   * The shortest retired prefix, and the only one that needs the test's
+   * word-boundary guard to earn its keep: /mapa is the route that replaced
+   * it, /map-tiles is where the tile images are served from, and /api/map/*
+   * is two live API routes. All three would match a naive search for "/map".
+   */
+  OLD("/ma", "p"),
 ] as const;

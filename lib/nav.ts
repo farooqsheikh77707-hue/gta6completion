@@ -90,10 +90,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   },
   {
     id: "map",
-    href: PENDING_PATHS.map,
+    href: PATHS.map,
     label: sections.map,
     children: [
-      { href: PENDING_PATHS.map, label: links.map },
+      { href: PATHS.map, label: links.map },
       { href: PENDING_PATHS.regions, label: links.regions },
     ],
   },

@@ -1,4 +1,5 @@
 import type { Card, CardAccess, CardAgreement, CardSet } from "./types";
+import { ui } from "./ui";
 
 /**
  * Everything derived from the card data, kept out of the components so it can
@@ -30,26 +31,17 @@ import type { Card, CardAccess, CardAgreement, CardSet } from "./types";
  */
 export { agreementBlurb, agreementLabel } from "./agreement";
 
-/** Plain English for an access tag, used on badges and in filters. */
+/**
+ * The label for an access tag, used on badges and in filters.
+ *
+ * Keyed off the tag rather than switched, because the eight tags are a closed
+ * set in the data and a dictionary block keeps them together where a
+ * translator can see all eight at once. The switch it replaced returned
+ * English on every /cartas page and in the set filters, and no test covered
+ * it: lib/ is outside the translated-file list.
+ */
 export function accessLabel(access: CardAccess): string {
-  switch (access) {
-    case "climb":
-      return "Climb";
-    case "boat_or_islands":
-      return "Boat or island";
-    case "safe":
-      return "In a safe";
-    case "time_limited":
-      return "Time-limited";
-    case "restricted_area":
-      return "Restricted area";
-    case "break_in":
-      return "Break in";
-    case "alarm":
-      return "Sets off an alarm";
-    case "tool_needed":
-      return "Needs a tool";
-  }
+  return ui.cards.access[access];
 }
 
 /** The order badges appear in, most consequential first. */

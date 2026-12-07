@@ -17,6 +17,7 @@ import {
 } from "@/lib/cards";
 import { cardKey, countFound, orphanedKeys } from "@/lib/card-progress";
 import type { Card, CardGuide, CardSet } from "@/lib/types";
+import { formatCount } from "@/lib/locale";
 import { fill, ui } from "@/lib/ui";
 
 /**
@@ -212,7 +213,7 @@ export function CardChecklist({
           onClick={() => setMany(keys, true)}
           className="underline hover:text-ink"
         >
-          Tick all {set.cards.length}
+          {fill(ui.ticks.tickAll, { count: formatCount(set.cards.length) })}
         </button>
         <button
           type="button"
@@ -398,7 +399,12 @@ function CardRow({
                   <ul className="mt-1 space-y-0.5 text-muted">
                     {card.spawns.map((spawn) => (
                       <li key={spawn.no}>
-                        {spawn.kind === "primary" ? "Main: " : "Also: "}
+                        {/* One pair of words for both places that print
+                            them: this said "Also:" while the missable page
+                            said "Backup:" for the same thing. */}
+                        {spawn.kind === "primary"
+                          ? `${ui.cards.spawnPrimary} `
+                          : `${ui.cards.spawnAlternate} `}
                         {spoilersVisible
                           ? spawn.location
                           : (spawn.safeLocation ?? spawn.location)}

@@ -47,6 +47,9 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "vehiculos/[class]/[vehicle]/page.tsx": "content",
   "coches-raros/[vehicle]/page.tsx": "content",
   "gta-6-100-por-ciento/page.tsx": "content",
+  // The map takes the widest measure on the site: it is a workspace with a
+  // sidebar, not a document.
+  "mapa/page.tsx": "wide",
   "missables/page.tsx": "content",
   "missions/page.tsx": "content",
   // Mission walkthroughs are prose to read while playing, so they take the

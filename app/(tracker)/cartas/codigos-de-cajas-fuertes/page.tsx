@@ -7,7 +7,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { LastVerified } from "@/components/InfoSections";
 import { cardLocation, cardsInSafes, safeCodes } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
+import { cardSetPath, PATHS } from "@/lib/paths";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { ui } from "@/lib/ui";
 
 /**
  * The cards locked in safes, and the three codes anybody has published.
@@ -19,18 +21,18 @@ import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
  * cheaper error.
  */
 
-const PATH = "/cartas/codigos-de-cajas-fuertes";
+const PATH = PATHS.cardsSafeCodes;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locked = cardsInSafes(getCards().sets);
   const known = safeCodes(getCards().sets);
 
   return buildPageMetadata({
-    title: "GTA 6 Collectible Card Safe Codes & Locked Cards",
+    title: "Códigos de cajas fuertes de GTA 6 y cartas con candado",
     description:
-      `${locked.length} collectible cards in GTA 6 are locked in safes. ` +
-      `${known.length} safe codes have been published; the rest have to be forced. ` +
-      `Every card says which set it belongs to.`,
+      `En GTA 6 hay ${locked.length} cartas coleccionables encerradas en cajas fuertes. ` +
+      `Se han publicado ${known.length} códigos; las demás hay que forzarlas. ` +
+      `Cada carta dice a qué set pertenece.`,
     path: PATH,
     indexable: locked.length > 0,
   });
@@ -45,43 +47,42 @@ export default async function SafeCodesPage() {
 
   const faq = [
     {
-      q: "How many GTA 6 safe codes are known for collectible cards?",
+      q: "¿Cuántos códigos de cajas fuertes de GTA 6 se conocen para las cartas?",
       a:
-        `${withCode.length}. The other ${withoutCode.length} cards in safes have no published ` +
-        `combination, so you either find the code in the world — some are written on postcards ` +
-        `or given by a character — or force the safe open.`,
+        `${withCode.length}. Las otras ${withoutCode.length} cartas que están en cajas fuertes no ` +
+        `tienen combinación publicada, así que o encuentras el código en el mundo —algunos están ` +
+        `escritos en postales o te los da un personaje— o fuerzas la caja.`,
     },
     {
-      q: "Do safe codes change between playthroughs?",
+      q: "¿Cambian los códigos de las cajas fuertes entre partidas?",
       a:
-        "No. Card locations and the safes holding them are fixed, so a code that works for one " +
-        "player works for everyone. Nothing about the card collection is randomised.",
+        "No. Las ubicaciones de las cartas y las cajas fuertes que las guardan son fijas, así " +
+        "que un código que le funciona a una persona le funciona a todas. Nada de la colección " +
+        "de cartas es aleatorio.",
     },
   ];
 
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/cartas" className="hover:text-ink">
-          Collectible cards
+        <Link href={PATHS.cards} className="hover:text-ink">
+          {ui.nav.links.cards}
         </Link>{" "}
-        / <span className="text-ink">Safes</span>
+        / <span className="text-ink">Cajas fuertes</span>
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 card safe codes
+        Códigos de cajas fuertes de GTA 6
       </h1>
       <p className="mt-2 text-sm text-muted">
-        {locked.length} collectible cards sit inside safes.{" "}
-        {withCode.length} of them have a combination somebody has published —
-        the rest you open another way.
+        Hay {locked.length} cartas coleccionables dentro de cajas fuertes.{" "}
+        {withCode.length} tienen una combinación que alguien ha publicado; las
+        demás se abren de otra manera.
       </p>
 
       {withCode.length > 0 ? (
         <section className="mt-8">
-          <h2 className="text-section">
-            Published codes
-          </h2>
+          <h2 className="text-section">Códigos publicados</h2>
           <ul className="mt-3 space-y-2">
             {withCode.map(({ set, card }) => (
               <li
@@ -103,7 +104,7 @@ export default async function SafeCodesPage() {
                 </p>
                 <p className="mt-1 text-xs text-muted">
                   <Link
-                    href={`/cartas/${set.slug}#${card.slug}`}
+                    href={`${cardSetPath(set.slug)}#${card.slug}`}
                     className="text-accent hover:underline"
                   >
                     {set.name}
@@ -119,11 +120,12 @@ export default async function SafeCodesPage() {
       {withoutCode.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-section">
-            In a safe, no published code
+            En una caja fuerte, sin código publicado
           </h2>
           <p className="mt-1 text-sm text-muted">
-            Nobody has published a combination for these. Some safes give up
-            their code elsewhere in the world; others have to be forced.
+            Nadie ha publicado una combinación para estas. Algunas cajas
+            fuertes sueltan su código en otro sitio del mundo; otras hay que
+            forzarlas.
           </p>
           <ul className="mt-3 space-y-2">
             {withoutCode.map(({ set, card }) => (
@@ -141,7 +143,7 @@ export default async function SafeCodesPage() {
                 </p>
                 <p className="mt-1 text-xs">
                   <Link
-                    href={`/cartas/${set.slug}#${card.slug}`}
+                    href={`${cardSetPath(set.slug)}#${card.slug}`}
                     className="text-accent hover:underline"
                   >
                     {set.name}
@@ -153,14 +155,14 @@ export default async function SafeCodesPage() {
         </section>
       ) : null}
 
-      <Faq entries={faq} heading="Safe code questions" />
+      <Faq entries={faq} heading="Preguntas sobre los códigos de las cajas fuertes" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Collectible cards", path: "/cartas" },
-          { name: "Safe codes", path: PATH },
+          { name: ui.nav.links.cards, path: PATHS.cards },
+          { name: "Códigos de cajas fuertes", path: PATH },
         ])}
       />
     </Container>

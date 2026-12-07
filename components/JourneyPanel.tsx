@@ -5,7 +5,12 @@ import Link from "next/link";
 import { useProgress } from "@/components/ProgressProvider";
 import { computeGroupCompletion } from "@/lib/completion";
 import type { CompletionGroupInput } from "@/lib/completion";
+import { formatCount } from "@/lib/locale";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
 import { groupHref } from "@/lib/routes";
+import { fill, ui } from "@/lib/ui";
+
+const COPY = ui.journey;
 
 /**
  * The band at the top of the homepage that answers "what do I do now".
@@ -23,11 +28,20 @@ import { groupHref } from "@/lib/routes";
  * directly below in `Overview`, with the arithmetic that reconciles it to the
  * catalogue total, and a second number up here with less explanation beside
  * it is how a page ends up looking like it disagrees with itself.
+ *
+ * `places` is passed in rather than imported. The count used to be the
+ * literal "4,102" in step two's blurb -- typed in, so it could drift from the
+ * dataset, and comma-grouped, which is the English convention and not the
+ * Spanish one. The homepage already reads `landmark-summary.json` for the map
+ * preview, so handing the figure down means both places on the page cannot
+ * disagree, and it keeps the whole summary file out of the client bundle.
  */
 export function JourneyPanel({
   allGroups,
+  places,
 }: {
   allGroups: CompletionGroupInput[];
+  places: number;
 }) {
   const { ready, lastCategory, checked } = useProgress();
 
@@ -45,13 +59,13 @@ export function JourneyPanel({
   return (
     <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
       <h2 className="text-section">
-        {resuming ? "Continue your completion journey" : "Start your completion journey"}
+        {resuming ? COPY.continueHeading : COPY.startHeading}
       </h2>
 
       {resuming ? (
         <>
           <p className="mt-1 text-sm text-muted">
-            You were last working through {group.name}.
+            {fill(COPY.lastWorking, { name: group.name })}
           </p>
 
           <Link
@@ -59,12 +73,17 @@ export function JourneyPanel({
             className="mt-4 flex items-center gap-3 rounded-card border border-accent/40 bg-accent/5 px-4 py-3 transition-colors hover:border-accent/70"
           >
             <span className="min-w-0 flex-1">
-              <span className="block text-xs text-muted">Pick up where you left off</span>
+              <span className="block text-xs text-muted">
+                {COPY.pickUp}
+              </span>
               <span className="block truncate font-semibold text-ink">
                 {group.name}
               </span>
               <span className="block text-xs text-muted tabular-nums">
-                {remaining} left of {result.requiredEffectiveTotal}
+                {fill(COPY.leftOf, {
+                  remaining: formatCount(remaining),
+                  total: formatCount(result.requiredEffectiveTotal),
+                })}
               </span>
             </span>
 
@@ -81,43 +100,46 @@ export function JourneyPanel({
             visitor has is not "which link" but "what is this and what do I
             do with it".
           */}
-          <p className="mt-1 max-w-2xl text-sm text-muted">
-            Nothing to sign up for. Tick things off as you play and your
-            progress is saved in this browser.
-          </p>
+          <p className="mt-1 max-w-2xl text-sm text-muted">{COPY.noSignup}</p>
 
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
             <Step
               number={1}
-              title="See what 100% needs"
-              blurb="The in-game checklist, and what each requirement actually asks for."
-              href="/gta-6-100-por-ciento"
-              action="Open the tracker"
+              title={COPY.step1Title}
+              blurb={COPY.step1Blurb}
+              href={PATHS.completion}
+              action={COPY.step1Action}
             />
             <Step
               number={2}
-              title="Find it in the world"
-              blurb="4,102 places on the map, and written directions for every collectible card."
-              href="/map"
-              action="Explore the map"
+              title={COPY.step2Title}
+              blurb={fill(COPY.step2Blurb, { places: formatCount(places) })}
+              href={PATHS.map}
+              action={COPY.step2Action}
             />
             <Step
               number={3}
-              title="Tick it off"
-              blurb="Your progress stays on this device, and can be exported or shared as a link."
-              href="/how-it-works"
-              action="How it works"
+              title={COPY.step3Title}
+              blurb={COPY.step3Blurb}
+              href={PENDING_PATHS.howItWorks}
+              action={COPY.step3Action}
             />
           </ol>
         </>
       )}
 
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <Link href="/what-next" className="text-accent hover:underline">
-          What should I do next? →
+        <Link
+          href={PENDING_PATHS.whatNext}
+          className="text-accent hover:underline"
+        >
+          {COPY.whatNext}
         </Link>
-        <Link href="/stuck-at-99" className="text-accent hover:underline">
-          Stuck at 99%? →
+        <Link
+          href={PENDING_PATHS.stuckAt99}
+          className="text-accent hover:underline"
+        >
+          {COPY.stuck}
         </Link>
       </p>
     </section>

@@ -76,8 +76,11 @@ describe("the retired English routes", () => {
     // The lookbehind drops module specifiers (`@/lib/cards`, `./trophies`) and
     // `/catalogue/vehicles`, which is a different route whose category slug
     // happens to be the English word.
+    // "map" is in here and carries real risk: the trailing guard is what
+    // keeps it off /mapa, /map-tiles and the two /api/map/* routes, and the
+    // leading one keeps it off every `@/lib/map` import.
     const retired =
-      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|gta-6-100-percent-completion)(?![\w-])/;
+      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|map|gta-6-100-percent-completion)(?![\w-])/;
 
     const found: string[] = [];
     for (const file of FILES) {

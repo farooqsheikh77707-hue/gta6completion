@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   LastVerified,
   MethodologySummary,
+  SourceList,
 } from "@/components/InfoSections";
 import { CompletionStrategyPanel } from "@/components/CompletionStrategy";
 import { Faq } from "@/components/Faq";
@@ -20,14 +21,29 @@ import {
   getSources,
 } from "@/lib/content";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
-import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
+import { ui } from "@/lib/ui";
 import { Container } from "@/components/Container";
 
-const TITLE = "GTA 6 100% Completion Requirements – Full Checklist";
+/*
+ * "Completar GTA 6 al 100%" is the phrasing the Spanish results use, and it
+ * is a verb phrase where the English title is a noun phrase. No count in the
+ * title: the number of requirements is data, and a title that hardcodes 35
+ * is a title that goes stale without anything failing.
+ */
+/*
+ * Trimmed from "...y lista de seguimiento" to "...y cómo seguirlos", which
+ * takes it from 68 characters to 62. The full title budget a search result
+ * shows is 65, and this is the site's flagship page, so it is the last one
+ * that should be getting clipped mid-phrase.
+ */
+const TITLE =
+  "Completar GTA 6 al 100%: todos los requisitos y cómo seguirlos";
 const DESCRIPTION =
-  "Every requirement for 100% completion in GTA 6, with the exact quantity each one needs, how many exist in total, and a tracker that remembers how far through each one you are.";
-const PATH = "/gta-6-100-por-ciento";
+  "Todos los requisitos para completar GTA 6 al 100%, con la cantidad exacta que pide cada uno, cuántos hay en total y un seguimiento que recuerda por dónde vas en cada uno.";
+const PATH = PATHS.completion;
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -63,24 +79,27 @@ export default function RequirementsPage() {
   return (
     <Container width="content">
       <h1 className="pt-6 text-page-title">
-        See your GTA 6 100% progress before the game shows it
+        Mira tu progreso del 100% en GTA 6 antes de que el juego te lo muestre
       </h1>
       {/* Plain words, short sentences. This is the page most people land on,
           and the old version explained our sourcing policy before it
           explained what the page was for. */}
       <p className="mt-2 text-sm text-muted">
         {total > 0
-          ? `Every one of the ${total} things GTA 6 counts toward 100%, and how many of each you need. Tick them off as you go. Your progress saves in this browser, with no account.`
-          : "The full list of what GTA 6 counts toward 100%, and how many of each you need. We publish a requirement once several guides agree on it."}
+          ? `Cada una de las ${total} cosas que GTA 6 cuenta para el 100%, y cuántas necesitas de cada una. Márcalas a medida que avanzas. Tu progreso se guarda en este navegador, sin cuenta.`
+          : "La lista completa de lo que GTA 6 cuenta para el 100%, y cuántas necesitas de cada cosa. Publicamos un requisito cuando varias guías coinciden en él."}
       </p>
 
       <p className="mt-2 mb-5 text-sm text-muted">
-        The game hides its own 100% checklist until you finish the story, so
-        there is nothing in game to measure yourself against while you play.
-        Everything you do still counts. This is somewhere to keep the tally in
-        the meantime.{" "}
-        <Link href="/stuck-at-99" className="font-medium hover:text-accent">
-          Already near the end?
+        El juego esconde su propia lista del 100% hasta que terminas la
+        historia, así que mientras juegas no hay nada dentro del juego con lo
+        que medirte. Todo lo que haces cuenta igual. Esto es un sitio donde
+        llevar la cuenta hasta entonces.{" "}
+        <Link
+          href={PENDING_PATHS.stuckAt99}
+          className="font-medium hover:text-accent"
+        >
+          ¿Ya casi al final?
         </Link>
       </p>
 
@@ -90,68 +109,52 @@ export default function RequirementsPage() {
         total={total}
       />
 
-      <h2 className="mt-10 text-section">
-        The full checklist
-      </h2>
+      <h2 className="mt-10 text-section">La lista completa</h2>
       <p className="mt-1 mb-4 text-sm text-muted">
-        All {total} requirements, grouped the way the game groups them. Tick
-        as you go — the counts save in this browser.
+        Los {total} requisitos, agrupados como los agrupa el juego. Ve
+        marcando: las cantidades se guardan en este navegador.
       </p>
 
       <Requirements groups={groups} requiredMissionIds={requiredMissionIds} />
 
       <section className="mt-8 text-sm">
         <h2 className="text-base font-semibold">
-          Why there is no single percentage here
+          Por qué aquí no hay un porcentaje único
         </h2>
         <p className="mt-2 text-muted">
-          The game weights these requirements internally, and that weighting
-          has not been confirmed. Showing a blended &ldquo;you are at
-          X%&rdquo; would mean inventing those weights, so this page reports
-          how many requirements you have met and how far through each one you
-          are. Where a group is reported to carry a share of completion, that
-          is shown as reported and used for nothing else.
+          El juego le da un peso distinto a cada requisito por dentro, y ese
+          reparto no está confirmado. Mostrar un único porcentaje mezclado
+          significaría inventarnos esos pesos, así que esta página te dice
+          cuántos requisitos has cumplido y por dónde vas en cada uno. Cuando
+          se ha publicado que un grupo vale una parte del completado, lo
+          mostramos como lo que es —un dato reportado— y no lo usamos para
+          nada más.
         </p>
       </section>
 
-      {sources.length > 0 ? (
-        <section className="mt-8 text-sm">
-          <h2 className="text-base font-semibold">Sources</h2>
-          <p className="mt-2 text-muted">
-            Requirements here are cross-checked against the published sources
-            below and labelled with how many agree. Several of these are
-            launch-week checklists that may well restate one another, so
-            agreement between them is not the same as independent
-            confirmation, and we do not present it as such. Anything we have
-            since confirmed in game says so on the row.
-          </p>
-          <ul className="mt-2 space-y-1">
-            {sources.map((source) => (
-              <li key={source.id} className="text-muted">
-                {/* Named, not linked. See scripts/audit-html.ts. */}
-                <span className="text-ink">{source.name}</span>
-                <span className="text-muted/70">
-                  {source.publishedAt
-                    ? ` · dated ${formatDate(source.publishedAt)}`
-                    : ""}
-                  {" · checked "}
-                  {formatDate(source.accessedAt)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <SourceList sources={sources}>
+        <p className="mt-2 text-muted">
+          Los requisitos de aquí se contrastan con las fuentes publicadas de
+          abajo, y cada uno lleva cuántas coinciden. Varias de estas son listas
+          de la semana del lanzamiento que bien pueden estar repitiéndose entre
+          ellas, así que que coincidan no es lo mismo que una confirmación
+          independiente, y no lo presentamos como tal. Lo que hayamos
+          confirmado en el juego desde entonces lo dice en su fila.
+        </p>
+      </SourceList>
 
       <p className="mt-8 text-sm">
-        <Link href="/missions" className="font-medium hover:text-accent">
-          Track individual story missions →
+        <Link
+          href={PENDING_PATHS.missions}
+          className="font-medium hover:text-accent"
+        >
+          Sigue las misiones de la historia una a una →
         </Link>
       </p>
 
       <SubmitEvidence
         entityId="requirements"
-        entityName="the 100% requirements"
+        entityName="los requisitos del 100%"
         path={PATH}
         contentVersion={manifest.contentVersion}
       />
@@ -160,7 +163,9 @@ export default function RequirementsPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([{ name: "100% requirements", path: PATH }])}
+        data={breadcrumbJsonLd([
+          { name: ui.nav.links.official100, path: PATH },
+        ])}
       />
       {total > 0 ? (
         <JsonLd
@@ -187,28 +192,28 @@ export default function RequirementsPage() {
       <Faq
         entries={[
           {
-            q: "How many requirements are there for 100% in GTA 6?",
-            a: `${total}. They cover the story and optional tasks, the robbery and fencing totals, exploration and activities, and the discovery counts for vehicles, animals and weapons.`,
+            q: "¿Cuántos requisitos hay para el 100% en GTA 6?",
+            a: `${total}. Cubren la historia y las tareas opcionales, los totales de robos y de reventa, la exploración y las actividades, y las cuentas de descubrimiento de vehículos, animales y armas.`,
           },
           {
-            q: "Do I have to do everything in the game?",
-            a: "No, and this is the part people get wrong. Most requirements ask for part of a category rather than all of it, so there is spare almost everywhere. Each requirement page shows the gap between what exists and what you actually need.",
+            q: "¿Tengo que hacer todo lo que hay en el juego?",
+            a: "No, y aquí es donde más gente se equivoca. La mayoría de los requisitos piden una parte de una categoría y no toda, así que casi en todas hay de sobra. Cada página de requisito te muestra la diferencia entre lo que existe y lo que de verdad necesitas.",
           },
           {
-            q: "When does the 100% checklist appear in game?",
-            a: "After you finish the story. Everything you do before that still counts toward it — you just cannot open the list until the end. That is why tracking it here is useful while you play.",
+            q: "¿Cuándo aparece la lista del 100% en el juego?",
+            a: "Cuando terminas la historia. Todo lo que hagas antes cuenta igual para ella; lo único es que no puedes abrir la lista hasta el final. Por eso seguirla aquí sirve mientras juegas.",
           },
           {
-            q: "Why is there no percentage on this page?",
-            a: "The game decides how much each requirement is worth and nobody has worked those values out. A percentage would be a guess, so we show plain counts instead.",
+            q: "¿Por qué no hay un porcentaje en esta página?",
+            a: "El juego decide cuánto vale cada requisito y nadie ha averiguado esos valores. Un porcentaje sería una suposición, así que mostramos cuentas claras en su lugar.",
           },
           {
-            q: "Is 100% the same as the platinum trophy?",
-            a: "No. The in-game checklist, our own Atlas catalogue and the 55 trophies are three separate scores that do not add up to each other, which is why we keep them apart.",
+            q: "¿El 100% es lo mismo que el trofeo de platino?",
+            a: "No. La lista del juego, nuestro catálogo Atlas y los 55 trofeos son tres cuentas distintas que no se suman entre ellas, y por eso las mantenemos separadas.",
           },
           {
-            q: "Do I need an account to track my progress?",
-            a: "No. Your ticks save in this browser, in whichever playthrough is open, and nothing is sent to us.",
+            q: "¿Necesito una cuenta para guardar mi progreso?",
+            a: "No. Tus marcas se guardan en este navegador, en la partida que tengas abierta, y no se nos envía nada.",
           },
         ]}
       />

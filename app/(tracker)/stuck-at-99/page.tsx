@@ -117,7 +117,7 @@ export default function StuckAt99Page() {
             a: "No. The in-game 100% checklist, our own catalogue and the 55 trophies are three different scores, and they do not add up to each other. Finishing 100% earns one trophy; it does not earn the rest.",
           },
         ]}
-        heading="Common questions when you are stuck"
+        heading="Preguntas habituales cuando te atascas"
       />
 
       <MethodologySummary />

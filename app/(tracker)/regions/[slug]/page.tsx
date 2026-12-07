@@ -14,6 +14,7 @@ import {
   regionIsIndexable,
 } from "@/lib/regions-content";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { fill, ui } from "@/lib/ui";
 
 type RouteParams = { slug: string };
 
@@ -145,7 +146,7 @@ export default async function RegionPage({
             a: "Yes. They are in-game captures published by the gtadb.org project under a Creative Commons licence that allows reuse with credit. We host our own copies and credit them on the page.",
           },
         ]}
-        heading={`Questions about ${region.name}`}
+        heading={fill(ui.common.questionsAbout, { name: region.name })}
         structured={regionIsIndexable(region)}
       />
 

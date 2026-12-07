@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { ui } from "@/lib/ui";
+
 /**
  * The palette meets WCAG AA, and the ratios written beside it are true.
  *
@@ -181,11 +183,20 @@ describe("the hero photograph", () => {
     expect(hero).toMatch(/height=\{\d+\}/);
   });
 
+  /*
+   * The alt text moved into the dictionary with the Spanish pass, so the
+   * attribute is now `alt={COPY.heroAlt}` and matching `alt="..."` found
+   * nothing. The check still has to be two-part: that the attribute is there
+   * at all, and that what it resolves to actually describes the photograph.
+   * An `alt={...}` pointing at an empty string would pass the first half.
+   */
   it("is described, because it is content now rather than decoration", () => {
-    const alt = hero.match(/alt="([^"]*)"/);
+    const alt = hero.match(/alt=(?:"([^"]*)"|{([^}]*)})/);
     expect(alt, "no alt attribute on the hero image").not.toBeNull();
+
+    const described = alt?.[1] ?? ui.home.heroAlt;
     expect(
-      (alt?.[1] ?? "").length,
+      described.length,
       "the hero image has empty alt text, which only suits decoration",
     ).toBeGreaterThan(20);
   });

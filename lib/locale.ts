@@ -42,3 +42,21 @@ export const OG_LOCALE: string | null = null;
  * locales do not), and the neutral tag keeps one rendering everywhere.
  */
 export const DATE_LOCALE = "es";
+
+/**
+ * Spanish number formatting, for any figure a reader sees.
+ *
+ * Not cosmetic. Spanish groups thousands with a full stop, and does not group
+ * a four-digit number at all: `1,000 Gamerscore` has to read `1000`, and
+ * `12,345` has to read `12.345`. Writing the English grouping inside a Spanish
+ * sentence is the same class of mistake `formatDate` fixed.
+ *
+ * Money is left out on purpose. The `$` figures on this site are the amounts
+ * the game's own menus show, with their own grouping, so they are quotations
+ * rather than numbers we format.
+ */
+export const NUMBER_LOCALE = "es";
+
+export function formatCount(value: number): string {
+  return value.toLocaleString(NUMBER_LOCALE);
+}

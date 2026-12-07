@@ -6,7 +6,11 @@ import { useMemo } from "react";
 import { useCardProgress } from "@/components/useCardProgress";
 import { cardKey, countFound } from "@/lib/card-progress";
 import { corroborationPercent, setEffort } from "@/lib/cards";
+import { cardSetPath } from "@/lib/paths";
 import type { CardSet } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
+
+const COPY = ui.cards.grid;
 
 /**
  * The eighteen sets, each with how far through it you are.
@@ -52,17 +56,18 @@ export function CardSetGrid({
     <section className="mt-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-section">
-          All {sets.length} sets
+          {fill(COPY.allSets, { count: String(sets.length) })}
         </h2>
         <p className="text-sm text-muted tabular-nums" aria-live="polite">
           {ready ? (
-            <>
-              <span className="font-semibold text-ink">{finishedSets}</span> of{" "}
-              {required} sets finished · {foundCards} of {totalCards} cards
-              ticked
-            </>
+            fill(COPY.progress, {
+              finished: String(finishedSets),
+              required: String(required),
+              found: String(foundCards),
+              total: String(totalCards),
+            })
           ) : (
-            <span className="opacity-0">loading</span>
+            <span className="opacity-0">{COPY.loading}</span>
           )}
         </p>
       </div>
@@ -71,12 +76,16 @@ export function CardSetGrid({
           actually counts, and three of them is a trophy. */}
       {ready && finishedSets > 0 ? (
         <p className="mt-2 text-sm text-muted">
+          {/* The trophy keeps its published English name: PlayStation's
+              Spanish trophy names are not something we have seen. */}
           {finishedSets >= required
-            ? `That is all ${required} sets the 100% requirement asks for.`
-            : `${required - finishedSets} more and the card-sets requirement is met.`}
+            ? fill(COPY.requirementMet, { required: String(required) })
+            : fill(COPY.moreForRequirement, {
+                count: String(required - finishedSets),
+              })}
           {finishedSets >= 3
-            ? " Three finished sets also earns Don't Touch My Deck."
-            : ` ${3 - finishedSets} more earns Don't Touch My Deck.`}
+            ? COPY.deckEarned
+            : fill(COPY.moreForDeck, { count: String(3 - finishedSets) })}
         </p>
       ) : null}
 
@@ -89,7 +98,7 @@ export function CardSetGrid({
           return (
             <li key={set.slug}>
               <Link
-                href={`/cartas/${set.slug}`}
+                href={cardSetPath(set.slug)}
                 className={`block h-full rounded-card border bg-surface p-4 transition-colors hover:border-accent ${
                   complete ? "border-accent/50" : "border-line"
                 }`}
@@ -103,8 +112,13 @@ export function CardSetGrid({
                 </div>
 
                 <p className="mt-0.5 text-xs text-muted">
-                  {set.type ?? "Cards"} · {effort.regions} areas ·{" "}
-                  {corroborationPercent(effort)}% backed by two or more guides
+                  {/* set.type comes from the content files and is still
+                      English; the fallback is ours, so it is translated. */}
+                  {set.type ?? COPY.typeFallback} ·{" "}
+                  {fill(COPY.areas, { count: String(effort.regions) })} ·{" "}
+                  {fill(COPY.corroborated, {
+                    percent: String(corroborationPercent(effort)),
+                  })}
                 </p>
 
                 {/*
@@ -124,21 +138,39 @@ export function CardSetGrid({
 
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
                   {effort.access.climb > 0 ? (
-                    <span>{effort.access.climb} need climbing</span>
+                    <span>
+                      {fill(COPY.needClimbing, {
+                        count: String(effort.access.climb),
+                      })}
+                    </span>
                   ) : null}
                   {effort.access.boat_or_islands > 0 ? (
-                    <span>{effort.access.boat_or_islands} need a boat</span>
+                    <span>
+                      {fill(COPY.needBoat, {
+                        count: String(effort.access.boat_or_islands),
+                      })}
+                    </span>
                   ) : null}
                   {effort.access.safe > 0 ? (
-                    <span>{effort.access.safe} in safes</span>
+                    <span>
+                      {fill(COPY.inSafes, {
+                        count: String(effort.access.safe),
+                      })}
+                    </span>
                   ) : null}
                   {effort.missable > 0 ? (
                     <span className="text-accent">
-                      {effort.missable} can be missed
+                      {fill(COPY.canBeMissed, {
+                        count: String(effort.missable),
+                      })}
                     </span>
                   ) : null}
                   {effort.agreement.conflict > 0 ? (
-                    <span>{effort.agreement.conflict} disputed</span>
+                    <span>
+                      {fill(COPY.disputed, {
+                        count: String(effort.agreement.conflict),
+                      })}
+                    </span>
                   ) : null}
                 </div>
               </Link>

@@ -4,7 +4,19 @@ import { parseContentBundle } from "../lib/content-core";
 import { independenceSummary } from "../lib/types";
 import type { SourceIndependence, SourceRecord } from "../lib/types";
 
+import { fill, ui } from "../lib/ui";
+import { agreementLabel } from "../lib/agreement";
 import { productionContent } from "./helpers";
+
+/*
+ * The negative assertions in this file needed the most care of anything in
+ * the Spanish pass. Three of them read `.not.toContain("independent")`, and
+ * the Spanish word is "independiente" -- which does not contain "independent".
+ * Left alone they would all have passed against any sentence at all, and the
+ * rule they guard (never claim independence unless it is established) would
+ * have had no test behind it while still showing green.
+ */
+const NO_INDEPENDENCE_CLAIM = /independiente/i;
 
 function source(
   id: string,
@@ -56,8 +68,8 @@ describe("independence summaries", () => {
       source("c", "reproduces-another", ["a"]),
     ]);
 
-    expect(summary).toContain("restate another");
-    expect(summary.toLowerCase()).not.toContain("independent");
+    expect(summary).toContain("repetir a otra");
+    expect(summary).not.toMatch(NO_INDEPENDENCE_CLAIM);
   });
 
   it("pluralises a restating group correctly", () => {
@@ -67,7 +79,7 @@ describe("independence summaries", () => {
         source("b", "reproduces-another", ["a"]),
         source("c", "reproduces-another", ["a"]),
       ]),
-    ).toContain("2 appear to restate another");
+    ).toContain("2 parecen repetir a otra");
   });
 
   it("claims independence only when every source has it established", () => {
@@ -76,27 +88,71 @@ describe("independence summaries", () => {
         source("a", "established"),
         source("b", "established"),
       ]),
-    ).toBe("Confirmed independently by 2 publications.");
+    ).toBe(
+      fill(ui.evidence.independent, {
+        count: "2",
+        noun: ui.evidence.publicationMany,
+      }),
+    );
 
     // One unknown is enough to withhold the claim.
     expect(
       independenceSummary(2, [
         source("a", "established"),
         source("b"),
-      ]).toLowerCase(),
-    ).not.toContain("independent");
+      ]),
+    ).not.toMatch(NO_INDEPENDENCE_CLAIM);
   });
 
   it("handles one publication and no sources without overclaiming", () => {
     const one = independenceSummary(1, [source("a")]);
 
-    expect(one).toContain("1 guide ");
-    expect(one).not.toContain("guides");
-    expect(one.toLowerCase()).not.toContain("independent");
+    // Singular noun AND singular verb: "1 guía que coincide", never
+    // "1 guía que coinciden". See crossChecked() in lib/types.ts.
+    expect(one).toContain("1 guía");
+    expect(one).not.toMatch(/guías/);
+    expect(one).toContain("coincide en esto");
+    expect(one).not.toContain("coinciden");
+    expect(one).not.toMatch(NO_INDEPENDENCE_CLAIM);
 
-    expect(independenceSummary(3, []).toLowerCase()).not.toContain(
-      "independent",
-    );
+    expect(independenceSummary(3, [])).not.toMatch(NO_INDEPENDENCE_CLAIM);
+  });
+
+  /**
+   * The independence claim must never read as an agreement badge.
+   *
+   * These are the two trust vocabularies the site keeps apart: counting how
+   * many guides say a thing, versus stating that somebody checked. In English
+   * they share no words. In Spanish "Confirmado de forma independiente" and
+   * "3 guías coinciden" are one sentence apart, and the first contains the
+   * word the agreement badges are forbidden to use — so the separation needs
+   * asserting rather than assuming.
+   *
+   * The independence sentence is allowed its "Confirmado" because it only
+   * appears where independence is *established*, which is earned separately
+   * from agreement. What is not allowed is the two becoming interchangeable.
+   */
+  it("keeps the independence claim out of the agreement vocabulary", () => {
+    const established = independenceSummary(2, [
+      source("a", "established"),
+      source("b", "established"),
+    ]);
+
+    for (const level of ["three-plus", "two", "one", "conflict"] as const) {
+      expect(established).not.toBe(agreementLabel(level));
+      expect(agreementLabel(level).toLowerCase()).not.toMatch(
+        /confirmad|verificad|independiente/,
+      );
+    }
+
+    // And the cross-checked wording, which is the common case, claims only
+    // agreement -- no "confirmado", no "verificado".
+    const crossChecked = independenceSummary(3, [
+      source("a"),
+      source("b"),
+      source("c"),
+    ]);
+    expect(crossChecked.toLowerCase()).not.toMatch(/confirmad|verificad/);
   });
 });
 

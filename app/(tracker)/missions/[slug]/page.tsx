@@ -26,6 +26,7 @@ import {
 } from "@/lib/missions";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { cx } from "@/lib/cx";
+import { fill, ui } from "@/lib/ui";
 
 type RouteParams = { slug: string };
 
@@ -417,7 +418,7 @@ export default async function MissionPage({
             a: "No. Tick missions off and it saves in this browser, in whichever playthrough is open. Nothing is sent to us.",
           },
         ]}
-        heading={`Questions about ${mission.name}`}
+        heading={fill(ui.common.questionsAbout, { name: mission.name })}
         structured={missionPageIsIndexable(mission)}
       />
 

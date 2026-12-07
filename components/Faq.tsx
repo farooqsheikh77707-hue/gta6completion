@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
+import { ui } from "@/lib/ui";
 
 /**
  * A question-and-answer block, plus its FAQPage structured data.
@@ -26,7 +27,18 @@ export type FaqEntry = {
 
 export function Faq({
   entries,
-  heading = "Questions",
+  /*
+   * The default is a rendered <h2>, not a placeholder: three of the fourteen
+   * callers omit `heading`, which is 40 pages. A default value is invisible
+   * to a scanner that reads JSX text, which is why this one outlived the rest
+   * of the chrome.
+   *
+   * The larger problem was the other eleven. They passed a heading built from
+   * an English template, so counting rendered <h2> elements across the built
+   * site found an English FAQ heading on 705 of 774 pages — ten times the
+   * default's reach, and invisible to the same scanner for the same reason.
+   */
+  heading = ui.common.questions,
   /** Markup on a noindex page is pointless, so callers pass their own gate. */
   structured = true,
 }: {

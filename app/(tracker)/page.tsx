@@ -55,14 +55,25 @@ import {
   webApplicationJsonLd,
 } from "@/lib/seo";
 import { Container } from "@/components/Container";
+import { formatCount } from "@/lib/locale";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { fill, ui } from "@/lib/ui";
 
+const COPY = ui.home;
+
+/*
+ * 152 characters, inside the ~155 a Spanish result shows before it clips.
+ * Leads with "Seguimiento del 100% de GTA 6" because that is the phrase the
+ * Spanish results use, and names "gratis y sin registro" early: those two are
+ * what separate this from every other checklist on the first page.
+ */
 const DESCRIPTION =
-  "Free GTA 6 completion tracker, no signup. Tick off missions, collectibles and activities, and watch your 100% progress update as you go.";
+  "Seguimiento del 100% de GTA 6, gratis y sin registro. Marca misiones, coleccionables y actividades, y mira cómo sube tu porcentaje mientras juegas.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: homeTitle(getManifest().updatedAt),
   description: DESCRIPTION,
-  path: "/",
+  path: PATHS.home,
   // The home page is the tool itself, so it is always eligible.
   indexable: true,
 });
@@ -137,87 +148,96 @@ export default function HomePage() {
 
   const systems: SystemCard[] = [
     {
-      href: "/gta-6-100-por-ciento",
-      label: "Official in-game 100%",
+      href: PATHS.completion,
+      label: COPY.systemOfficial,
       count: requirementCount,
-      unit: "requirements",
-      // Was "the checklist the game itself scores you against", which claims
-      // we know what the game does. We know what three guides agree it does.
-      what: "What three guides agree the game counts toward 100%.",
+      unit: COPY.systemOfficialUnit,
+      /*
+       * "Lo que tres guías coinciden en que el juego cuenta" — not "lo que el
+       * juego cuenta". The English was changed for the same reason: we know
+       * what three guides agree on, not what the game does. Spanish makes the
+       * slip easier, because "comprobado" and "confirmado" are everyday words
+       * here, so the agreement wording has to stay explicit.
+       */
+      what: COPY.systemOfficialWhat,
     },
     {
-      href: "/catalogue",
-      label: "Atlas catalogue",
+      href: PENDING_PATHS.catalogue,
+      label: COPY.systemCatalogue,
       count: atlasItemCount,
-      unit: "tracked items",
+      unit: COPY.systemCatalogueUnit,
       // Names the subset the meter below counts. The card and the meter were
       // both labelled "Atlas catalogue" with different numbers, which read as
       // a contradiction even though 117 = 91 + 16 + 10 exactly.
-      what: `Everything we can name and verify, which is more than 100% asks for. ${catalogueCounted} of them count toward the percentage below.`,
+      what: fill(COPY.systemCatalogueWhat, {
+        counted: formatCount(catalogueCounted),
+      }),
     },
     {
-      href: "/trofeos",
-      label: "Trophies",
+      href: PATHS.trophies,
+      label: COPY.systemTrophies,
       count: trophyCount,
-      unit: "trophies",
-      what: "Platform trophies and achievements, scored separately again.",
+      unit: COPY.systemTrophiesUnit,
+      what: COPY.systemTrophiesWhat,
     },
   ];
 
   const database: DatabaseEntry[] = [
     {
-      href: "/missions",
-      title: "Missions",
+      href: PENDING_PATHS.missions,
+      title: COPY.dbMissions,
       icon: "list",
       // Computed with the same function the tracker uses, not typed in. The
       // homepage said 101 and the tracker said 91, which read as a bug; it is
       // really "101 missions exist, 91 are confirmed as counting".
-      blurb: `All ${itemCount(missions)} story missions by chapter. ${confirmedMissionCount} are confirmed as counting toward 100%; the rest are unconfirmed and stay out of the percentage.`,
+      blurb: fill(COPY.dbMissionsBlurb, {
+        total: formatCount(itemCount(missions)),
+        confirmed: formatCount(confirmedMissionCount),
+      }),
       count: itemCount(missions),
     },
     {
-      href: "/collectibles",
-      title: "Collectibles",
+      href: PENDING_PATHS.collectibles,
+      title: COPY.dbCollectibles,
       icon: "cards",
-      blurb: "Every discovery category and what each one needs.",
+      blurb: COPY.dbCollectiblesBlurb,
       count: collectibles.length,
-      unit: "categories",
+      unit: COPY.dbCollectiblesUnit,
     },
     {
-      href: "/cartas",
-      title: "Collectible cards",
+      href: PATHS.cards,
+      title: COPY.dbCards,
       icon: "cards",
-      blurb:
-        "Where each card sits, how many guides agree on it, and which sets you can skip.",
+      blurb: COPY.dbCardsBlurb,
       count: cardFigures.cards,
     },
     {
-      href: "/activities",
-      title: "Activities",
+      href: PENDING_PATHS.activities,
+      title: COPY.dbActivities,
       icon: "flag",
-      blurb: "Races, sports, stunts and the rest of the side content.",
+      blurb: COPY.dbActivitiesBlurb,
       count: itemCount(activities),
     },
     {
-      href: "/catalogue",
-      title: "Catalogue",
+      href: PENDING_PATHS.catalogue,
+      title: COPY.dbCatalogue,
       icon: "car",
-      blurb: "Vehicles, animals and weapons, with the totals that are agreed.",
+      blurb: COPY.dbCatalogueBlurb,
       count: catalogue.length,
-      unit: "groups",
+      unit: COPY.dbCatalogueUnit,
     },
     {
-      href: "/trofeos",
-      title: "Trophies",
+      href: PATHS.trophies,
+      title: COPY.dbTrophies,
       icon: "trophy",
-      blurb: "All trophies with grades, hidden ones kept hidden until asked.",
+      blurb: COPY.dbTrophiesBlurb,
       count: trophyCount,
     },
     {
-      href: "/missables",
-      title: "Missables",
+      href: PENDING_PATHS.missables,
+      title: COPY.dbMissables,
       icon: "warning",
-      blurb: "What you can lock yourself out of, and what you cannot.",
+      blurb: COPY.dbMissablesBlurb,
       count: null,
     },
   ];
@@ -232,25 +252,46 @@ export default function HomePage() {
    */
   const datasets: DatasetRow[] = [
     {
-      href: "/cartas",
-      name: "Collectible card locations",
-      size: `${cardFigures.cards} cards in ${cardFigures.sets} sets`,
+      href: PATHS.cards,
+      name: COPY.datasetCards,
+      size: fill(COPY.datasetCardsSize, {
+        cards: formatCount(cardFigures.cards),
+        sets: formatCount(cardFigures.sets),
+      }),
       freshness: formatDate(cardData.builtAt),
-      evidence: `${cardFigures.threePlus} backed by three or more guides, ${cardFigures.conflicts} disputed`,
+      /*
+       * "respaldadas por tres guías o más" is the agreement vocabulary, kept
+       * clear of "comprobadas" and "confirmadas". Those two words belong to
+       * the verification badges, and in Spanish they are near-synonyms of
+       * each other — see lib/agreement.ts for why they never mix.
+       */
+      evidence: fill(COPY.datasetCardsEvidence, {
+        threePlus: formatCount(cardFigures.threePlus),
+        conflicts: formatCount(cardFigures.conflicts),
+      }),
     },
     {
-      href: "/map",
-      name: "Map of Leonida",
-      size: `${landmarkSummary.points.toLocaleString("en-GB")} places`,
+      href: PATHS.map,
+      name: COPY.datasetMap,
+      size: fill(COPY.datasetMapSize, {
+        count: formatCount(landmarkSummary.points),
+      }),
       freshness: formatDate(landmarkSummary.builtAt),
-      evidence: `${landmarkSummary.doubted} carry a recorded doubt and are drawn hollow`,
+      evidence: fill(COPY.datasetMapEvidence, {
+        count: formatCount(landmarkSummary.doubted),
+      }),
     },
     {
-      href: "/catalogue",
-      name: "Tracked items and requirements",
-      size: `${atlasItemCount} items, ${requirementCount} requirements`,
+      href: PENDING_PATHS.catalogue,
+      name: COPY.datasetItems,
+      size: fill(COPY.datasetItemsSize, {
+        items: formatCount(atlasItemCount),
+        requirements: formatCount(requirementCount),
+      }),
       freshness: formatDate(manifest.updatedAt),
-      evidence: `${getSources().length} sources cited across them`,
+      evidence: fill(COPY.datasetItemsEvidence, {
+        count: formatCount(getSources().length),
+      }),
     },
   ];
 
@@ -258,22 +299,22 @@ export default function HomePage() {
 
   const cards: OverviewCard[] = [
     {
-      href: "/missions",
-      title: "Story missions",
+      href: PENDING_PATHS.missions,
+      title: COPY.overviewMissions,
       groupIds: missions.map((group) => group.id),
     },
     {
-      href: "/collectibles",
-      title: "Collectibles",
+      href: PENDING_PATHS.collectibles,
+      title: COPY.overviewCollectibles,
       groupIds: collectibles.map((group) => group.id),
     },
     {
-      href: "/activities",
-      title: "Side activities",
+      href: PENDING_PATHS.activities,
+      title: COPY.overviewActivities,
       groupIds: activities.map((group) => group.id),
     },
     ...collectibles.map((group) => ({
-      href: `/collectibles/${group.slug}`,
+      href: `${PENDING_PATHS.collectibles}/${group.slug}`,
       title: group.name,
       groupIds: [group.id],
     })),
@@ -290,7 +331,7 @@ export default function HomePage() {
             left the most prominent slot on the page empty for everybody
             arriving from a search. */}
         <div className="pt-8">
-          <JourneyPanel allGroups={allGroups} />
+          <JourneyPanel allGroups={allGroups} places={landmarkSummary.points} />
           <div className="mt-4">
             <BackupReminder contentVersion={manifest.contentVersion} />
           </div>

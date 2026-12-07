@@ -293,6 +293,25 @@ type BaseVehicle = {
   whereGuides: string[];
 };
 
+/**
+ * The Spanish for a CSV column, falling back to the English beside it.
+ *
+ * The twin of the same helper in build-cards.ts. The English column is left
+ * untouched: it is the wording the cited guides support, and it is what the
+ * later English routes will read rather than having to re-derive it.
+ *
+ * `availability` is deliberately not routed through this. Its seven values are
+ * compared in application code (`vehicle.availability !== "Base game"`), and
+ * two of them — "Ultimate Edition", "Vintage Vice City Pack" — are product
+ * names. Translating the stored value would invert those comparisons and
+ * rename a product; the Spanish for it is a display label in ui.json instead.
+ */
+function es(row: Record<string, string>, column: string): string {
+  const spanish = row[`${column}_es`];
+  if (spanish !== undefined && spanish.trim() !== "") return spanish;
+  return row[column] ?? "";
+}
+
 type StandoutVehicle = {
   slug: string;
   name: string;
@@ -382,7 +401,8 @@ function main(): void {
       nameGuides: toGuideIds(splitUrls(row.source_urls), guides, where),
       whereFound: row.where_found === "" ? null : row.where_found,
       whereAgreement: agreementOf(row.where_status, where, "where_status"),
-      whereNote: row.where_notes === "" ? null : row.where_notes,
+      whereNote:
+        es(row, "where_notes") === "" ? null : es(row, "where_notes"),
       whereGuides: toGuideIds(
         splitUrls(row.where_sources),
         guides,
@@ -473,7 +493,7 @@ function main(): void {
       manufacturer: row.manufacturer === "" ? null : row.manufacturer,
       area: row.area === "" ? null : row.area,
       location: row.location_en === "" ? null : row.location_en,
-      access: row.access === "" ? null : row.access,
+      access: es(row, "access") === "" ? null : es(row, "access"),
       availability: row.availability === "" ? "World" : row.availability,
       nameAgreement,
       locationAgreement: agreementOf(
@@ -487,7 +507,7 @@ function main(): void {
         `${where} location`,
       ),
       guides: toGuideIds(splitUrls(row.source_urls), guides, where),
-      note: row.notes === "" ? null : row.notes,
+      note: es(row, "notes") === "" ? null : es(row, "notes"),
     };
 
     if (entry.location !== null && entry.locationGuides.length === 0) {
@@ -504,13 +524,17 @@ function main(): void {
       "toward 100%, and the standout one-offs that do not. Generated from " +
       "data/vehicles/*.csv by scripts/build-vehicles.ts — edit the CSVs, " +
       "never this file.",
+    /*
+     * Reader-facing: this prints on /vehiculos. The `note` above does not —
+     * it is a message to whoever edits the CSVs.
+     */
     provenance:
-      "Names and classes are compiled from the published guides listed in " +
-      "`guides` and credited per vehicle. `nameAgreement` records how many of " +
-      "them list the same name, and nothing here claims those guides worked " +
-      "independently of one another. Spawn locations are only present where a " +
-      "guide published one: 215 of the 277 base models have none, and say so " +
-      "rather than being filled in with a guess.",
+      "Los nombres y las clases están recopilados de las guías publicadas que " +
+      "figuran en `guides`, y se acreditan vehículo por vehículo. " +
+      "`nameAgreement` registra cuántas de ellas escriben el mismo nombre, y " +
+      "nada de esto da por hecho que trabajaran por separado. Las apariciones " +
+      "solo están donde una guía ha publicado una: 215 de los 277 modelos " +
+      "base no tienen ninguna, y lo dicen en vez de rellenarlo a ojo.",
     guides: [...guides.values()].sort((a, b) => a.id.localeCompare(b.id)),
     classes: Object.values(TABS).map((tab) => ({
       slug: tab.slug,

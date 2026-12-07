@@ -1,5 +1,6 @@
 import type { GroupKind, ItemStatus, RequiredFor100 } from "./types";
-import { ui } from "./ui";
+import { formatCount } from "./locale";
+import { fill, ui } from "./ui";
 
 /**
  * The completion engine.
@@ -143,14 +144,21 @@ export function computeGroupCompletion(
   const provisionalReasons: string[] = [];
   if (group.requiredFor100 === null) {
     provisionalReasons.push(
-      `${group.name}: whether it counts toward 100% is not confirmed`,
+      fill(ui.provisional.countsUnconfirmed, { name: group.name }),
     );
   } else if (group.requiredFor100 === true && !hasStatedTotal) {
-    provisionalReasons.push(`${group.name}: total not confirmed yet`);
+    provisionalReasons.push(
+      fill(ui.provisional.totalUnconfirmed, { name: group.name }),
+    );
   }
   if (unclear.length > 0) {
     provisionalReasons.push(
-      `${group.name}: ${unclear.length} item${unclear.length === 1 ? "" : "s"} unclear if they count`,
+      unclear.length === 1
+        ? fill(ui.provisional.itemsUnclearOne, { name: group.name })
+        : fill(ui.provisional.itemsUnclearMany, {
+            name: group.name,
+            count: formatCount(unclear.length),
+          }),
     );
   }
 
@@ -200,7 +208,7 @@ export function computeCompletion(
   // provisional — otherwise an empty site would claim "Requirements confirmed".
   if (requiredEffectiveTotal === 0) {
     provisionalReasons.unshift(
-      "No required items are published yet, so nothing has been confirmed.",
+      ui.provisional.nothingPublished,
     );
   }
 

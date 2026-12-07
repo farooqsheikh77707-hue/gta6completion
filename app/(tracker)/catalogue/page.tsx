@@ -5,6 +5,7 @@ import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { getCatalogueGroups, getManifest } from "@/lib/content";
 import { catalogueGroupIsIndexable, hubIsIndexable } from "@/lib/indexable";
+import { PATHS } from "@/lib/paths";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/Container";
 
@@ -108,7 +109,7 @@ export default function CataloguePage() {
         </p>
         <p className="mt-2 text-muted">
           The other parts of this site that name every entry are{" "}
-          <Link href="/map" className="font-medium hover:text-accent">
+          <Link href={PATHS.map} className="font-medium hover:text-accent">
             the map
           </Link>{" "}
           with 4,102 places,{" "}

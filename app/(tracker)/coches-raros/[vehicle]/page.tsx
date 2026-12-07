@@ -21,6 +21,10 @@ import {
   buildPageMetadata,
   vehicleCardImage,
 } from "@/lib/seo";
+import { availabilityLabel, fill, ui } from "@/lib/ui";
+import { formatCount } from "@/lib/locale";
+import { PATHS } from "@/lib/paths";
+import { term } from "@/lib/ui";
 
 /**
  * One page per standout one-off.
@@ -54,17 +58,24 @@ export async function generateMetadata({
   const data = getVehicles();
   const entry = data.standout.find((each) => each.slug === slug);
 
-  if (!entry) return { title: "Not found", robots: { index: false } };
+  if (!entry) return { title: ui.notFound.title, robots: { index: false } };
 
-  const where = entry.location ?? entry.area ?? "a fixed spot";
+  const where = entry.location ?? entry.area ?? "un sitio fijo";
 
   return buildPageMetadata({
-    title: `GTA 6 ${entry.name} — Where to Find This Standout`,
+    /*
+     * "dónde está" rather than "dónde encontrar este standout": the longer
+     * phrasing hit 67 characters on "Wyman's '67 Dominator Buggy" and was
+     * the last title over the 65-character budget. It also reads better —
+     * a standout sits in one fixed place, so "where it is" is the honest
+     * verb where the base models get "dónde aparece".
+     */
+    title: `${entry.name} en GTA 6: dónde está este standout`,
     description:
-      `Where to find the ${entry.name} in GTA 6: ${where}` +
+      `Dónde está el ${entry.name} en GTA 6: ${where}` +
       (entry.area && entry.location ? `, ${entry.area}` : "") +
-      `. A standout one-off${entry.baseModel ? ` built on the ${entry.baseModel}` : ""} — ` +
-      `it does not count toward 100% completion.`,
+      `. Es un ejemplar único${entry.baseModel ? ` hecho sobre el ${entry.baseModel}` : ""}, ` +
+      `y no cuenta para el 100%.`,
     path: standoutHref(entry),
     // Every standout has a place and a source, so each page has something
     // worth finding. The base models are the ones that need a threshold.
@@ -95,50 +106,50 @@ export default async function StandoutPage({
 
   const faq = [
     {
-      q: `Where is the ${entry.name} in GTA 6?`,
+      q: `¿Dónde está el ${entry.name} en GTA 6?`,
       a:
         entry.location !== null
-          ? `${entry.location}${entry.area ? `, in ${entry.area}` : ""}. ` +
+          ? `${entry.location}${entry.area ? `, en ${entry.area}` : ""}. ` +
             (entry.locationAgreement === "one"
-              ? "Only one guide has published this spot, so treat it as a lead."
+              ? "Solo una guía ha publicado este sitio, así que tómalo como una pista."
               : entry.locationAgreement === "conflict"
-                ? "Guides disagree about where it is — every reported spot is listed above."
-                : "More than one guide reports the same spot.")
-          : `It is in ${entry.area ?? "the world"}, but no guide has published the exact spot.`,
+                ? "Las guías no coinciden en dónde está: arriba están todos los sitios reportados."
+                : "Más de una guía reporta el mismo sitio.")
+          : `Está en ${entry.area ?? "el mundo"}, pero ninguna guía ha publicado el sitio exacto.`,
     },
     {
-      q: `Does the ${entry.name} count toward 100%?`,
+      q: `¿El ${entry.name} cuenta para el 100%?`,
       a:
-        "No. Standout one-offs are tracked in their own tab. Only the 277 base models count " +
-        "toward the vehicle requirement, and that asks for 200 of them.",
+        "No. Los standout únicos se siguen en su propia pestaña. Para el " +
+        "requisito de vehículos solo cuentan los modelos base, y pide 200.",
     },
   ];
 
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehiculos" className="hover:text-ink">
-          Vehicles
+        <Link href={PATHS.vehicles} className="hover:text-ink">
+          {ui.nav.links.vehicles}
         </Link>{" "}
         /{" "}
-        <Link href="/coches-raros" className="hover:text-ink">
-          Standout one-offs
+        <Link href={PATHS.rareCars} className="hover:text-ink">
+          {ui.nav.links.rareCars}
         </Link>{" "}
         / <span className="text-ink">{entry.name}</span>
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 {entry.name}
+        {entry.name} en GTA 6
       </h1>
       <p className="mt-2 text-sm text-muted">
-        A standout one-off
-        {entry.manufacturer ? ` by ${entry.manufacturer}` : ""}
-        {entry.gameClass ? `, filed under ${entry.gameClass}` : ""}. It does
-        not count toward the 100% vehicle requirement.
+        Un standout único
+        {entry.manufacturer ? ` de ${entry.manufacturer}` : ""}
+        {entry.gameClass ? `, clasificado en ${entry.gameClass}` : ""}. No
+        cuenta para el requisito de vehículos del 100%.
       </p>
 
       <section className="mt-6 rounded-card border border-line bg-surface p-4">
-        <h2 className="text-base font-semibold text-ink">Where to find it</h2>
+        <h2 className="text-base font-semibold text-ink">Dónde encontrarlo</h2>
 
         {entry.area ? (
           <p className="mt-2 text-sm text-ink">
@@ -158,13 +169,13 @@ export default async function StandoutPage({
                       area already is the region, which it is for 14 of the
                       30 that resolve. */}
                   {mapArea.region === entry.area
-                    ? "see it on the map"
-                    : `see ${mapArea.region} on the map`}
+                    ? "verlo en el mapa"
+                    : `ver ${mapArea.region} en el mapa`}
                 </Link>
                 {mapArea.landmarks !== null ? (
                   <span className="text-muted">
                     {" "}
-                    ({mapArea.landmarks.toLocaleString("en-GB")} places marked)
+                    ({formatCount(mapArea.landmarks)} sitios marcados)
                   </span>
                 ) : null}
               </>
@@ -173,12 +184,13 @@ export default async function StandoutPage({
         ) : null}
 
         <p className="mt-1 text-sm text-ink">
-          {entry.location ?? "Exact spot not reported — only the area is known."}
+          {entry.location ??
+            "Sitio exacto sin reportar: solo se conoce la zona."}
         </p>
 
         {entry.access ? (
           <p className="mt-2 text-sm text-accent">
-            <span className="font-semibold">You will need: </span>
+            <span className="font-semibold">Vas a necesitar: </span>
             {entry.access}
           </p>
         ) : null}
@@ -187,7 +199,7 @@ export default async function StandoutPage({
           <p className="mt-2 text-xs text-muted">
             {agreementBlurb(entry.locationAgreement)}{" "}
             {entry.locationGuides.length > 0
-              ? `Reported by ${entry.locationGuides
+              ? `Lo reportan ${entry.locationGuides
                   .map((id) => guidesById.get(id)?.label ?? id)
                   .join(", ")}.`
               : ""}
@@ -196,7 +208,7 @@ export default async function StandoutPage({
 
         {entry.note ? (
           <p className="mt-2 text-xs text-muted">
-            <span className="font-semibold text-ink">Note: </span>
+            <span className="font-semibold text-ink">{ui.vehicles.note} </span>
             {entry.note}
           </p>
         ) : null}
@@ -205,7 +217,7 @@ export default async function StandoutPage({
           <span className="inline-flex rounded border border-line px-1.5 py-0.5 text-muted">
             {entry.locationAgreement
               ? agreementLabel(entry.locationAgreement)
-              : "Location not reported"}
+              : ui.agreement.notReported}
           </span>
         </p>
       </section>
@@ -215,41 +227,47 @@ export default async function StandoutPage({
         slug={entry.slug}
         name={entry.name}
         tabSlug={entry.tab}
-        tabName={tab?.name ?? "vehicles"}
+        tabName={tab?.name ?? term("vehicles").toLowerCase()}
       />
 
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Fact label="Tab" value={tab?.name ?? entry.tab} />
-        <Fact label="Kind" value={entry.gameClass ?? "Not stated"} />
-        <Fact label="Maker" value={entry.manufacturer ?? "Unbranded"} />
-        <Fact label="How you get it" value={entry.availability} />
+        <Fact label="Pestaña" value={tab?.name ?? entry.tab} />
+        <Fact label="Tipo" value={entry.gameClass ?? ui.common.unknown} />
+        <Fact
+          label="Fabricante"
+          value={entry.manufacturer ?? ui.vehicles.notBranded}
+        />
+        <Fact
+          label="Cómo se consigue"
+          value={availabilityLabel(entry.availability)}
+        />
       </dl>
 
       <section className="mt-8 text-sm">
-        <h2 className="text-base font-semibold text-ink">What it is built on</h2>
+        <h2 className="text-base font-semibold text-ink">Sobre qué está hecho</h2>
         {base ? (
           <p className="mt-2 text-muted">
-            A one-off version of the{" "}
+            Una versión única del{" "}
             <Link
               href={vehicleHref(base)}
               className="font-medium text-accent hover:underline"
             >
               {base.name}
             </Link>
-            . That base model is the one that counts toward 100% — scanning
-            this version does not.
+            . Ese modelo base es el que cuenta para el 100%; escanear esta
+            versión no.
           </p>
         ) : (
           <p className="mt-2 text-muted">
-            The guides do not say which year variant of the{" "}
-            {entry.manufacturer ?? "base model"} this is built on
-            {entry.note ? "" : ", so we have not picked one"}.
+            Las guías no dicen sobre qué variante de año del{" "}
+            {entry.manufacturer ?? "modelo base"} está hecho
+            {entry.note ? "" : ", así que no hemos elegido una"}.
             {entry.note ? ` ${entry.note}` : ""}
           </p>
         )}
       </section>
 
-      <Faq entries={faq} heading={`${entry.name} questions`} />
+      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: entry.name })} />
 
       <SubmitEvidence
         entityId={`standout-${entry.slug}`}
@@ -266,8 +284,8 @@ export default async function StandoutPage({
           <h2 className="text-section">
             {entry.area !== null &&
             related.every((other) => other.area === entry.area)
-              ? `Also around ${entry.area}`
-              : "More standout one-offs"}
+              ? `También por ${entry.area}`
+              : "Más standout únicos"}
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
             {related.map((other) => (
@@ -282,17 +300,17 @@ export default async function StandoutPage({
                   {other.name}
                 </Link>
                 <p className="mt-0.5 text-muted">
-                  {other.location ?? other.area ?? "Spot not reported"}
+                  {other.location ?? other.area ?? ui.agreement.notReported}
                 </p>
               </li>
             ))}
           </ul>
           <p className="mt-3 text-sm">
             <Link
-              href="/coches-raros"
+              href={PATHS.rareCars}
               className="font-medium text-accent hover:underline"
             >
-              All {data.standout.length} standout one-offs →
+              Los {data.standout.length} standout únicos →
             </Link>
           </p>
         </section>
@@ -302,8 +320,8 @@ export default async function StandoutPage({
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Vehicles", path: "/vehiculos" },
-          { name: "Standout", path: "/coches-raros" },
+          { name: ui.nav.links.vehicles, path: PATHS.vehicles },
+          { name: ui.nav.links.rareCars, path: PATHS.rareCars },
           { name: entry.name, path: standoutHref(entry) },
         ])}
       />

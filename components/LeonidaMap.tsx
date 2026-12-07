@@ -11,9 +11,20 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { clusterPoints } from "@/lib/cluster";
+import { formatCount } from "@/lib/locale";
 import { matchBoxedRegion, regionBox } from "@/lib/map-areas";
+import { PATHS, PENDING_PATHS } from "@/lib/paths";
 import boxes from "@/lib/region-boxes.json";
 import regionsData from "@/lib/regions-data.json";
+import {
+  fill,
+  mapCategoryLabel,
+  mapStatusLabel,
+  mapTypeLabel,
+  ui,
+} from "@/lib/ui";
+
+const COPY = ui.map;
 
 /**
  * The map of Leonida, with the landmarks on it.
@@ -98,11 +109,15 @@ function regionSlug(name: string): string | null {
   return REGION_PAGES.has(slug) ? slug : null;
 }
 
-/** Tidy "#gas" into "Gas stations" for a legend a person can read. */
-function label(key: string): string {
-  const words = key.replace(/[-_]/g, " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
+/*
+ * The legend's labels now come from the dictionary.
+ *
+ * What was here title-cased the dataset's own key -- "gas" became "Gas" -- so
+ * all 74 entries of the legend were English, in a language the source never
+ * wrote down. `mapCategoryLabel` and `mapTypeLabel` keep the title-casing as
+ * their fallback, because the dataset is fetched at runtime and can carry a
+ * key that did not exist when the dictionary was written.
+ */
 
 /**
  * Categories named in `?show=`, lower-cased and de-duplicated.
@@ -421,7 +436,7 @@ export function LeonidaMap() {
         });
 
         marker.bindTooltip(
-          `${group.count.toLocaleString("en-GB")} places — zoom in to separate them`,
+          fill(COPY.clusterTooltip, { count: formatCount(group.count) }),
         );
         marker.on("click", () => {
           map.current?.setView(at, zoom + 1);
@@ -450,17 +465,34 @@ export function LeonidaMap() {
 
       const where = [p.district, p.region].filter(Boolean).join(", ");
       const slug = p.region ? regionSlug(p.region) : null;
-      const tags = [...p.categories.map(label), ...p.types.map(label)];
+      const tags = [
+        ...p.categories.map(mapCategoryLabel),
+        ...p.types.map(mapTypeLabel),
+      ];
 
       marker.bindPopup(
         [
-          `<strong>${escapeHtml(p.name ?? "Unnamed landmark")}</strong>`,
+          `<strong>${escapeHtml(p.name ?? COPY.unnamed)}</strong>`,
           where ? `<br>${escapeHtml(where)}` : "",
           tags.length ? `<br><span>${escapeHtml(tags.join(" · "))}</span>` : "",
+          /*
+           * The doubt, in words rather than only as a hollow ring. The
+           * statuses are dataset keys too -- "may-not-exist" printed raw --
+           * so they go through the dictionary and come out lower-case,
+           * because they read inside a sentence.
+           */
           doubted
-            ? `<br><span>Recorded as ${escapeHtml(p.status.join(", "))} — treat it as unconfirmed.</span>`
+            ? `<br><span>${escapeHtml(
+                fill(COPY.recordedAs, {
+                  status: p.status.map(mapStatusLabel).join(", "),
+                }),
+              )}</span>`
             : "",
-          slug ? `<br><a href="/regions/${slug}">Open ${escapeHtml(p.region as string)} →</a>` : "",
+          slug
+            ? `<br><a href="${PENDING_PATHS.regions}/${slug}">${escapeHtml(
+                fill(COPY.openRegion, { name: p.region as string }),
+              )}</a>`
+            : "",
         ].join(""),
       );
 
@@ -503,6 +535,21 @@ export function LeonidaMap() {
     [visible],
   );
 
+  /*
+   * The largest descriptive type, for the sentence explaining why these start
+   * switched off. It was written as the literal "residential ... is 344
+   * markers", which is a claim about a dataset that a rebuild can change
+   * without anything failing. Today it resolves to the same pair.
+   */
+  const biggestType = useMemo(() => {
+    const entries = Object.entries(data?.types ?? {});
+    if (entries.length === 0) return { key: "", count: 0 };
+    const [key, count] = entries.reduce((best, entry) =>
+      entry[1] > best[1] ? entry : best,
+    );
+    return { key, count };
+  }, [data]);
+
   /* The controls, shared by the desktop sidebar and the mobile sheet. */
   const controls = (
     <>
@@ -510,8 +557,8 @@ export function LeonidaMap() {
         type="search"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
-        placeholder="Search by name, district or region"
-        aria-label="Search landmarks by name, district or region"
+        placeholder={COPY.searchPlaceholder}
+        aria-label={COPY.searchLabel}
         /* 16px minimum, or iOS Safari zooms the whole page on focus. */
         className="row-tap w-full rounded border border-line-strong bg-surface px-2.5 text-[16px]"
       />
@@ -525,50 +572,53 @@ export function LeonidaMap() {
             style={{ accentColor: "var(--accent)" }}
             className="size-4 cursor-pointer"
           />
-          Regions
+          {COPY.regions}
         </label>
         <button
           type="button"
           onClick={() => setActive(new Set(allKeys))}
           className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
         >
-          Show all
+          {COPY.showAll}
         </button>
         <button
           type="button"
           onClick={() => setActive(new Set())}
           className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
         >
-          Hide all
+          {COPY.hideAll}
         </button>
       </div>
 
       {data ? (
         <>
+          {/*
+            One sentence from the dictionary rather than four JSX fragments.
+            The <strong> went with them: it bolded whichever number happened
+            to come first in English, and the Spanish puts them in the same
+            order but cannot promise that of the next language.
+          */}
           <p className="mt-3 text-xs text-muted" aria-live="polite">
-            Showing{" "}
-            <strong className="text-ink">
-              {visible.length.toLocaleString("en-GB")}
-            </strong>{" "}
-            of {data.points.length.toLocaleString("en-GB")} landmarks
-            {doubted > 0 ? (
-              <>
-                {" "}
-                · {doubted.toLocaleString("en-GB")} unconfirmed, shown hollow
-              </>
-            ) : null}
+            {fill(COPY.showingOf, {
+              shown: formatCount(visible.length),
+              total: formatCount(data.points.length),
+            })}
+            {doubted > 0
+              ? fill(COPY.showingDoubted, { count: formatCount(doubted) })
+              : null}
           </p>
 
           <div className="mt-4">
             <h2 className="text-sm font-semibold">
-              Places ({Object.keys(data.categories).length})
+              {fill(COPY.placesHeading, {
+                count: formatCount(Object.keys(data.categories).length),
+              })}
             </h2>
-            <p className="mt-0.5 text-xs text-muted">
-              Tick a box to add it, or tap a name to show only that one.
-            </p>
+            <p className="mt-0.5 text-xs text-muted">{COPY.placesHint}</p>
             <Legend
               counts={data.categories}
               prefix="c"
+              labelFor={mapCategoryLabel}
               active={active}
               onToggle={toggle}
               onOnly={only}
@@ -577,15 +627,24 @@ export function LeonidaMap() {
 
           <div className="mt-4">
             <h2 className="text-sm font-semibold">
-              What the building is ({Object.keys(data.types).length})
+              {fill(COPY.typesHeading, {
+                count: formatCount(Object.keys(data.types).length),
+              })}
             </h2>
+            {/* The example and its size are read off the dataset. The
+                sentence used to name "residential" and claim 344 as a
+                literal, which is a number in prose that nothing recomputes
+                when the dataset is rebuilt. */}
             <p className="mt-0.5 text-xs text-muted">
-              Broader than the list above, and mostly off to begin with —
-              &ldquo;residential&rdquo; on its own is 344 markers.
+              {fill(COPY.typesHint, {
+                example: mapTypeLabel(biggestType.key),
+                count: formatCount(biggestType.count),
+              })}
             </p>
             <Legend
               counts={data.types}
               prefix="t"
+              labelFor={mapTypeLabel}
               active={active}
               onToggle={toggle}
               onOnly={only}
@@ -593,7 +652,9 @@ export function LeonidaMap() {
           </div>
         </>
       ) : (
-        !failed && <p className="mt-3 text-sm text-muted">Loading landmarks…</p>
+        !failed && (
+          <p className="mt-3 text-sm text-muted">{COPY.loadingLandmarks}</p>
+        )
       )}
     </>
   );
@@ -624,10 +685,14 @@ export function LeonidaMap() {
           {areaParam !== null ? (
             <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-card border border-accent/40 bg-surface-2 px-3 py-2 text-sm">
               <span className="text-ink">
-                Framed on <span className="font-semibold">{areaParam}</span>
+                {COPY.framedOn}{" "}
+                <span className="font-semibold">{areaParam}</span>
               </span>
-              <a href="/map" className="text-accent hover:underline">
-                Show all of Leonida
+              <a
+                href={PATHS.map}
+                className="text-accent hover:underline"
+              >
+                {COPY.showAllLeonida}
               </a>
             </div>
           ) : null}
@@ -639,14 +704,11 @@ export function LeonidaMap() {
                they have. */
             className="h-[70vh] min-h-80 w-full overflow-hidden rounded-card border border-line bg-surface-2 md:h-[calc(100dvh-9rem)]"
             role="application"
-            aria-label="Map of Leonida"
+            aria-label={COPY.appLabel}
           />
 
           {failed ? (
-            <p className="mt-2 text-sm text-muted">
-              The landmark data did not load, so the map is showing the regions
-              only. Reloading usually fixes it.
-            </p>
+            <p className="mt-2 text-sm text-muted">{COPY.failed}</p>
           ) : null}
 
           {/* Mobile: the control that opens the sheet. Kept under the map so
@@ -656,10 +718,12 @@ export function LeonidaMap() {
             onClick={() => setSheetOpen(true)}
             className="row-tap mt-3 flex w-full items-center justify-center gap-2 rounded border border-line-strong bg-surface px-3 text-sm font-medium text-ink md:hidden"
           >
-            Filters and search
+            {COPY.filtersAndSearch}
             {data ? (
               <span className="text-muted">
-                ({visible.length.toLocaleString("en-GB")} shown)
+                {fill(COPY.shownCount, {
+                  count: formatCount(visible.length),
+                })}
               </span>
             ) : null}
           </button>
@@ -679,19 +743,19 @@ export function LeonidaMap() {
         <div className="fixed inset-0 z-40 md:hidden">
           <button
             type="button"
-            aria-label="Close filters"
+            aria-label={COPY.closeFilters}
             onClick={() => setSheetOpen(false)}
             className="absolute inset-0 bg-bg/70"
           />
           <div className="absolute inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] max-h-[70dvh] overflow-y-auto rounded-t-card border-t border-line bg-surface p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display font-semibold">Filters</h2>
+              <h2 className="font-display font-semibold">{COPY.filters}</h2>
               <button
                 type="button"
                 onClick={() => setSheetOpen(false)}
                 className="row-tap rounded border border-line-strong px-3 text-sm text-ink"
               >
-                Done
+                {COPY.done}
               </button>
             </div>
             {controls}
@@ -700,7 +764,7 @@ export function LeonidaMap() {
       ) : null}
 
       <p className="mt-4 text-xs text-muted">
-        Landmark positions and tiles are published by the{" "}
+        {COPY.credit}{" "}
         <a
           href="https://map.gtadb.org"
           rel="nofollow noopener"
@@ -709,7 +773,7 @@ export function LeonidaMap() {
         >
           gtadb.org
         </a>{" "}
-        project under{" "}
+        {COPY.creditMiddle}{" "}
         <a
           href="https://creativecommons.org/licenses/by/4.0/"
           rel="noopener license"
@@ -718,11 +782,7 @@ export function LeonidaMap() {
         >
           CC BY 4.0
         </a>
-        , and self-hosted here. Region areas are derived from the same
-        coordinates, so they show roughly where a region sits rather than its
-        exact outline. Zoomed out, nearby places are grouped into a numbered
-        bubble; tap one to zoom in. Collectible pickups are not plotted: we do
-        not publish a location we cannot source.
+        {COPY.creditTail}
       </p>
     </div>
   );
@@ -731,12 +791,20 @@ export function LeonidaMap() {
 function Legend({
   counts,
   prefix,
+  labelFor,
   active,
   onToggle,
   onOnly,
 }: {
   counts: Record<string, number>;
   prefix: string;
+  /*
+   * Passed in rather than chosen from `prefix`, because the two lists draw
+   * from different dictionaries: a key like `fence` or `supermarket` is in
+   * both, and a lookup that guessed which one to use from a one-letter
+   * prefix would be a silent wrong answer rather than a type error.
+   */
+  labelFor: (key: string) => string;
   active: Set<string>;
   onToggle: (key: string) => void;
   onOnly: (key: string) => void;
@@ -745,7 +813,7 @@ function Legend({
     <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
       {Object.entries(counts).map(([key, count]) => {
         const id = `${prefix}:${key}`;
-        const name = label(key);
+        const name = labelFor(key);
         return (
           <li
             key={id}
@@ -763,7 +831,7 @@ function Legend({
             <button
               type="button"
               onClick={() => onOnly(id)}
-              title={`Show only ${name}`}
+              title={fill(COPY.showOnly, { name })}
               className="min-w-0 flex-1 cursor-pointer truncate text-left text-ink hover:underline"
             >
               {name}

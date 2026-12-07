@@ -10,6 +10,7 @@ import {
   regionBox,
   resolveMapArea,
 } from "@/lib/map-areas";
+import { PATHS } from "@/lib/paths";
 import type { VehiclesData } from "@/lib/types";
 
 /**
@@ -132,18 +133,27 @@ describe("how far it reaches", () => {
 });
 
 describe("the link itself", () => {
+  /*
+   * Built from PATHS.map rather than spelled out, because the route was
+   * spelled out here when it was renamed from /map to /mapa and all three of
+   * these failed at once. Two of them were the honest kind of failure -- the
+   * expectation was simply the old path -- but the third was not: the
+   * round-trip stripped a prefix that no longer matched, so every region came
+   * out as the whole URL and `matchBoxedRegion` returned null for all of
+   * them. A test that builds the prefix cannot drift out of step with it.
+   */
   it("points at the map with the region named", () => {
-    expect(mapAreaHref("Ambrosia")).toBe("/map?area=Ambrosia");
+    expect(mapAreaHref("Ambrosia")).toBe(`${PATHS.map}?area=Ambrosia`);
   });
 
   it("escapes a region with a space in it", () => {
-    expect(mapAreaHref("Vice City")).toBe("/map?area=Vice%20City");
+    expect(mapAreaHref("Vice City")).toBe(`${PATHS.map}?area=Vice%20City`);
   });
 
   it("round-trips through the parameter the map reads", () => {
     for (const region of boxedRegions()) {
       const param = decodeURIComponent(
-        mapAreaHref(region).replace("/map?area=", ""),
+        mapAreaHref(region).replace(`${PATHS.map}?area=`, ""),
       );
       expect(matchBoxedRegion(param), region).toBe(region);
     }

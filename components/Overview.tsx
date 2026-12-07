@@ -9,6 +9,11 @@ import {
   computeCompletion,
 } from "@/lib/completion";
 import type { CompletionGroupInput } from "@/lib/completion";
+import { formatCount } from "@/lib/locale";
+import { PENDING_PATHS } from "@/lib/paths";
+import { fill, ui } from "@/lib/ui";
+
+const COPY = ui.overview;
 
 export type OverviewCard = {
   href: string;
@@ -46,7 +51,7 @@ export function Overview({
           <div className="min-w-0 flex-1">
             <div
               role="progressbar"
-              aria-label="Overall completion of known items"
+              aria-label={ui.tracker.ariaOverall}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={overall.percent}
@@ -78,24 +83,35 @@ export function Overview({
              * faith. Every figure is derived, so they cannot drift apart.
              */}
             <p className="mt-2 text-sm text-muted">
-              {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-              items that count toward this number
+              {fill(COPY.countsToward, {
+                done: formatCount(overall.requiredCompleted),
+                total: formatCount(overall.requiredEffectiveTotal),
+              })}
             </p>
+            {/*
+              The reconciliation sentence, as one dictionary string rather
+              than four numbers stitched together in JSX. Spanish needs the
+              clause order changed -- "y por eso ninguno de los dos entra en
+              el porcentaje" cannot sit where the English "which is why" sits
+              -- and a sentence assembled from fragments cannot be reordered
+              by a translator at all.
+            */}
             <p className="mt-0.5 text-xs text-muted">
-              The Atlas catalogue holds{" "}
-              {overall.requiredEffectiveTotal +
-                overall.optionalEffectiveTotal +
-                overall.unclearCount}{" "}
-              items in total: these {overall.requiredEffectiveTotal}, plus{" "}
-              {overall.optionalEffectiveTotal} optional and{" "}
-              {overall.unclearCount} we cannot confirm count, which is why
-              neither is in the percentage. None of this is the game&apos;s
-              own 35-requirement checklist.{" "}
+              {fill(COPY.reconcile, {
+                all: formatCount(
+                  overall.requiredEffectiveTotal +
+                    overall.optionalEffectiveTotal +
+                    overall.unclearCount,
+                ),
+                required: formatCount(overall.requiredEffectiveTotal),
+                optional: formatCount(overall.optionalEffectiveTotal),
+                unclear: formatCount(overall.unclearCount),
+              })}{" "}
               <Link
-                href="/true-completion"
+                href={PENDING_PATHS.trueCompletion}
                 className="underline hover:text-ink"
               >
-                Why there are two numbers
+                {COPY.whyTwoNumbers}
               </Link>
               .
             </p>
@@ -119,7 +135,7 @@ export function Overview({
         {overall.provisional && overall.provisionalReasons.length > 0 ? (
           <details className="mt-3 text-xs">
             <summary className="row-tap flex cursor-pointer items-center text-muted">
-              Why this number is provisional
+              {COPY.whyProvisional}
             </summary>
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
               {overall.provisionalReasons.slice(0, 12).map((reason) => (
@@ -131,11 +147,11 @@ export function Overview({
 
         {overall.optionalEffectiveTotal > 0 ? (
           <p className="mt-3 text-sm text-muted">
-            Optional: {overall.optionalCompleted} of{" "}
-            {overall.optionalEffectiveTotal}{" "}
-            <span className="text-muted/70">
-              — never added to the main percentage
-            </span>
+            {fill(ui.tracker.optionalCount, {
+              done: formatCount(overall.optionalCompleted),
+              total: formatCount(overall.optionalEffectiveTotal),
+            })}{" "}
+            <span className="text-muted/70">{COPY.optionalNever}</span>
           </p>
         ) : null}
       </section>
@@ -171,8 +187,11 @@ export function Overview({
 
                 <p className="mt-2 text-xs text-muted">
                   {result.requiredEffectiveTotal === 0
-                    ? "Nothing confirmed yet — being mapped"
-                    : `${remaining} left of ${result.requiredEffectiveTotal}`}
+                    ? COPY.nothingConfirmed
+                    : fill(COPY.leftOf, {
+                        remaining: formatCount(remaining),
+                        total: formatCount(result.requiredEffectiveTotal),
+                      })}
                 </p>
 
                 {card.note ? (

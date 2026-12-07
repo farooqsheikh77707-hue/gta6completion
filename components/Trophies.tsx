@@ -26,6 +26,7 @@ import {
   needsVerificationBadge,
 } from "@/lib/types";
 import type { VerificationStatus } from "@/lib/types";
+import { fill, ui } from "@/lib/ui";
 
 /**
  * Trophies, tracked as their own system and reported out of 55.
@@ -60,7 +61,7 @@ export function Trophies({
   if (summary.total === 0) {
     return (
       <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-        The trophy list isn&rsquo;t published yet.
+        {ui.trophies.notPublished}
       </p>
     );
   }
@@ -77,7 +78,7 @@ export function Trophies({
           <div className="min-w-0 flex-1">
             <div
               role="progressbar"
-              aria-label="Trophies earned"
+              aria-label={ui.trophies.ariaEarned}
               aria-valuemin={0}
               aria-valuemax={summary.total}
               aria-valuenow={summary.earned}
@@ -91,8 +92,7 @@ export function Trophies({
               />
             </div>
             <p className="mt-1 text-xs text-muted">
-              trophies earned. Counted on its own — not part of the 100%
-              figure.
+              {ui.trophies.earnedSuffix}
             </p>
           </div>
         </div>
@@ -105,7 +105,8 @@ export function Trophies({
           ))}
           {summary.hiddenTotal > 0 ? (
             <li className="tabular-nums">
-              Hidden {summary.hiddenEarned}/{summary.hiddenTotal}
+              {ui.trophies.hiddenCount} {summary.hiddenEarned}/
+              {summary.hiddenTotal}
             </li>
           ) : null}
         </ul>
@@ -113,8 +114,9 @@ export function Trophies({
 
       {platinumDone ? null : (
         <p className="mb-4 rounded-lg border border-line bg-surface px-3 py-2 text-xs text-muted">
-          The platinum follows from earning the other {summary.total - 1}. It
-          ticks itself once they are all done.
+          {fill(ui.trophies.platinumFollows, {
+            count: String(summary.total - 1),
+          })}
         </p>
       )}
 
@@ -140,7 +142,8 @@ export function Trophies({
                   {TIER_LABEL[tier]}
                 </h3>
                 <span className="text-xs tabular-nums text-muted">
-                  {tierSummary?.earned ?? 0} of {tierSummary?.total ?? 0}
+                  {tierSummary?.earned ?? 0} {ui.common.of}{" "}
+                  {tierSummary?.total ?? 0}
                 </span>
               </header>
 
@@ -191,7 +194,9 @@ function TrophyRow({
             type="checkbox"
             checked={checked}
             disabled={derivedDone}
-            onChange={() => toggle(trophy.id, hiddenNow ? "Hidden trophy" : trophy.name)}
+            onChange={() =>
+              toggle(trophy.id, hiddenNow ? ui.trophies.hidden : trophy.name)
+            }
             style={{ accentColor: "var(--accent)" }}
             className="mt-0.5 size-5 shrink-0 cursor-pointer disabled:opacity-60"
           />
@@ -205,7 +210,7 @@ function TrophyRow({
                   checked && "text-muted line-through",
                 )}
               >
-                {hiddenNow ? "Hidden trophy" : trophy.name}
+                {hiddenNow ? ui.trophies.hidden : trophy.name}
               </span>
 
               <span className="flex flex-wrap items-center gap-1">
@@ -220,20 +225,21 @@ function TrophyRow({
                 {trophy.evidence && trophy.evidence.conflicts.length > 0 ? (
                   <ConflictBadge conflicts={trophy.evidence.conflicts} />
                 ) : null}
-                {derivedDone ? <Badge tone="accent">Earned</Badge> : null}
+                {derivedDone ? (
+                  <Badge tone="accent">{ui.trophies.earned}</Badge>
+                ) : null}
               </span>
             </span>
 
             {hiddenNow ? (
               <span className="mt-0.5 block text-xs text-muted/80">
-                Hidden in game, and usually a story moment. Reveal it only if
-                you don&rsquo;t mind knowing.
+                {ui.trophies.hiddenHelp}
               </span>
             ) : (
               <span className="mt-0.5 block text-xs text-muted">
                 {trophy.requirement ?? (
                   <span className="text-warn/90">
-                    No source states how this one unlocks.
+                    {ui.trophies.noSource}
                   </span>
                 )}
               </span>
@@ -245,7 +251,7 @@ function TrophyRow({
           <button
             type="button"
             onClick={() => setRevealed(true)}
-            aria-label="Reveal this hidden trophy"
+            aria-label={ui.trophies.reveal}
             className="row-tap w-11 shrink-0 border-l border-line text-muted transition-colors hover:bg-surface-2 hover:text-ink"
           >
             <span aria-hidden="true">👁</span>
@@ -271,12 +277,15 @@ function TrophyDetail({ row }: { row: RoadmapRow }) {
     <div className="border-t border-line/60 bg-surface-2/40 px-3 py-2 pl-11">
       {row.dependsOn && row.ask ? (
         <p className="text-[11px] text-muted">
-          Counted through <span className="text-ink">{row.dependsOn}</span> ·
-          trophy asks <span className="text-ink">{row.ask}</span>
+          {ui.trophies.countedThrough}{" "}
+          <span className="text-ink">{row.dependsOn}</span> ·{" "}
+          {ui.trophies.trophyAsks}{" "}
+          <span className="text-ink">{row.ask}</span>
           {row.hundredAsk ? (
             <>
-              {" "}
-              · 100% asks <span className="text-ink">{row.hundredAsk}</span>
+              {" · "}
+              {ui.trophies.hundredAsks}{" "}
+              <span className="text-ink">{row.hundredAsk}</span>
             </>
           ) : null}
           {row.demand ? (
@@ -297,7 +306,9 @@ function TrophyDetail({ row }: { row: RoadmapRow }) {
 
       {row.caveat ? (
         <p className="mt-1 text-[11px] text-muted/90">
-          <span className="font-semibold text-ink">Careful: </span>
+          <span className="font-semibold text-ink">
+            {ui.trophies.careful}{" "}
+          </span>
           {row.caveat}
         </p>
       ) : null}
@@ -311,11 +322,14 @@ function TrophyDetail({ row }: { row: RoadmapRow }) {
           )}
         >
           <span className="font-semibold">
+            {/* The third case is the one that matters: a warning attached to
+                a trophy is NOT the same as the trophy being missable, and
+                the wording has to keep saying so. */}
             {row.risk.level === "permanent"
-              ? "Can be missed: "
+              ? `${ui.trophies.canBeMissed} `
               : row.risk.level === "disputed"
-                ? "Sources disagree: "
-                : "Warned about, but not missable: "}
+                ? `${ui.badge.conflict}: `
+                : `${ui.trophies.warnedNotMissable} `}
           </span>
           {row.risk.note}
         </p>

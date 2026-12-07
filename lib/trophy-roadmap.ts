@@ -4,6 +4,20 @@ import { requirementSlug } from "./requirements";
 import type { Requirement, RequirementGroup } from "./requirements";
 import type { Trophy } from "./trophies";
 import type { TrackedGroup, TrackedItem } from "./types";
+import { formatCount } from "./locale";
+import { fill, ui } from "./ui";
+
+/*
+ * The roadmap's own strings.
+ *
+ * This file is a lib, which is why its English outlived the pages: the
+ * translated-file list that catches leftovers covers `app/` and
+ * `components/`, and `row.why`, `row.ask`, `row.dependsOn`, `row.outstanding`
+ * and every risk note are built here and rendered by Trophies.tsx and
+ * PlatinumRoadmap.tsx. Found by grepping for what those two components print,
+ * not by scanning this file.
+ */
+const COPY = ui.trophies.roadmap;
 
 /**
  * What stands between a player and each trophy, read off their own tracker.
@@ -73,23 +87,11 @@ export type TrophyDemand =
   /** No published total to compare against. */
   | "unknown";
 
-export const DEMAND_LABEL: Record<TrophyDemand, string> = {
-  "free-with-100": "Comes with 100%",
-  "same-as-100": "Same as 100%",
-  "beyond-100": "Extra work",
-  unknown: "Not comparable",
-};
+export const DEMAND_LABEL: Record<TrophyDemand, string> =
+  ui.trophies.demandLabel;
 
-export const DEMAND_HELP: Record<TrophyDemand, string> = {
-  "free-with-100":
-    "This trophy asks for fewer than the 100% checklist does, so you pass it on the way and never have to come back for it.",
-  "same-as-100":
-    "This trophy and the 100% checklist ask for the same number, so finishing one finishes the other.",
-  "beyond-100":
-    "This trophy asks for more than the 100% checklist does, so reaching 100% is not enough on its own.",
-  unknown:
-    "Nobody has published a total for this, so we cannot say whether 100% covers it.",
-};
+export const DEMAND_HELP: Record<TrophyDemand, string> =
+  ui.trophies.demandHelp;
 
 export function trophyDemand(
   need: number | null,
@@ -157,7 +159,10 @@ export type RoadmapContent = {
 function missionWhere(mission: TrackedItem): TrophyWhere {
   // Missions have their own pages, and that is where the walkthrough is, so a
   // trophy that depends on one should land on the steps rather than the index.
-  return { label: "Walkthrough", href: `/missions/${missionSlug(mission.id)}` };
+  return {
+    label: COPY.whereWalkthrough,
+    href: `/missions/${missionSlug(mission.id)}`,
+  };
 }
 
 /**
@@ -198,13 +203,13 @@ export function trophyTarget(
         caveat: tracks.caveat,
         demand: trophyDemand(need, requirement.required),
         where: {
-          label: "Enter your count",
+          label: COPY.whereEnterCount,
           href: `/requirements/${requirementSlug(requirement.id)}`,
         },
         category:
           category && category.guide.length > 0
             ? {
-                label: `${category.name} guide`,
+                label: fill(COPY.whereCategoryGuide, { name: category.name }),
                 href: groupHref(category.kind, category.slug),
               }
             : null,
@@ -225,18 +230,37 @@ export function trophyTarget(
         // there is no requirement to compare against.
         demand: group.requiredFor100 === false ? "beyond-100" : "unknown",
         where: {
-          label: `Tick them off`,
+          label: COPY.whereTickThem,
           href: groupHref(group.kind, group.slug),
         },
       };
     }
   }
 
-  const stated = trophy.requirement;
+  /*
+   * The English, deliberately — this is a parser, not a label.
+   *
+   * The three patterns below read the requirement prose to work out what a
+   * trophy actually points at: NUMBERED_CHAPTER turns "Complete Chapter 3"
+   * into ch03, NAMED_MISSION matches a mission by its title, FINAL_CHAPTER
+   * catches the last one. They are English patterns over English sentences.
+   *
+   * Translating `requirement` to Spanish took the resolved count from 26 of
+   * 55 straight to zero, and every mission and chapter trophy on the platinum
+   * roadmap quietly became "unfollowed" — the roadmap still rendered, just
+   * with nothing in it. tests/trophy-roadmap.test.ts caught it, which is the
+   * entire reason that file asserts the count rather than the shape.
+   *
+   * `requirementEn` holds the sentence these patterns were written for. This
+   * is the one place the English archive is load-bearing rather than merely
+   * kept for later: without it the mapping would have had to be re-derived by
+   * hand for all 26.
+   */
+  const stated = trophy.requirementEn ?? trophy.requirement;
   if (stated === null) {
     return {
       kind: "unfollowed",
-      why: "No source states how this one unlocks, so there is nothing to follow.",
+      why: COPY.whyNoSource,
     };
   }
 
@@ -276,16 +300,13 @@ export function trophyTarget(
   if (UNRESOLVED_LAST_MISSION.test(stated)) {
     return {
       kind: "unfollowed",
-      why:
-        "This names a character's last mission. Our mission list does not " +
-        "establish which one that is — the published order varies between " +
-        "playthroughs — so we do not point you at a guess.",
+      why: COPY.whyLastMission,
     };
   }
 
   return {
     kind: "unfollowed",
-    why: "A one-off feat with nothing to count, so you will know when you have done it.",
+    why: COPY.whyOneOff,
   };
 }
 
@@ -297,7 +318,7 @@ function chapterTarget(chapter: TrackedGroup): TrophyTarget {
     missionIds: chapter.items
       .filter((item) => item.status === "active")
       .map((item) => item.id),
-    where: { label: "Chapter walkthrough", href: "/missions" },
+    where: { label: COPY.whereChapterWalkthrough, href: "/missions" },
   };
 }
 
@@ -454,7 +475,11 @@ export function stepState(
         outstanding:
           left === 0
             ? null
-            : `${left} other ${left === 1 ? "trophy" : "trophies"} to go`,
+            : left === 1
+              ? COPY.outstandingOtherOne
+              : fill(COPY.outstandingOtherMany, {
+                  count: formatCount(left),
+                }),
         percent: others.length > 0 ? percentOf(have, others.length) : null,
         unfollowed: false,
       };
@@ -468,7 +493,10 @@ export function stepState(
         earned: earnedByHand || done,
         outstanding: done
           ? null
-          : `${total - met} of the ${total} requirements still to meet`,
+          : fill(COPY.outstandingRequirements, {
+              count: formatCount(total - met),
+              total: formatCount(total),
+            }),
         percent: total > 0 ? percentOf(met, total) : null,
         unfollowed: false,
       };
@@ -478,7 +506,7 @@ export function stepState(
       const done = spec.itemIds.every((id) => progress.checked.has(id));
       return {
         earned: earnedByHand || done,
-        outstanding: done ? null : "One mission to finish",
+        outstanding: done ? null : COPY.outstandingOneMission,
         percent: done ? 100 : 0,
         unfollowed: false,
       };
@@ -492,7 +520,10 @@ export function stepState(
         earned: earnedByHand || done,
         outstanding: done
           ? null
-          : `${total - have} of ${total} missions left in this chapter`,
+          : fill(COPY.outstandingChapterMissions, {
+              count: formatCount(total - have),
+              total: formatCount(total),
+            }),
         percent: total > 0 ? percentOf(have, total) : null,
         unfollowed: false,
       };
@@ -522,7 +553,10 @@ export function stepState(
         earned: earnedByHand || done,
         outstanding: done
           ? null
-          : `${(need - value).toLocaleString("en-GB")} more of ${need.toLocaleString("en-GB")}`,
+          : fill(COPY.outstandingMoreOf, {
+              remaining: formatCount(need - value),
+              total: formatCount(need),
+            }),
         percent: percentOf(value, need),
         unfollowed: false,
       };
@@ -537,7 +571,12 @@ export function stepState(
       const done = have >= need;
       return {
         earned: earnedByHand || done,
-        outstanding: done ? null : `${need - have} more of ${need}`,
+        outstanding: done
+          ? null
+          : fill(COPY.outstandingMoreOf, {
+              remaining: formatCount(need - have),
+              total: formatCount(need),
+            }),
         percent: percentOf(have, need),
         unfollowed: false,
       };
@@ -548,8 +587,7 @@ export function stepState(
         earned: earnedByHand,
         outstanding: earnedByHand
           ? null
-          : (options.unfollowedWhy ??
-            "Nothing in the tracker follows this one."),
+          : (options.unfollowedWhy ?? COPY.outstandingUnfollowed),
         percent: null,
         unfollowed: true,
       };
@@ -561,7 +599,7 @@ function unmeasured(earned: boolean): StepState {
     earned,
     outstanding: earned
       ? null
-      : "No published total, so we cannot say how far along you are",
+      : COPY.outstandingNoTotal,
     percent: null,
     unfollowed: false,
   };
@@ -677,9 +715,12 @@ export type RoadmapRow = {
   risk: TrophyRisk | null;
 };
 
-function plural(value: number, unit: string): string {
-  return `${value.toLocaleString("en-GB")} ${unit}`;
-}
+/*
+ * Replaced by a dictionary template. The old signature took an English unit
+ * word and glued it on with a space, which is the shape of a sentence this
+ * language does not build -- and it number-formatted as en-GB while the page
+ * around it was already printing Spanish grouping.
+ */
 
 export function roadmapRows(
   trophies: readonly Trophy[],
@@ -709,14 +750,17 @@ export function roadmapRows(
 
       switch (target.kind) {
         case "platinum":
-          return { ...base, dependsOn: "Every other trophy" };
+          return { ...base, dependsOn: COPY.dependsEveryOther };
 
         case "full-completion":
           return {
             ...base,
-            dependsOn: "The official 100% checklist",
-            ask: "All 35 requirements",
-            where: { label: "Open the checklist", href: "/gta-6-100-por-ciento" },
+            dependsOn: COPY.dependsChecklist,
+            ask: COPY.askAll35,
+            where: {
+              label: COPY.whereOpenChecklist,
+              href: "/gta-6-100-por-ciento",
+            },
           };
 
         case "mission":
@@ -725,7 +769,7 @@ export function roadmapRows(
             // The mission name is only safe to print where the mission itself
             // is not a spoiler; the roadmap shows the chapter otherwise.
             dependsOn: target.spoiler ? target.chapterName : target.missionName,
-            ask: "One mission",
+            ask: COPY.askOneMission,
             where: target.where,
           };
 
@@ -733,7 +777,9 @@ export function roadmapRows(
           return {
             ...base,
             dependsOn: target.chapterName,
-            ask: plural(target.missionIds.length, "missions"),
+            ask: fill(COPY.askMissions, {
+              count: formatCount(target.missionIds.length),
+            }),
             where: target.where,
           };
 
@@ -743,9 +789,9 @@ export function roadmapRows(
             dependsOn: target.requirement.name,
             ask:
               target.need === null
-                ? "Every one of them"
-                : target.need.toLocaleString("en-GB"),
-            hundredAsk: target.requirement.required.toLocaleString("en-GB"),
+                ? COPY.askEveryOne
+                : formatCount(target.need),
+            hundredAsk: formatCount(target.requirement.required),
             demand: target.demand,
             caveat: target.caveat,
             where: target.where,
@@ -758,8 +804,8 @@ export function roadmapRows(
             dependsOn: target.group.name,
             ask:
               target.need === null
-                ? "Every one of them"
-                : target.need.toLocaleString("en-GB"),
+                ? COPY.askEveryOne
+                : formatCount(target.need),
             hundredAsk: null,
             demand: target.demand,
             caveat: target.caveat,
@@ -808,22 +854,20 @@ export function trophyRisk(
     if (trophy.missable.permanent === true) {
       return {
         level: "permanent",
-        note: trophy.missable.doBefore ?? "Reported to be lost for good once the deadline passes.",
+        note: trophy.missable.doBefore ?? COPY.riskPermanentFallback,
       };
     }
     if (trophy.missable.permanent === null) {
       return {
         level: "disputed",
         note:
-          trophy.missable.dispute ??
-          "Guides contradict each other about whether this can be missed.",
+          trophy.missable.dispute ?? COPY.riskDisputedFallback,
       };
     }
     return {
       level: "recoverable",
       note:
-        trophy.missable.alternative ??
-        "There is a warning against this one, but it is reported recoverable.",
+        trophy.missable.alternative ?? COPY.riskRecoverableFallback,
     };
   }
 
@@ -842,13 +886,13 @@ export function trophyRisk(
   if (claim.permanent === true) {
     return {
       level: "permanent",
-      note: `The mission this depends on is reported permanently missable. ${claim.doBefore ?? ""}`.trim(),
+      note: `${COPY.riskMissionPermanent} ${claim.doBefore ?? ""}`.trim(),
     };
   }
   if (claim.permanent === null) {
     return {
       level: "disputed",
-      note: `Guides disagree about whether the mission this depends on can be lost. ${claim.dispute ?? ""}`.trim(),
+      note: `${COPY.riskMissionDisputed} ${claim.dispute ?? ""}`.trim(),
     };
   }
   return {
@@ -856,7 +900,7 @@ export function trophyRisk(
     // failing it rather than losing the chance at it, and saying the wrong one
     // is how a reader ends up restarting a playthrough they did not need to.
     level: "recoverable",
-    note: `The mission this depends on carries a missable warning, but it is reported recoverable — so the trophy is not missable. ${claim.alternative ?? ""}`.trim(),
+    note: `${COPY.riskMissionRecoverable} ${claim.alternative ?? ""}`.trim(),
   };
 }
 

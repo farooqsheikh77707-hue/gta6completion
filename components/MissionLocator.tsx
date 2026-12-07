@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import locations from "@/lib/mission-locations.json";
+import { PATHS } from "@/lib/paths";
 
 /**
  * A small map of Leonida with the places this mission names pinned on it.
@@ -171,7 +172,7 @@ export function MissionLocator({
             CC BY 4.0
           </a>
           .{" "}
-          <Link href="/map" className="underline hover:text-ink">
+          <Link href={PATHS.map} className="underline hover:text-ink">
             Open the full map
           </Link>
           .

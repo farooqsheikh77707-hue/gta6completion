@@ -10,11 +10,13 @@ import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { getCards, getManifest, getRequirementGroups } from "@/lib/content";
 import { cardTotals, trophyPlan } from "@/lib/cards";
+import { cardSetPath, PATHS, PENDING_PATHS } from "@/lib/paths";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
   nameListJsonLd,
 } from "@/lib/seo";
+import { ui } from "@/lib/ui";
 
 /**
  * The card hub: what the collection actually asks of you, then every set.
@@ -30,10 +32,10 @@ import {
 const REQUIRED_SETS = 15;
 const TROPHY_SETS = 3;
 
-const PATH = "/cartas";
+const PATH = PATHS.cards;
 
 function title(cards: number): string {
-  return `All ${cards} GTA 6 Collectible Cards — Locations & Checklist`;
+  return `Las ${cards} cartas coleccionables de GTA 6: ubicaciones y lista`;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,9 +44,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: title(totals.cards),
     description:
-      `Where to find every one of the ${totals.cards} collectible cards in GTA 6, ` +
-      `across all ${totals.sets} sets. Each location says how many guides agree on it, ` +
-      `and you only need ${REQUIRED_SETS} sets for 100%.`,
+      `Dónde encontrar cada una de las ${totals.cards} cartas coleccionables de GTA 6, ` +
+      `en los ${totals.sets} sets. Cada ubicación dice cuántas guías coinciden en ella, ` +
+      `y para el 100% solo necesitas ${REQUIRED_SETS} sets.`,
     path: PATH,
     // Earns indexing on its own: 480 locations, each one credited.
     indexable: totals.cards > 0,
@@ -63,68 +65,68 @@ export default async function CardsHubPage() {
 
   const faq = [
     {
-      q: "How many collectible cards are there in GTA 6?",
+      q: "¿Cuántas cartas coleccionables hay en GTA 6?",
       a:
-        `There are ${totals.cards} cards across ${totals.sets} sets. You do not need all of ` +
-        `them: 100% completion asks you to finish ${REQUIRED_SETS} sets, which can be done with ` +
-        `372 cards if you skip the right ones.`,
+        `Hay ${totals.cards} cartas repartidas en ${totals.sets} sets. No necesitas todas: ` +
+        `el 100% te pide terminar ${REQUIRED_SETS} sets, y eso se puede hacer con 372 cartas ` +
+        `si te saltas los correctos.`,
     },
     {
-      q: "Which card sets can I skip?",
+      q: "¿Qué sets de cartas puedo saltarme?",
       a:
-        "Three of the eighteen. Five sets hold 36 cards each — the largest there are — so " +
-        "finish any two of those five and drop the other three. The remaining thirteen sets " +
-        "have to be done whichever route you take.",
+        "Tres de los dieciocho. Cinco sets tienen 36 cartas cada uno, los más grandes que hay, " +
+        "así que termina dos cualesquiera de esos cinco y deja los otros tres. Los trece sets " +
+        "restantes hay que hacerlos por cualquier camino que elijas.",
     },
     {
-      q: "Can I sell a card without losing progress?",
+      q: "¿Puedo vender una carta sin perder progreso?",
       a:
-        "Yes. Selling a duplicate at a pawn shop keeps the credit in your collection and pays " +
-        "you for the card. There is also an exploration task, Pawn a Collectible Card, that " +
-        "needs exactly one card sold and no finished set.",
+        "Sí. Vender un duplicado en una casa de empeños mantiene el crédito " +
+        "en tu colección y encima te pagan por la carta. También hay una tarea de exploración, " +
+        "Pawn a Collectible Card, que pide vender exactamente una carta y ningún set terminado.",
     },
     {
-      q: "Are any collectible cards missable?",
+      q: "¿Se puede perder alguna carta coleccionable?",
       a:
         totals.missable === 0
-          ? "No card is known to be permanently missable."
-          : `${totals.missable === 1 ? "One card is" : `${totals.missable} cards are`} at risk. ` +
-            `Four sit in places that close during the story, but three of those four turn up ` +
-            `somewhere else afterwards, so only ${totals.missable} can actually be lost for the ` +
-            `playthrough.`,
+          ? "No se sabe de ninguna carta que se pueda perder para siempre."
+          : `${totals.missable === 1 ? "Hay una carta" : `Hay ${totals.missable} cartas`} en riesgo. ` +
+            `Cuatro están en sitios que se cierran durante la historia, pero tres de esas cuatro ` +
+            `aparecen en otro lugar después, así que en realidad solo ${totals.missable} se ` +
+            `pueden perder en esa partida.`,
     },
     {
-      q: "How do you know where the cards are?",
+      q: "¿Cómo sabéis dónde están las cartas?",
       a:
-        `Every location is compiled from published guides and credited on the card. ` +
-        `${totals.threePlus} of the ${totals.cards} are described the same way by three or more ` +
-        `guides, ${totals.two} by two and ${totals.one} by one. ${totals.conflicts} are ` +
-        `disputed, and those say so rather than picking a side.`,
+        `Cada ubicación se ha recopilado de guías publicadas y se acredita en la propia carta. ` +
+        `${totals.threePlus} de las ${totals.cards} las describen igual tres guías o más, ` +
+        `${totals.two} las describen dos y ${totals.one}, una sola. ${totals.conflicts} están ` +
+        `en disputa, y esas lo dicen en vez de que elijamos un bando.`,
     },
   ];
 
   return (
     <Container width="content">
       <h1 className="pt-6 text-page-title">
-        All {totals.cards} GTA 6 Collectible Cards
+        Las {totals.cards} cartas coleccionables de GTA 6
       </h1>
       <p className="mt-2 text-sm text-muted">
-        Where every card sits, how many guides agree on it, and which sets you
-        can skip. You need {REQUIRED_SETS} of the {totals.sets} sets for 100%
-        completion — not all {totals.cards} cards.
+        Dónde está cada carta, cuántas guías coinciden en ella y qué sets
+        puedes saltarte. Para el 100% necesitas {REQUIRED_SETS} de los{" "}
+        {totals.sets} sets, no las {totals.cards} cartas.
       </p>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Cards located" value={String(totals.cards)} />
+        <Stat label="Cartas localizadas" value={String(totals.cards)} />
         <Stat label="Sets" value={String(totals.sets)} />
         <Stat
-          label="Sets needed for 100%"
+          label="Sets que pide el 100%"
           value={String(requirement?.required ?? REQUIRED_SETS)}
         />
         <Stat
-          label="Cards on the short route"
+          label="Cartas por la ruta corta"
           value="372"
-          note="skipping three of the five biggest sets"
+          note="saltándote tres de los cinco sets más grandes"
         />
       </dl>
 
@@ -135,14 +137,15 @@ export default async function CardsHubPage() {
         guide.
       */}
       <div className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm">
-        <h2 className="font-semibold text-ink">How solid is this?</h2>
+        <h2 className="font-semibold text-ink">¿Qué respaldo tiene esto?</h2>
         <p className="mt-1 text-muted">
-          {totals.threePlus} of the {totals.cards} locations are described the
-          same way by three or more guides, {totals.two} by two, and{" "}
-          {totals.one} by a single guide. {totals.conflicts} are disputed and
-          show both reported spots. Nothing here says &ldquo;confirmed&rdquo;:
-          several guides agreeing is not several people checking, and we cannot
-          tell from the outside which it was.
+          {totals.threePlus} de las {totals.cards} ubicaciones las describen
+          igual tres guías o más, {totals.two} las describen dos y{" "}
+          {totals.one}, una sola. {totals.conflicts} están en disputa y
+          muestran los dos sitios reportados. Aquí no decimos de nada que esté
+          confirmado: que varias guías coincidan no es que varias personas lo
+          hayan comprobado, y desde fuera no podemos saber cuál de las dos
+          cosas pasó.
         </p>
       </div>
 
@@ -171,48 +174,49 @@ export default async function CardsHubPage() {
         than in the sentence.
       */}
       <section className="mt-10">
-        <h2 className="text-section">
-          The quickest trophy
-        </h2>
+        <h2 className="text-section">El trofeo más rápido</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted">
-          Don&rsquo;t Touch My Deck needs {TROPHY_SETS} finished sets, and they
-          all count toward the {REQUIRED_SETS} you need anyway. The cheapest
-          are{" "}
+          Don&rsquo;t Touch My Deck pide {TROPHY_SETS} sets terminados, y todos
+          cuentan igualmente para los {REQUIRED_SETS} que necesitas. Los más
+          baratos son{" "}
           {trophy.definite.map((set, index) => (
             <span key={set.slug}>
-              {index > 0 ? (index === trophy.definite.length - 1 ? " and " : ", ") : ""}
+              {index > 0 ? (index === trophy.definite.length - 1 ? " y " : ", ") : ""}
               <Link
-                href={`/cartas/${set.slug}`}
+                href={cardSetPath(set.slug)}
                 className="text-accent hover:underline"
               >
                 {set.name}
               </Link>{" "}
-              ({set.cards} cards)
+              ({set.cards} cartas)
             </span>
           ))}
           {trophy.choice.length > 0 ? (
             <>
-              , then any {trophy.chooseFromChoice === 1 ? "one" : trophy.chooseFromChoice} of
-              the {trophy.choice.length} sets holding {trophy.choice[0].cards}
+              , y luego{" "}
+              {trophy.chooseFromChoice === 1
+                ? "uno cualquiera"
+                : `${trophy.chooseFromChoice} cualesquiera`}{" "}
+              de los {trophy.choice.length} sets de {trophy.choice[0].cards}
             </>
           ) : null}
-          . That is{" "}
+          . Son{" "}
           <strong className="font-semibold text-ink">
-            {trophy.cards} cards
+            {trophy.cards} cartas
           </strong>{" "}
-          for a trophy, and every one of them counts toward 100% as well.
+          para un trofeo, y cada una cuenta también para el 100%.
         </p>
 
         {trophy.choice.length > 0 ? (
           <details className="mt-3 rounded-card border border-line bg-surface p-3 text-sm">
             <summary className="cursor-pointer font-medium text-ink">
-              The {trophy.choice.length} sets at {trophy.choice[0].cards} cards
+              Los {trophy.choice.length} sets de {trophy.choice[0].cards} cartas
             </summary>
             <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-muted">
               {trophy.choice.map((set) => (
                 <li key={set.slug}>
                   <Link
-                    href={`/cartas/${set.slug}`}
+                    href={cardSetPath(set.slug)}
                     className="text-accent hover:underline"
                   >
                     {set.name}
@@ -227,45 +231,43 @@ export default async function CardsHubPage() {
       <CardSetGrid sets={cards.sets} required={REQUIRED_SETS} />
 
       <section className="mt-10">
-        <h2 className="text-section">
-          Shortcuts worth having
-        </h2>
+        <h2 className="text-section">Atajos que vale la pena tener</h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-3">
           <ShortcutCard
-            href="/cartas/codigos-de-cajas-fuertes"
-            title="Cards in safes"
-            blurb={`${totals.safeCodes} published safe codes, and the other locked cards that need one.`}
+            href={PATHS.cardsSafeCodes}
+            title="Cartas en cajas fuertes"
+            blurb={`${totals.safeCodes} códigos publicados, y las demás cartas con candado que necesitan uno.`}
           />
           <ShortcutCard
-            href="/cartas/que-se-pueden-perder"
-            title="Cards you can miss"
-            blurb="The four time-limited spots, and which three come back afterwards."
+            href={PATHS.cardsMissable}
+            title="Cartas que puedes perder"
+            blurb="Los cuatro sitios con fecha límite, y cuáles tres vuelven a aparecer después."
           />
           <ShortcutCard
-            href="/cartas/mas-valiosas"
-            title="Dearest duplicates"
-            blurb={`What a pawn shop pays, for the ${totals.withPrice} cards where a guide published a figure.`}
+            href={PATHS.cardsMostValuable}
+            title="Los duplicados más caros"
+            blurb={`Lo que paga una casa de empeños, para las ${totals.withPrice} cartas con una cifra publicada.`}
           />
         </ul>
       </section>
 
       <section className="mt-10">
-        <h2 className="text-section">
-          Where these locations come from
-        </h2>
+        <h2 className="text-section">De dónde salen estas ubicaciones</h2>
+        {/* cards.provenance comes from the content files and is still
+            English. See the content-layer note in the project brief. */}
         <p className="mt-2 max-w-2xl text-sm text-muted">{cards.provenance}</p>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          The {cards.guides.length} publications credited across these pages:{" "}
-          {cards.guides.map((guide) => guide.label).join(", ")}.
+          Las {cards.guides.length} publicaciones que acreditamos en estas
+          páginas: {cards.guides.map((guide) => guide.label).join(", ")}.
         </p>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          The eighteen sets are also tracked as part of 100% completion, where
-          they count as finished sets rather than individual cards —{" "}
+          Los dieciocho sets también se siguen como parte del 100%, donde
+          cuentan como sets terminados y no como cartas sueltas:{" "}
           <Link
-            href="/collectibles/collectible-card-sets"
+            href={`${PENDING_PATHS.collectibles}/collectible-card-sets`}
             className="text-accent hover:underline"
           >
-            see the set-by-set breakdown
+            mira el desglose set a set
           </Link>
           .
         </p>
@@ -273,7 +275,7 @@ export default async function CardsHubPage() {
 
       {/* Faq renders its own FAQPage markup from this same array, so there is
           no second copy of it below. */}
-      <Faq entries={faq} heading="Questions people ask about the cards" />
+      <Faq entries={faq} heading="Preguntas frecuentes sobre las cartas" />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
@@ -285,7 +287,9 @@ export default async function CardsHubPage() {
           cards.sets.map((set) => set.name),
         )}
       />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Collectible cards", path: PATH }])} />
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: ui.nav.links.cards, path: PATH }])}
+      />
     </Container>
   );
 }

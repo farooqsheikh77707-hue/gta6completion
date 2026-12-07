@@ -172,7 +172,7 @@ export default function MissablesPage() {
             a: "More than one guide has to state it, and where they disagree it is published as disputed rather than resolved quietly. Nothing is listed here because a single source said so.",
           },
         ]}
-        heading="Questions about missable content"
+        heading="Preguntas sobre lo que se puede perder"
       />
 
       <MethodologySummary />

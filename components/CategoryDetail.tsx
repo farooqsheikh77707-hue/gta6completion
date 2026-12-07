@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PATHS } from "@/lib/paths";
 import { isCrossChecked } from "@/lib/types";
 import type { TrackedGroup } from "@/lib/types";
 
@@ -232,7 +233,7 @@ export function CategoryTracking({
           </span>
         </li>
         <li>
-          <Link href="/map" className="font-medium hover:text-accent">
+          <Link href={PATHS.map} className="font-medium hover:text-accent">
             4,102 places on the map
           </Link>
           <span className="text-muted">

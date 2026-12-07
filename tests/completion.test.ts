@@ -56,7 +56,9 @@ describe("effective total", () => {
     expect(result.requiredEffectiveTotal).toBe(12);
     expect(result.percent).toBe(25);
     expect(result.provisional).toBe(true);
-    expect(result.provisionalReasons.join(" ")).toContain("total not confirmed");
+    expect(result.provisionalReasons.join(" ")).toContain(
+      "el total todavía no está confirmado",
+    );
   });
 
   it("keeps a confirmed total of 100 when 70 items are entered", () => {
@@ -113,7 +115,9 @@ describe("requiredFor100: null", () => {
     const overall = computeCompletion([g], checkedSet("a"));
 
     expect(overall.label).toBe("provisional");
-    expect(overall.provisionalReasons.join(" ")).toContain("unclear if they count");
+    expect(overall.provisionalReasons.join(" ")).toContain(
+      "no se sabe si cuenta",
+    );
   });
 
   it("does not treat a null category as optional", () => {
@@ -299,7 +303,7 @@ describe("overall completion", () => {
     expect(overall.percent).toBe(0);
     expect(overall.label).toBe("provisional");
     expect(overall.provisionalReasons.join(" ")).toMatch(
-      /no required items are published/i,
+      /todavía no hay elementos obligatorios publicados/i,
     );
   });
 

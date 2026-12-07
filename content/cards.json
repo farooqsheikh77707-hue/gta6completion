@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-02",
+  "builtAt": "2026-12-07",
   "note": "Every collectible card in GTA 6, with where each one sits and how well that location is corroborated. Generated from data/cards/*.csv by scripts/build-cards.ts — edit the CSVs, never this file.",
-  "provenance": "Locations are compiled from the published guides listed in `guides` and credited per card. The wording is ours; the observations are theirs. `agreement` records how many of those guides say the same thing, and nothing here claims the guides investigated independently of one another — several launch-week checklists plausibly restate each other, which is why three agreeing is reported as three agreeing and not as proof. Prices are only present where a guide published one; 388 of the 480 cards have no reported price and say so.",
+  "provenance": "Las ubicaciones están recopiladas de las guías publicadas que figuran en `guides`, y se acreditan carta por carta. La redacción es nuestra; las observaciones son suyas. `agreement` registra cuántas de esas guías dicen lo mismo, y nada de esto da por hecho que lo comprobaran por separado: varias listas de la semana del lanzamiento podrían estar repitiéndose entre ellas, y por eso decimos que tres coinciden en vez de decir que está demostrado. Los precios solo están donde una guía ha publicado uno; 388 de las 480 cartas no tienen precio reportado, y lo dicen en vez de inventarlo.",
   "videoNote": "data/cards/videos.csv holds a candidate YouTube walkthrough per set. None is published yet: the CSV's own status column says to verify the embed and its timestamps first, and the channel behind each video could not be confirmed, so crediting a creator would be guesswork. Nothing is embedded until both are settled.",
-  "defaultAvailability": "Available after 'Gone Fishing' (Chapter 1)",
+  "defaultAvailability": "Disponible después de 'Gone Fishing' (capítulo 1)",
   "guides": [
     {
       "id": "bloxodes",
@@ -169,7 +169,7 @@
           "location": "White house on Glenwood Avenue: bottom shelf of the cabinet in the detached garage",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Also spelled Wordsworth",
+          "note": "También se escribe Wordsworth",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -200,7 +200,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -227,7 +227,7 @@
           "location": "Blue house on Northbrook Drive: on the kitchen fridge. Alternate: open yellow box on a Key Lento waterfront porch",
           "safeLocation": null,
           "agreement": "two",
-          "note": "Earlier 'locked box near Gellhorn Speedway helipad' report is not supported by the full guides",
+          "note": "El informe anterior de una caja cerrada junto al helipuerto de Gellhorn Speedway no lo respaldan las guías completas",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -375,7 +375,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -433,7 +433,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 1200,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -623,7 +623,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 500,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -655,7 +655,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 800,
-          "priceNote": "reported by 3 guides",
+          "priceNote": "reportado por 3 guías",
           "priceGuides": [
             "gta6-heists",
             "keengamer",
@@ -713,7 +713,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 1800,
-          "priceNote": "reported by 3 guides",
+          "priceNote": "reportado por 3 guías",
           "priceGuides": [
             "gta6-heists",
             "keengamer",
@@ -745,7 +745,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 2700,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -803,7 +803,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 2600,
-          "priceNote": "reported by 3 guides",
+          "priceNote": "reportado por 3 guías",
           "priceGuides": [
             "gta6-heists",
             "keengamer",
@@ -1031,10 +1031,10 @@
           "location": "Starlet Motel laundry room, on the washing machine (before 'Checking Out'). Alternate: magazine in the southern lifeguard booth, Washington Beach",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Has a backup spot - not missable",
+          "note": "Tiene un sitio alternativo: no se puede perder",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -1044,7 +1044,7 @@
           ],
           "safeCode": null,
           "availability": {
-            "note": "Starlet Motel spot: collect during Chapter 2 (before 'Checking Out')",
+            "note": "Sitio del Starlet Motel: cógela en el capítulo 2 (antes de 'Checking Out')",
             "safeNote": null
           },
           "guides": [
@@ -1083,7 +1083,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -1270,10 +1270,10 @@
           "location": "Dynamix Fitness: purple bench in the back hallway by the showers",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier sources called this 'Standard' - it is the Teal card",
+          "note": "Fuentes anteriores la llamaban 'Standard': es la carta Teal",
           "safeNote": null,
           "sellPrice": 115,
-          "priceNote": "reported by 3 guides",
+          "priceNote": "reportado por 3 guías",
           "priceGuides": [
             "gta6-heists",
             "keengamer",
@@ -1303,10 +1303,10 @@
           "location": "Royal Bay Marina: safe in the upstairs office",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Open with the combination or sticky bombs",
+          "note": "Ábrela con la combinación o con bombas adhesivas",
           "safeNote": null,
           "sellPrice": 4800,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -1339,7 +1339,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": null,
-          "priceNote": "conflict: $6,000 per gta6encyclopedia; gta6heists says up to $8,500",
+          "priceNote": "conflicto: $6,000 según gta6encyclopedia; gta6heists dice hasta $8,500",
           "priceGuides": [
             "gta6-encyclopedia"
           ],
@@ -1368,10 +1368,10 @@
           "location": "Apollo Aggregates on Calderone Avenue: safe on the filing cabinets",
           "safeLocation": null,
           "agreement": "two",
-          "note": "One source placed it in a Hamlet drug warehouse - not supported",
+          "note": "Una fuente la situaba en un almacén de droga de Hamlet; sin respaldo",
           "safeNote": null,
           "sellPrice": 6000,
-          "priceNote": "conflict: another guide gives $6,000 for the Gold card instead",
+          "priceNote": "conflicto: otra guía da $6,000 para la carta Gold",
           "priceGuides": [
             "gta6-heists"
           ],
@@ -1457,7 +1457,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 700,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -1679,10 +1679,10 @@
           "location": "Wash House laundromat: storage room, drop in through the roof hole; shelf corner",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Resolves the earlier conflict - it's the Belville laundromat",
+          "note": "Esto resuelve el conflicto anterior: es la lavandería de Belville",
           "safeNote": null,
           "sellPrice": 60,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -1849,7 +1849,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 500,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -1930,7 +1930,7 @@
           "location": "Cream villa garage: on a poster on the floor",
           "safeLocation": null,
           "agreement": "one",
-          "note": "Source puts Dusty Pink and Green in the same garage - check",
+          "note": "La fuente pone Dusty Pink y Green en el mismo garaje; está sin comprobar",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -2007,10 +2007,10 @@
           "location": "Grand Majestic Aparthotel: bookshelf by the kitchenette",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier sources misnamed him 'Tusi Taufua'",
+          "note": "Fuentes anteriores lo llamaban por error 'Tusi Taufua'",
           "safeNote": null,
           "sellPrice": 130,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -2116,7 +2116,7 @@
           "location": "Southernmost storage unit in south Ocean Beach: locked safe on a filing cabinet",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier sources misnamed him 'Makeek River'",
+          "note": "Fuentes anteriores lo llamaban por error 'Makeek River'",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -2198,7 +2198,7 @@
           "location": "Rockridge: under a bench on the elevated walkway between Fleeca Field and the train station",
           "safeLocation": null,
           "agreement": "conflict",
-          "note": "CONFLICT: two other sources say the roof of the Port Gellhorn drive-in theatre",
+          "note": "CONFLICTO: otras dos fuentes dicen que está en el tejado del autocine de Port Gellhorn",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -2314,7 +2314,7 @@
           "location": "Raggity field, west Port Gellhorn: top row of the eastern bleachers, by a backpack",
           "safeLocation": null,
           "agreement": "conflict",
-          "note": "CONFLICT: older source says a yellow SCOOP container west of Roval Jewelry (Vice City)",
+          "note": "CONFLICTO: una fuente más antigua dice que está en un contenedor SCOOP amarillo al oeste de Roval Jewelry (Vice City)",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -2650,10 +2650,10 @@
           "location": "Adella Whittaker Condominium, 5th-floor south-east flat: desk in the storage closet",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier sources called it Pink",
+          "note": "Fuentes anteriores la llamaban Pink",
           "safeNote": null,
           "sellPrice": 840,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -2712,7 +2712,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 1350,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -2820,10 +2820,10 @@
           "location": "Red-and-grey mobile home opposite The Rusty Anchor: TV stand",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Also listed as Lupin de Juarez",
+          "note": "También aparece como Lupin de Juarez",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -2954,7 +2954,7 @@
           "location": "By a grave next to a potted plant",
           "safeLocation": null,
           "agreement": "one",
-          "note": "Location text unclear in source - check",
+          "note": "El texto de la ubicación no está claro en la fuente; está sin comprobar",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3180,10 +3180,10 @@
           "location": "Blue apartment building on Longship Drive: ledge behind it",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier source called it Blue",
+          "note": "Una fuente anterior la llamaba Blue",
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -3320,10 +3320,10 @@
           "location": "Yellow phone cabinet on the back wall of the Cellerica warehouse, east of Brilliant Cuts. Second copy: under the chair on a red-and-white mobile-home porch off Seabell Avenue, Watson Bay",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Two spawn spots - resolves the earlier 4-way conflict",
+          "note": "Dos sitios donde aparece; esto resuelve el conflicto anterior a cuatro bandas",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -3420,7 +3420,7 @@
           "location": "Port VC Terminal E baggage room: on the large wooden table (passed during 'Doggie Bag', Chapter 5)",
           "safeLocation": "Port VC Terminal E baggage room: on the large wooden table — you walk past it during a Chapter 5 story mission",
           "agreement": "three-plus",
-          "note": "Grab it during the mission - later access unclear",
+          "note": "Cógela durante la misión; no está claro si se puede entrar después",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3430,8 +3430,8 @@
           ],
           "safeCode": null,
           "availability": {
-            "note": "Collect during Chapter 5 mission 'Doggie Bag'",
-            "safeNote": "Collect during a Chapter 5 story mission — it cannot be picked up on free roam"
+            "note": "Recógela durante la misión 'Doggie Bag' (capítulo 5)",
+            "safeNote": "Recógela durante una misión de la historia del capítulo 5: no se puede coger en modo libre"
           },
           "guides": [
             "the-click",
@@ -3454,7 +3454,7 @@
           "location": "Ground by the North Vice Avenue bus stop bench. Second copy: box in a garage in central Key Lento",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Two spawn spots",
+          "note": "Dos sitios donde aparece",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3525,7 +3525,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 1000,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -3610,7 +3610,7 @@
           "location": "White villa on Caravel Court: garage worktop",
           "safeLocation": null,
           "agreement": "two",
-          "note": "gtabase puts a Navy Blue Mario Rugama in a Waning Sands garage - check",
+          "note": "gtabase pone un Mario Rugama Navy Blue en un garaje de Waning Sands; está sin comprobar",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3664,7 +3664,7 @@
           "location": "Market entrance in Emerald Springs: desk beside the radio",
           "safeLocation": null,
           "agreement": "conflict",
-          "note": "CONFLICT: theclick says the east table of the Tisha-Wocka Flea Market, Balsero",
+          "note": "CONFLICTO: theclick dice que está en la mesa este del Tisha-Wocka Flea Market, Balsero",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3694,7 +3694,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -3788,7 +3788,7 @@
           "location": "LTD on Cicada Ave: employee break room (on the microwave)",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier source called it Blue",
+          "note": "Una fuente anterior la llamaba Blue",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3873,7 +3873,7 @@
           "location": "Tan waterfront house on Catalan Blvd: L-shaped couch on the upper rear balcony. Second copy: box in the building south of The Rusty Anchor, Key Lento",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Two spawn spots",
+          "note": "Dos sitios donde aparece",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -3944,7 +3944,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 800,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -4163,7 +4163,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 3150,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -4225,7 +4225,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 225,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -4362,7 +4362,7 @@
           "location": "Lock 'N' Store under the I-97 bridge: shelf in unit 10",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier described as a garage full of sneaker boxes",
+          "note": "Antes se describía como un garaje lleno de cajas de zapatillas",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -4418,7 +4418,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -4483,7 +4483,7 @@
           "location": "Ajax Gym on Vickery Drive: corkboard in the staff corridor behind the treadmills",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources call it Red",
+          "note": "Fuentes más antiguas la llaman Red",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -4647,7 +4647,7 @@
           "location": "Billboard at NW 9th St & NW 5th St: corner of the catwalk",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "gtabase calls it the Alpha Sports sign",
+          "note": "gtabase lo llama el cartel de Alpha Sports",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -4733,7 +4733,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -4816,7 +4816,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -4848,7 +4848,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -5071,7 +5071,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 3150,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -5138,7 +5138,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 1800,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -5497,7 +5497,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 225,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -5581,10 +5581,10 @@
           "location": "Wooden house on Seabell Ave: patio bench by the garden gnome",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "gta6heists calls it Blue",
+          "note": "gta6heists la llama Blue",
           "safeNote": null,
           "sellPrice": 660,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -5744,10 +5744,10 @@
           "location": "Starlet Motel kitchen fridge (before 'Checking Out', Ch 2). Second copy reported: bench edge in a baseball dugout in west Ambrosia",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Ambrosia backup is reported but unconfirmed - grab it at the motel to be safe",
+          "note": "El sitio alternativo de Ambrosia está reportado pero sin confirmar; cógela en el motel para ir sobre seguro",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -5758,7 +5758,7 @@
           ],
           "safeCode": null,
           "availability": {
-            "note": "Starlet Motel spot: collect during Chapter 2 (before 'Checking Out')",
+            "note": "Sitio del Starlet Motel: cógela en el capítulo 2 (antes de 'Checking Out')",
             "safeNote": null
           },
           "guides": [
@@ -5793,10 +5793,10 @@
           "location": "Hamlet Car Wash on Vine Street: side of the staff-room fridge",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Resolves the conflict - the 'trailer on tracks' report is wrong",
+          "note": "Esto resuelve el conflicto: el informe del trailer sobre las vías está mal",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -6146,7 +6146,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported by 3 guides",
+          "priceNote": "reportado por 3 guías",
           "priceGuides": [
             "gta6-heists",
             "keengamer",
@@ -6203,7 +6203,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 300,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -6342,7 +6342,7 @@
           "access": [
             "safe"
           ],
-          "safeCode": "4242 (reported)",
+          "safeCode": "4242 (reportado)",
           "availability": null,
           "guides": [
             "the-click"
@@ -6364,7 +6364,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -6392,7 +6392,7 @@
           "location": "Locked storage unit behind Tropical Thrift on Del Rio Blvd: back shelf",
           "safeLocation": null,
           "agreement": "one",
-          "note": "Older source: 'locked building NW of Aunt Zola's Soul Food' - may be the same spot",
+          "note": "Fuente más antigua: un edificio cerrado al noroeste de Aunt Zola's Soul Food; puede que sea el mismo sitio",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -6444,7 +6444,7 @@
           "location": "Brock's Antiques: clipboard on the staff-room wall",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources: office in an empty building west of Roval Jewelry - same area",
+          "note": "Fuentes más antiguas: una oficina en un edificio vacío al oeste de Roval Jewelry; la misma zona",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -6615,7 +6615,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -6647,7 +6647,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 1350,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -6734,7 +6734,7 @@
           "location": "Party house on north Dolphin Drive (by the Corsair Key bridge): on the bathroom toilet",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier 'garage keypad 092319' detail refers to a car in the same house",
+          "note": "El dato anterior del teclado de garaje 092319 se refiere a un coche de la misma casa",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -6763,10 +6763,10 @@
           "location": "Vice City Parking garage on SW 7th Ave: holder at the chess table",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "gta6heists calls it Red",
+          "note": "gta6heists la llama Red",
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -6796,7 +6796,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 400,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -7008,7 +7008,7 @@
           "location": "Vice Seven Condominiums gym: bench in the south locker room",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources call it Red",
+          "note": "Fuentes más antiguas la llaman Red",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -7202,10 +7202,10 @@
           "location": "Inside the disused railway boxcar in the south corner of Breakwater Quarry",
           "safeLocation": null,
           "agreement": "two",
-          "note": "One source said 'trailer on the tracks, North Mariana County'",
+          "note": "Una fuente hablaba de un trailer sobre las vías, en North Mariana County",
           "safeNote": null,
           "sellPrice": 75,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -7231,7 +7231,7 @@
           "location": "Wooden bleachers beside the backyard wrestling ring behind the green-and-white house on Grisette Avenue",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Same spot as the Luchador Mask. Earlier 'garage NW of Xero Food Mart' report is not supported by any full guide",
+          "note": "En el mismo sitio que la Luchador Mask. El informe anterior de un garaje al noroeste de Xero Food Mart no lo respalda ninguna guía completa",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -7287,10 +7287,10 @@
           "location": "North island of Watson Bay: under the red stilt house, beside a punching bag",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "One source placed it in a phone box on the Badger R&D Tower in Key Lento - not supported by full guides",
+          "note": "Una fuente la situaba en una cabina de teléfono de la Badger R&D Tower, en Key Lento; las guías completas no lo respaldan",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -7320,10 +7320,10 @@
           "location": "Yellow box on the back deck of a house just north of Pay 'n' Spray - Grayson. Second copy: inside the mouth of a headless alligator in a shack NE of the Manatee Motel, Grassrivers",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Two spawn spots - either counts",
+          "note": "Dos sitios donde aparece; vale cualquiera de los dos",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -7424,10 +7424,10 @@
           "location": "Northwest Watson Bay: on a ledge under the waterfront crane, near a ladder",
           "safeLocation": null,
           "agreement": "two",
-          "note": "One source said 'rusted tower'",
+          "note": "Una fuente hablaba de una torre oxidada",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -7658,7 +7658,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 2700,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -7688,7 +7688,7 @@
           "location": "Abandoned house on Farmers Walk: storage cabinet in the barn-style garage",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older source: small garage NW of South Vice-Dale County - likely wrong",
+          "note": "Fuente más antigua: garaje pequeño al noroeste de South Vice-Dale County; probablemente mal",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -7767,7 +7767,7 @@
           "location": "Empty tank on Chestnut Drive: on the metal latch inside",
           "safeLocation": null,
           "agreement": "two",
-          "note": "Route into the tank not fully confirmed",
+          "note": "Cómo se entra al tanque no está del todo confirmado",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -7794,7 +7794,7 @@
           "location": "Neon garage full of robots NE of Stockyard Speedshop: back table",
           "safeLocation": null,
           "agreement": "conflict",
-          "note": "CONFLICT: showgamer says under a mannequin's hand on a trash can outside a shop in east Salton (theclick lists Salton as a less certain alternate)",
+          "note": "CONFLICTO: showgamer dice que está bajo la mano de un maniquí, sobre un cubo de basura a la puerta de una tienda en el este de Salton (theclick pone Salton como alternativa menos segura)",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -7935,7 +7935,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 300,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -8048,7 +8048,7 @@
           "location": "Big House Storage rooftop: phone box by the stairwell door. Second copy: lower centre roof/terrace of Harmony Plaza, south Ocean Beach",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Two spawn spots",
+          "note": "Dos sitios donde aparece",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -8205,7 +8205,7 @@
           "location": "Agricore mining tower: under a chair on the landing outside the door at the top of the stairs. Also reported: yellow phone box on Draper Island; rooftop west of Cafe Orquidea, Ocean Beach",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Several spawn spots reported",
+          "note": "Se han reportado varios sitios donde aparece",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -8364,7 +8364,7 @@
           "location": "Xero gas station in north La Perle: corkboard in the staff kitchenette at the back",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Earlier report of Daisy on a roof by the Key Lento R&D Tower is wrong - that tower holds Thelma",
+          "note": "El informe anterior que ponía a Daisy en un tejado junto a la R&D Tower de Key Lento está mal: en esa torre está Thelma",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -8394,10 +8394,10 @@
           "location": "Delights Cabaret: seat of the small booth on the east wall past the stage",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "If the club is closed after Chapter 2, return when it reopens",
+          "note": "Si el club está cerrado después del capítulo 2, vuelve cuando reabra",
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -8405,7 +8405,7 @@
           "access": [],
           "safeCode": null,
           "availability": {
-            "note": "Delights Cabaret: Chapter 2, or after it reopens",
+            "note": "Delights Cabaret: capítulo 2, o después de que reabra",
             "safeNote": null
           },
           "guides": [
@@ -8428,7 +8428,7 @@
           "location": "Delights Cabaret restroom: on the counter",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Appears only after helping the dancers in 'Afternoon Delight' (Ch 2) and getting the reopening text in Ch 3",
+          "note": "Solo aparece después de ayudar a las bailarinas en 'Afternoon Delight' (cap. 2) y de recibir el mensaje de reapertura en el cap. 3",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -8436,7 +8436,7 @@
           "access": [],
           "safeCode": null,
           "availability": {
-            "note": "Appears after 'Afternoon Delight' (Ch 2) + reopening text (Ch 3)",
+            "note": "Aparece después de 'Afternoon Delight' (cap. 2) y del mensaje de reapertura (cap. 3)",
             "safeNote": null
           },
           "guides": [
@@ -8656,7 +8656,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 20,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -8717,7 +8717,7 @@
           "location": "Starlet Motel office bathroom, on the floor by the toilet (Chapter 2). If missed: under the blue patio chair by the skylight on the highest Southside apartment roof, SW 10th Ave & SW 11th St",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "NOT missable - has a backup spot after Chapter 2",
+          "note": "NO se puede perder: tiene un sitio alternativo después del capítulo 2",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -8728,7 +8728,7 @@
           ],
           "safeCode": null,
           "availability": {
-            "note": "Starlet Motel spot: collect during Chapter 2 (before 'Checking Out')",
+            "note": "Sitio del Starlet Motel: cógela en el capítulo 2 (antes de 'Checking Out')",
             "safeNote": null
           },
           "guides": [
@@ -8771,7 +8771,7 @@
           "location": "Island compound in NW Pelican Valley / Gullet Marsh: shelf at the back of the north shed",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources call it Red",
+          "note": "Fuentes más antiguas la llaman Red",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -8852,7 +8852,7 @@
           "location": "Tyrone's apartment building: railing on the south-west roof",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources call it Red",
+          "note": "Fuentes más antiguas la llaman Red",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -9173,7 +9173,7 @@
           "location": "Mobile home in north Port Gellhorn: bottom dresser drawer",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources: coastal trailer south of the Kolt stash house",
+          "note": "Fuentes más antiguas: un trailer en la costa, al sur de la casa de alijo de Kolt",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -9334,7 +9334,7 @@
           "location": "House in west Belville (northern row): under a mannequin's hand on the workbench",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources split this into Red and Deep Red Malena cards in Belville - check",
+          "note": "Fuentes más antiguas la dividían en dos cartas de Malena, Red y Deep Red, en Belville; está sin comprobar",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -9444,7 +9444,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -9760,7 +9760,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9786,10 +9786,10 @@
           "location": "The Rusty Anchor bar: men's restroom toilet",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Also spelled Amie",
+          "note": "También se escribe Amie",
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9818,7 +9818,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 175,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9846,7 +9846,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9878,7 +9878,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9908,7 +9908,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 175,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9936,7 +9936,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9965,7 +9965,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -9995,7 +9995,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 175,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10023,7 +10023,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 200,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10051,10 +10051,10 @@
           "location": "Leonida Industrial Services tower: on the roof",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "playcentral places it near Breakwater Quarry",
+          "note": "playcentral la sitúa cerca de Breakwater Quarry",
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10085,7 +10085,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 350,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10115,7 +10115,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10143,7 +10143,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10170,7 +10170,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 175,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10199,7 +10199,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 200,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10223,10 +10223,10 @@
           "location": "White mansion (with the dog) on Vespucci Island: upstairs beside the TV",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources spell it Jesina",
+          "note": "Fuentes más antiguas lo escriben Jesina",
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10255,7 +10255,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 350,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10285,7 +10285,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 200,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10315,7 +10315,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10343,10 +10343,10 @@
           "location": "Rooftop lookout railing (theclick: Bounty Plaza, Peacock Bay)",
           "safeLocation": null,
           "agreement": "two",
-          "note": "Sources disagree on the building - check",
+          "note": "Las fuentes no se ponen de acuerdo en el edificio; está sin comprobar",
           "safeNote": null,
           "sellPrice": 350,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10376,7 +10376,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10407,7 +10407,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10434,7 +10434,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 175,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10461,7 +10461,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10489,7 +10489,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 100,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10517,7 +10517,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 175,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10545,7 +10545,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 200,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10574,7 +10574,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10603,7 +10603,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 350,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10630,7 +10630,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 200,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10659,7 +10659,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10688,7 +10688,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 350,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10715,7 +10715,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 200,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10742,7 +10742,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 650,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10772,7 +10772,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 350,
-          "priceNote": "set price table (fixed per colour in this set)",
+          "priceNote": "tabla de precios del set (fijo por color en este set)",
           "priceGuides": [
             "gta6-house"
           ],
@@ -10805,7 +10805,7 @@
           "location": "Unfinished construction building north of TWA Ponya Tattoo: top floor (vagrants on lower floors)",
           "safeLocation": null,
           "agreement": "conflict",
-          "note": "CONFLICT: showgamer says a roof ledge of an abandoned parking garage on Del Rio Blvd",
+          "note": "CONFLICTO: showgamer dice que está en una cornisa del tejado de un aparcamiento abandonado de Del Rio Blvd",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -11674,7 +11674,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 75,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -12105,10 +12105,10 @@
           "location": "State park toilet block under the bridge, west Abismo Key",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Sources disagree on men's vs women's restroom - check both. Older sources spell it Immigrantasma",
+          "note": "Las fuentes no se ponen de acuerdo: baño de hombres o de mujeres. Mira en los dos. Fuentes más antiguas lo escriben Immigrantasma",
           "safeNote": null,
           "sellPrice": 125,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -12353,7 +12353,7 @@
           "location": "Bayside Apartments lobby: small table in the pool-toy room",
           "safeLocation": null,
           "agreement": "conflict",
-          "note": "CONFLICT: showgamer says the bottom stockroom shelf at the Xero on US-82, Grassrivers (theclick lists it as an alternative)",
+          "note": "CONFLICTO: showgamer dice que está en el estante de abajo del almacén del Xero de la US-82, Grassrivers (theclick lo pone como alternativa)",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -12896,7 +12896,7 @@
           "location": "Coin Laundry on NW 8th Ave (SW of Pay 'n' Spray La Perle): storeroom shelf",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources call it Blue",
+          "note": "Fuentes más antiguas la llaman Blue",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -12979,7 +12979,7 @@
           "note": null,
           "safeNote": null,
           "sellPrice": 150,
-          "priceNote": "reported (two guides list identical figures - likely one origin)",
+          "priceNote": "reportado (dos guías dan cifras idénticas; probablemente del mismo origen)",
           "priceGuides": [
             "gta6-heists",
             "keengamer"
@@ -13038,7 +13038,7 @@
           "location": "Green-and-white mobile home on SW 19th St, SW of Pawn City: washing machine or dresser",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Sources disagree on washing machine vs dresser - search both",
+          "note": "Las fuentes no se ponen de acuerdo: lavadora o cómoda. Busca en las dos",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -13172,7 +13172,7 @@
           "location": "Water tower near Old Post Rd, north Port Gellhorn: under the chair on top",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Some community lists call this Bronze",
+          "note": "Algunas listas de la comunidad la llaman Bronze",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,
@@ -13552,7 +13552,7 @@
           "location": "Red trailer near Crescent Ct (trailer park NW of Dunk's): top of the bedroom dresser",
           "safeLocation": null,
           "agreement": "three-plus",
-          "note": "Older sources call it Blue",
+          "note": "Fuentes más antiguas la llaman Blue",
           "safeNote": null,
           "sellPrice": null,
           "priceNote": null,

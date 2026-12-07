@@ -9,7 +9,7 @@ import { mapAreaHref, resolveMapArea } from "@/lib/map-areas";
 import { countScanned, vehicleKey } from "@/lib/vehicle-progress";
 import { standoutHref } from "@/lib/vehicles";
 import type { StandoutVehicle } from "@/lib/types";
-import { fill, ui } from "@/lib/ui";
+import { availabilityLabel, fill, ui } from "@/lib/ui";
 
 /**
  * The standout one-offs, grouped by where they are, with a box to tick.
@@ -138,7 +138,7 @@ export function StandoutChecklist({
                 href={mapAreaHref(onMap.region)}
                 className="text-accent hover:underline"
               >
-                Open the map on {onMap.region} →
+                {fill(ui.vehicles.openMapOn, { region: onMap.region })}
               </Link>
             </p>
           ) : null}
@@ -208,7 +208,7 @@ export function StandoutChecklist({
 
                         {entry.availability !== "World" ? (
                           <span className="inline-flex rounded border border-accent/60 px-1.5 py-0.5 text-accent whitespace-nowrap">
-                            {entry.availability}
+                            {availabilityLabel(entry.availability)}
                           </span>
                         ) : null}
 

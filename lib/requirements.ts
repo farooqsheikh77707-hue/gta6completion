@@ -1,3 +1,4 @@
+import { formatCount } from "./locale";
 import type { Evidence } from "./types";
 
 /**
@@ -200,10 +201,23 @@ export function formatRequirementValue(
   requirement: Requirement,
   value: number,
 ): string {
+  /*
+   * Currency keeps US grouping; a plain count does not.
+   *
+   * The `$` figures on this site are the amounts the game's own menus show,
+   * so they are quotations and keep the grouping they are quoted with. A bare
+   * count is ours to format, and Spanish neither groups a four-digit number
+   * nor uses a comma when it does group one — so `1,000 stunts` has to read
+   * `1000` and `12,345` has to read `12.345`.
+   *
+   * This one mattered more than most: it prints on the 100% page, which is
+   * the flagship, and it had been formatting every non-currency requirement
+   * total as en-US since before the conversion started.
+   */
   if (requirement.type === "currency") {
     return `$${value.toLocaleString("en-US")}`;
   }
-  return value.toLocaleString("en-US");
+  return formatCount(value);
 }
 
 export function formatRequirementTarget(requirement: Requirement): string {

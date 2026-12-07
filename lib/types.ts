@@ -1,3 +1,4 @@
+import { fill, ui } from "./ui";
 /**
  * Shared, client-safe types. Server-only content loading lives in lib/content.ts;
  * everything here can cross the server/client boundary as plain JSON.
@@ -147,11 +148,27 @@ export type SourceRecord = {
  * signal. It is not a count of independent confirmations, and this is the
  * wording that keeps those two things apart.
  */
+/*
+ * One guide agreeing needs a singular verb.
+ *
+ * The first Spanish version of this interpolated the noun into one template
+ * and produced "Comprobado contra 1 guía que coinciden en esto." -- singular
+ * noun, plural verb. English hid the problem because "guides agree" and
+ * "guide agrees" differ only in the noun, which a {noun} placeholder covers;
+ * Spanish inflects the verb too, so the two cases are two sentences.
+ */
+function crossChecked(agreement: number): string {
+  return agreement === 1
+    ? ui.evidence.crossCheckedOne
+    : fill(ui.evidence.crossCheckedMany, { count: String(agreement) });
+}
+
 export function independenceSummary(
   agreement: number,
   sources: readonly SourceRecord[],
 ): string {
-  const noun = agreement === 1 ? "guide" : "guides";
+  const noun =
+    agreement === 1 ? ui.evidence.guideOne : ui.evidence.guideMany;
 
   // Confident, and still not a claim of independence. The old wording —
   // "independent origin not established" — read as an apology for our own
@@ -160,7 +177,7 @@ export function independenceSummary(
   // intact: "cross-checked against 3 guides that agree" claims agreement and
   // nothing more.
   if (sources.length === 0) {
-    return `Cross-checked against ${agreement} ${noun} that agree on this.`;
+    return crossChecked(agreement);
   }
 
   const established = sources.filter(
@@ -172,16 +189,37 @@ export function independenceSummary(
 
   if (reproducing > 0) {
     return (
-      `Cross-checked against ${agreement} ${noun}, though ${reproducing} ` +
-      `appear${reproducing === 1 ? "s" : ""} to restate another.`
+      fill(ui.evidence.crossCheckedRestating, {
+        count: String(agreement),
+        noun,
+        restating: String(reproducing),
+        verb:
+          reproducing === 1
+            ? ui.evidence.restatesOne
+            : ui.evidence.restatesMany,
+      })
     );
   }
 
   if (established === sources.length && established > 0) {
-    return `Confirmed independently by ${established} ${established === 1 ? "publication" : "publications"}.`;
+    /*
+     * "Confirmado" is allowed here and nowhere near the agreement badges.
+     * The rule those badges keep is that counting guides must never imply
+     * anybody checked; this branch only runs where independence is
+     * *established*, which is a stronger and separately earned claim. In
+     * Spanish the two are one word apart, so tests/locale.test.ts asserts
+     * this sentence is never equal to an agreement label.
+     */
+    return fill(ui.evidence.independent, {
+      count: String(established),
+      noun:
+        established === 1
+          ? ui.evidence.publicationOne
+          : ui.evidence.publicationMany,
+    });
   }
 
-  return `Cross-checked against ${agreement} ${noun} that agree on this.`;
+  return crossChecked(agreement);
 }
 
 /**

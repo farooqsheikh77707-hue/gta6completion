@@ -1,4 +1,5 @@
 import { compareAgreement } from "./agreement";
+import { ui } from "./ui";
 import type {
   BaseVehicle,
   SourceAgreement,
@@ -127,7 +128,7 @@ export function byGameClass(vehicles: readonly BaseVehicle[]): NamedGroup<BaseVe
 }
 
 /** The bucket for standouts no guide places in a named area. */
-export const NO_AREA = "No fixed area reported";
+export const NO_AREA = ui.vehicles.noFixedArea;
 
 /**
  * Standouts grouped by the area they are found in, biggest first — except

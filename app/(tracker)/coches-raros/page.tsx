@@ -18,6 +18,9 @@ import {
   buildPageMetadata,
   nameListJsonLd,
 } from "@/lib/seo";
+import { agreementLabel } from "@/lib/agreement";
+import { PATHS } from "@/lib/paths";
+import { termWithGloss, ui } from "@/lib/ui";
 
 /**
  * The standout one-offs, grouped by where they are.
@@ -38,10 +41,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const totals = vehicleTotals(getVehicles());
 
   return buildPageMetadata({
-    title: `All ${totals.standout} GTA 6 Standout Vehicles & Where to Find Them`,
+    title: `Coches raros de GTA 6: los ${totals.standout} standout y dónde están`,
     description:
-      `Every standout one-off in GTA 6, grouped by area, with the base model each is built on. ` +
-      `They do not count toward 100% completion — here is what each one is and who reported it.`,
+      `Todos los standout únicos de GTA 6, agrupados por zona, con el modelo base de cada uno. ` +
+      `No cuentan para el 100%: aquí está qué es cada uno y quién lo reportó.`,
     path: PATH,
     indexable: totals.standout > 0,
   });
@@ -66,58 +69,61 @@ export default async function StandoutVehiclesPage() {
 
   const faq = [
     {
-      q: "Do standout vehicles count toward 100% in GTA 6?",
+      q: "¿Los vehículos standout cuentan para el 100% en GTA 6?",
       a:
-        `No. The requirement counts base models — 200 of the ${totals.base} — and the ` +
-        `${totals.standout} standouts are tracked in their own tab. Finding one is worth doing ` +
-        `because it is a unique car, not because it moves the counter.`,
+        `No. El requisito cuenta modelos base, 200 de los ${totals.base}, y los ${totals.standout} ` +
+        `standout se siguen en su propia pestaña. Vale la pena encontrar uno porque es un coche ` +
+        `único, no porque mueva el contador.`,
     },
     {
-      q: "How many standout vehicles are there?",
+      q: "¿Cuántos vehículos standout hay?",
       a:
-        `${totals.standout}, each named and placed. One guide's count said 280; we list 281 by ` +
-        `name with the sources for each, and the difference of one has not been settled in game.`,
+        `${totals.standout}, cada uno con su nombre y su sitio. Una guía contaba 280; nosotros ` +
+        `listamos 281 por su nombre con las fuentes de cada uno, y esa diferencia de uno no se ` +
+        `ha resuelto en el juego.`,
     },
     {
-      q: "Why does a standout not say which base model it is?",
+      q: "¿Por qué un standout no dice de qué modelo base es?",
       a:
-        `${totals.unlinkedStandouts} of them are built on a model that comes in two year ` +
-        `variants, and no guide says which. Rather than pick one, those say what the options are.`,
+        `${totals.unlinkedStandouts} están hechos sobre un modelo que viene en dos variantes de ` +
+        `año, y ninguna guía dice cuál. En vez de elegir una, esos dicen cuáles son las opciones.`,
     },
   ];
 
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehiculos" className="hover:text-ink">
-          Vehicles
+        <Link href={PATHS.vehicles} className="hover:text-ink">
+          {ui.nav.links.vehicles}
         </Link>{" "}
-        / <span className="text-ink">Standout one-offs</span>
+        / <span className="text-ink">Standout únicos</span>
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 standout vehicles
+        Coches raros de GTA 6: los standout
       </h1>
       <p className="mt-2 text-sm text-muted">
-        All {totals.standout} unique one-offs, grouped by where they sit. None
-        of them count toward 100% completion — they are their own tab in the
-        Progress menu.
+        Los {totals.standout} ejemplares únicos, agrupados por dónde están. Ninguno
+        cuenta para el 100%: tienen su propia pestaña en el menú de{" "}
+        {termWithGloss("progress")}.
       </p>
 
       <div className="mt-5 rounded-card border border-line bg-surface-2 p-4 text-sm">
-        <h2 className="font-semibold text-ink">How solid these locations are</h2>
+        <h2 className="font-semibold text-ink">
+          Qué respaldo tienen estas ubicaciones
+        </h2>
         <p className="mt-1 text-muted">
-          Unlike the base models, every standout has a reported spot — a
-          one-off is parked somewhere fixed, so somebody could write it down.
-          But 267 of the {totals.standout} rest on a single guide having done
-          so. Each row says which, and {disputed.length}{" "}
-          {disputed.length === 1 ? "has" : "have"} guides that flatly disagree.
+          A diferencia de los modelos base, todos los standout tienen un sitio
+          reportado: un ejemplar único está aparcado en un lugar fijo, así que
+          alguien pudo anotarlo. Pero 267 de los {totals.standout} se apoyan en
+          que lo hiciera una sola guía. Cada fila dice cuál, y en{" "}
+          {disputed.length} hay guías que se contradicen del todo.
         </p>
       </div>
 
       {disputed.length > 0 ? (
         <section className="mt-6 rounded-card border border-accent/40 bg-surface-2 p-4 text-sm">
-          <h2 className="font-semibold text-ink">Guides disagree about these</h2>
+          <h2 className="font-semibold text-ink">{agreementLabel("conflict")}</h2>
           <ul className="mt-2 space-y-2">
             {disputed.map((entry) => (
               <li key={entry.slug}>
@@ -137,21 +143,21 @@ export default async function StandoutVehiclesPage() {
         total={totals.standout}
       />
 
-      <Faq entries={faq} heading="Standout vehicle questions" />
+      <Faq entries={faq} heading="Preguntas sobre los coches raros" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
         data={nameListJsonLd(
-          `All ${totals.standout} GTA 6 Standout Vehicles`,
+          `Los ${totals.standout} coches standout de GTA 6`,
           PATH,
           data.standout.map((entry) => entry.name),
         )}
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Vehicles", path: "/vehiculos" },
-          { name: "Standout", path: PATH },
+          { name: ui.nav.links.vehicles, path: PATHS.vehicles },
+          { name: ui.nav.links.rareCars, path: PATH },
         ])}
       />
     </Container>

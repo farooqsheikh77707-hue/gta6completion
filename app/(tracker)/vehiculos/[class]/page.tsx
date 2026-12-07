@@ -21,6 +21,8 @@ import {
   buildPageMetadata,
   nameListJsonLd,
 } from "@/lib/seo";
+import { PATHS, vehicleClassPath } from "@/lib/paths";
+import { fill, termWithGloss, ui } from "@/lib/ui";
 
 /**
  * One page per Progress tab: Cars, Bikes, Watercraft, Aircraft, Service.
@@ -45,7 +47,7 @@ export function generateStaticParams(): RouteParams[] {
 export const dynamicParams = false;
 
 function titleFor(name: string, total: number): string {
-  return `All ${total} GTA 6 ${name} — Full List & Spawns`;
+  return `${name} de GTA 6: los ${total} y dónde aparecen`;
 }
 
 export async function generateMetadata({
@@ -57,16 +59,16 @@ export async function generateMetadata({
   const data = getVehicles();
   const entry = data.classes.find((each) => each.slug === slug);
 
-  if (!entry) return { title: "Not found", robots: { index: false } };
+  if (!entry) return { title: ui.notFound.title, robots: { index: false } };
 
   const evidence = classEvidence(vehiclesInClass(data, slug));
 
   return buildPageMetadata({
     title: titleFor(entry.name, entry.total),
     description:
-      `Every one of the ${entry.total} ${entry.name.toLowerCase()} in GTA 6, by name and maker. ` +
-      `${evidence.located} have a spawn somebody has published; the rest say so rather than guessing.`,
-    path: `/vehiculos/${slug}`,
+      `Cada uno de los ${entry.total} ${entry.name.toLowerCase()} de GTA 6, por nombre y fabricante. ` +
+      `${evidence.located} tienen una aparición publicada; los demás lo dicen en vez de adivinarla.`,
+    path: vehicleClassPath(slug),
     indexable: entry.total > 0,
   });
 }
@@ -93,70 +95,71 @@ export default async function VehicleClassPage({
 
   const faq = [
     {
-      q: `How many ${lower} are in GTA 6?`,
+      q: `¿Cuántos ${lower} hay en GTA 6?`,
       a:
-        `${entry.total} base models, split across ${groups.length} kinds — ` +
+        `${entry.total} modelos base, repartidos en ${groups.length} tipos: ` +
         `${groups
           .slice(0, 4)
           .map((group) => `${group.entries.length} ${group.name.toLowerCase()}`)
           .join(", ")}` +
-        `${groups.length > 4 ? ", and more" : ""}. They all count toward the vehicle requirement.`,
+        `${groups.length > 4 ? ", y más" : ""}. Todos cuentan para el requisito de vehículos.`,
     },
     {
-      q: `Where do the ${lower} spawn?`,
+      q: `¿Dónde aparecen los ${lower}?`,
       a:
         evidence.located === 0
-          ? `No guide has published a spawn for any of them yet, so this page gives you the ` +
-            `names and says so rather than inventing places.`
-          : `${evidence.located} of the ${entry.total} have a spawn somebody has published, and ` +
-            `those are on the row. The other ${entry.total - evidence.located} do not — most turn ` +
-            `up in ordinary traffic, so there is no one place to send you.`,
+          ? `Todavía ninguna guía ha publicado una aparición de ninguno, así que esta página te da ` +
+            `los nombres y lo dice en vez de inventarse sitios.`
+          : `${evidence.located} de los ${entry.total} tienen una aparición publicada, y está en ` +
+            `su fila. Los otros ${entry.total - evidence.located} no: casi todos salen en el ` +
+            `tráfico normal, así que no hay un único sitio al que mandarte.`,
     },
   ];
 
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/vehiculos" className="hover:text-ink">
-          Vehicles
+        <Link href={PATHS.vehicles} className="hover:text-ink">
+          {ui.nav.links.vehicles}
         </Link>{" "}
         / <span className="text-ink">{entry.name}</span>
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 {entry.name}
+        {entry.name} de GTA 6
       </h1>
       <p className="mt-2 text-sm text-muted">
-        All {entry.total} base models in the {entry.name} tab, across{" "}
-        {groups.length} kinds. {evidence.located} have a spawn somebody has
-        published.
+        Los {entry.total} modelos base de la pestaña {entry.name}, repartidos en{" "}
+        {groups.length} tipos. {evidence.located} tienen una aparición
+        publicada.
       </p>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Vehicles" value={String(entry.total)} />
-        <Stat label="Kinds" value={String(groups.length)} />
+        <Stat label="Vehículos" value={String(entry.total)} />
+        <Stat label="Tipos" value={String(groups.length)} />
         <Stat
-          label="3+ guides name it"
+          label={agreementLabel("three-plus")}
           value={String(evidence.nameAgreement["three-plus"])}
         />
         <Stat
-          label="Spawn published"
+          label="Aparición publicada"
           value={String(evidence.located)}
-          note={`${entry.total - evidence.located} without`}
+          note={`${entry.total - evidence.located} sin ella`}
         />
       </dl>
 
       {evidence.nameAgreement.one > 0 ? (
         <div className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm">
           <h2 className="font-semibold text-ink">
-            {evidence.nameAgreement.one} of these names rest on one guide
+            {evidence.nameAgreement.one} de estos nombres se apoyan en una sola guía
           </h2>
           <p className="mt-1 text-muted">
-            That guide reads the name out of the game&rsquo;s own Progress
-            menu, so it is likely right — but nobody has checked the spelling
-            against a second list. Those rows are labelled
-            &ldquo;{agreementLabel("one")}&rdquo;, and the filter above the
-            list will show just them.
+            Esa guía lee el nombre del propio menú de{" "}
+            {termWithGloss("progress")} del juego, así que lo más probable es
+            que esté bien, pero nadie ha comprobado cómo se escribe contra una
+            segunda lista. Esas filas llevan la etiqueta
+            &laquo;{agreementLabel("one")}&raquo;, y el filtro de encima de la
+            lista te enseña solo esas.
           </p>
         </div>
       ) : null}
@@ -164,12 +167,12 @@ export default async function VehicleClassPage({
       <VehicleTable
         vehicles={vehicles}
         guides={data.guides}
-        heading={`All ${entry.total} ${lower}`}
+        heading={`Los ${entry.total} ${lower}`}
       />
 
       <section className="mt-10">
         <h2 className="text-section">
-          How the {entry.total} break down
+          Cómo se reparten los {entry.total}
         </h2>
         <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-surface text-sm">
           {groups.map((group) => (
@@ -184,7 +187,7 @@ export default async function VehicleClassPage({
             </li>
           ))}
           <li className="flex items-baseline justify-between gap-3 bg-surface-2 px-3 py-2 font-medium text-ink">
-            <span>Adds up to</span>
+            <span>Suman</span>
             <span className="tabular-nums">{entry.total}</span>
           </li>
         </ul>
@@ -193,40 +196,40 @@ export default async function VehicleClassPage({
       {standouts.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-section">
-            {standouts.length} standout {lower} as well
+            Y además {standouts.length} {lower} standout
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
-            One-offs built on these models, each parked somewhere specific.
-            They do not count toward the 100% requirement, which is why they
-            are not in the list above.
+            Ejemplares únicos hechos sobre estos modelos, cada uno aparcado en
+            un sitio concreto. No cuentan para el requisito del 100%, y por eso
+            no están en la lista de arriba.
           </p>
           <p className="mt-2">
             <Link
-              href="/coches-raros"
+              href={PATHS.rareCars}
               className="font-medium text-accent hover:underline"
             >
-              See the standout one-offs →
+              Ver los standout únicos →
             </Link>
           </p>
         </section>
       ) : null}
 
-      <Faq entries={faq} heading={`${entry.name} questions`} />
+      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: entry.name })} />
 
       <SubmitEvidence
         entityId={`vehicle-class-${slug}`}
-        entityName={`the ${lower} list`}
-        path={`/vehiculos/${slug}`}
+        entityName={`la lista de ${lower}`}
+        path={vehicleClassPath(slug)}
         contentVersion={manifest.contentVersion}
       />
 
       <section className="mt-10">
-        <h2 className="text-section">Other tabs</h2>
+        <h2 className="text-section">Otras pestañas</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {others.map((other) => (
             <li key={other.slug}>
               <Link
-                href={`/vehiculos/${other.slug}`}
+                href={vehicleClassPath(other.slug)}
                 className="inline-flex rounded-card border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
               >
                 {other.name}{" "}

@@ -107,7 +107,7 @@ export function VehicleProgressPanel({
               href={PATHS.completion}
               className="text-accent hover:underline"
             >
-              {ui.vehicles.checklist100}
+              {ui.common.checklist100}
             </Link>
             .
           </>

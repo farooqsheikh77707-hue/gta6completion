@@ -1,5 +1,19 @@
 import { ImageResponse } from "next/og";
 
+/*
+ * The share cards, under `ui.og`.
+ *
+ * These were the last English on the finished routes and the hardest to see:
+ * the text is drawn into a PNG, so neither a scan of the built HTML nor one of
+ * JSX text can find it. They were found by reading this file after the
+ * vehicles phase had already been called done.
+ *
+ * It matters more than its size suggests. This image is what appears when
+ * somebody pastes a /vehiculos or /coches-raros link into WhatsApp or Twitter,
+ * so for a lot of readers it is the first Spanish on the site they ever see.
+ */
+import { availabilityLabel, fill, ui } from "@/lib/ui";
+
 import { COMPLETION_LABEL_TEXT, computeCompletion } from "@/lib/completion";
 import {
   getAllGroups,
@@ -125,7 +139,7 @@ export async function GET(request: Request) {
     );
   } catch {
     // A preview image must never take a share link down.
-    return new Response("Could not generate the preview image", {
+    return new Response(ui.og.failed, {
       status: 500,
     });
   }
@@ -335,7 +349,7 @@ function RequirementCard({
               marginLeft: 20,
             }}
           >
-            of {format(requirement.required)}
+            {fill(ui.og.ofTotal, { total: format(requirement.required) })}
           </div>
         </div>
 
@@ -370,10 +384,12 @@ function RequirementCard({
           }}
         >
           {met
-            ? "Requirement met"
-            : `${format(requirement.required - value)} to go` +
+            ? ui.og.requirementMet
+            : fill(ui.og.toGo, {
+                count: format(requirement.required - value),
+              }) +
               (spare !== null && spare > 0
-                ? ` · ${format(spare)} spare in the game`
+                ? fill(ui.og.spareInGame, { count: format(spare) })
                 : "")}
         </div>
       </div>
@@ -412,11 +428,21 @@ function vehicleCard(raw: string): React.ReactElement | null {
         name={found.name}
         kind={[found.manufacturer, found.gameClass].filter(Boolean).join(" · ")}
         where={found.whereFound}
-        fallbackWhere="No spawn published — most are ordinary traffic"
+        /* The same sentence the vehicle pages use, from the same key. */
+        fallbackWhere={ui.vehicles.noSpawn}
         counts={
+          /*
+           * Compared against the stored English, like everywhere else; only
+           * the printed label goes through availabilityLabel.
+           */
           found.availability === "Base game"
-            ? `One of the ${tab?.total ?? data.base.length} in the ${tab?.name ?? "vehicle"} tab · counts toward 100%`
-            : `${found.availability} · counts toward 100%`
+            ? fill(ui.og.oneOfTab, {
+                total: String(tab?.total ?? data.base.length),
+                tab: tab?.name ?? "vehículos",
+              })
+            : fill(ui.og.countsToward, {
+                availability: availabilityLabel(found.availability),
+              })
         }
       />
     );
@@ -431,8 +457,12 @@ function vehicleCard(raw: string): React.ReactElement | null {
         name={found.name}
         kind={[found.manufacturer, found.gameClass].filter(Boolean).join(" · ")}
         where={found.location ?? found.area}
-        fallbackWhere="Exact spot not reported"
-        counts={`Standout one-off${found.baseModel ? ` built on the ${found.baseModel}` : ""} · does not count toward 100%`}
+        fallbackWhere={ui.og.exactSpotUnknown}
+        counts={
+          found.baseModel
+            ? fill(ui.og.standoutOn, { base: found.baseModel })
+            : ui.og.standout
+        }
       />
     );
   }

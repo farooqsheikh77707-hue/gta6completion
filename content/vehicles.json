@@ -1,7 +1,7 @@
 {
-  "builtAt": "2026-12-04",
+  "builtAt": "2026-12-07",
   "note": "Every vehicle in GTA 6's Progress menu: the 277 base models that count toward 100%, and the standout one-offs that do not. Generated from data/vehicles/*.csv by scripts/build-vehicles.ts — edit the CSVs, never this file.",
-  "provenance": "Names and classes are compiled from the published guides listed in `guides` and credited per vehicle. `nameAgreement` records how many of them list the same name, and nothing here claims those guides worked independently of one another. Spawn locations are only present where a guide published one: 215 of the 277 base models have none, and say so rather than being filled in with a guess.",
+  "provenance": "Los nombres y las clases están recopilados de las guías publicadas que figuran en `guides`, y se acreditan vehículo por vehículo. `nameAgreement` registra cuántas de ellas escriben el mismo nombre, y nada de esto da por hecho que trabajaran por separado. Las apariciones solo están donde una guía ha publicado una: 215 de los 277 modelos base no tienen ninguna, y lo dicen en vez de rellenarlo a ojo.",
   "guides": [
     {
       "id": "all-things-how",
@@ -220,7 +220,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -829,7 +829,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -891,7 +891,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -913,7 +913,7 @@
       ],
       "whereFound": "Sunrise Premium Autos showroom, Southside",
       "whereAgreement": "two",
-      "whereNote": "Also reported at the Sweetbay Inn, Capri",
+      "whereNote": "También se ha reportado en el Sweetbay Inn, Capri",
       "whereGuides": [
         "of-zen-and-computing",
         "all-things-how"
@@ -1140,7 +1140,7 @@
       ],
       "whereFound": "Back of the M7 junkyard east of Boone Speedway, off Galerina St, Hamlet",
       "whereAgreement": "three-plus",
-      "whereNote": "Also reported in a red container at Nova Auto Junkyard",
+      "whereNote": "También se ha reportado en un contenedor rojo en Nova Auto Junkyard",
       "whereGuides": [
         "gtabay",
         "showgamer",
@@ -1360,7 +1360,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -1468,7 +1468,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -1858,7 +1858,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -2120,7 +2120,7 @@
       ],
       "whereFound": "Randy calls with it after the '¡Dale Mamba!' mission",
       "whereAgreement": "one",
-      "whereNote": "A Russian guide says steal it from a Leaf Links mansion - check",
+      "whereNote": "Una guía rusa dice que se roba en una mansión de Leaf Links; está sin comprobar",
       "whereGuides": [
         "of-zen-and-computing"
       ]
@@ -2714,7 +2714,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -2875,7 +2875,7 @@
       ],
       "whereFound": "Villa garage on Vespucci Island (Rialto Islands)",
       "whereAgreement": "three-plus",
-      "whereNote": "Key Cloner; advanced tracker reported",
+      "whereNote": "Key Cloner; se ha reportado rastreador avanzado",
       "whereGuides": [
         "all-things-how",
         "of-zen-and-computing",
@@ -2921,7 +2921,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -3956,7 +3956,7 @@
       ],
       "whereFound": "Villa garage near Neptune Circle, Vespucci Island ('Paul Walker car')",
       "whereAgreement": "three-plus",
-      "whereNote": "Locked and alarmed",
+      "whereNote": "Cerrado y con alarma",
       "whereGuides": [
         "all-things-how",
         "gamebrief",
@@ -4092,7 +4092,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -4352,7 +4352,7 @@
       ],
       "whereFound": "Outside Bite / Easy Electronics, north Ocean Beach",
       "whereAgreement": "two",
-      "whereNote": "One Randy guide says Belville mansion garages",
+      "whereNote": "Una guía de Randy dice que está en los garajes de las mansiones de Belville",
       "whereGuides": [
         "gtabay",
         "all-things-how"
@@ -4398,7 +4398,7 @@
       ],
       "whereFound": "Level 7 of the Crosstown Police Station car park (NW 9th St), Vice City; also reported in north-west Capri",
       "whereAgreement": "three-plus",
-      "whereNote": "Follow an officer through the gate; leave via the rooftop stunt jump",
+      "whereNote": "Sigue a un agente para pasar la verja; sal por el salto acrobático del tejado",
       "whereGuides": [
         "gtabay",
         "of-zen-and-computing",
@@ -4473,7 +4473,7 @@
       ],
       "whereFound": "Villa garage on Flamingo Parkway, Waning Sands",
       "whereAgreement": "two",
-      "whereNote": "One Randy guide says a Starfish Island mansion garage instead",
+      "whereNote": "Una guía de Randy dice que está en el garaje de una mansión de Starfish Island",
       "whereGuides": [
         "gtabay",
         "showgamer"
@@ -4546,7 +4546,7 @@
       ],
       "whereFound": "Common on Capri's residential streets",
       "whereAgreement": "two",
-      "whereNote": "High security",
+      "whereNote": "Mucha seguridad",
       "whereGuides": [
         "conquest-capped",
         "techwiser"
@@ -4619,7 +4619,7 @@
       ],
       "whereFound": "Mansion garage, Starfish Island",
       "whereAgreement": "one",
-      "whereNote": "Another guide places one in a Peacock Estates mansion",
+      "whereNote": "Otra guía pone uno en una mansión de Peacock Estates",
       "whereGuides": [
         "of-zen-and-computing"
       ]
@@ -5092,7 +5092,7 @@
       ],
       "whereFound": "On a trailer at Boone Speedway / Dalton Island Club grounds (Randy's final car)",
       "whereAgreement": "three-plus",
-      "whereNote": "Advanced tracker, Key Cloner",
+      "whereNote": "Rastreador avanzado, Key Cloner",
       "whereGuides": [
         "gtascoop",
         "conquest-capped",
@@ -5939,7 +5939,7 @@
       ],
       "whereFound": null,
       "whereAgreement": null,
-      "whereNote": "Name listed by one guide (from the in-game Progress menu) - confirm spelling",
+      "whereNote": "El nombre lo da una sola guía (del menú de Progreso del juego); falta confirmar cómo se escribe",
       "whereGuides": []
     },
     {
@@ -6407,7 +6407,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Dominator / '65 Vapid Dominator (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Dominator / '65 Vapid Dominator (no se ha reportado cuál)"
     },
     {
       "slug": "andrew-nodes-thrax",
@@ -6477,7 +6477,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (not reported which)"
+      "note": "El modelo base es uno de estos dos: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (no se ha reportado cuál)"
     },
     {
       "slug": "atlantic-volatus",
@@ -6546,7 +6546,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Sandking XL / Vapid Sandking XT (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Sandking XL / Vapid Sandking XT (no se ha reportado cuál)"
     },
     {
       "slug": "avalanche-supervolito",
@@ -6685,7 +6685,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (not reported which)"
+      "note": "El modelo base es uno de estos dos: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (no se ha reportado cuál)"
     },
     {
       "slug": "beast-chino",
@@ -7352,7 +7352,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (not reported which)"
+      "note": "El modelo base es uno de estos dos: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (no se ha reportado cuál)"
     },
     {
       "slug": "bubblegum-growler",
@@ -7421,7 +7421,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (not reported which)"
+      "note": "El modelo base es uno de estos dos: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (no se ha reportado cuál)"
     },
     {
       "slug": "burning-cypher",
@@ -7559,7 +7559,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "candyman-scorcher",
@@ -7605,7 +7605,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "cellerica-caddy",
@@ -7628,7 +7628,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "cellerica-shamal",
@@ -7927,7 +7927,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (not reported which)"
+      "note": "El modelo base es uno de estos dos: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (no se ha reportado cuál)"
     },
     {
       "slug": "cotton-candy-devanity",
@@ -8065,7 +8065,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Sandking XL / Vapid Sandking XT (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Sandking XL / Vapid Sandking XT (no se ha reportado cuál)"
     },
     {
       "slug": "dantes-vitello",
@@ -8111,7 +8111,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Dominator / '65 Vapid Dominator (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Dominator / '65 Vapid Dominator (no se ha reportado cuál)"
     },
     {
       "slug": "devils-rope-gauntlet",
@@ -8134,7 +8134,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (not reported which)"
+      "note": "El modelo base es uno de estos dos: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (no se ha reportado cuál)"
     },
     {
       "slug": "diamond-jubilee",
@@ -8296,7 +8296,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "donk-verus",
@@ -8503,7 +8503,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (not reported which)"
+      "note": "El modelo base es uno de estos dos: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (no se ha reportado cuál)"
     },
     {
       "slug": "driveshaft-hustler",
@@ -8779,7 +8779,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '64 Invetero Coquette / Invetero Coquette (not reported which)"
+      "note": "El modelo base es uno de estos dos: '64 Invetero Coquette / Invetero Coquette (no se ha reportado cuál)"
     },
     {
       "slug": "erotic-journey",
@@ -8871,7 +8871,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Reclaimer / '70 Vapid Reclaimer (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Reclaimer / '70 Vapid Reclaimer (no se ha reportado cuál)"
     },
     {
       "slug": "firebug-dominator",
@@ -8895,7 +8895,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Dominator / '65 Vapid Dominator (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Dominator / '65 Vapid Dominator (no se ha reportado cuál)"
     },
     {
       "slug": "flamingo-bobcat",
@@ -8918,7 +8918,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (not reported which)"
+      "note": "El modelo base es uno de estos dos: '55 Declasse Bobcat 500 / '84 Declasse Bobcat XL (no se ha reportado cuál)"
     },
     {
       "slug": "flipside-enduro",
@@ -9240,7 +9240,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "glitterbomb-apoc",
@@ -9725,7 +9725,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Dominator / '65 Vapid Dominator (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Dominator / '65 Vapid Dominator (no se ha reportado cuál)"
     },
     {
       "slug": "king-of-swing-youga",
@@ -9840,7 +9840,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Benefactor Schafter S / Benefactor Schafter V12 (not reported which)"
+      "note": "El modelo base es uno de estos dos: Benefactor Schafter S / Benefactor Schafter V12 (no se ha reportado cuál)"
     },
     {
       "slug": "lipgloss-vitello",
@@ -9979,7 +9979,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "lustrous-toros",
@@ -10071,7 +10071,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Moses request; a Grayson garage with keypad 2727 is reported for the base Vamos - check whether it is this one"
+      "note": "Pedido de Moses; para el Vamos base se ha reportado un garaje en Grayson con el teclado 2727; falta comprobar si es este"
     },
     {
       "slug": "memorial-sanchez",
@@ -10094,7 +10094,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Area known; exact spot not reported"
+      "note": "Se conoce la zona; el sitio exacto no se ha reportado"
     },
     {
       "slug": "meteor-duster",
@@ -10393,7 +10393,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Dominator / '65 Vapid Dominator (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Dominator / '65 Vapid Dominator (no se ha reportado cuál)"
     },
     {
       "slug": "myways-manchez",
@@ -10485,7 +10485,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Area known; exact spot not reported"
+      "note": "Se conoce la zona; el sitio exacto no se ha reportado"
     },
     {
       "slug": "nightlight-schafter",
@@ -10508,7 +10508,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Benefactor Schafter S / Benefactor Schafter V12 (not reported which)"
+      "note": "El modelo base es uno de estos dos: Benefactor Schafter S / Benefactor Schafter V12 (no se ha reportado cuál)"
     },
     {
       "slug": "nugget-boomazoom",
@@ -10623,7 +10623,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '64 Invetero Coquette / Invetero Coquette (not reported which)"
+      "note": "El modelo base es uno de estos dos: '64 Invetero Coquette / Invetero Coquette (no se ha reportado cuál)"
     },
     {
       "slug": "oxygen-zombie-bobber",
@@ -10715,7 +10715,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "peacock-sovereign",
@@ -10761,7 +10761,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '55 Vapid Stanier / '98 Vapid Stanier (not reported which)"
+      "note": "El modelo base es uno de estos dos: '55 Vapid Stanier / '98 Vapid Stanier (no se ha reportado cuál)"
     },
     {
       "slug": "pharaoh-sanchez",
@@ -10807,7 +10807,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "pink-gin-tulip",
@@ -11014,7 +11014,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "purple-drank-emerus",
@@ -11176,7 +11176,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Unlocks trophy 'Supply & Demand' per guides"
+      "note": "Según las guías, desbloquea el trofeo 'Supply & Demand'"
     },
     {
       "slug": "red-apple-orchard-rancher",
@@ -11268,7 +11268,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (not reported which)"
+      "note": "El modelo base es uno de estos dos: '69 Bravado Gauntlet Custom / Bravado Gauntlet Hellfire (no se ha reportado cuál)"
     },
     {
       "slug": "revival-kit-car",
@@ -11821,7 +11821,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: '64 Invetero Coquette / Invetero Coquette (not reported which)"
+      "note": "El modelo base es uno de estos dos: '64 Invetero Coquette / Invetero Coquette (no se ha reportado cuál)"
     },
     {
       "slug": "splattered-vitello",
@@ -12005,7 +12005,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Vapid Riata / '70 Vapid Riata (not reported which)"
+      "note": "El modelo base es uno de estos dos: Vapid Riata / '70 Vapid Riata (no se ha reportado cuál)"
     },
     {
       "slug": "swampy-sals-caddy",
@@ -12028,7 +12028,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "sweet-land-caddy",
@@ -12051,7 +12051,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "tactical-caddy",
@@ -12074,7 +12074,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Base model is one of: Maibatsu Caddy / '82 Maibatsu Caddy (not reported which)"
+      "note": "El modelo base es uno de estos dos: Maibatsu Caddy / '82 Maibatsu Caddy (no se ha reportado cuál)"
     },
     {
       "slug": "tap-tap-walton",
@@ -12478,7 +12478,7 @@
       "manufacturer": "Pfister",
       "area": null,
       "location": "Story: Chapter 3 laptop puzzle unlocks a keypad garage (code 92665)",
-      "access": "Garage keypad 92665 (code from Boobie's laptop, password MuffinsQueen15)",
+      "access": "Teclado del garaje 92665 (el código está en el portátil de Boobie, contraseña MuffinsQueen15)",
       "availability": "Story reward",
       "nameAgreement": "two",
       "locationAgreement": "conflict",
@@ -12491,7 +12491,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Garage reported in three different places: Del Rio Blvd next to Auntie's Place, La Perle (most guides); alley south of Stockyard (gta6info); Rockridge lockup (allthings story table)"
+      "note": "El garaje se ha reportado en tres sitios distintos: Del Rio Blvd, al lado de Auntie's Place, La Perle (la mayoría de las guías); un callejón al sur de Stockyard (gta6info); un trastero en Rockridge (la tabla de la historia de allthings)"
     },
     {
       "slug": "venomous-marshall",
@@ -12584,7 +12584,7 @@
         "all-things-how",
         "gameta"
       ],
-      "note": "Area known; exact spot not reported; Base model is one of: '64 Invetero Coquette / Invetero Coquette (not reported which)"
+      "note": "Se conoce la zona; el sitio exacto no se ha reportado. El modelo base es uno de estos dos: '64 Invetero Coquette / Invetero Coquette (no se ha reportado cuál)"
     },
     {
       "slug": "westbound-azure",

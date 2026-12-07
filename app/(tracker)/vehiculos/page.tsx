@@ -11,7 +11,9 @@ import {
   getRequirementGroups,
   getVehicles,
 } from "@/lib/content";
+import { cataloguePath, PATHS, vehicleClassPath } from "@/lib/paths";
 import { findRequirement, requirementSlug } from "@/lib/requirements";
+import { term, termWithGloss, ui } from "@/lib/ui";
 import { VEHICLE_REQUIREMENT_ID } from "@/lib/vehicle-progress";
 import {
   disputedStandouts,
@@ -36,10 +38,10 @@ import {
  * two link to each other and neither repeats the other's job.
  */
 
-const PATH = "/vehiculos";
+const PATH = PATHS.vehicles;
 
 function title(base: number, standout: number): string {
-  return `All ${base + standout} GTA 6 Vehicles — Full List & Spawn Locations`;
+  return `Los ${base + standout} vehículos de GTA 6: lista completa y dónde aparecen`;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,9 +50,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: title(totals.base, totals.standout),
     description:
-      `Every vehicle in GTA 6 by name: the ${totals.base} base models that count toward 100% ` +
-      `and the ${totals.standout} standout one-offs that do not. Each one says how many guides ` +
-      `name it, and where it spawns when anybody has reported that.`,
+      `Todos los vehículos de GTA 6 por su nombre: los ${totals.base} modelos base que cuentan ` +
+      `para el 100% y los ${totals.standout} standout únicos que no. Cada uno dice cuántas guías ` +
+      `lo nombran, y dónde aparece cuando alguien lo ha reportado.`,
     path: PATH,
     indexable: totals.base > 0,
   });
@@ -79,56 +81,64 @@ export default async function VehiclesHubPage() {
 
   const faq = [
     {
-      q: "How many vehicles are in GTA 6?",
+      q: "¿Cuántos vehículos hay en GTA 6?",
       a:
-        `${totals.base} base models, which are the ones the 100% checklist counts, plus ` +
-        `${totals.standout} standout one-offs that do not count toward it. Other sites give ` +
-        `totals from 130 to 558 because they mix those two groups together. We keep them apart, ` +
-        `the way the game's own Progress menu does.`,
+        `${totals.base} modelos base, que son los que cuenta la lista del 100%, más ` +
+        `${totals.standout} standout únicos que no cuentan para ella. Otras webs dan totales de ` +
+        `130 a 558 porque mezclan los dos grupos. Nosotros los mantenemos separados, igual que ` +
+        `el menú de ${term("progress")} del propio juego.`,
     },
     {
-      q: "Do I have to scan every vehicle for 100%?",
+      q: "¿Tengo que escanear todos los vehículos para el 100%?",
       a:
-        `No. The requirement asks for 200 of the ${totals.base} base models, so ${totals.base - 200} ` +
-        `of them you never have to touch. None of the standout one-offs count toward it at all.`,
+        `No. El requisito pide 200 de los ${totals.base} modelos base, así que hay ${totals.base - 200} ` +
+        `que no tienes que tocar nunca. Y ninguno de los standout únicos cuenta para él.`,
     },
     {
-      q: "Where does each vehicle spawn?",
+      q: "¿Dónde aparece cada vehículo?",
       a:
-        `${totals.located} of the ${totals.base} base models have a spawn somebody has published. ` +
-        `The other ${totals.unlocated} do not, and we leave those empty rather than guessing — most ` +
-        `are ordinary traffic cars that turn up everywhere, so a named street would be worse than ` +
-        `nothing.`,
+        `${totals.located} de los ${totals.base} modelos base tienen una aparición que alguien ha ` +
+        `publicado. Los otros ${totals.unlocated} no, y esos los dejamos vacíos en vez de ` +
+        `adivinarlos: casi todos son tráfico normal que sale por todas partes, así que darte el ` +
+        `nombre de una calle sería peor que no decir nada.`,
     },
     {
-      q: "What is a standout vehicle?",
+      q: "¿Qué es un vehículo standout?",
       a:
-        "A uniquely painted or modified one-off, parked somewhere specific rather than driving " +
-        "around. They are worth finding and they are tracked separately, because scanning one " +
-        "does not move the 100% counter.",
+        "Un único ejemplar con una pintura o unas modificaciones propias, aparcado en un sitio " +
+        "concreto en vez de circulando por ahí. Vale la pena encontrarlos y se siguen por " +
+        "separado, porque escanear uno no mueve el contador del 100%.",
     },
   ];
 
   return (
     <Container width="content">
       <h1 className="pt-6 text-page-title">
-        Every GTA 6 vehicle, by name
+        Todos los vehículos de GTA 6, por su nombre
       </h1>
       <p className="mt-2 text-sm text-muted">
-        The {totals.base} base models the 100% checklist counts, and the{" "}
-        {totals.standout} standout one-offs it does not. Each says how many
-        guides name it, and where it spawns when anybody has reported that.
+        Los {totals.base} modelos base que cuenta la lista del 100%, y los{" "}
+        {totals.standout} standout únicos que no. Cada uno dice cuántas guías
+        lo nombran, y dónde aparece cuando alguien lo ha reportado.
       </p>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Base models" value={String(totals.base)} note="count toward 100%" />
-        <Stat label="Standout one-offs" value={String(totals.standout)} note="do not count" />
         <Stat
-          label="With a spawn"
-          value={String(totals.located)}
-          note={`${totals.unlocated} have none published`}
+          label="Modelos base"
+          value={String(totals.base)}
+          note="cuentan para el 100%"
         />
-        <Stat label="Guides credited" value={String(totals.guides)} />
+        <Stat
+          label="Standout únicos"
+          value={String(totals.standout)}
+          note="no cuentan"
+        />
+        <Stat
+          label="Con aparición"
+          value={String(totals.located)}
+          note={`${totals.unlocated} no tienen ninguna publicada`}
+        />
+        <Stat label="Guías acreditadas" value={String(totals.guides)} />
       </dl>
 
       <VehicleProgressPanel
@@ -143,24 +153,26 @@ export default async function VehiclesHubPage() {
         discover it one empty row at a time.
       */}
       <div className="mt-4 rounded-card border border-line bg-surface-2 p-4 text-sm">
-        <h2 className="font-semibold text-ink">What this list does not have</h2>
+        <h2 className="font-semibold text-ink">Lo que esta lista no tiene</h2>
         <p className="mt-1 text-muted">
-          {totals.unlocated} of the {totals.base} base models have no published
-          spawn. Most are ordinary traffic cars that appear all over Leonida, so
-          there is no single place to send you, and a street name we made up
-          would cost you a drive. Those rows say so. The{" "}
-          {totals.standout} standouts are different: every one has a reported
-          location, because a one-off sits in a fixed spot.
+          {totals.unlocated} de los {totals.base} modelos base no tienen ninguna
+          aparición publicada. Casi todos son tráfico normal que sale por toda
+          Leonida, así que no hay un único sitio al que mandarte, y el nombre de
+          una calle inventada por nosotros te costaría un viaje. Esas filas lo
+          dicen. Los {totals.standout} standout son distintos: todos tienen una
+          ubicación reportada, porque un ejemplar único está siempre en el mismo
+          sitio.
         </p>
       </div>
 
       <section className="mt-8">
         <h2 className="text-section">
-          Browse by Progress tab
+          Explora por pestaña de {term("progress")}
         </h2>
         <p className="mt-1 text-sm text-muted">
-          The same five tabs the game&rsquo;s own Progress menu uses, so the
-          counts match what you see in game.
+          Las mismas cinco pestañas que usa el menú de{" "}
+          {termWithGloss("progress")} del propio juego, así que las cuentas
+          cuadran con lo que ves jugando.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {data.classes.map((entry) => {
@@ -171,7 +183,7 @@ export default async function VehiclesHubPage() {
             return (
               <li key={entry.slug}>
                 <Link
-                  href={`/vehiculos/${entry.slug}`}
+                  href={vehicleClassPath(entry.slug)}
                   className="block h-full rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent"
                 >
                   <span className="flex items-baseline justify-between gap-2">
@@ -181,7 +193,7 @@ export default async function VehiclesHubPage() {
                     </span>
                   </span>
                   <span className="mt-1 block text-xs text-muted">
-                    {located} with a reported spawn
+                    {located} con aparición reportada
                   </span>
                 </Link>
               </li>
@@ -189,17 +201,17 @@ export default async function VehiclesHubPage() {
           })}
           <li>
             <Link
-              href="/coches-raros"
+              href={PATHS.rareCars}
               className="block h-full rounded-card border border-accent/40 bg-surface-2 p-4 transition-colors hover:border-accent"
             >
               <span className="flex items-baseline justify-between gap-2">
-                <span className="font-medium text-ink">Standout one-offs</span>
+                <span className="font-medium text-ink">Standout únicos</span>
                 <span className="text-sm tabular-nums text-muted">
                   {totals.standout}
                 </span>
               </span>
               <span className="mt-1 block text-xs text-muted">
-                All have a location · none count toward 100%
+                Todos tienen ubicación · ninguno cuenta para el 100%
               </span>
             </Link>
           </li>
@@ -209,12 +221,12 @@ export default async function VehiclesHubPage() {
       {requests.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-section">
-            Cars somebody asks you for
+            Coches que alguien te pide
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
-            Randy and Moses ask for specific vehicles during the story. Where
-            only one guide puts a car on a list, that is marked rather than
-            folded in.
+            Randy y Moses te piden vehículos concretos durante la historia.
+            Cuando solo una guía mete un coche en una lista, lo marcamos en vez
+            de mezclarlo con el resto.
           </p>
           <ul className="mt-3 space-y-2 text-sm">
             {requests.map((list) => (
@@ -224,9 +236,9 @@ export default async function VehiclesHubPage() {
               >
                 <span className="text-ink">{list.name}</span>
                 <span className="text-xs text-muted tabular-nums">
-                  {list.total} vehicles
+                  {list.total} vehículos
                   {list.soleSource > 0
-                    ? ` · ${list.soleSource} named by a single guide`
+                    ? ` · ${list.soleSource} los nombra una sola guía`
                     : ""}
                 </span>
               </li>
@@ -238,11 +250,11 @@ export default async function VehiclesHubPage() {
       {packs.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-section">
-            Not in the standard game
+            No vienen con el juego base
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
-            These come with an edition or a subscription. Worth knowing before
-            you go looking for one you cannot get.
+            Estos vienen con una edición o una suscripción. Conviene saberlo
+            antes de ir a buscar uno que no puedes conseguir.
           </p>
           <ul className="mt-3 flex flex-wrap gap-2 text-sm">
             {packs.map((pack) => (
@@ -260,22 +272,23 @@ export default async function VehiclesHubPage() {
 
       <section className="mt-10">
         <h2 className="text-section">
-          What we are least sure about
+          De lo que menos seguros estamos
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          {thinNames.length} vehicles are named by a single guide, which is
-          where a spelling mistake would hide. {disputed.length}{" "}
-          {disputed.length === 1 ? "standout has" : "standouts have"} guides
-          that contradict each other about where to find{" "}
-          {disputed.length === 1 ? "it" : "them"}. Both are listed on their own
-          pages rather than quietly smoothed over.
+          A {thinNames.length} vehículos los nombra una sola guía, que es donde
+          se escondería una falta de ortografía.{" "}
+          {disputed.length === 1
+            ? "En 1 standout hay guías que se contradicen sobre dónde encontrarlo"
+            : `En ${disputed.length} standout hay guías que se contradicen sobre dónde encontrarlos`}
+          . Las dos cosas están puestas en sus propias páginas en vez de
+          taparse sin más.
         </p>
         {disputed.length > 0 ? (
           <ul className="mt-3 space-y-1 text-sm">
             {disputed.map((entry) => (
               <li key={entry.slug}>
                 <Link
-                  href={`/coches-raros#${entry.slug}`}
+                  href={`${PATHS.rareCars}#${entry.slug}`}
                   className="text-accent hover:underline"
                 >
                   {entry.name}
@@ -290,28 +303,26 @@ export default async function VehiclesHubPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-section">
-          Where these come from
-        </h2>
+        <h2 className="text-section">De dónde salen estos datos</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">{data.provenance}</p>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          The {data.guides.length} publications credited across these pages:{" "}
+          Las {data.guides.length} publicaciones que acreditamos en estas páginas:{" "}
           {data.guides.map((guide) => guide.label).join(", ")}.
         </p>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Last rebuilt {formatDate(data.builtAt)}. For how many vehicles the
-          100% requirement actually asks for,{" "}
+          Reconstruido el {formatDate(data.builtAt)}. Para ver cuántos vehículos
+          pide de verdad el requisito del 100%,{" "}
           <Link
-            href="/catalogue/vehicles"
+            href={cataloguePath("vehicles")}
             className="text-accent hover:underline"
           >
-            see the counts page
+            mira la página de cuentas
           </Link>
           .
         </p>
       </section>
 
-      <Faq entries={faq} heading="Questions people ask about GTA 6 vehicles" />
+      <Faq entries={faq} heading="Preguntas frecuentes sobre los vehículos de GTA 6" />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
@@ -323,7 +334,9 @@ export default async function VehiclesHubPage() {
           data.classes.map((entry) => entry.name),
         )}
       />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Vehicles", path: PATH }])} />
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: ui.nav.links.vehicles, path: PATH }])}
+      />
     </Container>
   );
 }

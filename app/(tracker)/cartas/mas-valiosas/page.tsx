@@ -7,7 +7,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { LastVerified } from "@/components/InfoSections";
 import { cardLocation, cardTotals, mostValuable } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
+import { cardSetPath, PATHS } from "@/lib/paths";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { ui } from "@/lib/ui";
 
 /**
  * What a pawn shop pays for a duplicate, for the cards where that is known.
@@ -20,17 +22,17 @@ import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
  * alternative to.
  */
 
-const PATH = "/cartas/mas-valiosas";
+const PATH = PATHS.cardsMostValuable;
 
 export async function generateMetadata(): Promise<Metadata> {
   const totals = cardTotals(getCards().sets);
 
   return buildPageMetadata({
-    title: "GTA 6 Most Valuable Collectible Cards — Pawn Shop Prices",
+    title: "Las cartas más valiosas de GTA 6: precios en la casa de empeños",
     description:
-      `What duplicate collectible cards sell for in GTA 6, for the ${totals.withPrice} of ` +
-      `${totals.cards} cards where a guide has published a figure. Selling a duplicate does ` +
-      `not cost you any progress.`,
+      `Por cuánto se venden las cartas coleccionables repetidas de GTA 6, para las ${totals.withPrice} ` +
+      `de ${totals.cards} cartas con una cifra publicada por alguna guía. Vender un duplicado no ` +
+      `te cuesta nada de progreso.`,
     path: PATH,
     indexable: totals.withPrice > 0,
   });
@@ -47,63 +49,63 @@ export default async function MostValuableCardsPage() {
 
   const faq = [
     {
-      q: "What is the most valuable collectible card in GTA 6?",
+      q: "¿Cuál es la carta coleccionable más valiosa de GTA 6?",
       a: dearest
-        ? `Of the ${totals.withPrice} cards with a published price, ${dearest.card.name}` +
-          `${dearest.card.variant === "Standard" ? "" : ` (${dearest.card.variant})`} is the ` +
-          `dearest at $${dearest.card.sellPrice?.toLocaleString("en-GB")}. ` +
-          `Prices for the other ${unpriced} cards have not been published, so a higher one may ` +
-          `exist.`
-        : "No prices have been published yet.",
+        ? `De las ${totals.withPrice} cartas con precio publicado, la más cara es ${dearest.card.name}` +
+          `${dearest.card.variant === "Standard" ? "" : ` (${dearest.card.variant})`}, a ` +
+          `$${dearest.card.sellPrice?.toLocaleString("en-GB")}. ` +
+          `Los precios de las otras ${unpriced} cartas no se han publicado, así que puede haber ` +
+          `alguna más cara.`
+        : "Todavía no se ha publicado ningún precio.",
     },
     {
-      q: "Does selling a card remove it from my collection?",
+      q: "¿Vender una carta la quita de mi colección?",
       a:
-        "No. You keep the credit for having found it, and you get the money. There is even an " +
-        "exploration task, Pawn a Collectible Card, that asks you to sell exactly one.",
+        "No. Te quedas con el crédito de haberla encontrado y además te llevas el dinero. Hay " +
+        "incluso una tarea de exploración, Pawn a Collectible Card, que te pide vender " +
+        "exactamente una.",
     },
     {
-      q: "Where do you sell collectible cards?",
+      q: "¿Dónde se venden las cartas coleccionables?",
       a:
-        "Any pawn shop buys them. Only true duplicates are worth selling — a different colour " +
-        "of the same character counts as its own card, so check the colour before you hand it " +
-        "over.",
+        "Cualquier casa de empeños las compra. Solo vale la pena vender duplicados de verdad: un " +
+        "color distinto del mismo personaje cuenta como otra carta, así que mira el color antes " +
+        "de entregarla.",
     },
   ];
 
   return (
     <Container width="content">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/cartas" className="hover:text-ink">
-          Collectible cards
+        <Link href={PATHS.cards} className="hover:text-ink">
+          {ui.nav.links.cards}
         </Link>{" "}
-        / <span className="text-ink">Prices</span>
+        / <span className="text-ink">Precios</span>
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 most valuable collectible cards
+        Las cartas coleccionables más valiosas de GTA 6
       </h1>
       <p className="mt-2 text-sm text-muted">
-        What a pawn shop pays for a duplicate. A guide has published a figure
-        for {totals.withPrice} of the {totals.cards} cards; the other{" "}
-        {unpriced} have no reported price, and we have not guessed at them.
+        Lo que paga una casa de empeños por un duplicado. Alguna guía ha
+        publicado una cifra para {totals.withPrice} de las {totals.cards}
+        {" "}cartas; las otras {unpriced} no tienen precio reportado, y no lo
+        hemos adivinado.
       </p>
 
       <div className="mt-5 rounded-card border border-line bg-surface-2 p-4 text-sm">
-        <h2 className="font-semibold text-ink">Read these prices carefully</h2>
+        <h2 className="font-semibold text-ink">Léete estos precios con cuidado</h2>
         <p className="mt-1 text-muted">
-          Most of these figures appear in two guides with identical numbers,
-          which usually means one source rather than two checks. Each row says
-          how well attested its price is. Selling never costs you progress, so
-          the worst case of a wrong figure here is disappointment at the
-          counter.
+          La mayoría de estas cifras aparecen en dos guías con números idénticos, lo
+          que suele querer decir una fuente y no dos comprobaciones. Cada fila
+          dice qué respaldo tiene su precio. Vender nunca te cuesta progreso,
+          así que lo peor que puede pasar con una cifra equivocada es una
+          decepción en el mostrador.
         </p>
       </div>
 
       <section className="mt-8">
-        <h2 className="text-section">
-          Dearest first
-        </h2>
+        <h2 className="text-section">Las más caras primero</h2>
         <ul className="mt-3 space-y-2">
           {priced.map(({ set, card }) => (
             <li
@@ -125,7 +127,7 @@ export default async function MostValuableCardsPage() {
               </p>
               <p className="mt-1 text-xs text-muted">
                 <Link
-                  href={`/cartas/${set.slug}#${card.slug}`}
+                  href={`${cardSetPath(set.slug)}#${card.slug}`}
                   className="text-accent hover:underline"
                 >
                   {set.name}
@@ -139,26 +141,26 @@ export default async function MostValuableCardsPage() {
 
       <section className="mt-10 text-sm">
         <h2 className="text-section">
-          The {unpriced} cards with no price
+          Las {unpriced} cartas sin precio
         </h2>
         <p className="mt-2 max-w-2xl text-muted">
-          They are not worthless and they are not unknown quantities — nobody
-          has published what they sell for. We could fill the gap by assuming a
-          price from the cards around them, and that assumption would then get
-          quoted back as a fact, so the column stays empty instead. Every card
-          on a set page says &ldquo;no price reported&rdquo; where that is the
-          case.
+          No valen cero ni son un misterio: nadie ha publicado por cuánto se
+          venden. Podríamos rellenar el hueco suponiendo un precio a partir de
+          las cartas de al lado, y esa suposición acabaría citándose como un
+          dato, así que el precio se queda vacío. En la página de cada set, una
+          carta sin precio publicado no muestra ninguna cifra, y esas van al
+          final cuando ordenas por precio.
         </p>
       </section>
 
-      <Faq entries={faq} heading="Card price questions" />
+      <Faq entries={faq} heading="Preguntas sobre el precio de las cartas" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Collectible cards", path: "/cartas" },
-          { name: "Most valuable", path: PATH },
+          { name: ui.nav.links.cards, path: PATHS.cards },
+          { name: "Las más valiosas", path: PATH },
         ])}
       />
     </Container>
