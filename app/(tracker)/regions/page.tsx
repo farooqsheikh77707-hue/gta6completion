@@ -7,7 +7,8 @@ import { LastVerified } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { getManifest } from "@/lib/content";
 import { allRegions, regionIsIndexable } from "@/lib/regions-content";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 const TITLE = "GTA 6 Map Regions — Every Area of Leonida, With Screenshots";
 const DESCRIPTION =
@@ -94,7 +95,7 @@ export default function RegionsPage() {
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "Regions", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Regions", path: PATH }])} />
     </Container>
   );
 }

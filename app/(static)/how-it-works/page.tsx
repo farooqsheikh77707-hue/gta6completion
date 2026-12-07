@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Changelog, Methodology } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { getChangelog, getManifest } from "@/lib/content";
-import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import { buildPageMetadata, formatDate } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const TITLE = "How the GTA 6 Completion Tracker Works";
@@ -49,7 +50,7 @@ export default function HowItWorksPage() {
         Sources last reviewed {formatDate(manifest.updatedAt)}.
       </p>
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "How it works", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "How it works", path: PATH }])} />
     </Container>
   );
 }

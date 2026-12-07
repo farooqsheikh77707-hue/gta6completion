@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import { fill, ui } from "./ui";
 
-import { DATE_LOCALE } from "./locale";
-import { awaitingTranslation } from "./paths";
+import { DATE_LOCALE, HTML_LANG } from "./locale";
+import { awaitingTranslation, PATHS } from "./paths";
 import { absoluteUrl, SITE_INDEXING_ENABLED, siteConfig } from "./site-config";
+import {
+  faqId,
+  GAME_ID,
+  standaloneBreadcrumbJsonLd,
+  WEBSITE_ID,
+  webPageId,
+} from "./structured-data";
+import type { BreadcrumbTrail } from "./structured-data";
 import type { TrackedGroup } from "./types";
 
 /**
@@ -162,11 +170,36 @@ export function buildPageMetadata({
  * answers, so callers must build both from one array rather than writing the
  * copy twice. The answer is plain text on purpose: any link in the rendered
  * version is extra, not part of the answer.
+ *
+ * It no longer earns a rich result. Google stopped showing FAQ rich results in
+ * Search on 7 May 2026, and is removing the Search Console report behind them.
+ * This stays for two reasons that survive that change: the type is still valid
+ * and still parsed as a description of the page's content, and an answer
+ * engine quoting the site is reading exactly this shape. What it must not do
+ * is be mistaken for a ranking feature, so: it is not one.
+ *
+ * `inLanguage` is new. The questions are Spanish and nothing in the markup
+ * said so, which for a page whose whole value is its answers is the one
+ * property worth having.
+ *
+ * `path` is how this block stops being an island. Without it the FAQ was a
+ * free-floating document: 615 pages each served one, and not one of them said
+ * which page it belonged to. With it, the node gets a stable `@id` and an
+ * `isPartOf` pointing at the page's own `WebPage`, which is the join. It stays
+ * optional because `Faq` has callers on pages that do not yet pass a path, and
+ * an FAQ with no `@id` is worse than this one but not invalid.
  */
-export function faqJsonLd(entries: readonly { q: string; a: string }[]) {
+export function faqJsonLd(
+  entries: readonly { q: string; a: string }[],
+  path?: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(path === undefined
+      ? {}
+      : { "@id": faqId(path), isPartOf: { "@id": webPageId(path) } }),
+    inLanguage: HTML_LANG,
     mainEntity: entries.map((entry) => ({
       "@type": "Question",
       name: entry.q,
@@ -238,12 +271,22 @@ export function webApplicationJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: `${siteConfig.brand} — GTA 6 100% Completion Tracker`,
-    url: absoluteUrl("/"),
+    "@id": `${absoluteUrl(PATHS.home)}/#tracker`,
+    name: `${siteConfig.brand}: seguimiento del 100% de GTA 6`,
+    url: absoluteUrl(PATHS.home),
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",
     description,
+    inLanguage: HTML_LANG,
+    /*
+     * The three references that make this part of the graph rather than a
+     * fourth loose object on the home page: the tool belongs to the site, it
+     * is about the game, and it is the thing the home page is primarily for.
+     */
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": GAME_ID },
+    mainEntityOfPage: { "@id": webPageId(PATHS.home) },
     isAccessibleForFree: true,
     offers: {
       "@type": "Offer",
@@ -253,24 +296,33 @@ export function webApplicationJsonLd(
   };
 }
 
-/** Breadcrumbs for anything below the home page. */
+/**
+ * Breadcrumbs for anything below the home page.
+ *
+ * Now a thin delegation to `lib/structured-data.ts`, which is where the trail
+ * is actually built. Two things were wrong with the version this replaces, and
+ * only one of them was cosmetic.
+ *
+ * The first crumb was the literal `"Home"`. That is English, on every page of
+ * a Spanish site, inside the single piece of markup whose entire purpose is to
+ * supply text a search engine may print — so it was both the most visible
+ * English left on the site and the hardest to notice, because no page renders
+ * it and no scanner reads JSON-LD.
+ *
+ * The second: it emitted a `BreadcrumbList` with no `@id`, so the breadcrumb
+ * and the page it described were two unrelated objects.
+ *
+ * The `@id` needs the page's own path, and the signature did not have one —
+ * but it does not need a new argument either. A breadcrumb ends at the page it
+ * belongs to, which is true of all 25 call sites and is what a breadcrumb
+ * means. So the path is read off the last crumb rather than passed in beside
+ * it, where the two could disagree.
+ */
 export function breadcrumbJsonLd(
-  trail: ReadonlyArray<{ name: string; path: string }>,
+  trail: BreadcrumbTrail,
 ): Record<string, unknown> | null {
   if (trail.length === 0) return null;
-
-  const crumbs = [{ name: "Home", path: "/" }, ...trail];
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((crumb, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: crumb.name,
-      item: absoluteUrl(crumb.path),
-    })),
-  };
+  return standaloneBreadcrumbJsonLd(trail[trail.length - 1].path, trail);
 }
 
 /**

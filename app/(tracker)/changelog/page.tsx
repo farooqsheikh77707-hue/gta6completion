@@ -4,7 +4,8 @@ import { Container } from "@/components/Container";
 import { Changelog, LastVerified } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { getChangelog, getManifest } from "@/lib/content";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 const TITLE = "What has changed — GTA 6 Completion Atlas";
 const DESCRIPTION =
@@ -58,7 +59,7 @@ export default function ChangelogPage() {
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "Changes", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Changes", path: PATH }])} />
     </Container>
   );
 }

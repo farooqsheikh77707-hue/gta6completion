@@ -11,12 +11,13 @@ import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { getCards, getManifest, getRequirementGroups } from "@/lib/content";
 import { cardTotals, trophyPlan } from "@/lib/cards";
 import { cardSetPath, PATHS, PENDING_PATHS } from "@/lib/paths";
-import {
-  breadcrumbJsonLd,
-  buildPageMetadata,
-  nameListJsonLd,
-} from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
+import {
+  itemListNode,
+  listId,
+  pageGraphJsonLd,
+} from "@/lib/structured-data";
 
 /**
  * The card hub: what the collection actually asks of you, then every set.
@@ -275,20 +276,37 @@ export default async function CardsHubPage() {
 
       {/* Faq renders its own FAQPage markup from this same array, so there is
           no second copy of it below. */}
-      <Faq entries={faq} heading="Preguntas frecuentes sobre las cartas" />
+      <Faq path={PATH} entries={faq} heading="Preguntas frecuentes sobre las cartas" />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
+      {/*
+        One script, one graph: the page, its breadcrumb, and the list of sets
+        it exists to index.
+
+        The list entries now carry `item` URLs. They used to be bare names, so
+        a crawler reading this learned that eighteen strings existed and
+        nothing about where any of them led — while the page's own markup had
+        linked to all eighteen the whole time. Naming the URL here states that
+        the string and the page are the same thing, which is both better
+        structured data and a second path to every set page for anything that
+        reads JSON-LD but not anchors.
+      */}
       <JsonLd
-        data={nameListJsonLd(
-          title(totals.cards),
-          PATH,
-          cards.sets.map((set) => set.name),
-        )}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([{ name: ui.nav.links.cards, path: PATH }])}
+        data={pageGraphJsonLd([{ name: ui.nav.links.cards, path: PATH }], {
+          dateModified: manifest.updatedAt,
+          mainEntity: [
+            itemListNode(
+              listId(PATH),
+              title(totals.cards),
+              cards.sets.map((set) => ({
+                name: set.name,
+                url: cardSetPath(set.slug),
+              })),
+            ),
+          ],
+        })}
       />
     </Container>
   );

@@ -23,11 +23,11 @@ import {
   vehicleTotals,
 } from "@/lib/vehicles";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   formatDate,
   nameListJsonLd,
 } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * The vehicle database the catalogue page could only promise.
@@ -322,7 +322,7 @@ export default async function VehiclesHubPage() {
         </p>
       </section>
 
-      <Faq entries={faq} heading="Preguntas frecuentes sobre los vehículos de GTA 6" />
+      <Faq path={PATH} entries={faq} heading="Preguntas frecuentes sobre los vehículos de GTA 6" />
 
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
@@ -335,7 +335,7 @@ export default async function VehiclesHubPage() {
         )}
       />
       <JsonLd
-        data={breadcrumbJsonLd([{ name: ui.nav.links.vehicles, path: PATH }])}
+        data={pageGraphJsonLd([{ name: ui.nav.links.vehicles, path: PATH }])}
       />
     </Container>
   );

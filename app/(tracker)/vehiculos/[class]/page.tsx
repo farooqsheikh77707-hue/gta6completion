@@ -17,12 +17,12 @@ import {
   vehiclesInClass,
 } from "@/lib/vehicles";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   nameListJsonLd,
 } from "@/lib/seo";
 import { PATHS, vehicleClassPath } from "@/lib/paths";
 import { fill, termWithGloss, ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * One page per Progress tab: Cars, Bikes, Watercraft, Aircraft, Service.
@@ -214,7 +214,7 @@ export default async function VehicleClassPage({
         </section>
       ) : null}
 
-      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: entry.name })} />
+      <Faq path={vehicleClassPath(slug)} entries={faq} heading={fill(ui.common.questionsAbout, { name: entry.name })} />
 
       <SubmitEvidence
         entityId={`vehicle-class-${slug}`}
@@ -252,9 +252,9 @@ export default async function VehicleClassPage({
         )}
       />
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: "Vehicles", path: "/vehiculos" },
-          { name: entry.name, path: `/vehiculos/${slug}` },
+          { name: entry.name, path: vehicleClassPath(slug) },
         ])}
       />
     </Container>

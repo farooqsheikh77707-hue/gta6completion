@@ -13,7 +13,8 @@ import {
   missablesPageIsIndexable,
   summariseMissables,
 } from "@/lib/missables";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Missable Content — What You Can Lose";
@@ -149,7 +150,7 @@ export default function MissablesPage() {
 
       {/* Drawn from what this page already establishes, including the
           three-state permanence model it is built on. */}
-      <Faq
+      <Faq path={PATH}
         entries={[
           {
             q: "Can you miss anything needed for 100% in GTA 6?",
@@ -178,7 +179,7 @@ export default function MissablesPage() {
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "Missables", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Missables", path: PATH }])} />
     </Container>
   );
 }

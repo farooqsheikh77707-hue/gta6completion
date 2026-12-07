@@ -11,7 +11,8 @@ import {
   getRequirementGroups,
 } from "@/lib/data";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const TITLE = "Stuck at 99% in GTA 6? Find What You're Missing";
@@ -94,7 +95,7 @@ export default function StuckAt99Page() {
       {/* Questions drawn from what this page already explains, in the
           wording people search. The component emits the matching FAQPage
           markup from the same array. */}
-      <Faq
+      <Faq path={PATH}
         entries={[
           {
             q: "Why am I stuck at 99% in GTA 6?",
@@ -123,7 +124,7 @@ export default function StuckAt99Page() {
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "Stuck at 99%", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Stuck at 99%", path: PATH }])} />
     </Container>
   );
 }

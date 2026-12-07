@@ -16,11 +16,11 @@ import {
 } from "@/lib/content";
 import { aggregateIsIndexable } from "@/lib/indexable";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Side Missions & Activities Checklist";
@@ -69,7 +69,7 @@ export default function ActivitiesPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, activities)} />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Activities", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Activities", path: PATH }])} />
     </Container>
   );
 }

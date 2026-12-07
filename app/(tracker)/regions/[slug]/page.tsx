@@ -13,8 +13,9 @@ import {
   findRegion,
   regionIsIndexable,
 } from "@/lib/regions-content";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { fill, ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 type RouteParams = { slug: string };
 
@@ -131,7 +132,7 @@ export default async function RegionPage({
         </section>
       ) : null}
 
-      <Faq
+      <Faq path={`/regions/${region.slug}`}
         entries={[
           {
             q: `Where is ${region.name} in GTA 6?`,
@@ -195,7 +196,7 @@ export default async function RegionPage({
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: "Regions", path: "/regions" },
           { name: region.name, path: `/regions/${region.slug}` },
         ])}

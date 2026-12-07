@@ -11,8 +11,9 @@ import {
   Out,
 } from "@/components/Legal";
 import { PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { ADS_ENABLED, ANALYTICS_ENABLED, siteConfig } from "@/lib/site-config";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 const TITLE = "Política de cookies";
 const DESCRIPTION =
@@ -291,7 +292,7 @@ export default function CookiesPage() {
 
       <LegalFooterNav current={PATH} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: TITLE, path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: TITLE, path: PATH }])} />
     </Container>
   );
 }

@@ -15,7 +15,8 @@ import {
   getRequirementGroups,
 } from "@/lib/data";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const TITLE = "What to Do Next in GTA 6";
@@ -96,7 +97,7 @@ export default function WhatNextPage() {
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "What next", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "What next", path: PATH }])} />
     </Container>
   );
 }

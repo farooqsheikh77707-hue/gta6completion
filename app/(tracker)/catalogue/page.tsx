@@ -6,7 +6,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { getCatalogueGroups, getManifest } from "@/lib/content";
 import { catalogueGroupIsIndexable, hubIsIndexable } from "@/lib/indexable";
 import { PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const TITLE = "GTA 6 Vehicles, Animals & Weapons — Counts & Checklists";
@@ -127,7 +128,7 @@ export default function CataloguePage() {
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "Catalogue", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Catalogue", path: PATH }])} />
     </Container>
   );
 }

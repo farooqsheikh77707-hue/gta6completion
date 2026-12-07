@@ -10,17 +10,19 @@ import { getManifest, getVehicles } from "@/lib/content";
 import {
   byArea,
   disputedStandouts,
+  standoutHref,
   vehicleHref,
   vehicleTotals,
 } from "@/lib/vehicles";
-import {
-  breadcrumbJsonLd,
-  buildPageMetadata,
-  nameListJsonLd,
-} from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { agreementLabel } from "@/lib/agreement";
 import { PATHS } from "@/lib/paths";
 import { termWithGloss, ui } from "@/lib/ui";
+import {
+  itemListNode,
+  listId,
+  pageGraphJsonLd,
+} from "@/lib/structured-data";
 
 /**
  * The standout one-offs, grouped by where they are.
@@ -143,22 +145,39 @@ export default async function StandoutVehiclesPage() {
         total={totals.standout}
       />
 
-      <Faq entries={faq} heading="Preguntas sobre los coches raros" />
+      <Faq path={PATH} entries={faq} heading="Preguntas sobre los coches raros" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
+      {/*
+        281 entries, each pointing at its own page.
+
+        This is the biggest of these lists and the one that most needed the
+        URLs: every standout has a page, 267 of them rest on a single guide,
+        and the audit of the built HTML found eight of them with exactly one
+        inbound link — this listing. A list of 281 names told a crawler
+        nothing about that structure.
+      */}
       <JsonLd
-        data={nameListJsonLd(
-          `Los ${totals.standout} coches standout de GTA 6`,
-          PATH,
-          data.standout.map((entry) => entry.name),
+        data={pageGraphJsonLd(
+          [
+            { name: ui.nav.links.vehicles, path: PATHS.vehicles },
+            { name: ui.nav.links.rareCars, path: PATH },
+          ],
+          {
+            dateModified: manifest.updatedAt,
+            mainEntity: [
+              itemListNode(
+                listId(PATH),
+                `Los ${totals.standout} coches standout de GTA 6`,
+                data.standout.map((entry) => ({
+                  name: entry.name,
+                  url: standoutHref(entry),
+                })),
+              ),
+            ],
+          },
         )}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: ui.nav.links.vehicles, path: PATHS.vehicles },
-          { name: ui.nav.links.rareCars, path: PATH },
-        ])}
       />
     </Container>
   );

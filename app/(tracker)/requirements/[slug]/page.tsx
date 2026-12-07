@@ -23,7 +23,7 @@ import {
   requirementSpare,
 } from "@/lib/requirements";
 import type { Requirement } from "@/lib/requirements";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import {
   independenceSummary,
@@ -31,6 +31,7 @@ import {
   needsVerificationBadge,
 } from "@/lib/types";
 import type { VerificationStatus } from "@/lib/types";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 type RouteParams = { slug: string };
 
@@ -368,7 +369,7 @@ export default async function RequirementPage({
       {/* --- FAQ ---
           The shared component renders the questions and emits the matching
           FAQPage markup from the same array, so the two cannot drift. */}
-      <Faq
+      <Faq path={`/requirements/${slug}`}
         entries={faqs}
         structured={requirementPageIsIndexable(requirement)}
       />
@@ -413,7 +414,7 @@ export default async function RequirementPage({
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: "100% requirements", path: "/gta-6-100-por-ciento" },
           { name: requirement.name, path: `/requirements/${slug}` },
         ])}

@@ -1,17 +1,28 @@
 import type { Metadata } from "next";
 
 import { LastVerified } from "@/components/InfoSections";
+import { JsonLd } from "@/components/JsonLd";
 import { OverlayBuilder } from "@/components/OverlayBuilder";
 import { getManifest } from "@/lib/data";
+import { PENDING_PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
-const PATH = "/overlay-setup";
+/*
+ * The h1 rather than the meta title, because this string is both the WebPage
+ * name and the last breadcrumb crumb, and a breadcrumb that prints "GTA 6
+ * Stream Overlay for OBS" as its trailing step is a title pretending to be a
+ * crumb. Still awaiting translation along with the rest of the tool pages.
+ */
+const NAME = "Stream overlay";
+const DESCRIPTION =
+  "Build a browser-source overlay showing your GTA 6 100% progress on stream. No account, no plugin — one URL you paste into OBS.";
+const PATH = PENDING_PATHS.overlaySetup;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "GTA 6 Stream Overlay for OBS",
-  description:
-    "Build a browser-source overlay showing your GTA 6 100% progress on stream. No account, no plugin — one URL you paste into OBS.",
+  description: DESCRIPTION,
   path: PATH,
   // Original explanatory writing plus a working tool.
   indexable: true,
@@ -22,9 +33,7 @@ export default function OverlaySetupPage() {
 
   return (
     <Container>
-      <h1 className="pt-6 text-page-title">
-        Stream overlay
-      </h1>
+      <h1 className="pt-6 text-page-title">{NAME}</h1>
       <p className="mt-2 mb-5 text-sm text-muted">
         A browser source for OBS showing your completion progress. No account,
         no plugin, and nothing installed — your progress travels inside the URL,
@@ -79,6 +88,24 @@ export default function OverlaySetupPage() {
       </section>
 
       <LastVerified updatedAt={manifest.updatedAt} />
+
+      {/*
+        This was the one real page on the site with no WebPage node. Not
+        because anybody decided it should not have one: it was the only page
+        that never had a breadcrumb either, so when every breadcrumb call site
+        moved onto the page graph, there was nothing here to convert. A page
+        outside the graph is a page a crawler reads as unrelated to the site
+        it was served from.
+
+        No mainEntity. The page is a tool, and what it builds is a URL, not an
+        entity worth a node.
+      */}
+      <JsonLd
+        data={pageGraphJsonLd([{ name: NAME, path: PATH }], {
+          description: DESCRIPTION,
+          dateModified: manifest.updatedAt,
+        })}
+      />
     </Container>
   );
 }

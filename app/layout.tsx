@@ -4,10 +4,12 @@ import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Chrome";
 import { GlobalHeader } from "@/components/GlobalHeader";
+import { JsonLd } from "@/components/JsonLd";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { getManifest } from "@/lib/content";
 import { HTML_LANG } from "@/lib/locale";
 import { siteConfig } from "@/lib/site-config";
+import { siteGraphJsonLd } from "@/lib/structured-data";
 
 import "./globals.css";
 
@@ -112,6 +114,18 @@ export default function RootLayout({
         </main>
 
         <Footer updatedAt={manifest.updatedAt} />
+
+        {/*
+          The site-wide entity nodes: the WebSite, who publishes it, and the
+          game the whole thing is about.
+
+          Here rather than in each page because they are byte-identical on all
+          774 of them, and because a node defined in one place cannot drift
+          from itself. Each page then emits only its own WebPage node, which
+          points back at these by @id — that reference is what turns a pile of
+          valid-but-unrelated scripts into one graph.
+        */}
+        <JsonLd data={siteGraphJsonLd()} />
 
         {/* Fixed, so it sits outside the flex column. The body reserves the
             space it covers — see --bottom-nav-h in globals.css. */}

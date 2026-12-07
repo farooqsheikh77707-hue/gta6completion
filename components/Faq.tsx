@@ -41,10 +41,20 @@ export function Faq({
   heading = ui.common.questions,
   /** Markup on a noindex page is pointless, so callers pass their own gate. */
   structured = true,
+  /**
+   * The route this block sits on, so the FAQ can say which page it belongs to.
+   *
+   * The component cannot work this out for itself — a server component has no
+   * access to the route it is rendering inside — so every caller passes its own
+   * `PATH`. Omitting it still renders valid markup; it just leaves the block
+   * unattached, which is what all 615 of them were before.
+   */
+  path,
 }: {
   entries: readonly FaqEntry[];
   heading?: string;
   structured?: boolean;
+  path?: string;
 }) {
   if (entries.length === 0) return null;
 
@@ -64,7 +74,7 @@ export function Faq({
         ))}
       </div>
 
-      {structured ? <JsonLd data={faqJsonLd(entries)} /> : null}
+      {structured ? <JsonLd data={faqJsonLd(entries, path)} /> : null}
     </section>
   );
 }

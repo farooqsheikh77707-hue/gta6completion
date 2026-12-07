@@ -123,6 +123,18 @@ export function rareCarPath(slug: string): string {
 }
 
 /**
+ * One requirement's page, by slug.
+ *
+ * `/requirements/${slug}` was written out in seven places across five files.
+ * The route is still English and still on `PENDING_PATHS`, which is exactly
+ * why it wants a helper now: when it is translated, seven literals are seven
+ * chances to miss one, and a missed one is a 404 that nothing fails on.
+ */
+export function requirementPath(slug: string): string {
+  return `${PENDING_PATHS.requirements}/${slug}`;
+}
+
+/**
  * A catalogue category, by slug.
  *
  * Exists because `${PENDING_PATHS.catalogue}/vehicles` written inline leaves a

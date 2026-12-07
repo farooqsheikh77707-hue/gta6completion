@@ -24,9 +24,10 @@ import {
   missionsWithPages,
   nextInChapter,
 } from "@/lib/missions";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { cx } from "@/lib/cx";
 import { fill, ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 type RouteParams = { slug: string };
 
@@ -395,7 +396,7 @@ export default async function MissionPage({
       {/* Benchmarking found the ranking pages carry FAQPage here and we did
           not. Built from this mission's own record, so no two pages repeat
           the same answers. */}
-      <Faq
+      <Faq path={`/missions/${missionSlug(mission.id)}`}
         entries={[
           {
             q: `How long is ${mission.name} in GTA 6?`,
@@ -431,7 +432,7 @@ export default async function MissionPage({
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: "Missions", path: "/missions" },
           {
             name: mission.name,

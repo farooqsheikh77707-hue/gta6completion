@@ -22,12 +22,12 @@ import { agreementLabel } from "@/lib/agreement";
 import { getCards, getCardSet, getCardSets, getManifest } from "@/lib/content";
 import { PATHS } from "@/lib/paths";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   nameListJsonLd,
 } from "@/lib/seo";
 import type { CardSet } from "@/lib/types";
 import { fill, ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * One page per set: the cards, where they are, and how well attested each is.
@@ -271,7 +271,7 @@ export default async function CardSetPage({
         defaultAvailability={cards.defaultAvailability}
       />
 
-      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: set.name })} />
+      <Faq path={`/cartas/${set.slug}`} entries={faq} heading={fill(ui.common.questionsAbout, { name: set.name })} />
 
       <section className="mt-10">
         <h2 className="text-section">De dónde salen estas ubicaciones</h2>
@@ -331,7 +331,7 @@ export default async function CardSetPage({
         )}
       />
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.cards, path: PATHS.cards },
           { name: set.name, path: `/cartas/${set.slug}` },
         ])}

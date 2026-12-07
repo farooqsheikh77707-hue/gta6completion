@@ -293,7 +293,7 @@ export function relatedStandouts(
   const seen = new Set([entry.slug]);
 
   const take = (candidates: StandoutVehicle[]) => {
-    for (const other of candidates) {
+    for (const other of ring(candidates, entry.slug)) {
       if (picked.length >= limit) return;
       if (seen.has(other.slug)) continue;
       seen.add(other.slug);
@@ -326,24 +326,79 @@ export function relatedStandouts(
   // beats a page you can only leave backwards.
   take(data.standout.filter((other) => other.tab === entry.tab));
 
-  return picked;
+  /*
+   * One slot, held back so that no page can be starved of inbound links.
+   *
+   * Making each rung a ring fixed most of this but not all of it, and the
+   * reason is worth writing down: the rungs are tried in order and stop at
+   * `limit`. An entry with no area is only reachable from the weakest rung —
+   * same tab — but every entry that *has* an area fills all six slots before
+   * it ever gets there. So seven of the 281 were still reachable only from
+   * the listing, and a ring per group could not reach them.
+   *
+   * A ring over the whole catalogue can. Every entry has exactly one global
+   * predecessor, and that predecessor always spends this slot on it, so
+   * coverage is guaranteed by construction rather than by how the data
+   * happens to be shaped. It costs the sixth-most-relevant link.
+   */
+  const successor = ring(data.standout, entry.slug)[0];
+  if (successor !== undefined && !seen.has(successor.slug)) {
+    picked.splice(limit - 1, 1, successor);
+  }
+
+  return picked.slice(0, limit);
 }
 
-/** The other vehicles in the same fine class, for cross-linking. */
+/**
+ * A group reordered to start just after `slug`, wrapping around.
+ *
+ * This exists because of what an audit of the 774 built pages turned up:
+ * eight standout pages and a long tail of vehicle pages had exactly one
+ * inbound internal link — their own listing — while the related-vehicle
+ * blocks on 281 other pages pointed, over and over, at the same handful.
+ *
+ * The cause was `take` reading each candidate group from the top. Everything
+ * in an area group picks the first six of that area, so entries one to six
+ * collect 30-odd inbound links each and entries seven onward collect none.
+ * The links existed; they were just all pointing at the same place.
+ *
+ * Starting after the current entry makes each group a ring: entry *i* links
+ * to *i+1* and onward, so every entry is some other entry's first pick and
+ * nothing in a group of two or more is left with only its listing. It costs
+ * one `findIndex`, and it changes which six a page shows — not how many.
+ */
+function ring<T extends { slug: string }>(
+  candidates: readonly T[],
+  slug: string,
+): T[] {
+  const at = candidates.findIndex((candidate) => candidate.slug === slug);
+  if (at < 0) return [...candidates];
+  return [...candidates.slice(at + 1), ...candidates.slice(0, at)];
+}
+
+/**
+ * The other vehicles in the same fine class, for cross-linking.
+ *
+ * Sorted and then taken as a ring rather than from the top, for the same
+ * reason as `relatedStandouts`: `.slice(0, limit)` on a sorted list means a
+ * class of thirty vehicles links to the same eight from all thirty pages, and
+ * the twenty-two after them are reachable only from the class listing. The
+ * sort still decides the order a reader sees; it no longer decides which
+ * vehicles are linkable at all.
+ */
 export function siblingVehicles(
   data: VehiclesData,
   vehicle: BaseVehicle,
   limit = 8,
 ): BaseVehicle[] {
-  return data.base
+  const classmates = data.base
     .filter(
       (other) =>
-        other.slug !== vehicle.slug &&
-        other.tab === vehicle.tab &&
-        other.gameClass === vehicle.gameClass,
+        other.tab === vehicle.tab && other.gameClass === vehicle.gameClass,
     )
-    .sort(compareVehicles)
-    .slice(0, limit);
+    .sort(compareVehicles);
+
+  return ring(classmates, vehicle.slug).slice(0, limit);
 }
 
 /* -------------------------------------------------------------------------- */

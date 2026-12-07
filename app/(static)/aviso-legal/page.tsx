@@ -11,10 +11,11 @@ import {
 } from "@/components/Legal";
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
 import { PATHS, PENDING_PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { ADS_ENABLED, siteConfig } from "@/lib/site-config";
 import type { SourceAgreement } from "@/lib/types";
 import { ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /** Best supported first here, which is the opposite of the sort order used in
  *  a list of items to doubt. This is an explanation, not a worklist. */
@@ -215,7 +216,7 @@ export default function DisclaimerPage() {
 
       <LegalFooterNav current={PATH} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: TITLE, path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: TITLE, path: PATH }])} />
     </Container>
   );
 }

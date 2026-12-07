@@ -9,7 +9,8 @@ import {
   getRequirementGroups,
   getTrophies,
 } from "@/lib/data";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 import { RequirementMarginChart } from "@/components/RequirementMarginChart";
 
@@ -209,7 +210,7 @@ export default function TrueCompletionPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([{ name: "Two different numbers", path: PATH }])}
+        data={pageGraphJsonLd([{ name: "Two different numbers", path: PATH }])}
       />
     </Container>
   );

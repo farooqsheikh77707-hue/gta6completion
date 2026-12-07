@@ -54,6 +54,7 @@ import {
   homeTitle,
   webApplicationJsonLd,
 } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 import { formatCount } from "@/lib/locale";
 import { PATHS, PENDING_PATHS } from "@/lib/paths";
@@ -379,6 +380,29 @@ export default function HomePage() {
         <MethodologySummary />
         <LastVerified updatedAt={manifest.updatedAt} />
 
+      {/*
+        The home page's own node, plus the tracker as an application.
+
+        Two scripts rather than one because they are two different things: the
+        WebPage is this document, and the WebApplication is the tool the
+        document is primarily for. `webApplicationJsonLd` carries
+        `mainEntityOfPage` pointing at the @id below, so the pair is joined
+        rather than merely adjacent — and that reference is why the WebPage
+        node has to exist at all.
+
+        A one-crumb trail: `pageGraphJsonLd` emits the WebPage and skips the
+        BreadcrumbList, because a breadcrumb listing only the home page is a
+        list of where you already are.
+      */}
+        <JsonLd
+          data={pageGraphJsonLd(
+            [{ name: ui.nav.links.home, path: PATHS.home }],
+            {
+              description: DESCRIPTION,
+              dateModified: manifest.updatedAt,
+            },
+          )}
+        />
         <JsonLd data={webApplicationJsonLd(DESCRIPTION)} />
       </Container>
     </>

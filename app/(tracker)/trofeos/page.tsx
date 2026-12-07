@@ -26,7 +26,7 @@ import {
 import { trophiesPageIsIndexable } from "@/lib/indexable";
 import { formatCount } from "@/lib/locale";
 import { PATHS, PENDING_PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import { TIER_LABEL, TIER_ORDER } from "@/lib/trophies";
 import { termWithGloss, ui } from "@/lib/ui";
@@ -36,6 +36,7 @@ import {
   trophySourceIds,
 } from "@/lib/trophy-roadmap";
 import type { RoadmapContent } from "@/lib/trophy-roadmap";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 /*
@@ -489,7 +490,7 @@ export default function TrophiesPage() {
         </p>
       </section>
 
-      <Faq entries={faq} heading="Preguntas sobre los trofeos de GTA 6" />
+      <Faq path={PATH} entries={faq} heading="Preguntas sobre los trofeos de GTA 6" />
 
       <SourceList sources={sources} />
 
@@ -510,7 +511,7 @@ export default function TrophiesPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.trophies, path: PATH },
         ])}
       />

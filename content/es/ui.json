@@ -17,7 +17,8 @@
       "guides": "Guías"
     },
     "links": {
-      "official100": "El 100% oficial",
+      "home": "Inicio",
+    "official100": "El 100% oficial",
       "catalogue": "Catálogo Atlas",
       "catalogueShort": "Catálogo",
       "trophies": "Trofeos",
@@ -227,6 +228,7 @@
     "cardsBrowse": "Ver las {cards} cartas",
     "cardsSafeCodes": "Códigos de cajas fuertes →",
     "cardsMissable": "Lo que se puede perder →",
+    "cardsMostValuable": "Las más valiosas →",
 
     "datasetCards": "Ubicaciones de las cartas coleccionables",
     "datasetCardsSize": "{cards} cartas en {sets} sets",

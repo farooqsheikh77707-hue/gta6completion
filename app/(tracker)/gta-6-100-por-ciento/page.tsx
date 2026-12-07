@@ -21,10 +21,15 @@ import {
   getSources,
 } from "@/lib/content";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site-config";
+import { PATHS, PENDING_PATHS, requirementPath } from "@/lib/paths";
+import { requirementSlug } from "@/lib/requirements";
+import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
+import {
+  itemListNode,
+  listId,
+  pageGraphJsonLd,
+} from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 /*
@@ -162,34 +167,42 @@ export default function RequirementsPage() {
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
+      {/*
+        The flagship page's graph: the WebPage, its breadcrumb, and the 35
+        requirements as a list whose entries point at their own pages.
+
+        The hand-written ItemList this replaces was assembled inline and had
+        two problems beyond being a loose object. It set `url` on the list
+        rather than `item` on the entries, so all 35 claimed to be the page
+        they were listed on; and it was guarded by `total > 0` while the
+        breadcrumb beside it was not, so an empty content bundle produced one
+        script and not the other. `itemListNode` returns null on an empty
+        list and `pageGraphJsonLd` drops it, which is the same rule in one
+        place instead of a condition somebody has to remember.
+      */}
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: ui.nav.links.official100, path: PATH },
-        ])}
+        data={pageGraphJsonLd([{ name: ui.nav.links.official100, path: PATH }], {
+          description: DESCRIPTION,
+          dateModified: manifest.updatedAt,
+          mainEntity: [
+            itemListNode(
+              listId(PATH),
+              TITLE,
+              groups
+                .flatMap((group) => group.requirements)
+                .filter((requirement) => requirement.status === "active")
+                .map((requirement) => ({
+                  name: requirement.name,
+                  url: requirementPath(requirementSlug(requirement.id)),
+                })),
+            ),
+          ],
+        })}
       />
-      {total > 0 ? (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            name: TITLE,
-            url: absoluteUrl(PATH),
-            numberOfItems: total,
-            itemListElement: groups
-              .flatMap((group) => group.requirements)
-              .filter((requirement) => requirement.status === "active")
-              .map((requirement, index) => ({
-                "@type": "ListItem",
-                position: index + 1,
-                name: requirement.name,
-              })),
-          }}
-        />
-      ) : null}
 
       {/* Drawn from what the page already says, in the wording people
           search. The component emits the matching FAQPage markup. */}
-      <Faq
+      <Faq path={PATH}
         entries={[
           {
             q: "¿Cuántos requisitos hay para el 100% en GTA 6?",

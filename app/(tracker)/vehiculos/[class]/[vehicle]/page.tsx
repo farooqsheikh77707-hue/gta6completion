@@ -18,7 +18,6 @@ import {
   vehicleIsIndexable,
 } from "@/lib/vehicles";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   formatDate,
   vehicleCardImage,
@@ -26,6 +25,7 @@ import {
 import type { BaseVehicle, VehiclesData } from "@/lib/types";
 import { PATHS, vehicleClassPath } from "@/lib/paths";
 import { availabilityLabel, fill, ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * One page per base model — the long tail.
@@ -354,7 +354,7 @@ export default async function VehiclePage({
         </p>
       </section>
 
-      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: vehicle.name })} structured={indexable} />
+      <Faq path={vehicleHref(vehicle)} entries={faq} heading={fill(ui.common.questionsAbout, { name: vehicle.name })} structured={indexable} />
 
       <div id="submit-evidence">
         <SubmitEvidence
@@ -402,7 +402,7 @@ export default async function VehiclePage({
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.vehicles, path: PATHS.vehicles },
           {
             name: tab?.name ?? vehicle.tab,

@@ -21,7 +21,8 @@ import {
   toSlimGroups,
 } from "@/lib/content";
 import { catalogueGroupIsIndexable } from "@/lib/indexable";
-import { breadcrumbJsonLd, buildPageMetadata, formatDate } from "@/lib/seo";
+import { buildPageMetadata, formatDate } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 type RouteParams = { category: string };
@@ -178,7 +179,7 @@ export default async function CatalogueCategoryPage({
         }
       />
 
-      <Faq
+      <Faq path={`/catalogue/${group.slug}`}
         entries={faqs}
         structured={catalogueGroupIsIndexable(group).indexable}
       />
@@ -194,7 +195,7 @@ export default async function CatalogueCategoryPage({
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: "Catalogue", path: "/catalogue" },
           { name: group.name, path: `/catalogue/${group.slug}` },
         ])}

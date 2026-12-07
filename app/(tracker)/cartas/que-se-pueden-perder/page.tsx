@@ -8,8 +8,9 @@ import { LastVerified } from "@/components/InfoSections";
 import { cardAvailability, cardLocation, timeLimitedCards } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
 import { cardSetPath, PATHS, PENDING_PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * Which cards can actually be lost, and which only look like they can.
@@ -243,12 +244,12 @@ export default async function MissableCardsPage() {
         </p>
       </section>
 
-      <Faq entries={faq} heading="Preguntas sobre las cartas que se pueden perder" />
+      <Faq path={PATH} entries={faq} heading="Preguntas sobre las cartas que se pueden perder" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.cards, path: PATHS.cards },
           { name: "Las que se pueden perder", path: PATH },
         ])}

@@ -361,6 +361,19 @@ export function CardsFeature({
           >
             {COPY.cardsMissable}
           </Link>
+          {/*
+            Added after the link audit of the built pages: /cartas/mas-valiosas
+            had exactly one inbound link in all 774 of them — the /cartas hub —
+            despite being one of the few pages here that answers a query people
+            actually type. Two of its three siblings were already on the home
+            page; it was the one left off.
+          */}
+          <Link
+            href={PATHS.cardsMostValuable}
+            className="row-tap inline-flex items-center text-accent hover:underline"
+          >
+            {COPY.cardsMostValuable}
+          </Link>
         </p>
       </div>
     </section>

@@ -8,8 +8,9 @@ import { LastVerified } from "@/components/InfoSections";
 import { cardLocation, cardTotals, mostValuable } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
 import { cardSetPath, PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * What a pawn shop pays for a duplicate, for the cards where that is known.
@@ -153,12 +154,12 @@ export default async function MostValuableCardsPage() {
         </p>
       </section>
 
-      <Faq entries={faq} heading="Preguntas sobre el precio de las cartas" />
+      <Faq path={PATH} entries={faq} heading="Preguntas sobre el precio de las cartas" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.cards, path: PATHS.cards },
           { name: "Las más valiosas", path: PATH },
         ])}

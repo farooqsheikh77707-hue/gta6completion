@@ -19,13 +19,13 @@ import {
 } from "@/lib/content";
 import { missionsPageIsIndexable } from "@/lib/indexable";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
 import { Container } from "@/components/Container";
 import { missionsWithPages } from "@/lib/missions";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 const TITLE = "GTA 6 Mission List & Progress Tracker";
 const DESCRIPTION =
@@ -217,7 +217,7 @@ export default function MissionsPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, missions)} />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Missions", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Missions", path: PATH }])} />
     </Container>
   );
 }

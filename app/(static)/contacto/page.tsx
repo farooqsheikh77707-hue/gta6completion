@@ -10,10 +10,11 @@ import {
   LegalSection,
 } from "@/components/Legal";
 import { PATHS, PENDING_PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, LEGAL_ENTITY, siteConfig } from "@/lib/site-config";
 import { submissionDestination } from "@/lib/submission";
 import { ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 const TITLE = "Contacto";
 const DESCRIPTION =
@@ -165,7 +166,7 @@ export default function ContactPage() {
 
       <LegalFooterNav current={PATH} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: TITLE, path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: TITLE, path: PATH }])} />
     </Container>
   );
 }

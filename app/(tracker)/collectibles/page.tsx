@@ -15,11 +15,11 @@ import {
 } from "@/lib/content";
 import { hubIsIndexable } from "@/lib/indexable";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   formatDate,
   itemListJsonLd,
 } from "@/lib/seo";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { CategoryCards } from "@/components/CategoryCards";
 import { Container } from "@/components/Container";
 
@@ -93,7 +93,7 @@ export default function CollectiblesPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, collectibles)} />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Collectibles", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: "Collectibles", path: PATH }])} />
     </Container>
   );
 }

@@ -9,8 +9,9 @@ import { getManifest } from "@/lib/content";
 import landmarkSummary from "@/lib/landmark-summary.json";
 import { formatCount } from "@/lib/locale";
 import { PATHS, PENDING_PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { fill, ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
 const COPY = ui.map;
@@ -151,7 +152,7 @@ export default function MapPage() {
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: COPY.h1, path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: COPY.h1, path: PATH }])} />
     </Container>
   );
 }

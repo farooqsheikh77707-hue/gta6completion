@@ -17,7 +17,6 @@ import {
   vehicleHref,
 } from "@/lib/vehicles";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   vehicleCardImage,
 } from "@/lib/seo";
@@ -25,6 +24,7 @@ import { availabilityLabel, fill, ui } from "@/lib/ui";
 import { formatCount } from "@/lib/locale";
 import { PATHS } from "@/lib/paths";
 import { term } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * One page per standout one-off.
@@ -267,7 +267,7 @@ export default async function StandoutPage({
         )}
       </section>
 
-      <Faq entries={faq} heading={fill(ui.common.questionsAbout, { name: entry.name })} />
+      <Faq path={standoutHref(entry)} entries={faq} heading={fill(ui.common.questionsAbout, { name: entry.name })} />
 
       <SubmitEvidence
         entityId={`standout-${entry.slug}`}
@@ -319,7 +319,7 @@ export default async function StandoutPage({
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.vehicles, path: PATHS.vehicles },
           { name: ui.nav.links.rareCars, path: PATHS.rareCars },
           { name: entry.name, path: standoutHref(entry) },

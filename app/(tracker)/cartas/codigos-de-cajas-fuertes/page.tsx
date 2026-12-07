@@ -8,8 +8,9 @@ import { LastVerified } from "@/components/InfoSections";
 import { cardLocation, cardsInSafes, safeCodes } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
 import { cardSetPath, PATHS } from "@/lib/paths";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 /**
  * The cards locked in safes, and the three codes anybody has published.
@@ -155,12 +156,12 @@ export default async function SafeCodesPage() {
         </section>
       ) : null}
 
-      <Faq entries={faq} heading="Preguntas sobre los códigos de las cajas fuertes" />
+      <Faq path={PATH} entries={faq} heading="Preguntas sobre los códigos de las cajas fuertes" />
 
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: ui.nav.links.cards, path: PATHS.cards },
           { name: "Códigos de cajas fuertes", path: PATH },
         ])}

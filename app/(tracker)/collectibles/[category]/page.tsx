@@ -25,7 +25,6 @@ import {
 } from "@/lib/content";
 import { groupIsIndexable } from "@/lib/indexable";
 import {
-  breadcrumbJsonLd,
   buildPageMetadata,
   formatDate,
   itemListJsonLd,
@@ -37,6 +36,7 @@ import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { SetSizeChart } from "@/components/SetSizeChart";
 import { SourceThresholdChart } from "@/components/SourceThresholdChart";
 import type { TrackedGroup } from "@/lib/types";
+import { pageGraphJsonLd } from "@/lib/structured-data";
 
 type RouteParams = { category: string };
 
@@ -214,7 +214,7 @@ export default async function CollectibleCategoryPage({
         )}
       />
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={pageGraphJsonLd([
           { name: "Collectibles", path: "/collectibles" },
           { name: group.name, path: `/collectibles/${group.slug}` },
         ])}
