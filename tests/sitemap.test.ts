@@ -115,18 +115,32 @@ describe("the sitemap sections", () => {
     }
   });
 
-  it("publishes the home page and the Spanish hubs", () => {
-    const published = indexableEntries().map((entry) => entry.path);
+  /*
+   * Derived from PATHS rather than a hand-written list, because the
+   * hand-written list is what let `/mapa` go missing.
+   *
+   * PATHS holds exactly the routes whose pages are in Spanish — that is the
+   * difference between it and PENDING_PATHS — so every one of them has
+   * cleared the only gate the sitemap applies site-wide, and every one should
+   * be in it. The old version of this test named five hubs by hand. The map
+   * was renamed into PATHS and switched to `indexable: true` in two separate
+   * pieces of work, neither of which thought to come back and add a sixth
+   * line here, so the site's highest-volume page shipped indexable, linked
+   * from the nav, and in no sitemap. 1,058 tests passed.
+   *
+   * If a translated route ever genuinely should not be listed, this wants an
+   * exception with the reason written next to it, not a return to naming the
+   * ones that should.
+   */
+  it("publishes every route whose page is in Spanish", () => {
+    const published = new Set(indexableEntries().map((entry) => entry.path));
+    const missing = Object.entries(PATHS).filter(
+      ([, path]) => !published.has(path),
+    );
 
-    for (const path of [
-      "/",
-      PATHS.cards,
-      PATHS.vehicles,
-      PATHS.rareCars,
-      PATHS.completion,
-      PATHS.trophies,
-    ]) {
-      expect(published, `${path} should be published`).toContain(path);
-    }
+    expect(
+      missing.map(([name, path]) => `${name} (${path})`),
+      "translated routes absent from every sitemap",
+    ).toEqual([]);
   });
 });

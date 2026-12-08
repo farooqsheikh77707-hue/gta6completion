@@ -1,0 +1,189 @@
+{
+  "note": "Spanish names and our own writing for the 35 official 100% requirements, keyed by requirement id. Kept out of content/requirements.json on purpose: that file holds facts about the game and is schema-validated, this one holds our wording. The names are in-game menu terms and we have not seen GTA 6's Spanish menus, so none is confirmed — every page prints the English name beside it so a reader comparing against an English guide can match the two. `strategy` and `counter` are our analysis of published data, never new facts about the game: they may restate a number, say what it implies about when or whether to bother, compare one requirement to the other 34, or point at another page. They may not add a location, a count, a name or a condition that no source states. `strategy` is about the margin — how much you can skip. `counter` is about reading the count — which screen it lives on and what else is on that screen, worked out from the menu paths in the dataset: 9 requirements have no documented screen at all, 9 share Progress → Activities, 8 share Progress → Collections, 3 share Map → Robberies, and 6 have a screen of their own.",
+
+  "groups": {
+    "story-and-tasks": "Historia y tareas",
+    "exploration-and-activities": "Exploración y actividades",
+    "discovery": "Descubrimiento"
+  },
+
+  "requirements": {
+    "r-story": {
+      "name": "Historia completada",
+      "nameEn": "Story Completion",
+      "strategy": "Este es el único requisito que no se cuenta: o está hecho o no. Se marca solo cuando tienes todas las misiones obligatorias de la historia, así que no hay nada que seguir aquí aparte de las misiones. Lo que sí conviene saber es que terminar la historia es lo que te abre la lista del 100% dentro del juego, no lo que la completa."
+    },
+    "r-optional-tasks": {
+      "name": "Tareas opcionales completadas",
+      "nameEn": "Optional Tasks Completed",
+      "strategy": "Aquí no sabemos cuántas hay en total, así que no podemos decirte cuánto margen tienes. Lo que sí sabemos es el número que hace falta: 100. Al no haber techo conocido, lo práctico es hacer estas tareas cuando aparezcan en vez de dejarlas para el final, porque no hay forma de calcular cuántas te quedarían."
+    },
+    "r-gang-operations": {
+      "name": "Operaciones de bandas despejadas",
+      "nameEn": "Gang Operations Cleared",
+      "strategy": "Sin margen: hacen falta las 39 de 39. Es uno de los diez requisitos de la lista que no perdonan ni uno, así que cualquiera que te saltes la tendrás que hacer después. No hay menú documentado para esta cuenta, así que de momento llevarla aquí es la única forma de saber por dónde vas."
+    },
+    "r-bank-jobs": {
+      "name": "Atracos a bancos completados",
+      "nameEn": "Bank Jobs Fully Completed",
+      "strategy": "Sin margen: los 22, y completos. La palabra que importa es «completos»: empezar un atraco no lo cuenta. Si uno se te queda a medias, cuenta como no hecho, y por eso conviene terminar cada uno de una sentada en vez de dejarlos abiertos."
+    },
+    "r-payday-loan-jobs": {
+      "name": "Atracos a prestamistas completados",
+      "nameEn": "Payday Loan Jobs Fully Completed",
+      "strategy": "Sin margen, pero es la cuenta más corta de todo el bloque de robos: solo 7. Comparte sitio en el menú con los atracos a bancos y los atracos a mano armada, así que puedes revisar las tres en la misma pantalla del mapa."
+    },
+    "r-smash-n-grabs": {
+      "name": "Smash 'N' Grabs completados",
+      "nameEn": "Smash 'N' Grabs Fully Completed",
+      "strategy": "El margen más estrecho de la lista que tiene margen: uno. Con 34 de 35 basta, así que puedes dejarte exactamente el que peor se te dé. Un solo fallo más y te quedas corto, así que trátalo casi como si no hubiera margen."
+    },
+    "r-stick-ups": {
+      "name": "Atracos a mano armada completados",
+      "nameEn": "Stick Ups Fully Completed",
+      "strategy": "Aquí hay mucho aire: 50 de 91, o sea 41 de sobra. Es el requisito con más margen de todo el bloque de robos, y eso lo convierte en uno de los más cómodos de la lista. Si un atraco se te está complicando, déjalo y busca otro."
+    },
+    "r-narcotics-fenced": {
+      "name": "Narcóticos revendidos",
+      "nameEn": "Narcotics Fenced",
+      "strategy": "Esto no se cuenta por trabajos, se cuenta por dinero: 100.000 $ de valor revendido. Eso cambia cómo lo planteas, porque un solo botín grande puede valer lo que varios pequeños. Es uno de los cuatro objetivos de reventa, y los cuatro suman por separado."
+    },
+    "r-jewelry-fenced": {
+      "name": "Joyas revendidas",
+      "nameEn": "Jewelry Fenced",
+      "strategy": "Otro objetivo de dinero, no de cantidad: 100.000 $ revendidos. Va a la par con el de narcóticos en cifra, así que de los cuatro de reventa estos dos son los más llevaderos. Ninguna fuente que hemos leído dice cuánto vale cada pieza, así que no podemos decirte cuántas hacen falta."
+    },
+    "r-marked-bills-fenced": {
+      "name": "Billetes marcados revendidos",
+      "nameEn": "Marked Bills Fenced",
+      "strategy": "El más alto de los cuatro objetivos de reventa: 250.000 $. Si vas a dejar uno para el final, lo normal es que sea este, simplemente porque es el que más suma pide. Como los otros tres, se mide en dinero y no en número de trabajos."
+    },
+    "r-vaults": {
+      "name": "Bóvedas asaltadas",
+      "nameEn": "Vaults Hit",
+      "strategy": "Sin margen: las 8. Una fuente apunta a que están dentro de los atracos a bancos, lo que encajaría con hacer las dos cuentas a la vez, pero eso lo dice una sola guía y no lo hemos comprobado. Si resulta ser así, planificar los atracos con las bóvedas en mente te ahorra trabajo."
+    },
+    "r-vehicles-fenced": {
+      "name": "Vehículos revendidos",
+      "nameEn": "Vehicles Fenced",
+      "strategy": "200.000 $ en vehículos revendidos, medido en dinero y no en coches. Un coche caro cuenta más que varios baratos, así que esto no es lo mismo que la cuenta de escanear modelos base. Son dos requisitos distintos y uno no empuja al otro."
+    },
+
+    "r-kenton-sets": {
+      "name": "Sets de Kenton completados",
+      "nameEn": "Kenton Sets Completed",
+      "strategy": "Con 5 de los 7 sets basta, así que puedes dejar dos sin terminar. Ojo con la palabra «set»: cuenta el set completo, no las piezas sueltas, así que un set a medias no suma nada. Eso hace que convenga cerrar los que lleves avanzados antes de empezar otro."
+    },
+    "r-card-sets": {
+      "name": "Sets de cartas coleccionables encontrados",
+      "nameEn": "Collectible Card Sets Found",
+      "strategy": "Con 15 de los 18 sets basta: tres de sobra. Y cuenta sets completos, no cartas, que es la confusión más habitual con este requisito. Si te falta una sola carta de un set, ese set no cuenta, así que elige los tres que vas a dejar y céntrate en cerrar el resto."
+    },
+    "r-waink-scans": {
+      "name": "Ubicaciones de WAiNK escaneadas",
+      "nameEn": "WAiNK Locations Scanned",
+      "strategy": "Hacen falta 100 escaneos y no sabemos cuántos sitios hay en total, así que no hay margen que calcular. Al no conocerse el techo, lo sensato es escanear en cuanto veas un sitio válido en vez de planear una ruta, porque no hay manera de saber cuántos te quedan por descubrir."
+    },
+    "r-underwater-discoveries": {
+      "name": "Descubrimientos submarinos encontrados",
+      "nameEn": "Underwater Discoveries Found",
+      "strategy": "Sin margen: los 33. Es una de las cuentas donde el total y lo que hace falta coinciden, así que no puedes saltarte ninguno. Al estar todos bajo el agua, es el típico requisito que se queda para el final si no lo vas haciendo mientras exploras la costa."
+    },
+    "r-magazines": {
+      "name": "Revistas, libros y cómics encontrados",
+      "nameEn": "Magazines, Books & Comics Found",
+      "strategy": "Con 30 de 34 basta, así que tienes cuatro de sobra. Y ese margen aquí importa más que en otros: una fuente avisa de que algunos se pueden perder durante la historia. Si vas por el principio, merece la pena recogerlos cuando los veas en vez de confiar en volver luego."
+    },
+    "r-meditation-spots": {
+      "name": "Sitios de meditación completados",
+      "nameEn": "Meditation Spots Completed",
+      "strategy": "Con 15 de 18 basta: tres de sobra. Es una cuenta corta y repartida por el mapa, de las que se completan casi sin buscarlas si vas visitando sitios nuevos. Déjate para el final los tres que estén más a desmano."
+    },
+    "r-cocaine-flamingos": {
+      "name": "Flamencos de cocaína destruidos",
+      "nameEn": "Cocaine Flamingos Destroyed",
+      "strategy": "Con 100 de 125 basta, o sea 25 de sobra: uno de los márgenes más holgados entre los coleccionables. Y hay un detalle del menú que ahorra un buen susto: el contador no aparece hasta que encuentras el primero, así que una página de Colecciones vacía no quiere decir que estés buscando donde no toca."
+    },
+    "r-playlists": {
+      "name": "Listas de reproducción únicas completadas",
+      "nameEn": "Unique Playlists Completed",
+      "strategy": "Sin margen, pero es la cuenta más corta de toda la lista: dos. De los 35 requisitos, este y el de minigolf son los únicos que se cierran con un número de un solo dígito tan bajo, así que es un buen sitio por donde empezar si quieres ver subir el contador."
+    },
+    "r-styles": {
+      "name": "Estilos descubiertos",
+      "nameEn": "Styles Discovered",
+      "strategy": "Con 70 de 79 basta: nueve de sobra. Es una cuenta de descubrimiento, de las que suben solas mientras juegas en vez de pedirte una ruta. Lo normal es que esté casi hecha antes de que te fijes en ella."
+    },
+    "r-unique-races": {
+      "name": "Carreras únicas ganadas",
+      "nameEn": "Unique Races Won",
+      "strategy": "Con ganar 30 de 40 basta, así que puedes dejar diez. La palabra importante es «ganar»: participar no suma. Eso lo diferencia de la mayoría de las cuentas de actividades, donde basta con hacerlas una vez."
+    },
+    "r-race-gold-medals": {
+      "name": "Medallas de oro en desafíos de carrera",
+      "nameEn": "Race Challenge Gold Medals",
+      "strategy": "Oro en 10 de 13: tres de sobra. No es lo mismo que ganar carreras únicas, aunque las dos cuentas estén en la misma parte del menú; aquí lo que se pide es la medalla de oro. Las tres listas que hemos leído coinciden en 10 de 13, que es más acuerdo del que hay en varios otros requisitos."
+    },
+    "r-shooting-range-golds": {
+      "name": "Medallas de oro en galerías de tiro",
+      "nameEn": "Shooting Range Gold Medals",
+      "strategy": "Sin margen: oro en los 42. Es el requisito sin margen más largo de la lista, y la combinación es la más exigente que hay aquí, porque además pide oro y no solo completar. Si una galería se te resiste, repítela en el momento: dejarla para el final significa volver sabiendo que no te puedes permitir fallarla."
+    },
+    "r-video-games": {
+      "name": "Videojuegos jugados",
+      "nameEn": "Video Games Played",
+      "strategy": "Sin margen, pero solo son 4 y basta con jugarlos. Es de los requisitos más rápidos de cerrar de toda la lista, así que si estás repasando lo que te falta, este es de los primeros que conviene quitarse de encima."
+    },
+    "r-pool-opponents": {
+      "name": "Rivales de billar derrotados",
+      "nameEn": "Pool Opponents Defeated",
+      "strategy": "Con ganar a 5 de 7 basta: dos de sobra. Ese margen viene bien aquí, porque una fuente avisa de que un rival no está disponible durante una parte de la historia. Si no lo encuentras, puede que no sea tu culpa, y con los otros seis te sobra."
+    },
+    "r-mini-golf": {
+      "name": "Minigolfs jugados",
+      "nameEn": "Mini Golf Locations Played",
+      "strategy": "Con 2 de los 3 recorridos basta. Es la cuenta más pequeña de la lista junto a las listas de reproducción, y aquí además hay margen, así que puedes dejarte el recorrido que esté más lejos."
+    },
+    "r-basketball-hoops": {
+      "name": "Canastas de baloncesto",
+      "nameEn": "Basketball Hoops",
+      "strategy": "Con 90 de 100 basta: diez de sobra. Al ser un número redondo y repartido, el margen te deja saltarte las diez canastas que estén peor puestas sin pensarlo mucho. Es una de las cuentas que se hace sola si tiras a canasta cada vez que pasas por una."
+    },
+    "r-drone-time-trials": {
+      "name": "Contrarrelojes de dron completadas",
+      "nameEn": "Drone Time Trials Completed",
+      "strategy": "Sin margen: las 42. Comparte cifra con las galerías de tiro, y como ellas no perdona ninguna. Al ser contrarrelojes, es un requisito de repetir hasta que salga, así que cuenta con volver sobre las mismas pruebas."
+    },
+    "r-stunts": {
+      "name": "Acrobacias completadas",
+      "nameEn": "Stunts Completed",
+      "strategy": "Con 300 de 397 basta, así que hay 97 de sobra: el segundo margen más amplio de toda la lista. Y el total no es una sola lista, sino varios tipos de acrobacia, así que puedes mezclarlas como quieras hasta llegar a 300. Si un tipo no se te da, simplemente haz más de otro."
+    },
+    "r-challenges": {
+      "name": "Desafíos completados",
+      "nameEn": "Challenges Completed",
+      "strategy": "Con 70 de 80 basta: diez de sobra. Es la única cuenta que vive directamente bajo Progreso → Desafíos, sin pasar por actividades ni colecciones, así que es fácil de revisar de un vistazo."
+    },
+    "r-brets-target-decks": {
+      "name": "Target Decks de Bret",
+      "nameEn": "Bret's Target Decks",
+      "strategy": "Sin margen: los 15. Es la única cuenta de la lista que cuelga de un contacto concreto en el menú, lo que sugiere que va ligada a lo que ese personaje te pide. Mantenemos el nombre en inglés porque ninguna fuente nos dice cómo se llama esto en el juego en español, y traducirlo a ciegas sería inventarnos el término."
+    },
+
+    "r-base-vehicles-scanned": {
+      "name": "Modelos base de vehículos escaneados",
+      "nameEn": "Base Model Vehicles Scanned",
+      "strategy": "Con escanear 200 de los 277 modelos base basta: 77 de sobra. El detalle que más gente confunde es cuáles cuentan. Se ha reportado que los vehículos standout —los ejemplares únicos— no suman aquí, así que escanear dos veces lo mismo no sirve, y los coches raros se siguen por separado."
+    },
+    "r-standard-weapons": {
+      "name": "Armas estándar encontradas",
+      "nameEn": "Standard Issue Weapons Found",
+      "strategy": "Con 50 de las 66 armas estándar basta: 16 de sobra. Se ha reportado que las variantes de un arma base no cuentan como hallazgos aparte, así que buscar versiones distintas de la misma arma no mueve esta cuenta. Lo que la mueve son armas estándar diferentes."
+    },
+    "r-animals-studied": {
+      "name": "Animales estudiados",
+      "nameEn": "Animals Studied",
+      "strategy": "Con estudiar 100 de 255 basta, y eso deja 155 de sobra: el margen más amplio de los 35 requisitos, por mucho. Prácticamente significa que puedes ignorar a dos de cada tres animales del juego. Si uno no aparece o no hay forma de acercarse, no insistas."
+    }
+  }
+}

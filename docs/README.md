@@ -7,6 +7,7 @@ decision was a judgement call, why it went that way.
 | Page | What it covers |
 | --- | --- |
 | [content.md](content.md) | The content files, their schemas, and how to add data |
+| [content-guidelines.md](content-guidelines.md) | **How the copy itself gets written** — reading level, SERP research, the invent/translate line |
 | [evidence.md](evidence.md) | The evidence model and what each verification level claims |
 | [completion.md](completion.md) | The three completion systems and why they never combine |
 | [map.md](map.md) | The atlas coordinate system and the location visibility rules |

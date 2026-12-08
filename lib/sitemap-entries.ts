@@ -21,7 +21,7 @@ import {
   trophiesPageIsIndexable,
 } from "@/lib/indexable";
 import { missablesPageIsIndexable } from "@/lib/missables";
-import { awaitingTranslation } from "@/lib/paths";
+import { awaitingTranslation, PATHS } from "@/lib/paths";
 import { requirementSlug } from "@/lib/requirements";
 import {
   standoutHref,
@@ -57,6 +57,23 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
     label: "Core pages",
     entries: () => [
       { path: "/", indexable: true, priority: 1 },
+      /*
+       * The map, which was missing from every sitemap until an audit of the
+       * built output caught it.
+       *
+       * Not a judgement that went the other way — the page sets
+       * `indexable: true` and ships `<meta name="robots" content="index,
+       * follow">`, so it was already asking to be indexed and was simply
+       * never listed. It still had its English slug and was not indexable
+       * when these entries were written, and the rename plus the decision to
+       * index it happened in two separate pieces of work, neither of which
+       * came back here.
+       *
+       * It matters more than most: 4,102 marked locations, the highest-volume
+       * query in the niche, and the first thing the home page's own title
+       * advertises.
+       */
+      { path: PATHS.map, indexable: true, priority: 0.9 },
       // Original explanatory writing, so it does not depend on item counts.
       { path: "/how-it-works", indexable: true, priority: 0.5 },
       // A working tool plus original setup writing, so it does not depend on

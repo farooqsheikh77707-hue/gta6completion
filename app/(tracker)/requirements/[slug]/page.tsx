@@ -17,14 +17,23 @@ import {
   getSources,
 } from "@/lib/data";
 import { requirementPageIsIndexable } from "@/lib/indexable";
+import { PATHS, PENDING_PATHS, requirementPath } from "@/lib/paths";
 import {
   findRequirement,
   requirementSlug,
   requirementSpare,
 } from "@/lib/requirements";
 import type { Requirement } from "@/lib/requirements";
+import {
+  requirementGroupName,
+  requirementName,
+  requirementNameEn,
+  requirementStrategy,
+} from "@/lib/requirement-copy";
 import { buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
+import { fill, ui } from "@/lib/ui";
+import { formatCount } from "@/lib/locale";
 import {
   independenceSummary,
   isCrossChecked,
@@ -44,10 +53,20 @@ export function generateStaticParams(): RouteParams[] {
 
 export const dynamicParams = false;
 
+const COPY = ui.requirementPage;
+
+/**
+ * Money keeps its `en-US` grouping; counts take the Spanish locale.
+ *
+ * Deliberate, and the same split the rest of the site uses: the dollar
+ * figures quote the game's own menus, which show `$100,000`. The counts are
+ * ours to format, so they go through `formatCount` and come out as Spanish
+ * expects — see `lib/locale.ts`.
+ */
 function amount(requirement: Requirement, value: number): string {
   return requirement.type === "currency"
     ? `$${value.toLocaleString("en-US")}`
-    : String(value);
+    : formatCount(value);
 }
 
 /**
@@ -56,8 +75,9 @@ function amount(requirement: Requirement, value: number): string {
  * the name be the thing that gets cut.
  */
 function titleFor(requirement: Requirement): string {
-  const full = `GTA 6 ${requirement.name} — How Many You Need`;
-  return full.length <= 65 ? full : `GTA 6 ${requirement.name}`;
+  const name = requirementName(requirement);
+  const full = `GTA 6: ${name}, cuántos necesitas`;
+  return full.length <= 65 ? full : `GTA 6: ${name}`;
 }
 
 /**
@@ -66,20 +86,21 @@ function titleFor(requirement: Requirement): string {
  * spares, sometimes that nobody knows the total.
  */
 function descriptionFor(requirement: Requirement): string {
+  const name = requirementName(requirement);
   const need = amount(requirement, requirement.required);
   const spare = requirementSpare(requirement);
 
   if (requirement.type === "boolean") {
     return (
-      `What "${requirement.name}" means for GTA 6 100% completion, how it is ` +
-      `satisfied, and how well evidenced it is. Track it with no account.`
+      `Qué significa «${name}» para el 100% de GTA 6, cómo se cumple y con ` +
+      `qué respaldo lo publicamos. Llévalo sin cuenta y sin registro.`
     );
   }
 
   if (requirement.totalAvailable === null) {
     return (
-      `GTA 6 needs ${need} for ${requirement.name}. No source we read states ` +
-      `a total, so the ceiling is unknown. Track your count and see the gap.`
+      `En GTA 6 hacen falta ${need} para ${name}. Ninguna fuente que hemos ` +
+      `leído da un total, así que el techo no se sabe. Lleva tu cuenta aquí.`
     );
   }
 
@@ -87,15 +108,15 @@ function descriptionFor(requirement: Requirement): string {
 
   if (spare !== null && spare > 0) {
     return (
-      `GTA 6 needs ${need} of the ${total} for ${requirement.name}, so ` +
-      `${amount(requirement, spare)} are spare and you can skip the awkward ` +
-      `ones. Track your count and see the gap.`
+      `En GTA 6 hacen falta ${need} de ${total} para ${name}, así que te ` +
+      `sobran ${amount(requirement, spare)} y puedes saltarte los que peor ` +
+      `se te den. Lleva tu cuenta y mira lo que falta.`
     );
   }
 
   return (
-    `GTA 6 needs all ${total} for ${requirement.name} — there are no spares ` +
-    `on this one. Track your count and see what is left.`
+    `En GTA 6 hacen falta los ${total} para ${name}: este requisito no tiene ` +
+    `margen. Lleva tu cuenta y mira lo que falta.`
   );
 }
 
@@ -114,7 +135,7 @@ export async function generateMetadata({
   const metadata = buildPageMetadata({
     title: titleFor(requirement),
     description: descriptionFor(requirement),
-    path: `/requirements/${slug}`,
+    path: requirementPath(slug),
     indexable: requirementPageIsIndexable(requirement),
   });
 
@@ -143,6 +164,7 @@ export default async function RequirementPage({
   const { requirement, group } = found;
   const manifest = getManifest();
   const spare = requirementSpare(requirement);
+  const strategy = requirementStrategy(requirement);
   const requiredMissionIds = getRequiredMissionIds();
   const activeRequirementCount = getRequirementGroups()
     .flatMap((entry) => entry.requirements)
@@ -162,106 +184,134 @@ export default async function RequirementPage({
    * The questions people actually type, in their words.
    *
    * Phrasing comes from SERP research rather than from what reads nicely:
-   * people search "do I need all of them", "where do I check", "when does
-   * the checklist unlock", not "requirement detail". Every answer is built
-   * from this requirement's own record, so the set differs page to page
-   * instead of being the same boilerplate 35 times.
+   * people search "cuántos necesito", "dónde lo veo", "cuáles me puedo
+   * saltar", not "requirement detail".
+   *
+   * Rebuilt after a content audit measured these as the thinnest pages on the
+   * site — 9% of the text unique to the page, against 32% for the rare cars
+   * and 57% for the card sets. The cause was here. The old set asked four
+   * questions whose answers were identical on all 35 pages (when the list
+   * unlocks, why there is no percentage, can I lock myself out, do I need an
+   * account) and only two that varied. Thirty-five pages mostly agreeing with
+   * each other is the definition of a thin page family, however good any one
+   * answer is.
+   *
+   * So the ordering is now deliberate: the questions whose answers come from
+   * this requirement's own record go first and outnumber the shared ones, and
+   * the two shared questions that said least per page — the percentage
+   * explanation and the account question, both of which belong on the hub and
+   * are linked from it — are gone rather than repeated 35 times.
    *
    * Written for a 13-year-old reader: short sentences, plain words, one idea
    * each. If a sentence needs a comma to survive, it gets split.
    */
   const faqs: FaqEntry[] = [];
+  const need = amount(requirement, requirement.required);
 
   if (requirement.totalAvailable !== null && spare !== null && spare > 0) {
+    const total = amount(requirement, requirement.totalAvailable);
     faqs.push({
-      q: `Do I need to find all ${amount(requirement, requirement.totalAvailable)}?`,
-      a: `No. You only need ${amount(requirement, requirement.required)}. That leaves ${amount(requirement, spare)} spare, so you can skip the hardest ones and still hit 100%.`,
+      q: fill(COPY.faqAllQ, { total }),
+      a: fill(COPY.faqAllNo, {
+        required: need,
+        spare: amount(requirement, spare),
+      }),
+    });
+    /*
+     * The highest-intent question in the niche, per the SERP research in
+     * docs/competitor-research/gap-analysis.md, and one no competitor
+     * answers: they publish the total, not the margin. The answer is
+     * specific to this requirement because the margin is.
+     */
+    faqs.push({
+      q: COPY.faqSpareStrategyQ,
+      a: fill(COPY.faqSpareStrategyA, {
+        required: need,
+        spare: amount(requirement, spare),
+      }),
     });
   } else if (requirement.totalAvailable !== null) {
     faqs.push({
-      q: `Do I need to find all ${amount(requirement, requirement.totalAvailable)}?`,
-      a: `Yes. This is one of the requirements with no spare. You need every one of the ${amount(requirement, requirement.required)} to finish it.`,
+      q: fill(COPY.faqAllQ, {
+        total: amount(requirement, requirement.totalAvailable),
+      }),
+      a: fill(COPY.faqAllYes, { required: need }),
+    });
+    faqs.push({
+      q: COPY.faqNoMarginQ,
+      a: fill(COPY.faqNoMarginA, { required: need }),
+    });
+  }
+
+  // Money requirements are a different kind of thing, and the question people
+  // ask about them is different too.
+  if (requirement.type === "currency") {
+    faqs.push({
+      q: COPY.faqMoneyQ,
+      a: fill(COPY.faqMoneyA, { required: need }),
     });
   }
 
   if (requirement.menuPath) {
     const seen = (requirement.evidence?.claims?.length ?? 0) > 0;
     faqs.push({
-      q: "Where do I check my count in the game?",
-      a:
-        `Go to ${requirement.menuPath}. ` +
-        (seen
-          ? "We have read that screen in a real screenshot, so we know it is there."
-          : "A guide told us this path. We have not seen it in a screenshot yet, so treat it as a strong hint."),
+      q: COPY.faqWhereQ,
+      a: fill(seen ? COPY.faqWhereSeen : COPY.faqWhereReported, {
+        path: requirement.menuPath,
+      }),
     });
   }
-
-  faqs.push({
-    q: "When does the 100% checklist unlock?",
-    a: "After you finish the story. Everything you do before that still counts. You just cannot open the list until the story is over. That is why it helps to track it here while you play.",
-  });
-
-  faqs.push({
-    q: "Why is there no percentage here?",
-    a: "The game decides how much each item is worth, and nobody has worked those values out. A percentage would be a guess. So we show you a plain count instead.",
-    more: (
-      <>
-        {" "}
-        <Link href="/true-completion" className="underline hover:text-accent">
-          Why there are two different numbers
-        </Link>
-        .
-      </>
-    ),
-  });
-
-  faqs.push({
-    q: "Can I miss this and lock myself out?",
-    a: "Not as far as we know. Guides agree that the 100% list can still be finished in free roam after the story. A few other things in the game can be missed for good, so check the missables page if you are early in the story.",
-    more: (
-      <>
-        {" "}
-        <Link href="/missables" className="underline hover:text-accent">
-          See what you can miss
-        </Link>
-        .
-      </>
-    ),
-  });
-
-  faqs.push({
-    q: "Do I need to sign up?",
-    a: "No. Your ticks are saved in this browser, in the playthrough you have open. Nothing is sent to us and there is no account.",
-  });
 
   if (requirement.totalAvailable === null) {
-    faqs.push({
-      q: "Why is there no total?",
-      a: "No guide we read gives one. We would rather tell you that than make up a number.",
-    });
+    faqs.push({ q: COPY.faqNoTotalQ, a: COPY.faqNoTotalA });
   }
+
+  // The two that genuinely belong on every requirement page: both are asked
+  // about individual requirements, not just about the list as a whole.
+  faqs.push({ q: COPY.faqUnlockQ, a: COPY.faqUnlockA });
+
+  faqs.push({
+    q: COPY.faqMissQ,
+    a: COPY.faqMissA,
+    more: (
+      <>
+        {" "}
+        <Link
+          href={PENDING_PATHS.missables}
+          className="underline hover:text-accent"
+        >
+          {COPY.faqMissLink}
+        </Link>
+        .
+      </>
+    ),
+  });
 
   return (
     <Container>
       <nav aria-label="Breadcrumb" className="pt-6 text-xs text-muted">
-        <Link href="/gta-6-100-por-ciento" className="hover:text-accent">
-          100% requirements
+        <Link href={PATHS.completion} className="hover:text-accent">
+          {COPY.breadcrumb}
         </Link>
         <span aria-hidden="true"> › </span>
-        <span>{group.name}</span>
+        <span>{requirementGroupName(group)}</span>
       </nav>
 
       <h1 className="mt-1 text-page-title">
-        GTA 6 {requirement.name}
+        GTA 6: {requirementName(requirement)}
       </h1>
 
       <p className="mt-2 text-sm text-muted">
         {requirement.type === "boolean"
-          ? `One of the ${activeRequirementCount} requirements for 100% completion.`
-          : `You need ${amount(requirement, requirement.required)}` +
-            (requirement.totalAvailable !== null
-              ? ` of the ${amount(requirement, requirement.totalAvailable)} in the game.`
-              : ` in total.`)}
+          ? fill(COPY.oneOf, { total: formatCount(activeRequirementCount) })
+          : requirement.totalAvailable !== null
+            ? fill(COPY.needOf, {
+                required: amount(requirement, requirement.required),
+                total: amount(requirement, requirement.totalAvailable),
+              })
+            : fill(COPY.needTotal, {
+                required: amount(requirement, requirement.required),
+              })}
       </p>
 
       <div className="mt-2 mb-5 flex flex-wrap items-center gap-1.5">
@@ -286,66 +336,72 @@ export default async function RequirementPage({
 
       {/* --- Facts box --- */}
       <section className="mt-8 text-sm">
-        <h2 className="text-base font-semibold">The facts</h2>
+        <h2 className="text-base font-semibold">{COPY.factsHeading}</h2>
         <dl className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
-          <Fact label="Needed for 100%">
+          <Fact label={COPY.factNeeded}>
             {amount(requirement, requirement.required)}
           </Fact>
 
-          <Fact label="In the game">
+          <Fact label={COPY.factInGame}>
             {requirement.totalAvailable === null ? (
-              <span className="text-muted">
-                Not known — no source states a total
-              </span>
+              <span className="text-muted">{COPY.totalUnknown}</span>
             ) : (
               amount(requirement, requirement.totalAvailable)
             )}
           </Fact>
 
           {spare !== null && spare > 0 ? (
-            <Fact label="You can skip">
-              {amount(requirement, spare)}
-            </Fact>
+            <Fact label={COPY.factSkip}>{amount(requirement, spare)}</Fact>
           ) : null}
 
-          <Fact label="Where to read your count">
+          <Fact label={COPY.factWhereToRead}>
             {requirement.menuPath ? (
               <span>
                 {requirement.menuPath}
                 {(requirement.evidence?.claims?.length ?? 0) === 0 ? (
                   <span className="mt-1 block text-xs text-muted">
-                    Reported by a guide, not yet confirmed from a screenshot
-                    here.
+                    {COPY.menuUnconfirmed}
                   </span>
                 ) : null}
               </span>
             ) : (
-              <span className="text-muted">
-                Not documented yet. The full 100% checklist is reported to
-                appear under Progress → Stats → 100% Completion, and only
-                after the story is finished — progress during the story still
-                counts toward it — which is why tracking it here is useful
-                before then.
-              </span>
+              <span className="text-muted">{COPY.menuUnknown}</span>
             )}
           </Fact>
 
-          <Fact label="Counted as">
+          <Fact label={COPY.factCountedAs}>
             {requirement.type === "boolean"
-              ? "Done or not done"
+              ? COPY.countedBoolean
               : requirement.type === "currency"
-                ? "A running total of money"
-                : "A running count"}
+                ? COPY.countedCurrency
+                : COPY.countedCount}
           </Fact>
 
           {requirement.derivedFrom === "missions" ? (
-            <Fact label="How it is satisfied">
-              Automatically, once all {requiredMissionIds.length} required
-              missions are checked off
+            <Fact label={COPY.factHowSatisfied}>
+              {fill(COPY.satisfiedFromMissions, {
+                count: formatCount(requiredMissionIds.length),
+              })}
             </Fact>
           ) : null}
 
-          <Fact label="Evidence">
+          {/*
+            The English name, which is new and earns its row twice over.
+            Every source this site cites publishes in English, so a reader
+            checking our count against one of them needs the term they use.
+            And it is the honest way to show an unconfirmed translation: our
+            Spanish in the heading, what it came from here.
+          */}
+          <Fact label={COPY.factNameInGuides}>
+            <span>
+              {requirementNameEn(requirement)}
+              <span className="mt-1 block text-xs text-muted">
+                {COPY.nameInGuidesHint}
+              </span>
+            </span>
+          </Fact>
+
+          <Fact label={COPY.factEvidence}>
             {independenceSummary(requirement.evidence?.agreement ?? 0, sources)}
           </Fact>
         </dl>
@@ -366,36 +422,57 @@ export default async function RequirementPage({
         ) : null}
       </section>
 
+      {/*
+        Our own writing about this requirement, which is the section the
+        content audit said was missing.
+
+        The page already held every number worth knowing — required, total,
+        margin, menu path, evidence — and said nothing about what any of it
+        meant. The numbers differ wildly across the 35: ten requirements have
+        no margin at all, one has 155 spare, two have no known total, and four
+        are measured in dollars rather than things. That variety is real
+        editorial material and it was going unused.
+
+        The rule this copy is written under is in docs/content-guidelines.md:
+        it may restate a published number, say what the number implies about
+        when or whether to bother, and compare it to the other 34. It may not
+        add a fact about the game that no source states.
+      */}
+      {strategy ? (
+        <section className="mt-8 text-sm">
+          <h2 className="text-base font-semibold">{COPY.strategyHeading}</h2>
+          <p className="mt-2 text-muted">{strategy}</p>
+        </section>
+      ) : null}
+
       {/* --- FAQ ---
           The shared component renders the questions and emits the matching
           FAQPage markup from the same array, so the two cannot drift. */}
-      <Faq path={`/requirements/${slug}`}
+      <Faq
+        path={requirementPath(slug)}
         entries={faqs}
         structured={requirementPageIsIndexable(requirement)}
       />
 
       <p className="mt-8 text-sm">
-        <Link
-          href="/gta-6-100-por-ciento"
-          className="font-medium hover:text-accent"
-        >
-          ← All 35 requirements
+        <Link href={PATHS.completion} className="font-medium hover:text-accent">
+          {fill(COPY.backToAll, { total: formatCount(activeRequirementCount) })}
         </Link>
       </p>
 
       {siblings.length > 0 ? (
         <section className="mt-6 text-sm">
           <h2 className="text-base font-semibold">
-            Others in {group.name}
+            {fill(COPY.othersIn, { group: requirementGroupName(group) })}
           </h2>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {siblings.map((entry) => (
               <li key={entry.id}>
                 <Link
-                  href={`/requirements/${requirementSlug(entry.id)}`}
+                  href={requirementPath(requirementSlug(entry.id))}
                   className="row-tap inline-flex items-center rounded-full border border-line px-2.5 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                 >
-                  {entry.name}
+                  {requirementName(entry)}
                 </Link>
               </li>
             ))}
@@ -405,8 +482,8 @@ export default async function RequirementPage({
 
       <SubmitEvidence
         entityId={requirement.id}
-        entityName={requirement.name}
-        path={`/requirements/${slug}`}
+        entityName={requirementName(requirement)}
+        path={requirementPath(slug)}
         contentVersion={manifest.contentVersion}
       />
 
@@ -415,8 +492,8 @@ export default async function RequirementPage({
 
       <JsonLd
         data={pageGraphJsonLd([
-          { name: "100% requirements", path: "/gta-6-100-por-ciento" },
-          { name: requirement.name, path: `/requirements/${slug}` },
+          { name: ui.nav.links.official100, path: PATHS.completion },
+          { name: requirementName(requirement), path: requirementPath(slug) },
         ])}
       />
 
