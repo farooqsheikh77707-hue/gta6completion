@@ -100,7 +100,12 @@ artwork. See [map.md](map.md).
 ## Dependencies
 
 Five runtime dependencies: `next`, `react`, `react-dom`, `zod`, `pako`, plus
-`server-only`. No UI library, no CSS framework runtime, no analytics SDK —
-Plausible is a script tag, loaded only if configured, and `lib/analytics.ts`
-strips anything that is not a primitive before sending, so an object carrying
-item names cannot be transmitted by accident.
+`server-only`. No UI library, no CSS framework runtime, no analytics SDK.
+Measurement is script tags and nothing more: Plausible if configured, and
+Google Tag Manager injected by `lib/consent.ts`. `@next/third-parties` is
+deliberately not installed — its `GoogleTagManager` component renders an async
+script element, and that is the one shape this install cannot use, because
+Next hoists async scripts above the inline script that denies consent.
+
+`lib/analytics.ts` strips anything that is not a primitive before sending, so
+an object carrying item names cannot be transmitted by accident.

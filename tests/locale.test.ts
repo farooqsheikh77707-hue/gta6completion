@@ -841,6 +841,19 @@ describe("prose that names a control", () => {
    * not there. They come out of this list as their pages are translated.
    */
   const ALLOWED: string[] = [
+    /*
+     * The Consent Mode state, discussed as a concept on /privacidad and
+     * /cookies. Not a control: there is no button reading "denegado" and
+     * nothing for a reader to go and find, which is the test this list
+     * applies. It is quoted because the policy pages are explaining what the
+     * site tells Google, and the word is the instruction itself.
+     *
+     * The accept button in those same paragraphs is NOT here — it is
+     * interpolated from ui.consent.accept, because that one really is a
+     * control, and prose telling somebody to press a button that has since
+     * been renamed is exactly the failure this file was written for.
+     */
+    "denegado",
     // The badge reads "Provisional" in both languages, so this one is
     // accidentally right; it is interpolated when how-it-works is done.
     "provisional",

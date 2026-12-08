@@ -3,12 +3,19 @@ import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 
 import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Chrome";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { themeInitScript } from "@/components/ThemeToggle";
+import { consentInitScript, gtmLoaderScript } from "@/lib/consent";
 import { getManifest } from "@/lib/content";
 import { HTML_LANG } from "@/lib/locale";
-import { siteConfig } from "@/lib/site-config";
+import {
+  COOKIES_POSSIBLE,
+  GTM_CONTAINER_ID,
+  GTM_ENABLED,
+  siteConfig,
+} from "@/lib/site-config";
 import { siteGraphJsonLd } from "@/lib/structured-data";
 
 import "./globals.css";
@@ -60,6 +67,22 @@ export const metadata: Metadata = {
   },
   applicationName: siteConfig.brand,
   formatDetection: { telephone: false },
+
+  /*
+   * Search Console ownership proof, emitted as
+   * <meta name="google-site-verification"> on every page.
+   *
+   * Hardcoded rather than read from an env var on purpose. The token is not a
+   * secret — it is served to every visitor by design — and an env var that is
+   * missing in production fails silently: Search Console simply unverifies the
+   * property and stops reporting, with nothing in the build to say why. That
+   * failure mode already cost a deploy cycle on NEXT_PUBLIC_SITE_URL. A literal
+   * cannot go missing.
+   *
+   * Keep it after the property is verified. Google re-checks periodically and
+   * removing the tag can revoke access, taking the sitemap history with it.
+   */
+  verification: { google: "GI4n2nvVWCyTzRNme029Mk-NFMvl4dluhYFTyyEZcrU" },
 };
 
 export const viewport: Viewport = {
@@ -91,6 +114,35 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+
+        {/*
+          Consent defaults and the container loader, as ONE inline script.
+
+          One script, not two, and the container is created in code rather than
+          written as <script async src>. That is not stylistic. The first
+          version did write a JSX async tag here, after the consent script, and
+          the built HTML put the container at byte 2376 and the consent
+          defaults at 4995: Next hoists async script elements to the top of
+          <head>. An async script runs as soon as it has downloaded, so on a
+          warm cache the container could have executed before anything denied
+          it — while the source read in exactly the right order. Concatenating
+          the two into one inline script makes this program order, which no
+          build step can rearrange. See lib/consent.ts.
+
+          There is deliberately no <noscript> iframe fallback, which Google's
+          stock install includes. That iframe cannot read Consent Mode: with
+          scripting off there is nothing to deny with, so it would measure
+          exactly the readers who never got asked. Losing the no-JS sliver of
+          traffic is the correct trade.
+        */}
+        {GTM_ENABLED ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: consentInitScript + gtmLoaderScript(GTM_CONTAINER_ID),
+            }}
+          />
+        ) : null}
+
         {plausibleDomain ? (
           <script
             defer
@@ -130,6 +182,15 @@ export default function RootLayout({
         {/* Fixed, so it sits outside the flex column. The body reserves the
             space it covers — see --bottom-nav-h in globals.css. */}
         <BottomNav />
+
+        {/*
+          Only when something on the page can actually set a cookie. In
+          development, and on a preview deployment, GTM does not load, so a
+          notice asking permission for cookies would be asking about something
+          that is not there — and this site already has one page whose only job
+          is to be true about exactly that.
+        */}
+        {COOKIES_POSSIBLE ? <ConsentBanner /> : null}
       </body>
     </html>
   );

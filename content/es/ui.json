@@ -999,6 +999,23 @@
     "ariaNav": "Adónde ir en su lugar"
   },
 
+  "consent": {
+    "region": "Aviso sobre cookies",
+    "heading": "¿Nos dejas medir las visitas?",
+    "bodyAnalytics": "Contamos cuánta gente usa el sitio con una herramienta de Google. Hasta que tú lo aceptes, esa herramienta no puede guardar ninguna cookie ni reconocerte. Si dices que no, no pierdes nada: la lista, el mapa y tu progreso funcionan exactamente igual.",
+    "bodyWithAds": "Google interviene aquí por dos motivos: contar las visitas y servir la publicidad que mantiene el sitio. Hasta que tú lo aceptes, no puede guardar ninguna cookie ni reconocerte. Si dices que no, no pierdes nada: la lista, el mapa y tu progreso funcionan exactamente igual.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "more": "Leer la política de cookies",
+    "changeHeading": "Tu elección",
+    "statusAccepted": "Aceptaste las cookies de medición.",
+    "statusRejected": "Las rechazaste. No se ha puesto ninguna.",
+    "statusNone": "Todavía no has elegido, así que no se ha puesto ninguna cookie.",
+    "statusWhen": "Lo elegiste el {date}.",
+    "change": "Cambiar mi elección",
+    "changeHint": "Se te preguntará otra vez."
+  },
+
   "legal": {
     "privacy": "Privacidad",
     "cookies": "Cookies",

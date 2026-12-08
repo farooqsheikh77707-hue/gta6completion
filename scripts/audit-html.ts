@@ -56,6 +56,16 @@ const OUTBOUND_ALLOWED: ReadonlyArray<{ host: string; why: string }> = [
   // Named in the privacy policy as processors, so a reader can check them.
   { host: "plausible.io", why: "named as the analytics processor" },
   { host: "vercel.com", why: "named as the host" },
+
+  /*
+   * Google Tag Manager. Allowed because /privacidad and /cookies both name it,
+   * say that it sets cookies, say which ones, and carry the consent control
+   * that governs it — which is the condition this list exists to enforce, not
+   * a formality. If that disclosure is ever removed, remove this line with it
+   * and let the audit fail: an undisclosed cookie-setting vendor is an AdSense
+   * policy breach, and the failure is the point.
+   */
+  { host: "googletagmanager.com", why: "GTM: disclosed on /privacidad and /cookies, consent-gated" },
 ];
 
 type Finding = { page: string; level: "error" | "warn"; message: string };

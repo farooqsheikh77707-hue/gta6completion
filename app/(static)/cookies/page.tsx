@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ConsentChoicePanel } from "@/components/ConsentBanner";
 import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -12,7 +13,13 @@ import {
 } from "@/components/Legal";
 import { PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
-import { ADS_ENABLED, ANALYTICS_ENABLED, siteConfig } from "@/lib/site-config";
+import { ui } from "@/lib/ui";
+import {
+  ADS_ENABLED,
+  ANALYTICS_ENABLED,
+  GTM_ENABLED,
+  siteConfig,
+} from "@/lib/site-config";
 import { pageGraphJsonLd } from "@/lib/structured-data";
 
 const TITLE = "Política de cookies";
@@ -107,6 +114,41 @@ const OWN_STORAGE: readonly Row[] = [
       "Una escritura de prueba, para comprobar si guardar funciona en tu navegador antes de que el rastreador te prometa que sí. Se elimina al instante.",
     life: "Se borra en el momento en que se lee",
   },
+  {
+    name: "gta6-consent",
+    kind: "Almacenamiento local",
+    purpose:
+      "Tu respuesta al aviso de cookies y la fecha en que la diste. Se guarda aquí, y no en una cookie, para que tu decisión sobre las cookies no sea ella misma una cookie.",
+    life: "Hasta que la cambies o la borres",
+  },
+];
+
+/**
+ * What Google's measurement can set, once a reader allows it.
+ *
+ * Phrased as "if the container loads Analytics" rather than stated flat, and
+ * that hedge is not evasiveness. What a Tag Manager container loads is
+ * configured in Google's own interface, outside this repository: this site
+ * includes a container id and cannot see inside it. Naming `_ga` as a certainty
+ * would be this page asserting something it has no way to check, on the one
+ * page whose entire job is to be checkable. The same reasoning already governs
+ * the advertising section below.
+ */
+const GOOGLE_COOKIES: readonly Row[] = [
+  {
+    name: "_ga",
+    kind: "Cookie de Google",
+    purpose:
+      "Distinguir un navegador de otro para contar visitantes. Es la cookie principal de Google Analytics.",
+    life: "Hasta 2 años",
+  },
+  {
+    name: "_ga_… (acaba en un código)",
+    kind: "Cookie de Google",
+    purpose:
+      "Mantener el estado de la sesión para esa misma medición. El código del final identifica la propiedad, no a ti.",
+    life: "Hasta 2 años",
+  },
 ];
 
 export default function CookiesPage() {
@@ -124,13 +166,26 @@ export default function CookiesPage() {
           en tu dispositivo y nunca se envían con una petición web.
         </p>
         <p>
+          {GTM_ENABLED
+            ? "Las únicas cookies que pueden aparecer en este sitio son de Google, y ninguna se pone hasta que tú lo aceptes en el aviso."
+            : "Ahora mismo no se carga nada que pueda poner una cookie."}{" "}
           {ADS_ENABLED
-            ? "Las cookies de este sitio vienen de Google, que es quien sirve la publicidad."
-            : "Aquí solo aparecerán cookies cuando se active la publicidad, y serán de Google, no nuestras."}{" "}
+            ? "Google también sirve la publicidad, y para eso pone cookies."
+            : "Cuando haya publicidad será de Google, y se te volverá a preguntar antes."}{" "}
           {ANALYTICS_ENABLED
-            ? "El contador de visitas no usa cookies."
-            : "Ahora mismo no se carga ninguna herramienta de medición."}
+            ? "Además hay un contador que no usa cookies y no necesita tu permiso."
+            : ""}
         </p>
+        <p>
+          Rechazar no te cuesta nada: todo el sitio funciona igual sin una sola
+          cookie.
+        </p>
+
+        {GTM_ENABLED ? (
+          <div className="mt-4">
+            <ConsentChoicePanel />
+          </div>
+        ) : null}
       </LegalSection>
 
       <LegalSection heading="Cookies y almacenamiento del navegador no son lo mismo">
@@ -185,6 +240,85 @@ export default function CookiesPage() {
         </p>
       </LegalSection>
 
+      <LegalSection heading="Cookies de medición">
+        {GTM_ENABLED ? (
+          <>
+            <p>
+              Para contar las visitas usamos{" "}
+              <strong>Google Tag Manager</strong>. Conviene que sepas tres cosas
+              sobre cómo funciona, porque es menos sencillo que poner una cookie
+              y ya está.
+            </p>
+            <p>
+              <strong>Uno.</strong> El programa se descarga de un servidor de
+              Google en cuanto abres la página, antes de que tú elijas nada. Eso
+              significa que Google ve la petición, y con ella tu dirección IP y
+              qué página estabas viendo. No podemos evitarlo sin dejar de medir
+              por completo, así que lo decimos en vez de callarlo.
+            </p>
+            <p>
+              <strong>Dos.</strong> Lo que ese programa <em>no</em> puede hacer
+              hasta que tú lo aceptes es guardar nada en tu navegador ni
+              asociarte con tus visitas anteriores. El sitio le da la orden de
+              «denegado» antes de que llegue a ejecutarse, y esa orden solo
+              cambia cuando pulsas «{ui.consent.accept}». Mientras esté en
+              «denegado», lo
+              que Google recibe es un número suelto, sin nada que lo una a ti.
+            </p>
+            <p>
+              <strong>Tres.</strong> Qué herramientas carga ese gestor se
+              configura dentro de Google, no en el código de este sitio, así que
+              esta página no puede prometerte una lista cerrada. Si carga Google
+              Analytics —que es para lo que está puesto— estas son sus cookies:
+            </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-line text-ink">
+                    <th className="py-2 pr-3 font-semibold">Nombre</th>
+                    <th className="py-2 pr-3 font-semibold">Tipo</th>
+                    <th className="py-2 pr-3 font-semibold">Para qué sirve</th>
+                    <th className="py-2 font-semibold">Cuánto dura</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {GOOGLE_COOKIES.map((row) => (
+                    <tr key={row.name} className="border-b border-line/60">
+                      <td className="py-2 pr-3 align-top font-mono text-[11px] text-ink">
+                        {row.name}
+                      </td>
+                      <td className="py-2 pr-3 align-top">{row.kind}</td>
+                      <td className="py-2 pr-3 align-top">{row.purpose}</td>
+                      <td className="py-2 align-top">{row.life}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3">
+              Lo que medimos son hechos sobre el uso del sitio: qué páginas se
+              abren, cuántos elementos se marcan, si una exportación salió bien.
+              Nunca se envía lo que escribes en el buscador, ni los nombres que
+              le pones a tus partidas, ni nada que te identifique.
+            </p>
+            <p>
+              La política de privacidad de Google está aquí:{" "}
+              <Out href="https://policies.google.com/privacy">
+                policies.google.com/privacy
+              </Out>
+              .
+            </p>
+          </>
+        ) : (
+          <p>
+            Ahora mismo este sitio no carga ninguna herramienta de medición que
+            pueda poner cookies. Si se añade alguna, aparecerá aquí con su
+            nombre y su duración antes de ponerse en marcha, y se te preguntará
+            primero.
+          </p>
+        )}
+      </LegalSection>
+
       <LegalSection heading="Cookies de publicidad">
         <p>
           {ADS_ENABLED
@@ -236,18 +370,30 @@ export default function CookiesPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="Consentimiento, si la ley de donde estás lo exige">
+      <LegalSection heading="Consentimiento">
         <p>
-          En Europa, en el Reino Unido y en cualquier otro lugar con la misma
-          norma, se muestra un aviso antes de poner cualquier cookie de
-          publicidad o de personalización, y no se pone ninguna de ese tipo
-          hasta que tú elijas. Puedes cambiar de opinión más tarde desde el
-          mismo aviso.
+          El aviso se le muestra a todo el mundo, estés donde estés. Podríamos
+          preguntar solo en Europa y medir sin pedir permiso en el resto del
+          mundo, porque la ley de muchos países lo permite. No se hace: eso
+          obligaría a esta página a explicarte que tus derechos aquí dependen de
+          dónde estés sentado. Es más corto, y más honesto, tratar a todos
+          igual.
+        </p>
+        <p>
+          Hasta que elijas, todo está en «denegado»: ninguna cookie de medición
+          ni de publicidad. Si rechazas, se queda así para siempre. Y puedes
+          cambiar de opinión cuando quieras, desde el recuadro que hay al
+          principio de esta página.
         </p>
         <p>
           Rechazarlas no te cuesta nada aquí. Todo —la lista, el mapa, los
           enlaces para compartir, las exportaciones— funciona sin una sola
           cookie, porque tu progreso lo guarda tu propio navegador.
+        </p>
+        <p>
+          Hay una cosa que ese botón no puede hacer: borrar una cookie que
+          Google ya hubiera puesto mientras la tenías aceptada. Eso solo lo
+          puede hacer tu navegador, y justo debajo te explicamos cómo.
         </p>
       </LegalSection>
 

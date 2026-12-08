@@ -15,6 +15,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import {
   ADS_ENABLED,
   ANALYTICS_ENABLED,
+  GTM_ENABLED,
   LEGAL_ENTITY,
   siteConfig,
 } from "@/lib/site-config";
@@ -41,10 +42,18 @@ export const metadata: Metadata = buildPageMetadata({
  *
  * First, it describes this site, not a generic site. The tracker keeps
  * progress in the browser, there is no account, no server-side profile and no
- * login, and the only third-party script the layout can inject is cookieless
- * analytics. Saying "we may collect your name and address" when no form on the
+ * login. Saying "we may collect your name and address" when no form on the
  * site asks for either is the kind of boilerplate that makes a reader stop
  * believing the parts that matter.
+ *
+ * That first rule is why the measurement section was rewritten when Google Tag
+ * Manager arrived. It used to say the only script the layout could inject was
+ * cookieless, which was true of Plausible and became false the moment a tag
+ * manager was added. The page now states the two things a reader actually
+ * needs and that a vaguer wording would have hidden: that consent is denied
+ * until they say otherwise, and that Google nonetheless sees the request which
+ * fetches its own script, IP included. The second admission costs nothing to
+ * make and is the kind of thing that makes the first one believable.
  *
  * Second, Google's AdSense policies require the advertising and cookie
  * disclosures to be published *before* ads run, so they are here now. The
@@ -87,9 +96,11 @@ export default function PrivacyPage() {
               : "Aquí todavía no hay publicidad. Cuando la haya vendrá de Google, que usa cookies, y podrás desactivar los anuncios personalizados."}
           </li>
           <li>
-            {ANALYTICS_ENABLED
-              ? "Las visitas se cuentan con una herramienta sin cookies que no puede identificarte."
-              : "Ahora mismo no se carga ninguna herramienta de analítica ni de medición."}
+            {GTM_ENABLED
+              ? "Las visitas se cuentan con una herramienta de Google que pone cookies. No puede guardar ninguna ni reconocerte hasta que tú lo aceptes, y rechazar no cambia nada de lo que ves."
+              : ANALYTICS_ENABLED
+                ? "Las visitas se cuentan con una herramienta sin cookies que no puede identificarte."
+                : "Ahora mismo no se carga ninguna herramienta de analítica ni de medición."}
           </li>
         </ul>
         <p>
@@ -177,7 +188,60 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection heading="Medición de visitas">
-        {ANALYTICS_ENABLED ? (
+        {GTM_ENABLED ? (
+          <>
+            <p>
+              Las visitas se cuentan con <strong>Google Tag Manager</strong>, el
+              gestor con el que Google carga sus herramientas de medición. Pone
+              cookies, y por eso aparece un aviso la primera vez que entras.
+            </p>
+            <p>
+              Antes de que ese programa llegue a ejecutarse, el sitio le da a
+              Google una instrucción: todo denegado. No puede guardar cookies,
+              no puede unir esta visita con ninguna otra y no puede usar nada de
+              esto para personalizar publicidad. Esa instrucción solo cambia si
+              pulsas &laquo;{ui.consent.accept}&raquo;, y puedes volver atrás
+              cuando quieras desde la{" "}
+              <Link href={PATHS.cookies} className="text-accent hover:underline">
+                política de cookies
+              </Link>
+              .
+            </p>
+            <p>
+              Hay algo que ese &laquo;denegado&raquo; no evita, y preferimos
+              decirlo claro en vez de dejarlo en la letra pequeña: para cargar
+              el programa, tu navegador tiene que pedírselo a un servidor de
+              Google, y en esa petición Google ve tu dirección IP y la página en
+              la que estabas. Eso pasa con cualquier herramienta alojada por
+              Google y no hay forma de usarla evitándolo. Lo que sí evita el
+              &laquo;denegado&raquo; es que eso quede guardado o asociado
+              contigo.
+            </p>
+            <p>
+              Lo que se mide son hechos sobre el uso del sitio: qué páginas se
+              abren, cuántos elementos se marcan, si una exportación salió bien.
+              Lo que escribes en el buscador y los nombres que les pones a tus
+              partidas nunca se envían.
+            </p>
+            <p>
+              La política de privacidad de Google está aquí:{" "}
+              <Out href="https://policies.google.com/privacy">
+                policies.google.com/privacy
+              </Out>
+              .
+            </p>
+            {ANALYTICS_ENABLED ? (
+              <p>
+                Además se usa Plausible Analytics, que no pone cookies y por eso
+                no necesita tu permiso:{" "}
+                <Out href="https://plausible.io/privacy">
+                  plausible.io/privacy
+                </Out>
+                .
+              </p>
+            ) : null}
+          </>
+        ) : ANALYTICS_ENABLED ? (
           <>
             <p>
               Las visitas se cuentan con Plausible Analytics, una herramienta

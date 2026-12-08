@@ -10,6 +10,17 @@
 | `NEXT_PUBLIC_SUBMISSIONS_URL` | No | Where the evidence form points. Unset means the form copies the report instead |
 | `USE_FIXTURES` | Development only | `1` loads `/fixtures` instead of `/content`. Ignored in production |
 
+Three more are deliberately unset, because none can be guessed and publishing
+a wrong value is worse than publishing none: `NEXT_PUBLIC_CONTACT_EMAIL`,
+`NEXT_PUBLIC_LEGAL_ENTITY` and `NEXT_PUBLIC_LEGAL_JURISDICTION`. Until they
+are set, `/contacto` and `/privacidad` show "no configurado" placeholders and
+there is no working contact route — the most common AdSense rejection reason.
+A test fails on any literal email address in those pages.
+
+**Google Tag Manager is not an environment variable.** The container id is a
+constant in `lib/site-config.ts`; see `.env.example` for why, and
+`lib/consent.ts` for the consent gating that governs it.
+
 ### `SITE_INDEXING` is read at build time
 
 Pages are prerendered, so the `noindex` tags and the sitemap contents are
@@ -18,42 +29,50 @@ in Vercel and redeploying is the way to go live.
 
 The default is off. Nothing is indexed until someone deliberately flips it.
 
-## First deploy — the site is not live yet
+## The site is live
 
-As of 22 November 2026 `gta6completion.app` serves a **registrar parking
-page**: `<title>Parking Page</title>` over port 80, with port 443 closed, so
-there is no HTTPS at all. There is no Vercel project and no `.vercel`
-directory in the repo. The code is on GitHub; nothing is serving it.
+`https://gta6completion.app` went live and indexable on **9 December 2026**.
+Verified at the time: `robots.txt` names the real host on its `Host:` line and
+all eleven `Sitemap:` lines, `/sitemap.xml` serves **466** URLs, the ten
+section sitemaps sum to exactly 466 with no duplicates, canonicals are correct
+on inner pages as well as the homepage, and every hub page reports
+`index, follow`. There were zero `vercel.app` strings left in the HTML.
 
-Everything below needs an account only the owner has, so it cannot be
-scripted from here. In order:
+### Set the host before the indexing switch, never after
 
-1. **Import the repo.** On Vercel, New Project → import
-   `annabraun015-stack/gta6completion`. It is a private repo, so Vercel needs
-   permission to read it. Framework detection should say Next.js; leave the
-   build command alone, since `prebuild` already runs the content gate.
-2. **Set the environment variables** before the first build, under Settings →
-   Environment Variables, Production scope:
-   - `NEXT_PUBLIC_SITE_URL` = `https://gta6completion.app`
-   - `SITE_INDEXING` = `on` — exactly that, lowercase
-   Both are read at **build** time, so setting them after a build means
-   redeploying. Getting them in first saves a cycle.
-3. **Deploy**, and check the `.vercel.app` URL works before touching DNS.
-   Confirm the homepage has no `noindex` meta tag and `/sitemap.xml` lists
-   URLs. If indexing is off, those are the two symptoms.
-4. **Add the domain.** Settings → Domains → add `gta6completion.app`. Vercel
-   then shows the exact DNS records to create — **use the values on that
-   screen**, not values from any guide, since they vary by project. It is
-   normally an `A` record on the apex and a `CNAME` for `www`.
-5. **Change the records at the registrar**, replacing the parking records
-   currently pointing at `34.216.117.25` and `54.149.79.189`. Propagation is
-   usually minutes but may take hours. Vercel issues the TLS certificate
-   automatically once the records resolve, which is what finally opens 443.
-6. **Verify live**: HTTPS loads, `/robots.txt` is served, `/sitemap.xml` has
-   entries, and no page carries `noindex`.
+This is the one ordering lesson worth keeping, because it nearly cost a domain
+migration.
 
-Then submit the sitemap in Google Search Console. Indexing is not instant;
-this is the reason the deploy is worth doing before more content work.
+The first production deploy had `SITE_INDEXING` set but **not**
+`NEXT_PUBLIC_SITE_URL`. `resolveBaseUrl()` fell through to Vercel's own
+production URL, so every canonical, every `og:url`, the `robots.txt` host and
+all eleven sitemap URLs named `gta6completion-dun.vercel.app` — on a domain
+that was serving correctly. Nothing was damaged only because indexing was
+still off at that moment, so Google had never been invited to the wrong
+hostname. Flip the switch first and you own a set of indexed throwaway URLs,
+301s and a change-of-address request.
+
+`.env.local` had the right value the whole time. It is gitignored (`.env*`),
+so it never reaches Vercel. Only `.env.example` is tracked.
+
+The order, and the stop condition in the middle of it:
+
+1. Connect the domain and confirm it serves.
+2. `NEXT_PUBLIC_SITE_URL` = `https://gta6completion.app`, Production scope.
+3. **Redeploy** — both variables are read at build time.
+4. **Stop and check `/robots.txt`.** It must name your domain and still say
+   noindex. If it names the Vercel URL, step 2 or 3 did not take, and going
+   further is the expensive mistake.
+5. Only then `SITE_INDEXING` = `on`, and redeploy again.
+6. Confirm the sitemap's URL count and that a page reports `index, follow`.
+7. Submit the sitemap in Search Console. Use a **Domain** property where you
+   can — it covers `www` and both schemes, which a URL-prefix property does
+   not. The `google-site-verification` meta tag in `app/layout.tsx` verifies a
+   URL-prefix property; keep it after verification, since Google re-checks and
+   removing it can revoke access along with the sitemap history.
+
+Do not submit a sitemap before step 6 passes. A sitemap fetched while it is
+still an empty `<urlset>` leaves a "couldn't fetch any URLs" state to wait out.
 
 ## Going live
 

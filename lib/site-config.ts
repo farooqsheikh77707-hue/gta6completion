@@ -50,6 +50,52 @@ export const PLAUSIBLE_DOMAIN =
 export const ANALYTICS_ENABLED = PLAUSIBLE_DOMAIN !== "";
 
 /**
+ * Google Tag Manager — the one thing on this site that sets a cookie.
+ *
+ * Hardcoded rather than read from an env var, for the reason the Search Console
+ * token in app/layout.tsx is: the container id is public by design, and an env
+ * var that goes missing in production fails silently. Measurement that quietly
+ * stopped three weeks ago is worse than measurement that was never switched on,
+ * because nothing tells you which of the two you have.
+ *
+ * Unlike Plausible this is NOT cookieless, so it is gated twice over:
+ *
+ *   - It only loads in a production build, so `next dev` never reports your own
+ *     clicking-about as traffic.
+ *   - It never loads on a Vercel preview deployment. Preview builds are
+ *     NODE_ENV=production too, so without this check every branch you push
+ *     would file itself under the live property. Self-hosted builds, where
+ *     NEXT_PUBLIC_VERCEL_ENV is unset, still load it — the rule is "unless we
+ *     know this is a preview", not "only if we know this is production".
+ *
+ * And at runtime it is gated a third time, by the reader: lib/consent.ts sets
+ * every Consent Mode signal to denied before gtm.js executes, so the container
+ * loads but can store nothing until somebody says yes. See components/
+ * ConsentBanner.tsx.
+ */
+// Annotated `string` rather than left to infer the literal. Without it the
+// emptiness check below is a comparison TypeScript knows can never be true,
+// and the whole point of the check is that this constant can be blanked to
+// switch measurement off without touching anything else.
+export const GTM_CONTAINER_ID: string = "GTM-P8T3P3WK";
+
+const VERCEL_ENV = process.env.NEXT_PUBLIC_VERCEL_ENV?.trim() ?? "";
+
+export const GTM_ENABLED =
+  GTM_CONTAINER_ID !== "" &&
+  process.env.NODE_ENV === "production" &&
+  VERCEL_ENV !== "preview";
+
+/**
+ * Whether anything on the page can set a cookie once permission is given.
+ *
+ * The legal pages read this rather than GTM_ENABLED directly, so that adding a
+ * second cookie-setting vendor later is one change here instead of a new
+ * branch in four paragraphs of Spanish.
+ */
+export const COOKIES_POSSIBLE = GTM_ENABLED || ADS_ENABLED;
+
+/**
  * Where a reader can reach a human.
  *
  * AdSense review expects a working contact route, and so does anybody wanting
@@ -71,7 +117,7 @@ export const LEGAL_JURISDICTION =
   process.env.NEXT_PUBLIC_LEGAL_JURISDICTION?.trim() ?? "";
 
 /** When the legal pages last changed. Bump by hand when you edit them. */
-export const LEGAL_UPDATED = "2026-12-05";
+export const LEGAL_UPDATED = "2026-12-09";
 
 /**
  * The brand deliberately avoids "Rockstar" and the official logo. "GTA 6" is

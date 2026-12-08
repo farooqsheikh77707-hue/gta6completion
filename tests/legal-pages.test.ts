@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -42,6 +42,25 @@ function pageSource(path: string): string {
   const file = join(ROOT, path.replace(/^\//, ""), "page.tsx");
   expect(existsSync(file), `${path} has no page at ${file}`).toBe(true);
   return readFileSync(file, "utf8");
+}
+
+/** Every .ts/.tsx file under a directory, so a scan cannot miss a subfolder. */
+function sourceFiles(dir: string): string[] {
+  const out: string[] = [];
+
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+
+    if (entry.isDirectory()) {
+      if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+      out.push(...sourceFiles(full));
+      continue;
+    }
+
+    if (/\.tsx?$/.test(entry.name)) out.push(full);
+  }
+
+  return out;
 }
 
 const sources = new Map(
@@ -182,20 +201,54 @@ describe("the legal pages", () => {
   });
 
   it("lists the real storage keys, not a category summary", () => {
-    // Each of these is written by lib/*.ts. If a key is renamed and this list
-    // is not, the cookie policy becomes fiction.
-    for (const key of [
-      "gta6-progress",
-      "gta6-progress-backup",
-      "gta6-progress-replaced",
-      "gta6-cards",
-      "gta6-vehicles",
-      "gta6-theme",
-      "gta6-backup-reminder",
-      "gta6-storage-probe",
-    ]) {
-      expect(cookies, `the cookie policy does not list ${key}`).toContain(key);
+    /*
+     * Derived from the source rather than typed out here, and that change has
+     * a history. This used to be a hand-written list of eight keys, which
+     * meant a ninth key could be added and the cookie policy would quietly
+     * become fiction — the test only ever checked the keys somebody had
+     * remembered to add to it, so the one case it needed to catch was the
+     * exact case it could not see. `gta6-consent` was the ninth.
+     *
+     * Now every `gta6-*` literal in the codebase has to be either listed on
+     * the cookie page or declared below as not being storage. A new key with
+     * no disclosure fails, which is the only arrangement where this test is
+     * worth running.
+     */
+    const NOT_STORAGE = new Set([
+      // DOM event names, not keys. Nothing is written to the browser for
+      // these, so there is nothing for a cookie policy to disclose. The
+      // consent module spells its own events `gta6:…` with a colon, which
+      // makes the distinction visible at the call site rather than relying on
+      // a list like this one; these two predate that and still use a hyphen.
+      "gta6-theme-change",
+      "gta6-vehicles-changed",
+    ]);
+
+    const found = new Set<string>();
+    for (const dir of ["lib", "components", "app", "hooks"]) {
+      const base = join(process.cwd(), dir);
+      if (!existsSync(base)) continue;
+
+      for (const file of sourceFiles(base)) {
+        const text = readFileSync(file, "utf8");
+        for (const match of text.matchAll(/["'`](gta6-[a-z0-9-]+)["'`]/g)) {
+          found.add(match[1]);
+        }
+      }
     }
+
+    // If this trips, the scan found nothing and is silently vacuous.
+    expect(found.size).toBeGreaterThan(5);
+
+    const undisclosed = [...found]
+      .filter((key) => !NOT_STORAGE.has(key))
+      .filter((key) => !cookies.includes(key))
+      .sort();
+
+    expect(
+      undisclosed,
+      "storage keys written by the code but absent from the cookie policy",
+    ).toEqual([]);
   });
 
   it("hardcodes no email address anywhere", () => {
