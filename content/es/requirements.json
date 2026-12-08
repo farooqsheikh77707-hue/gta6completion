@@ -1,189 +1,246 @@
 {
   "note": "Spanish names and our own writing for the 35 official 100% requirements, keyed by requirement id. Kept out of content/requirements.json on purpose: that file holds facts about the game and is schema-validated, this one holds our wording. The names are in-game menu terms and we have not seen GTA 6's Spanish menus, so none is confirmed — every page prints the English name beside it so a reader comparing against an English guide can match the two. `strategy` and `counter` are our analysis of published data, never new facts about the game: they may restate a number, say what it implies about when or whether to bother, compare one requirement to the other 34, or point at another page. They may not add a location, a count, a name or a condition that no source states. `strategy` is about the margin — how much you can skip. `counter` is about reading the count — which screen it lives on and what else is on that screen, worked out from the menu paths in the dataset: 9 requirements have no documented screen at all, 9 share Progress → Activities, 8 share Progress → Collections, 3 share Map → Robberies, and 6 have a screen of their own.",
-
   "groups": {
     "story-and-tasks": "Historia y tareas",
     "exploration-and-activities": "Exploración y actividades",
     "discovery": "Descubrimiento"
   },
-
   "requirements": {
     "r-story": {
       "name": "Historia completada",
       "nameEn": "Story Completion",
-      "strategy": "Este es el único requisito que no se cuenta: o está hecho o no. Se marca solo cuando tienes todas las misiones obligatorias de la historia, así que no hay nada que seguir aquí aparte de las misiones. Lo que sí conviene saber es que terminar la historia es lo que te abre la lista del 100% dentro del juego, no lo que la completa."
+      "strategy": "Este es el único requisito que no se cuenta: o está hecho o no. Se marca solo cuando tienes todas las misiones obligatorias de la historia, así que no hay nada que seguir aquí aparte de las misiones. Lo que sí conviene saber es que terminar la historia es lo que te abre la lista del 100% dentro del juego, no lo que la completa.",
+      "counter": "Este no se lee en ninguna pantalla de cuentas, porque no es una cuenta. Lo sabes por los créditos: o los has visto o no. Es, además, lo que te abre la lista del 100% dentro del juego, así que hasta que lo cumplas no hay ninguna pantalla donde comparar nada."
     },
     "r-optional-tasks": {
       "name": "Tareas opcionales completadas",
       "nameEn": "Optional Tasks Completed",
-      "strategy": "Aquí no sabemos cuántas hay en total, así que no podemos decirte cuánto margen tienes. Lo que sí sabemos es el número que hace falta: 100. Al no haber techo conocido, lo práctico es hacer estas tareas cuando aparezcan en vez de dejarlas para el final, porque no hay forma de calcular cuántas te quedarían."
+      "strategy": "Aquí no sabemos cuántas hay en total, así que no podemos decirte cuánto margen tienes. Lo que sí sabemos es el número que hace falta: 100. Al no haber techo conocido, lo práctico es hacer estas tareas cuando aparezcan en vez de dejarlas para el final, porque no hay forma de calcular cuántas te quedarían.",
+      "counter": "Ninguna guía nos dice en qué pantalla se lee esta cuenta, y es uno de los nueve requisitos de los 35 que están así. Eso significa que mientras juegas no tienes forma de comprobar por dónde vas dentro del juego. Es justo el caso en el que llevar la cuenta aquí cambia algo."
     },
     "r-gang-operations": {
       "name": "Operaciones de bandas despejadas",
       "nameEn": "Gang Operations Cleared",
-      "strategy": "Sin margen: hacen falta las 39 de 39. Es uno de los diez requisitos de la lista que no perdonan ni uno, así que cualquiera que te saltes la tendrás que hacer después. No hay menú documentado para esta cuenta, así que de momento llevarla aquí es la única forma de saber por dónde vas."
+      "strategy": "Sin margen: hacen falta las 39 de 39. Es uno de los diez requisitos de la lista que no perdonan ni uno, así que cualquiera que te saltes la tendrás que hacer después. No hay menú documentado para esta cuenta, así que de momento llevarla aquí es la única forma de saber por dónde vas.",
+      "counter": "No hay pantalla documentada para esta cuenta, así que de momento no hay sitio en el juego donde verla. Como además hacen falta las 39, no saber cuántas llevas es peor aquí que en un requisito con margen: cualquier hueco acabas teniendo que taparlo."
     },
     "r-bank-jobs": {
       "name": "Atracos a bancos completados",
       "nameEn": "Bank Jobs Fully Completed",
-      "strategy": "Sin margen: los 22, y completos. La palabra que importa es «completos»: empezar un atraco no lo cuenta. Si uno se te queda a medias, cuenta como no hecho, y por eso conviene terminar cada uno de una sentada en vez de dejarlos abiertos."
+      "strategy": "Sin margen: los 22, y completos. La palabra que importa es «completos»: empezar un atraco no lo cuenta. Si uno se te queda a medias, cuenta como no hecho, y por eso conviene terminar cada uno de una sentada en vez de dejarlos abiertos.",
+      "counter": "Esta cuenta se lee en el mapa, no en el menú de progreso: en Atracos, el icono de la bolsa de dinero. Comparte esa pantalla con los atracos a prestamistas y los atracos a mano armada, así que las tres cuentas del bloque de robos se revisan de una vez. Lo reporta una sola guía, así que puede que el camino exacto no sea ese.",
+      "menuPath": "Mapa → Atracos (el icono de la bolsa de dinero) → Atracos a bancos"
     },
     "r-payday-loan-jobs": {
       "name": "Atracos a prestamistas completados",
       "nameEn": "Payday Loan Jobs Fully Completed",
-      "strategy": "Sin margen, pero es la cuenta más corta de todo el bloque de robos: solo 7. Comparte sitio en el menú con los atracos a bancos y los atracos a mano armada, así que puedes revisar las tres en la misma pantalla del mapa."
+      "strategy": "Sin margen, pero es la cuenta más corta de todo el bloque de robos: solo 7. Comparte sitio en el menú con los atracos a bancos y los atracos a mano armada, así que puedes revisar las tres en la misma pantalla del mapa.",
+      "counter": "Está en el mapa, bajo Atracos, junto a los atracos a bancos y a los atracos a mano armada. Es la cuenta más corta de las tres, así que si vas a esa pantalla a revisar una cosa, revisa las tres de paso. El camino lo reporta una sola guía.",
+      "menuPath": "Mapa → Atracos (el icono de la bolsa de dinero) → Préstamos rápidos"
     },
     "r-smash-n-grabs": {
       "name": "Smash 'N' Grabs completados",
       "nameEn": "Smash 'N' Grabs Fully Completed",
-      "strategy": "El margen más estrecho de la lista que tiene margen: uno. Con 34 de 35 basta, así que puedes dejarte exactamente el que peor se te dé. Un solo fallo más y te quedas corto, así que trátalo casi como si no hubiera margen."
+      "strategy": "El margen más estrecho de la lista que tiene margen: uno. Con 34 de 35 basta, así que puedes dejarte exactamente el que peor se te dé. Un solo fallo más y te quedas corto, así que trátalo casi como si no hubiera margen.",
+      "counter": "No hay pantalla documentada, a diferencia de los otros tres tipos de robo, que sí están en el mapa. Es una rareza del bloque: comparte categoría con cuentas que se pueden mirar y esta no. Con un solo ejemplar de margen, conviene llevarla apuntada en algún sitio."
     },
     "r-stick-ups": {
       "name": "Atracos a mano armada completados",
       "nameEn": "Stick Ups Fully Completed",
-      "strategy": "Aquí hay mucho aire: 50 de 91, o sea 41 de sobra. Es el requisito con más margen de todo el bloque de robos, y eso lo convierte en uno de los más cómodos de la lista. Si un atraco se te está complicando, déjalo y busca otro."
+      "strategy": "Aquí hay mucho aire: 50 de 91, o sea 41 de sobra. Es el requisito con más margen de todo el bloque de robos, y eso lo convierte en uno de los más cómodos de la lista. Si un atraco se te está complicando, déjalo y busca otro.",
+      "counter": "Se lee en el mapa, bajo Atracos, con los atracos a bancos y los de prestamistas. De las tres es la cuenta más larga y la única con margen, así que es la que menos prisa corre. El camino lo reporta una sola guía, así que puede que la pantalla no sea exactamente esa.",
+      "menuPath": "Mapa → Atracos (el icono de la bolsa de dinero) → Atracos a mano armada"
     },
     "r-narcotics-fenced": {
       "name": "Narcóticos revendidos",
       "nameEn": "Narcotics Fenced",
-      "strategy": "Esto no se cuenta por trabajos, se cuenta por dinero: 100.000 $ de valor revendido. Eso cambia cómo lo planteas, porque un solo botín grande puede valer lo que varios pequeños. Es uno de los cuatro objetivos de reventa, y los cuatro suman por separado."
+      "strategy": "Esto no se cuenta por trabajos, se cuenta por dinero: 100.000 $ de valor revendido. Eso cambia cómo lo planteas, porque un solo botín grande puede valer lo que varios pequeños. Es uno de los cuatro objetivos de reventa, y los cuatro suman por separado.",
+      "counter": "Ninguna fuente dice dónde se lee el total revendido, y lo mismo pasa con los otros tres objetivos de dinero. Eso deja cuatro requisitos de los 35 que se miden en dólares y que no se pueden comprobar en ninguna pantalla conocida. Es la razón por la que aquí se introduce la cifra a mano en vez de un número de trabajos."
     },
     "r-jewelry-fenced": {
       "name": "Joyas revendidas",
       "nameEn": "Jewelry Fenced",
-      "strategy": "Otro objetivo de dinero, no de cantidad: 100.000 $ revendidos. Va a la par con el de narcóticos en cifra, así que de los cuatro de reventa estos dos son los más llevaderos. Ninguna fuente que hemos leído dice cuánto vale cada pieza, así que no podemos decirte cuántas hacen falta."
+      "strategy": "Otro objetivo de dinero, no de cantidad: 100.000 $ revendidos. Va a la par con el de narcóticos en cifra, así que de los cuatro de reventa estos dos son los más llevaderos. Ninguna fuente que hemos leído dice cuánto vale cada pieza, así que no podemos decirte cuántas hacen falta.",
+      "counter": "Como los otros tres objetivos de reventa, no tiene pantalla documentada. Así que la cifra la llevas tú, y lo que apuntas es dinero, no piezas. Si en algún momento alguien publica dónde se lee, lo añadimos aquí."
     },
     "r-marked-bills-fenced": {
       "name": "Billetes marcados revendidos",
       "nameEn": "Marked Bills Fenced",
-      "strategy": "El más alto de los cuatro objetivos de reventa: 250.000 $. Si vas a dejar uno para el final, lo normal es que sea este, simplemente porque es el que más suma pide. Como los otros tres, se mide en dinero y no en número de trabajos."
+      "strategy": "El más alto de los cuatro objetivos de reventa: 250.000 $. Si vas a dejar uno para el final, lo normal es que sea este, simplemente porque es el que más suma pide. Como los otros tres, se mide en dinero y no en número de trabajos.",
+      "counter": "Sin pantalla documentada, igual que el resto de los objetivos de dinero. Al ser el más alto de los cuatro, es también el que más se agradece ir apuntando: 250.000 $ cuesta notarlos pasar si no llevas la cuenta."
     },
     "r-vaults": {
       "name": "Bóvedas asaltadas",
       "nameEn": "Vaults Hit",
-      "strategy": "Sin margen: las 8. Una fuente apunta a que están dentro de los atracos a bancos, lo que encajaría con hacer las dos cuentas a la vez, pero eso lo dice una sola guía y no lo hemos comprobado. Si resulta ser así, planificar los atracos con las bóvedas en mente te ahorra trabajo."
+      "strategy": "Sin margen: las 8. Una fuente apunta a que están dentro de los atracos a bancos, lo que encajaría con hacer las dos cuentas a la vez, pero eso lo dice una sola guía y no lo hemos comprobado. Si resulta ser así, planificar los atracos con las bóvedas en mente te ahorra trabajo.",
+      "counter": "No hay pantalla documentada para las bóvedas. Una fuente apunta a que van dentro de los atracos a bancos, y esos sí se leen en el mapa bajo Atracos, así que puede que la cuenta aparezca por ahí. Lo dice una sola guía y no lo hemos comprobado, así que no lo damos por hecho."
     },
     "r-vehicles-fenced": {
       "name": "Vehículos revendidos",
       "nameEn": "Vehicles Fenced",
-      "strategy": "200.000 $ en vehículos revendidos, medido en dinero y no en coches. Un coche caro cuenta más que varios baratos, así que esto no es lo mismo que la cuenta de escanear modelos base. Son dos requisitos distintos y uno no empuja al otro."
+      "strategy": "200.000 $ en vehículos revendidos, medido en dinero y no en coches. Un coche caro cuenta más que varios baratos, así que esto no es lo mismo que la cuenta de escanear modelos base. Son dos requisitos distintos y uno no empuja al otro.",
+      "counter": "Sin pantalla documentada, como los otros tres objetivos de dinero. Ojo con no confundirlo con Progreso → Vehículos, que existe pero cuenta modelos escaneados y no dinero. Son dos requisitos distintos y se leen en sitios distintos."
     },
-
     "r-kenton-sets": {
       "name": "Sets de Kenton completados",
       "nameEn": "Kenton Sets Completed",
-      "strategy": "Con 5 de los 7 sets basta, así que puedes dejar dos sin terminar. Ojo con la palabra «set»: cuenta el set completo, no las piezas sueltas, así que un set a medias no suma nada. Eso hace que convenga cerrar los que lleves avanzados antes de empezar otro."
+      "strategy": "Con 5 de los 7 sets basta, así que puedes dejar dos sin terminar. Ojo con la palabra «set»: cuenta el set completo, no las piezas sueltas, así que un set a medias no suma nada. Eso hace que convenga cerrar los que lleves avanzados antes de empezar otro.",
+      "counter": "Es la única cuenta de la lista que se reporta en dos sitios a la vez: en Progreso → Personajes, bajo Kenton Rees, y también en Colecciones. Tener dos caminos reportados es más de lo que hay para cualquier otro requisito, aunque los dos salen de la misma guía. Si en uno no lo ves, prueba el otro.",
+      "menuPath": "Progreso → Personajes → Kenton Rees, o Progreso → Colecciones → Tesoros de Kenton"
     },
     "r-card-sets": {
       "name": "Sets de cartas coleccionables encontrados",
       "nameEn": "Collectible Card Sets Found",
-      "strategy": "Con 15 de los 18 sets basta: tres de sobra. Y cuenta sets completos, no cartas, que es la confusión más habitual con este requisito. Si te falta una sola carta de un set, ese set no cuenta, así que elige los tres que vas a dejar y céntrate en cerrar el resto."
+      "strategy": "Con 15 de los 18 sets basta: tres de sobra. Y cuenta sets completos, no cartas, que es la confusión más habitual con este requisito. Si te falta una sola carta de un set, ese set no cuenta, así que elige los tres que vas a dejar y céntrate en cerrar el resto.",
+      "counter": "Se lee en Progreso → Colecciones → Cartas coleccionables, una de las ocho cuentas que viven bajo Colecciones. Y aquí hay un detalle que conviene conocer: la misma guía que nos da el camino avisa de que Estadísticas cuenta los sets sobre 15 mientras que Colecciones los indexa sobre 18. Encaja con que 15 sea lo que hace falta y 18 el total, pero ninguna de las dos pantallas está confirmada.",
+      "menuPath": "Progreso → Colecciones → Cartas coleccionables"
     },
     "r-waink-scans": {
       "name": "Ubicaciones de WAiNK escaneadas",
       "nameEn": "WAiNK Locations Scanned",
-      "strategy": "Hacen falta 100 escaneos y no sabemos cuántos sitios hay en total, así que no hay margen que calcular. Al no conocerse el techo, lo sensato es escanear en cuanto veas un sitio válido en vez de planear una ruta, porque no hay manera de saber cuántos te quedan por descubrir."
+      "strategy": "Hacen falta 100 escaneos y no sabemos cuántos sitios hay en total, así que no hay margen que calcular. Al no conocerse el techo, lo sensato es escanear en cuanto veas un sitio válido en vez de planear una ruta, porque no hay manera de saber cuántos te quedan por descubrir.",
+      "counter": "Se lee en Progreso → Colecciones → Ubicaciones WAiNK. Como no se sabe el total, esa pantalla te dice cuántas llevas pero no cuántas quedan, que es media respuesta. Mantenemos el nombre WAiNK en inglés porque es el nombre de una app del juego y traducirlo sería inventárselo.",
+      "menuPath": "Progreso → Colecciones → Ubicaciones WAiNK"
     },
     "r-underwater-discoveries": {
       "name": "Descubrimientos submarinos encontrados",
       "nameEn": "Underwater Discoveries Found",
-      "strategy": "Sin margen: los 33. Es una de las cuentas donde el total y lo que hace falta coinciden, así que no puedes saltarte ninguno. Al estar todos bajo el agua, es el típico requisito que se queda para el final si no lo vas haciendo mientras exploras la costa."
+      "strategy": "Sin margen: los 33. Es una de las cuentas donde el total y lo que hace falta coinciden, así que no puedes saltarte ninguno. Al estar todos bajo el agua, es el típico requisito que se queda para el final si no lo vas haciendo mientras exploras la costa.",
+      "counter": "Está en Progreso → Colecciones → Exploración, junto a las revistas, las meditaciones, los flamencos y las listas de reproducción. Son cinco cuentas en la misma pantalla, así que es la que más rinde abrir si estás repasando coleccionables. De las cinco, esta es la única sin margen.",
+      "menuPath": "Progreso → Colecciones → Exploración → Descubrimientos submarinos"
     },
     "r-magazines": {
       "name": "Revistas, libros y cómics encontrados",
       "nameEn": "Magazines, Books & Comics Found",
-      "strategy": "Con 30 de 34 basta, así que tienes cuatro de sobra. Y ese margen aquí importa más que en otros: una fuente avisa de que algunos se pueden perder durante la historia. Si vas por el principio, merece la pena recogerlos cuando los veas en vez de confiar en volver luego."
+      "strategy": "Con 30 de 34 basta, así que tienes cuatro de sobra. Y ese margen aquí importa más que en otros: una fuente avisa de que algunos se pueden perder durante la historia. Si vas por el principio, merece la pena recogerlos cuando los veas en vez de confiar en volver luego.",
+      "counter": "Comparte la pantalla de Exploración con otras cuatro cuentas de coleccionables. Merece la pena mirarla pronto y no al final: una fuente avisa de que algunos de estos objetos se pueden perder durante la historia, y esa pantalla es donde lo notarías.",
+      "menuPath": "Progreso → Colecciones → Exploración → Revistas, libros y cómics"
     },
     "r-meditation-spots": {
       "name": "Sitios de meditación completados",
       "nameEn": "Meditation Spots Completed",
-      "strategy": "Con 15 de 18 basta: tres de sobra. Es una cuenta corta y repartida por el mapa, de las que se completan casi sin buscarlas si vas visitando sitios nuevos. Déjate para el final los tres que estén más a desmano."
+      "strategy": "Con 15 de 18 basta: tres de sobra. Es una cuenta corta y repartida por el mapa, de las que se completan casi sin buscarlas si vas visitando sitios nuevos. Déjate para el final los tres que estén más a desmano.",
+      "counter": "Otra de las cinco cuentas de Progreso → Colecciones → Exploración. Es de las que suben sin que las busques, así que lo normal es abrir esa pantalla y encontrarte con más de los que creías. Comparte sitio con los flamencos y las revistas, que llevan mucha más cuenta.",
+      "menuPath": "Progreso → Colecciones → Exploración → Meditaciones"
     },
     "r-cocaine-flamingos": {
       "name": "Flamencos de cocaína destruidos",
       "nameEn": "Cocaine Flamingos Destroyed",
-      "strategy": "Con 100 de 125 basta, o sea 25 de sobra: uno de los márgenes más holgados entre los coleccionables. Y hay un detalle del menú que ahorra un buen susto: el contador no aparece hasta que encuentras el primero, así que una página de Colecciones vacía no quiere decir que estés buscando donde no toca."
+      "strategy": "Con 100 de 125 basta, o sea 25 de sobra: uno de los márgenes más holgados entre los coleccionables. Y hay un detalle del menú que ahorra un buen susto: el contador no aparece hasta que encuentras el primero, así que una página de Colecciones vacía no quiere decir que estés buscando donde no toca.",
+      "counter": "Se lee en Progreso → Colecciones → Exploración → Flamencos de cocaína, y aquí el detalle del menú importa de verdad: el contador no aparece hasta que encuentras el primero. Así que una pantalla de Exploración sin esta línea no quiere decir que estés buscando mal, solo que todavía no has encontrado ninguno. Es la cuenta más larga de las cinco que comparten esa pantalla.",
+      "menuPath": "Progreso → Colecciones → Exploración → Flamencos de cocaína"
     },
     "r-playlists": {
       "name": "Listas de reproducción únicas completadas",
       "nameEn": "Unique Playlists Completed",
-      "strategy": "Sin margen, pero es la cuenta más corta de toda la lista: dos. De los 35 requisitos, este y el de minigolf son los únicos que se cierran con un número de un solo dígito tan bajo, así que es un buen sitio por donde empezar si quieres ver subir el contador."
+      "strategy": "Sin margen, pero es la cuenta más corta de toda la lista: dos. De los 35 requisitos, este y el de minigolf son los únicos que se cierran con un número de un solo dígito tan bajo, así que es un buen sitio por donde empezar si quieres ver subir el contador.",
+      "counter": "La cuenta más corta de las cinco que viven en Progreso → Colecciones → Exploración, y de toda la lista. Con dos elementos, esa pantalla se queda en verde enseguida. Si estás abriendo Exploración para otra cosa, esta se cierra de paso.",
+      "menuPath": "Progreso → Colecciones → Exploración → Listas de reproducción únicas"
     },
     "r-styles": {
       "name": "Estilos descubiertos",
       "nameEn": "Styles Discovered",
-      "strategy": "Con 70 de 79 basta: nueve de sobra. Es una cuenta de descubrimiento, de las que suben solas mientras juegas en vez de pedirte una ruta. Lo normal es que esté casi hecha antes de que te fijes en ella."
+      "strategy": "Con 70 de 79 basta: nueve de sobra. Es una cuenta de descubrimiento, de las que suben solas mientras juegas en vez de pedirte una ruta. Lo normal es que esté casi hecha antes de que te fijes en ella.",
+      "counter": "Se lee en Progreso → Colecciones → Estilos descubiertos, dentro de Colecciones pero fuera de la sección de Exploración. Al ser una cuenta de descubrimiento, esa pantalla suele ir por delante de lo que recuerdas haber hecho. Es la que más probable es que ya tengas casi cerrada sin saberlo.",
+      "menuPath": "Progreso → Colecciones → Estilos descubiertos"
     },
     "r-unique-races": {
       "name": "Carreras únicas ganadas",
       "nameEn": "Unique Races Won",
-      "strategy": "Con ganar 30 de 40 basta, así que puedes dejar diez. La palabra importante es «ganar»: participar no suma. Eso lo diferencia de la mayoría de las cuentas de actividades, donde basta con hacerlas una vez."
+      "strategy": "Con ganar 30 de 40 basta, así que puedes dejar diez. La palabra importante es «ganar»: participar no suma. Eso lo diferencia de la mayoría de las cuentas de actividades, donde basta con hacerlas una vez.",
+      "counter": "Está en Progreso → Actividades → Carreras, y según la guía hay que pasar el cursor por cada grupo de carreras para ver el detalle. Es una de las nueve cuentas que viven bajo Actividades, la pantalla con más requisitos de toda la lista. Ojo con no confundirla con los desafíos de carrera, que están al lado y piden medallas de oro.",
+      "menuPath": "Progreso → Actividades → Carreras, pasando el cursor por cada grupo de carreras"
     },
     "r-race-gold-medals": {
       "name": "Medallas de oro en desafíos de carrera",
       "nameEn": "Race Challenge Gold Medals",
-      "strategy": "Oro en 10 de 13: tres de sobra. No es lo mismo que ganar carreras únicas, aunque las dos cuentas estén en la misma parte del menú; aquí lo que se pide es la medalla de oro. Las tres listas que hemos leído coinciden en 10 de 13, que es más acuerdo del que hay en varios otros requisitos."
+      "strategy": "Oro en 10 de 13: tres de sobra. No es lo mismo que ganar carreras únicas, aunque las dos cuentas estén en la misma parte del menú; aquí lo que se pide es la medalla de oro. Las tres listas que hemos leído coinciden en 10 de 13, que es más acuerdo del que hay en varios otros requisitos.",
+      "counter": "Se lee en Progreso → Actividades → Desafíos de carrera, justo al lado de las carreras únicas. Son dos requisitos distintos en la misma zona del menú, y confundirlos es fácil: uno pide ganar carreras y el otro conseguir el oro. Si una cuenta no te cuadra, comprueba que estás mirando la pantalla correcta.",
+      "menuPath": "Progreso → Actividades → Desafíos de carrera"
     },
     "r-shooting-range-golds": {
       "name": "Medallas de oro en galerías de tiro",
       "nameEn": "Shooting Range Gold Medals",
-      "strategy": "Sin margen: oro en los 42. Es el requisito sin margen más largo de la lista, y la combinación es la más exigente que hay aquí, porque además pide oro y no solo completar. Si una galería se te resiste, repítela en el momento: dejarla para el final significa volver sabiendo que no te puedes permitir fallarla."
+      "strategy": "Sin margen: oro en los 42. Es el requisito sin margen más largo de la lista, y la combinación es la más exigente que hay aquí, porque además pide oro y no solo completar. Si una galería se te resiste, repítela en el momento: dejarla para el final significa volver sabiendo que no te puedes permitir fallarla.",
+      "counter": "Está en Progreso → Actividades → Galerías de tiro, una de las nueve cuentas bajo Actividades. Al no haber margen, esta pantalla es la que conviene revisar antes de dar la lista por cerrada: 42 de 42 no deja sitio para un redondeo. Es también la cuenta sin margen más larga de los 35.",
+      "menuPath": "Progreso → Actividades → Galerías de tiro"
     },
     "r-video-games": {
       "name": "Videojuegos jugados",
       "nameEn": "Video Games Played",
-      "strategy": "Sin margen, pero solo son 4 y basta con jugarlos. Es de los requisitos más rápidos de cerrar de toda la lista, así que si estás repasando lo que te falta, este es de los primeros que conviene quitarse de encima."
+      "strategy": "Sin margen, pero solo son 4 y basta con jugarlos. Es de los requisitos más rápidos de cerrar de toda la lista, así que si estás repasando lo que te falta, este es de los primeros que conviene quitarse de encima.",
+      "counter": "Se lee en Progreso → Actividades → Juegos. Con cuatro elementos es una de las pantallas que se cierran de una sentada, así que es buena candidata para abrir primero si estás repasando lo que te falta. Comparte sección con ocho cuentas bastante más largas.",
+      "menuPath": "Progreso → Actividades → Juegos"
     },
     "r-pool-opponents": {
       "name": "Rivales de billar derrotados",
       "nameEn": "Pool Opponents Defeated",
-      "strategy": "Con ganar a 5 de 7 basta: dos de sobra. Ese margen viene bien aquí, porque una fuente avisa de que un rival no está disponible durante una parte de la historia. Si no lo encuentras, puede que no sea tu culpa, y con los otros seis te sobra."
+      "strategy": "Con ganar a 5 de 7 basta: dos de sobra. Ese margen viene bien aquí, porque una fuente avisa de que un rival no está disponible durante una parte de la historia. Si no lo encuentras, puede que no sea tu culpa, y con los otros seis te sobra.",
+      "counter": "Está en Progreso → Actividades → Deportes → Billar, un nivel más adentro que la mayoría de las cuentas de Actividades. Comparte la sección de Deportes con el minigolf. Si la cuenta se te queda parada, recuerda que una fuente avisa de que un rival no está disponible durante una parte de la historia.",
+      "menuPath": "Progreso → Actividades → Deportes → Billar"
     },
     "r-mini-golf": {
       "name": "Minigolfs jugados",
       "nameEn": "Mini Golf Locations Played",
-      "strategy": "Con 2 de los 3 recorridos basta. Es la cuenta más pequeña de la lista junto a las listas de reproducción, y aquí además hay margen, así que puedes dejarte el recorrido que esté más lejos."
+      "strategy": "Con 2 de los 3 recorridos basta. Es la cuenta más pequeña de la lista junto a las listas de reproducción, y aquí además hay margen, así que puedes dejarte el recorrido que esté más lejos.",
+      "counter": "Se lee en Progreso → Actividades → Deportes, y según la guía hay que pasar el cursor por cada uno de los tres recorridos para ver el detalle, en vez de leer un número único. Comparte la sección de Deportes con el billar. Son las dos cuentas más pequeñas de todas las que viven bajo Actividades.",
+      "menuPath": "Progreso → Actividades → Deportes, pasando el cursor por cada uno de los tres recorridos"
     },
     "r-basketball-hoops": {
       "name": "Canastas de baloncesto",
       "nameEn": "Basketball Hoops",
-      "strategy": "Con 90 de 100 basta: diez de sobra. Al ser un número redondo y repartido, el margen te deja saltarte las diez canastas que estén peor puestas sin pensarlo mucho. Es una de las cuentas que se hace sola si tiras a canasta cada vez que pasas por una."
+      "strategy": "Con 90 de 100 basta: diez de sobra. Al ser un número redondo y repartido, el margen te deja saltarte las diez canastas que estén peor puestas sin pensarlo mucho. Es una de las cuentas que se hace sola si tiras a canasta cada vez que pasas por una.",
+      "counter": "Está en Progreso → Actividades → Baloncesto, una de las nueve cuentas bajo Actividades. Es una cuenta larga y de las que suben solas, así que esa pantalla suele traer buenas noticias. Lo reporta una guía y aquí no lo hemos confirmado con una captura.",
+      "menuPath": "Progreso → Actividades → Baloncesto"
     },
     "r-drone-time-trials": {
       "name": "Contrarrelojes de dron completadas",
       "nameEn": "Drone Time Trials Completed",
-      "strategy": "Sin margen: las 42. Comparte cifra con las galerías de tiro, y como ellas no perdona ninguna. Al ser contrarrelojes, es un requisito de repetir hasta que salga, así que cuenta con volver sobre las mismas pruebas."
+      "strategy": "Sin margen: las 42. Comparte cifra con las galerías de tiro, y como ellas no perdona ninguna. Al ser contrarrelojes, es un requisito de repetir hasta que salga, así que cuenta con volver sobre las mismas pruebas.",
+      "counter": "Se lee en Progreso → Actividades → Top Fun Drones. Mantenemos ese nombre tal cual porque es el nombre de un sitio del juego y no lo hemos visto traducido en ninguna fuente. Como las galerías de tiro, son 42 sin margen, así que conviene mirar la pantalla y no fiarse de la memoria.",
+      "menuPath": "Progreso → Actividades → Top Fun Drones"
     },
     "r-stunts": {
       "name": "Acrobacias completadas",
       "nameEn": "Stunts Completed",
-      "strategy": "Con 300 de 397 basta, así que hay 97 de sobra: el segundo margen más amplio de toda la lista. Y el total no es una sola lista, sino varios tipos de acrobacia, así que puedes mezclarlas como quieras hasta llegar a 300. Si un tipo no se te da, simplemente haz más de otro."
+      "strategy": "Con 300 de 397 basta, así que hay 97 de sobra: el segundo margen más amplio de toda la lista. Y el total no es una sola lista, sino varios tipos de acrobacia, así que puedes mezclarlas como quieras hasta llegar a 300. Si un tipo no se te da, simplemente haz más de otro.",
+      "counter": "Está en Progreso → Actividades → Acrobacias, y es la cuenta con el detalle de menú más útil de toda la lista: según la guía, pulsando R3 sobre una categoría se ve el progreso por región. Eso convierte esa pantalla en una herramienta de planificación y no solo en un número. Con 397 repartidas en varios tipos, es la cuenta más larga de los 35.",
+      "menuPath": "Progreso → Actividades → Acrobacias, pulsando R3 en una categoría para ver el progreso por región"
     },
     "r-challenges": {
       "name": "Desafíos completados",
       "nameEn": "Challenges Completed",
-      "strategy": "Con 70 de 80 basta: diez de sobra. Es la única cuenta que vive directamente bajo Progreso → Desafíos, sin pasar por actividades ni colecciones, así que es fácil de revisar de un vistazo."
+      "strategy": "Con 70 de 80 basta: diez de sobra. Es la única cuenta que vive directamente bajo Progreso → Desafíos, sin pasar por actividades ni colecciones, así que es fácil de revisar de un vistazo.",
+      "counter": "Es la única cuenta que cuelga directamente de Progreso → Desafíos, sin pasar por Actividades ni por Colecciones. Eso la hace de las más fáciles de revisar: un nivel y ya estás. Lo reporta una guía y no está confirmado con una captura.",
+      "menuPath": "Progreso → Desafíos"
     },
     "r-brets-target-decks": {
       "name": "Target Decks de Bret",
       "nameEn": "Bret's Target Decks",
-      "strategy": "Sin margen: los 15. Es la única cuenta de la lista que cuelga de un contacto concreto en el menú, lo que sugiere que va ligada a lo que ese personaje te pide. Mantenemos el nombre en inglés porque ninguna fuente nos dice cómo se llama esto en el juego en español, y traducirlo a ciegas sería inventarnos el término."
+      "strategy": "Sin margen: los 15. Es la única cuenta de la lista que cuelga de un contacto concreto en el menú, lo que sugiere que va ligada a lo que ese personaje te pide. Mantenemos el nombre en inglés porque ninguna fuente nos dice cómo se llama esto en el juego en español, y traducirlo a ciegas sería inventarnos el término.",
+      "counter": "La única cuenta de los 35 que se lee en la ficha de un contacto: Progreso → Contactos → Bret Vogel. Que viva ahí en vez de en Actividades o Colecciones sugiere que va ligada a lo que ese personaje te pide, aunque eso es lo que sugiere el menú y no algo que diga ninguna fuente.",
+      "menuPath": "Progreso → Contactos → Bret Vogel"
     },
-
     "r-base-vehicles-scanned": {
       "name": "Modelos base de vehículos escaneados",
       "nameEn": "Base Model Vehicles Scanned",
-      "strategy": "Con escanear 200 de los 277 modelos base basta: 77 de sobra. El detalle que más gente confunde es cuáles cuentan. Se ha reportado que los vehículos standout —los ejemplares únicos— no suman aquí, así que escanear dos veces lo mismo no sirve, y los coches raros se siguen por separado."
+      "strategy": "Con escanear 200 de los 277 modelos base basta: 77 de sobra. El detalle que más gente confunde es cuáles cuentan. Se ha reportado que los vehículos standout —los ejemplares únicos— no suman aquí, así que escanear dos veces lo mismo no sirve, y los coches raros se siguen por separado.",
+      "counter": "Se lee en Progreso → Vehículos, una pantalla propia y no una línea dentro de otra. Cuidado con una confusión frecuente: esa pantalla cuenta modelos escaneados, mientras que el requisito de vehículos revendidos se mide en dólares y no se lee aquí. Y hay un desacuerdo que conviene conocer: la introducción de una guía habla de 557 vehículos mientras su propia lista da 277 modelos base, y las tres listas que hemos leído usan 277 para este requisito.",
+      "menuPath": "Progreso → Vehículos"
     },
     "r-standard-weapons": {
       "name": "Armas estándar encontradas",
       "nameEn": "Standard Issue Weapons Found",
-      "strategy": "Con 50 de las 66 armas estándar basta: 16 de sobra. Se ha reportado que las variantes de un arma base no cuentan como hallazgos aparte, así que buscar versiones distintas de la misma arma no mueve esta cuenta. Lo que la mueve son armas estándar diferentes."
+      "strategy": "Con 50 de las 66 armas estándar basta: 16 de sobra. Se ha reportado que las variantes de un arma base no cuentan como hallazgos aparte, así que buscar versiones distintas de la misma arma no mueve esta cuenta. Lo que la mueve son armas estándar diferentes.",
+      "counter": "Se lee en Progreso → Armas, con su propia pantalla. Lo que esa cuenta considera un hallazgo es la parte que más confunde: se ha reportado que las variantes de un arma base no suman aparte, así que la pantalla puede ir más lenta de lo que esperas si estabas buscando versiones. Lo que la mueve son armas estándar distintas.",
+      "menuPath": "Progreso → Armas"
     },
     "r-animals-studied": {
       "name": "Animales estudiados",
       "nameEn": "Animals Studied",
-      "strategy": "Con estudiar 100 de 255 basta, y eso deja 155 de sobra: el margen más amplio de los 35 requisitos, por mucho. Prácticamente significa que puedes ignorar a dos de cada tres animales del juego. Si uno no aparece o no hay forma de acercarse, no insistas."
+      "strategy": "Con estudiar 100 de 255 basta, y eso deja 155 de sobra: el margen más amplio de los 35 requisitos, por mucho. Prácticamente significa que puedes ignorar a dos de cada tres animales del juego. Si uno no aparece o no hay forma de acercarse, no insistas.",
+      "counter": "Se lee en Progreso → Animales, pantalla propia. Con 255 en total y solo 100 necesarios, es la pantalla donde más fácil es asustarse sin motivo: ver 100 de 255 parece poco y es exactamente lo que hace falta. Conviene recordar que el número que importa es 100, no 255.",
+      "menuPath": "Progreso → Animales"
     }
   }
 }

@@ -25,6 +25,8 @@ import {
 } from "@/lib/requirements";
 import type { Requirement } from "@/lib/requirements";
 import {
+  requirementCounter,
+  requirementMenuPath,
   requirementGroupName,
   requirementName,
   requirementNameEn,
@@ -165,6 +167,8 @@ export default async function RequirementPage({
   const manifest = getManifest();
   const spare = requirementSpare(requirement);
   const strategy = requirementStrategy(requirement);
+  const counter = requirementCounter(requirement);
+  const menuPath = requirementMenuPath(requirement);
   const requiredMissionIds = getRequiredMissionIds();
   const activeRequirementCount = getRequirementGroups()
     .flatMap((entry) => entry.requirements)
@@ -256,8 +260,10 @@ export default async function RequirementPage({
     const seen = (requirement.evidence?.claims?.length ?? 0) > 0;
     faqs.push({
       q: COPY.faqWhereQ,
+      // The Spanish path, same as the facts table. An FAQ answer telling a
+      // Spanish reader to open an English menu was the original bug here.
       a: fill(seen ? COPY.faqWhereSeen : COPY.faqWhereReported, {
-        path: requirement.menuPath,
+        path: menuPath ?? requirement.menuPath,
       }),
     });
   }
@@ -357,7 +363,23 @@ export default async function RequirementPage({
           <Fact label={COPY.factWhereToRead}>
             {requirement.menuPath ? (
               <span>
-                {requirement.menuPath}
+                {/*
+                  Ours in Spanish, the guide's in English underneath.
+
+                  Both, because either alone is wrong here. The English alone
+                  left a Spanish page telling a reader to open "Progress →
+                  Animals", and it also contradicted the Spanish path in the
+                  prose two sections below. The Spanish alone would imply we
+                  had read that label in the game, and we have not — nobody
+                  here has seen GTA 6's Spanish menus, so our wording is a
+                  translation of a reported path, not a confirmed label.
+                */}
+                {menuPath ?? requirement.menuPath}
+                {menuPath ? (
+                  <span className="mt-1 block text-xs text-muted">
+                    {fill(COPY.menuInEnglish, { path: requirement.menuPath })}
+                  </span>
+                ) : null}
                 {(requirement.evidence?.claims?.length ?? 0) === 0 ? (
                   <span className="mt-1 block text-xs text-muted">
                     {COPY.menuUnconfirmed}
@@ -442,6 +464,20 @@ export default async function RequirementPage({
         <section className="mt-8 text-sm">
           <h2 className="text-base font-semibold">{COPY.strategyHeading}</h2>
           <p className="mt-2 text-muted">{strategy}</p>
+        </section>
+      ) : null}
+
+      {/*
+        A second section on a different axis, not more of the first.
+        Lengthening the margin paragraph would have been padding; which menu
+        screen a count lives on, and which other requirements share it, is a
+        separate useful fact that falls out of the `menuPath` values and that
+        no competitor publishes.
+      */}
+      {counter ? (
+        <section className="mt-6 text-sm">
+          <h2 className="text-base font-semibold">{COPY.counterHeading}</h2>
+          <p className="mt-2 text-muted">{counter}</p>
         </section>
       ) : null}
 

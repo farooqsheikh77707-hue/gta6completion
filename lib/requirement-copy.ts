@@ -32,8 +32,38 @@ type RequirementCopy = {
   name: string;
   /** The English name, kept so a page can print both. */
   nameEn: string;
-  /** Our analysis of this requirement's own numbers. */
+  /** Our analysis of this requirement's own numbers — the margin. */
   strategy: string;
+  /**
+   * Where the count is read, and what shares that screen.
+   *
+   * A second axis rather than more of the first, because the margin was
+   * already covered and repeating it at greater length would have been
+   * padding. This one is worked out from the `menuPath` values across all 35:
+   * nine requirements have no documented screen, nine share
+   * `Progress → Activities`, eight share `Progress → Collections`, three
+   * share `Map → Robberies`, and six have a screen to themselves. Which
+   * neighbours a requirement has is genuinely useful — three of the robbery
+   * counts can be checked in one visit — and no competitor publishes it,
+   * because no competitor records the menu paths in the first place.
+   */
+  counter: string;
+  /**
+   * Our Spanish for the in-game menu path, where the dataset has an English
+   * one. Absent for the nine requirements with no documented path.
+   *
+   * Translated whole rather than segment by segment, because a splitter gets
+   * five of the 26 wrong: "Magazines, Books & Comics" carries a comma inside
+   * the label, Kenton's path carries a second alternative after "or", and
+   * three carry a trailing instruction. Proper nouns stay as they are —
+   * Kenton Rees, Bret Vogel, WAiNK and Top Fun Drones are names.
+   *
+   * The page prints this with the English underneath, which is the only
+   * honest way to show it: we have not seen GTA 6's Spanish menus, so our
+   * wording is a translation of what a guide reported, not a label anybody
+   * has read on screen.
+   */
+  menuPath?: string;
 };
 
 const ENTRIES = copy.requirements as Record<string, RequirementCopy>;
@@ -65,9 +95,20 @@ export function requirementNameEn(requirement: Requirement): string {
   return ENTRIES[requirement.id]?.nameEn ?? requirement.name;
 }
 
-/** Our writing about this requirement specifically, or null if none yet. */
+/** Our writing about this requirement's margin, or null if none yet. */
 export function requirementStrategy(requirement: Requirement): string | null {
   return ENTRIES[requirement.id]?.strategy ?? null;
+}
+
+/** Our writing about where this requirement's count is read, or null. */
+export function requirementCounter(requirement: Requirement): string | null {
+  return ENTRIES[requirement.id]?.counter ?? null;
+}
+
+/** Our Spanish for the menu path, or null where the dataset has none. */
+export function requirementMenuPath(requirement: Requirement): string | null {
+  if (!requirement.menuPath) return null;
+  return ENTRIES[requirement.id]?.menuPath ?? null;
 }
 
 /** The Spanish group name, falling back to the dataset's English. */

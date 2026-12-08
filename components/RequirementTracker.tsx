@@ -2,7 +2,12 @@
 
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
+import { formatCount } from "@/lib/locale";
+import { requirementName } from "@/lib/requirement-copy";
 import type { Requirement } from "@/lib/requirements";
+import { fill, ui } from "@/lib/ui";
+
+const COPY = ui.requirementPage;
 
 /**
  * One requirement's counter, for its own page.
@@ -35,24 +40,19 @@ export function RequirementTracker({
 
     return (
       <section className="rounded-lg border border-line bg-surface p-4">
-        <p className="text-sm text-muted">
-          This one follows from the mission tracker: it is met once every
-          mission marked as required is checked off.
-        </p>
+        <p className="text-sm text-muted">{COPY.trackerFromMissions}</p>
         <p className="mt-3 figure text-2xl font-bold">
-          {ready ? (met ? "Met" : "Not met") : "—"}
+          {ready ? (met ? COPY.trackerMet : COPY.trackerNotMet) : "—"}
         </p>
         {ready && ticked && !storyComplete ? (
-          <p className="mt-1 text-xs text-warn">
-            Ticked by hand, not from the mission list.
-          </p>
+          <p className="mt-1 text-xs text-warn">{COPY.trackerTickedByHand}</p>
         ) : null}
         <button
           type="button"
           onClick={() => toggle(requirement.id, requirement.name, null)}
           className="row-tap mt-3 rounded border border-line px-3 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
         >
-          {ticked ? "Clear the manual tick" : "Tick it by hand instead"}
+          {ticked ? COPY.trackerClearManual : COPY.trackerTickByHand}
         </button>
       </section>
     );
@@ -70,7 +70,7 @@ export function RequirementTracker({
             className="size-5 cursor-pointer"
           />
           <span className="text-sm">
-            {ticked ? "Done" : "Mark this done"}
+            {ticked ? COPY.trackerDone : COPY.trackerMarkDone}
           </span>
         </label>
       </section>
@@ -95,7 +95,9 @@ export function RequirementTracker({
         <p className="figure text-2xl font-bold">
           {ready ? format(value) : "—"}
           <span className="ml-1 text-sm font-normal text-muted">
-            of {format(requirement.required)}
+            {fill(COPY.trackerOutOf, {
+              required: format(requirement.required),
+            })}
           </span>
         </p>
         <p
@@ -130,7 +132,10 @@ export function RequirementTracker({
 
         <label className="min-w-0 flex-1">
           <span className="sr-only">
-            Your count for {requirement.name}, out of {requirement.required}
+            {fill(COPY.trackerYourCount, {
+              name: requirementName(requirement),
+              required: formatCount(requirement.required),
+            })}
           </span>
           <input
             type="number"
@@ -162,10 +167,7 @@ export function RequirementTracker({
         </p>
       ) : null}
 
-      <p className="mt-2 text-xs text-muted/80">
-        Saved in this browser, in your active playthrough. Same number as on
-        the main tracker.
-      </p>
+      <p className="mt-2 text-xs text-muted/80">{COPY.trackerSavedHere}</p>
     </section>
   );
 }

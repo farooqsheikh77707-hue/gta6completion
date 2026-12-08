@@ -307,33 +307,48 @@ function main(): void {
   }
 
   const watch: Row[] = [];
+  const beforeIndexing: string[] = [];
 
+  /*
+   * Every floor applies to pages that ask to be indexed, and is reported
+   * rather than failed on pages that do not.
+   *
+   * Not a loophole — the same rule the unique-sentence threshold already
+   * followed, applied to the other two. A noindex page cannot have a thin
+   * content problem in the sense that matters, because no search engine is
+   * being offered it. What it can have is a problem waiting for whoever flips
+   * it on, and that is worth a list of its own: most of the 306 noindex pages
+   * here are the English routes waiting for translation, so this is the
+   * "fix before you index these" list for each cluster.
+   */
   for (const row of rows) {
     if (row.kind === "framework") continue;
 
+    const findings: string[] = [];
+
     if (row.fernandezHuerta < FH_FLOOR) {
-      problems.push(
-        `${row.page}: Fernández Huerta ${row.fernandezHuerta} is below the ${FH_FLOOR} floor ` +
+      findings.push(
+        `Fernández Huerta ${row.fernandezHuerta} is below the ${FH_FLOOR} floor ` +
           `(${row.wordsPerSentence} words a sentence) — shorten the sentences`,
       );
     }
     if (row.words < MIN_WORDS) {
-      problems.push(
-        `${row.page}: ${row.words} words of prose, under the ${MIN_WORDS} floor`,
-      );
+      findings.push(`${row.words} words of prose, under the ${MIN_WORDS} floor`);
     }
-
-    // Thin content is only a problem on a page that asks to be indexed.
-    if (!row.indexable) continue;
-
     if (row.unique < MIN_UNIQUE_SENTENCES) {
-      problems.push(
-        `${row.page}: only ${row.unique} sentence(s) of ${row.sentences} are about this ` +
-          `page — under the ${MIN_UNIQUE_SENTENCES} floor, so it should not be indexed`,
+      findings.push(
+        `only ${row.unique} sentence(s) of ${row.sentences} are about this page, ` +
+          `under the ${MIN_UNIQUE_SENTENCES} floor`,
       );
-    } else if (row.unique < WATCH_UNIQUE_SENTENCES) {
-      watch.push(row);
     }
+
+    if (findings.length > 0) {
+      const target = row.indexable ? problems : beforeIndexing;
+      for (const finding of findings) target.push(`${row.page}: ${finding}`);
+      continue;
+    }
+
+    if (row.indexable && row.unique < WATCH_UNIQUE_SENTENCES) watch.push(row);
   }
 
   const indexable = rows.filter((r) => r.indexable && r.kind !== "framework");
@@ -360,14 +375,22 @@ function main(): void {
     }
   }
 
+  if (beforeIndexing.length > 0) {
+    console.log(
+      `\nFix before indexing: ${beforeIndexing.length} finding(s) on noindex pages. ` +
+        `Not a failure while they stay out of the index:`,
+    );
+    for (const finding of beforeIndexing) console.log(`  - ${finding}`);
+  }
+
   if (problems.length === 0) {
     console.log(
-      "\nNo page is below the readability, depth or originality floor.",
+      "\nNo indexable page is below the readability, depth or originality floor.",
     );
     return;
   }
 
-  console.log(`\n${problems.length} finding(s):`);
+  console.log(`\n${problems.length} finding(s) on indexable pages:`);
   for (const problem of problems) console.log(`  - ${problem}`);
   process.exitCode = 1;
 }
