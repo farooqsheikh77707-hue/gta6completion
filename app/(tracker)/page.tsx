@@ -319,7 +319,21 @@ export default function HomePage() {
       title: group.name,
       groupIds: [group.id],
     })),
-  ];
+  ].filter((card) =>
+    /*
+     * A tile with no tracked items can only ever read "0% · nada
+     * confirmado". The collectible categories carry guides but no item
+     * lists yet, so the home page showed a row of those, one of them
+     * "Collectible Card Sets" at 0% a few lines above "480 cartas", which
+     * the card tracker counts separately. A tile comes back on its own as
+     * soon as its category has items to tick.
+     */
+    allGroups.some(
+      (group) =>
+        card.groupIds.includes(group.id) &&
+        group.items.some((item) => item.status === "active"),
+    ),
+  );
 
   return (
     <>

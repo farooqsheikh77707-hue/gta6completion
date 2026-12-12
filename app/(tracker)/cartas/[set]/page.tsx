@@ -286,14 +286,15 @@ export default async function CardSetPage({
           cuáles. Nosotros no hemos ido a mirarlo, y aquí nada dice que esas
           guías lo comprobaran de forma independiente.
         </p>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          {cards.videoNote}
-        </p>
+        {/* `cards.videoNote` used to be printed here. It is a note to
+            ourselves about data/cards/videos.csv, written in English, and it
+            told readers about a file they cannot see. It stays in the data
+            for the build script; it is not page copy. */}
       </section>
 
       <SubmitEvidence
         entityId={`card-set-${set.slug}`}
-        entityName={`${set.name} card locations`}
+        entityName={`${set.name}: ubicaciones de las cartas`}
         path={`/cartas/${set.slug}`}
         contentVersion={manifest.contentVersion}
       />

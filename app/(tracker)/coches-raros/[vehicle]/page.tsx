@@ -14,6 +14,7 @@ import { mapAreaHref, resolveMapArea } from "@/lib/map-areas";
 import {
   relatedStandouts,
   standoutHref,
+  standoutIsIndexable,
   vehicleHref,
 } from "@/lib/vehicles";
 import {
@@ -77,9 +78,8 @@ export async function generateMetadata({
       `. Es un ejemplar único${entry.baseModel ? ` hecho sobre el ${entry.baseModel}` : ""}, ` +
       `y no cuenta para el 100%.`,
     path: standoutHref(entry),
-    // Every standout has a place and a source, so each page has something
-    // worth finding. The base models are the ones that need a threshold.
-    indexable: true,
+    // Indexed once it says where the car is. See standoutIsIndexable.
+    indexable: standoutIsIndexable(entry).indexable,
     image: vehicleCardImage("standout", entry.slug, entry.name),
   });
 }

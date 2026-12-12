@@ -239,7 +239,7 @@ export function standoutHref(entry: StandoutVehicle): string {
  * Whether a vehicle's own page has earned being indexed.
  *
  * A page carrying a name, a maker and "no spawn published" is a thin page,
- * and 130 of the 277 would be exactly that. Published, they would be 130
+ * and 215 of the 277 would be exactly that. Published, they would be 215
  * near-identical pages competing with each other and dragging the rest down.
  *
  * So the page exists for every vehicle — somebody who lands on one should
@@ -249,27 +249,47 @@ export function standoutHref(entry: StandoutVehicle): string {
  *
  * Same threshold the card spec set for its 480: a per-item page is indexed
  * when it is filled in, not when it is created.
+ *
+ * Tightened after the December audit. A base model used to qualify on the
+ * standouts built on it alone, which put 85 pages into search whose headline
+ * answer — where this model spawns — was "no reported location". The
+ * standouts already have their own indexed pages, so the base page added
+ * nothing search could not find there. Now only a reported spawn qualifies;
+ * the page still exists and still links the standouts, it just waits for a
+ * spawn before it is offered to search.
  */
 export function vehicleIsIndexable(
-  data: VehiclesData,
+  _data: VehiclesData,
   vehicle: BaseVehicle,
 ): { indexable: boolean; reason: string } {
   if (vehicle.whereFound !== null) {
     return { indexable: true, reason: "has a reported spawn" };
   }
 
-  const standouts = standoutsOf(data, vehicle.slug);
-  if (standouts.length > 0) {
-    return {
-      indexable: true,
-      reason: `${standouts.length} standout one-off${standouts.length === 1 ? "" : "s"} built on it`,
-    };
-  }
-
   return {
     indexable: false,
-    reason: "no spawn published and no standout built on it",
+    reason: "no spawn published",
   };
+}
+
+/**
+ * Whether a standout's own page has earned being indexed.
+ *
+ * A standout is one fixed car in one fixed place, so the page is worth
+ * finding when it says where that place is. Every standout in the data has a
+ * reported location or at least an area today, so this lets all of them
+ * through; it exists so that one added without either is not indexed by
+ * default, which is what the hard-coded `true` it replaces would have done.
+ */
+export function standoutIsIndexable(entry: StandoutVehicle): {
+  indexable: boolean;
+  reason: string;
+} {
+  if (entry.location?.trim() || entry.area?.trim()) {
+    return { indexable: true, reason: "has a reported location" };
+  }
+
+  return { indexable: false, reason: "no reported location" };
 }
 
 /**

@@ -25,6 +25,7 @@ import { awaitingTranslation, PATHS } from "@/lib/paths";
 import { requirementSlug } from "@/lib/requirements";
 import {
   standoutHref,
+  standoutIsIndexable,
   vehicleHref,
   vehicleIsIndexable,
 } from "@/lib/vehicles";
@@ -196,8 +197,8 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
         })),
         /*
          * The long tail. Every base model has a page; only the ones with a
-         * reported spawn or a standout built on them are offered to search,
-         * because the rest would be 130 near-identical thin pages competing
+         * reported spawn are offered to search,
+         * because the rest would be 215 near-identical thin pages competing
          * with each other. See `vehicleIsIndexable`.
          */
         ...data.base.map((vehicle) => ({
@@ -205,11 +206,10 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           indexable: vehicleIsIndexable(data, vehicle).indexable,
           priority: 0.6,
         })),
-        // Every standout has a place and a source, so each has something
-        // worth finding.
+        // A standout is worth finding once it says where it is.
         ...data.standout.map((entry) => ({
           path: standoutHref(entry),
-          indexable: true,
+          indexable: standoutIsIndexable(entry).indexable,
           priority: 0.6,
         })),
       ];
