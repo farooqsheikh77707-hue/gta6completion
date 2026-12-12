@@ -35,8 +35,8 @@ export function Walkthrough({
     <details className="border-t border-line/60 bg-surface-2/30 px-3 pb-2">
       <summary className="row-tap flex cursor-pointer items-center gap-1.5 text-xs font-medium text-muted hover:text-ink">
         <span aria-hidden="true">☰</span>
-        Walkthrough — {walkthrough.steps.length} step
-        {walkthrough.steps.length === 1 ? "" : "s"}
+        Guía: {walkthrough.steps.length}{" "}
+        {walkthrough.steps.length === 1 ? "paso" : "pasos"}
         {isCrossChecked(walkthrough.evidence) ? (
           <CrossCheckedBadge
             agreement={walkthrough.evidence?.agreement ?? 0}
@@ -44,11 +44,9 @@ export function Walkthrough({
         ) : null}
       </summary>
 
-      {walkthrough.unlockedBy.length > 0 ? (
-        <p className="mt-1.5 text-[11px] text-muted/80">
-          Do these first: {walkthrough.unlockedBy.join(", ")}
-        </p>
-      ) : null}
+      {/* unlockedBy and unlocks hold mission ids ("m-prologue"), which used
+          to be printed as they were. The mission's own page lists both by
+          name, so the inline view leaves them out rather than show ids. */}
 
       <ol className="mt-1.5 space-y-1.5">
         {walkthrough.steps.map((step, index) => {
@@ -67,9 +65,9 @@ export function Walkthrough({
                     type="button"
                     onClick={() => reveal(index)}
                     className="text-left text-muted italic underline decoration-dotted hover:text-ink"
-                    aria-label={`Reveal step ${index + 1} of ${itemName}`}
+                    aria-label={`Mostrar el paso ${index + 1} de ${itemName}`}
                   >
-                    Hidden by spoiler-free mode — tap to read
+                    Oculto por el modo sin spoilers: toca para leerlo
                   </button>
                 ) : (
                   <span className={cx(step.optional && "text-muted")}>
@@ -79,12 +77,12 @@ export function Walkthrough({
 
                 {!hidden && step.choice ? (
                   <span className="mt-0.5 block text-[11px] text-muted/80">
-                    Choice: {step.choice}
+                    Tú eliges: {step.choice}
                   </span>
                 ) : null}
               </span>
 
-              {step.optional ? <Badge>Optional</Badge> : null}
+              {step.optional ? <Badge>Opcional</Badge> : null}
             </li>
           );
         })}
@@ -92,15 +90,10 @@ export function Walkthrough({
 
       {walkthrough.rewards.length > 0 ? (
         <p className="mt-2 text-[11px] text-muted/80">
-          Rewards: {walkthrough.rewards.join(" · ")}
+          Recompensas: {walkthrough.rewards.join(" · ")}
         </p>
       ) : null}
 
-      {walkthrough.unlocks.length > 0 ? (
-        <p className="mt-1 text-[11px] text-muted/80">
-          Unlocks: {walkthrough.unlocks.join(", ")}
-        </p>
-      ) : null}
     </details>
   );
 }

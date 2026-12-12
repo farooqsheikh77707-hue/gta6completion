@@ -185,7 +185,7 @@ export default function HomePage() {
 
   const database: DatabaseEntry[] = [
     {
-      href: PENDING_PATHS.missions,
+      href: PATHS.missions,
       title: COPY.dbMissions,
       icon: "list",
       // Computed with the same function the tracker uses, not typed in. The
@@ -300,7 +300,7 @@ export default function HomePage() {
 
   const cards: OverviewCard[] = [
     {
-      href: PENDING_PATHS.missions,
+      href: PATHS.missions,
       title: COPY.overviewMissions,
       groupIds: missions.map((group) => group.id),
     },

@@ -1,4 +1,5 @@
 import shapes from "@/lib/mission-shapes.json";
+import { shapeSummaryEs, stepKindEs } from "@/lib/mission-visuals-copy";
 
 /**
  * The shape of a mission that has nowhere to photograph.
@@ -93,31 +94,34 @@ export function MissionShape({
   return (
     <figure className="mt-6 rounded-card border border-line bg-surface p-4">
       <figcaption className="text-sm font-semibold text-ink">
-        {shape.summary}
+        {shapeSummaryEs(missionId, shape.summary)}
       </figcaption>
 
       <p className="mt-1 text-xs text-muted">
-        {shape.steps.length} steps
+        {shape.steps.length} pasos
         {failures > 0 ? (
-          <> · {failures === 1 ? "one step can" : `${failures} steps can`} fail it</>
+          <>
+            {" "}
+            · {failures === 1 ? "en un paso puedes fallarla" : `en ${failures} pasos puedes fallarla`}
+          </>
         ) : null}
         {sticking > 0 ? (
           <>
             {" "}
-            · {sticking === 1 ? "one choice sticks" : `${sticking} choices stick`}
+            · {sticking === 1 ? "una decisión no tiene vuelta atrás" : `${sticking} decisiones no tienen vuelta atrás`}
           </>
         ) : null}
       </p>
 
       {/* The strip. One block per step, in order, widths equal so the
           mission's length reads at a glance. */}
-      <ol className="mt-3 flex gap-1" aria-label="Mission steps in order">
+      <ol className="mt-3 flex gap-1" aria-label="Pasos de la misión en orden">
         {shape.steps.map((step, index) => {
           const heading = stepHeadings[index];
-          const label = `Step ${index + 1}${heading ? `: ${heading}` : ""} — ${
-            KINDS[step.kind] ?? step.kind
-          }${step.canFail ? ". Can fail the mission" : ""}${
-            step.sticks ? ". This one cannot be undone" : ""
+          const label = `Paso ${index + 1}${heading ? `: ${heading}` : ""}. ${
+            stepKindEs(step.kind, KINDS[step.kind] ?? step.kind)
+          }${step.canFail ? ". Aquí puedes fallar la misión" : ""}${
+            step.sticks ? ". No se puede deshacer" : ""
           }`;
 
           return (
@@ -154,28 +158,28 @@ export function MissionShape({
               className="block size-2 rounded-sm"
               style={{ background: COLOUR[kind] ?? "var(--muted)" }}
             />
-            {KINDS[kind] ?? kind}
+            {stepKindEs(kind, KINDS[kind] ?? kind)}
           </li>
         ))}
-        {failures > 0 ? <li>✕ can fail the mission</li> : null}
-        {sticking > 0 ? <li>• cannot be undone</li> : null}
+        {failures > 0 ? <li>✕ puedes fallar la misión</li> : null}
+        {sticking > 0 ? <li>• no se puede deshacer</li> : null}
       </ul>
 
       <p className="mt-3 border-t border-line pt-2 text-[11px] text-muted">
         {shape.reason === "moves" ? (
           <>
-            This mission moves between places, so there is no one spot to show
-            you.{" "}
+            Esta misión pasa por varios sitios, así que no hay un único lugar
+            que mostrarte.{" "}
           </>
         ) : (
           <>
-            We have no photograph of this area that we can stand behind, so
-            there is a shape here instead of a picture.{" "}
+            No tenemos una foto de esta zona que podamos respaldar, así que aquí
+            ves la estructura de la misión en lugar de una imagen.{" "}
           </>
         )}
-        The step count and what happens in each come from the walkthrough above;
-        sorting them into these kinds is our reading of it, not something a
-        source states.
+        El número de pasos y lo que pasa en cada uno salen de la guía de arriba;
+        clasificarlos en estos tipos es nuestra lectura, no algo que diga una
+        fuente.
       </p>
     </figure>
   );

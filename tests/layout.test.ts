@@ -51,10 +51,10 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   // sidebar, not a document.
   "mapa/page.tsx": "wide",
   "missables/page.tsx": "content",
-  "missions/page.tsx": "content",
+  "misiones/page.tsx": "content",
   // Mission walkthroughs are prose to read while playing, so they take the
   // narrow reading width like requirement pages do.
-  "missions/[slug]/page.tsx": "reading",
+  "misiones/[slug]/page.tsx": "reading",
   // Region pages are image-led, so they need the room a gallery wants.
   "regions/page.tsx": "content",
   "regions/[slug]/page.tsx": "content",

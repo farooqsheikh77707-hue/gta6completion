@@ -21,7 +21,12 @@ import {
   trophiesPageIsIndexable,
 } from "@/lib/indexable";
 import { missablesPageIsIndexable } from "@/lib/missables";
-import { awaitingTranslation, PATHS } from "@/lib/paths";
+import {
+  missionPageIsIndexable,
+  missionSlug,
+  missionsWithPages,
+} from "@/lib/missions";
+import { awaitingTranslation, missionPath, PATHS } from "@/lib/paths";
 import { requirementSlug } from "@/lib/requirements";
 import {
   standoutHref,
@@ -123,7 +128,7 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
     label: "Missions",
     entries: () => [
       {
-        path: "/missions",
+        path: PATHS.missions,
         indexable: missionsPageIsIndexable(getMissionGroups()).indexable,
         priority: 0.9,
       },
@@ -132,6 +137,17 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
         indexable: missablesPageIsIndexable(getMissables()).indexable,
         priority: 0.85,
       },
+      /*
+       * One page per mission with a walkthrough. These were never listed:
+       * the route existed, but nothing put it in a sitemap, so the missions
+       * sitemap only ever carried the hub, and while the copy was English
+       * even that was filtered out.
+       */
+      ...missionsWithPages(getMissionGroups()).map(({ mission }) => ({
+        path: missionPath(missionSlug(mission.id)),
+        indexable: missionPageIsIndexable(mission),
+        priority: 0.7,
+      })),
     ],
   },
   {

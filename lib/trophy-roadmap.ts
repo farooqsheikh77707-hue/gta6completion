@@ -1,3 +1,4 @@
+import { PATHS } from "./paths";
 import { missionSlug } from "./missions";
 import { groupHref } from "./routes";
 import { requirementSlug } from "./requirements";
@@ -161,7 +162,7 @@ function missionWhere(mission: TrackedItem): TrophyWhere {
   // trophy that depends on one should land on the steps rather than the index.
   return {
     label: COPY.whereWalkthrough,
-    href: `/missions/${missionSlug(mission.id)}`,
+    href: `${PATHS.missions}/${missionSlug(mission.id)}`,
   };
 }
 
@@ -318,7 +319,7 @@ function chapterTarget(chapter: TrackedGroup): TrophyTarget {
     missionIds: chapter.items
       .filter((item) => item.status === "active")
       .map((item) => item.id),
-    where: { label: COPY.whereChapterWalkthrough, href: "/missions" },
+    where: { label: COPY.whereChapterWalkthrough, href: PATHS.missions },
   };
 }
 

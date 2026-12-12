@@ -1,3 +1,4 @@
+import { PATHS } from "@/lib/paths";
 import Link from "next/link";
 
 /**
@@ -29,19 +30,19 @@ const STAGES = [
     id: "m-company-property",
     slug: "company-property",
     name: "Company Property",
-    under: "load 3 weapon crates",
+    under: "carga 3 cajas de armas",
   },
   {
     id: "m-hidden-charges",
     slug: "hidden-charges",
     name: "Hidden Charges",
-    under: "East / South / West towers",
+    under: "torres Este / Sur / Oeste",
   },
   {
     id: "m-the-cartel-heist",
     slug: "the-cartel-heist",
     name: "The Cartel Heist",
-    under: "time inside the vault",
+    under: "tiempo dentro de la cámara",
   },
 ] as const;
 
@@ -60,18 +61,18 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
   return (
     <figure className="mt-8">
       <figcaption className="text-section text-ink">
-        This mission is part of a chain
+        Esta misión forma parte de una cadena
       </figcaption>
       <p className="mt-1 text-sm text-muted">
-        What you save here decides how much time you get inside the bank, two
-        missions later. Nothing on screen tells you that at the time.
+        Lo que salves aquí decide cuánto tiempo tendrás dentro del banco dos
+        misiones después. En ese momento, nada en pantalla te lo avisa.
       </p>
 
       <svg
         viewBox="0 0 920 310"
         className="mt-3 w-full"
         role="img"
-        aria-label="Crates saved in Company Property become explosive charges in Hidden Charges, which become cell towers destroyed, which become minutes inside the bank during The Cartel Heist. Saving all three crates gives about eleven minutes. Every crate lost is one charge fewer, one tower fewer and less time. Hidden Charges still reports success with a single charge, which is why players arrive short."
+        aria-label="Las cajas que salvas en Company Property se convierten en cargas explosivas en Hidden Charges, que se convierten en torres de telefonía destruidas, que se convierten en minutos dentro del banco durante The Cartel Heist. Salvar las tres cajas da unos once minutos. Cada caja perdida es una carga menos, una torre menos y menos tiempo. Hidden Charges da la misión por superada con una sola carga, y por eso hay jugadores que llegan cortos de tiempo."
       >
         <defs>
           <marker
@@ -151,7 +152,7 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
                   className="fill-accent-2"
                   style={{ fontSize: 10.5, fontWeight: 700 }}
                 >
-                  you are here
+                  estás aquí
                 </text>
               ) : null}
             </g>
@@ -172,10 +173,10 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
           />
         ))}
         <g className="fill-accent-2" style={{ fontSize: 11.5, fontWeight: 600 }} textAnchor="middle">
-          <text x={285} y={102}>3 crates saved</text>
-          <text x={285} y={130}>= 3 charges</text>
-          <text x={630} y={102}>3 towers down</text>
-          <text x={630} y={130}>≈ 11 minutes</text>
+          <text x={285} y={102}>3 cajas salvadas</text>
+          <text x={285} y={130}>= 3 cargas</text>
+          <text x={630} y={102}>3 torres caídas</text>
+          <text x={630} y={130}>≈ 11 minutos</text>
         </g>
 
         {/* The degraded chain */}
@@ -192,10 +193,10 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
           />
         ))}
         <g className="fill-accent" style={{ fontSize: 11.5, fontWeight: 600 }} textAnchor="middle">
-          <text x={285} y={188}>each crate lost</text>
-          <text x={285} y={214}>= 1 charge fewer</text>
-          <text x={630} y={188}>fewer towers</text>
-          <text x={630} y={214}>less time</text>
+          <text x={285} y={188}>cada caja perdida</text>
+          <text x={285} y={214}>= 1 carga menos</text>
+          <text x={630} y={188}>menos torres</text>
+          <text x={630} y={214}>menos tiempo</text>
         </g>
 
         {STAGES.map((stage, index) => (
@@ -224,10 +225,10 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
           strokeWidth={1.5}
         />
         <text x={460} y={263} textAnchor="middle" className="fill-warn" style={{ fontSize: 11.5, fontWeight: 700 }}>
-          Why people arrive short
+          Por qué se llega corto de tiempo
         </text>
         <text x={460} y={280} textAnchor="middle" className="fill-warn" style={{ fontSize: 11 }}>
-          one charge still completes the mission
+          una carga basta para superar la misión
         </text>
         <line
           x1={460}
@@ -245,7 +246,7 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
           <span key={stage.id}>
             {index > 0 ? " · " : ""}
             <Link
-              href={`/missions/${stage.slug}`}
+              href={`${PATHS.missions}/${stage.slug}`}
               className="font-medium text-accent hover:underline"
             >
               {stage.name}

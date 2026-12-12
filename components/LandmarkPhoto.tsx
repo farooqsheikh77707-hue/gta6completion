@@ -97,7 +97,11 @@ export function LandmarkPhoto({
   region?: string | null;
   /** A specific building, which beats the region photo when given. */
   place?: string | null;
-  /** What the page is about, so the caption connects picture to subject. */
+  /**
+   * What happens there, as the end of a Spanish clause after "donde":
+   * "transcurre Gone Fishing", "buscar cartas en las tiendas". The caption
+   * reads "Es el lugar donde {context}.", so it connects picture to subject.
+   */
   context: string;
   priority?: boolean;
 }) {
@@ -124,8 +128,8 @@ export function LandmarkPhoto({
         src={photo.src}
         alt={
           isExact
-            ? `${where} in ${photo.region}, GTA 6 — where ${context} takes place.`
-            : `${where} in ${photo.region}, GTA 6 — the area where ${context} takes place.`
+            ? `${where}, en ${photo.region}, GTA 6: el lugar donde ${context}.`
+            : `${where}, en ${photo.region}, GTA 6: la zona donde ${context}.`
         }
         width={1120}
         height={630}
@@ -134,11 +138,11 @@ export function LandmarkPhoto({
         className="w-full rounded-card border border-line"
       />
       <figcaption className="mt-2 text-xs text-muted">
-        <strong className="text-ink">{where}</strong> in {photo.region}.{" "}
+        <strong className="text-ink">{where}</strong>, en {photo.region}.{" "}
         {isExact
-          ? `This is where ${context} takes place.`
-          : `${context} takes place in this area — the photo shows the region, not the exact spot.`}{" "}
-        In-game photo by{" "}
+          ? `Es el lugar donde ${context}.`
+          : `La foto muestra la zona donde ${context}, no el punto exacto.`}{" "}
+        Foto del juego de{" "}
         <a
           href="https://map.gtadb.org"
           rel="nofollow noopener"
@@ -147,7 +151,7 @@ export function LandmarkPhoto({
         >
           gtadb.org
         </a>{" "}
-        under{" "}
+        con licencia{" "}
         <a
           href="https://creativecommons.org/licenses/by/4.0/"
           rel="noopener license"

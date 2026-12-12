@@ -84,7 +84,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   },
   {
     id: "missions",
-    href: PENDING_PATHS.missions,
+    href: PATHS.missions,
     label: sections.missions,
     children: [],
   },

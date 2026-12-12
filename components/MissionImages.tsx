@@ -6,6 +6,11 @@ import {
   imageSource,
   missionImages,
 } from "@/lib/mission-images";
+import {
+  imageAltEs,
+  imageCaptionEs,
+  imageShowsEs,
+} from "@/lib/mission-visuals-copy";
 
 /**
  * Images the manifest has mapped to this mission, with the step each belongs to.
@@ -51,7 +56,7 @@ export function MissionImages({
                  wants to know what the photograph shows; the caption's job is
                  to say why it is on the page, and it is read out separately
                  as part of the figure. */
-              alt={`${image.alt} GTA 6, ${image.shows}.`}
+              alt={`${imageAltEs(image.alt)} GTA 6, ${imageShowsEs(image.shows)}.`}
               width={1120}
               height={630}
               sizes="(max-width: 768px) 100vw, 768px"
@@ -63,19 +68,19 @@ export function MissionImages({
               {image.illustratesStep !== null ? (
                 <>
                   <span className="font-semibold text-accent-2">
-                    Step {image.illustratesStep}
+                    Paso {image.illustratesStep}
                     {heading ? `: ${heading}` : ""} —
                   </span>{" "}
                 </>
               ) : null}
-              <strong className="text-ink">{image.shows}</strong>.{" "}
-              {image.caption}{" "}
+              <strong className="text-ink">{imageShowsEs(image.shows)}</strong>.{" "}
+              {imageCaptionEs(image.caption)}{" "}
               {image.exact ? null : (
-                <>This shows the surrounding area rather than the exact spot. </>
+                <>Muestra los alrededores, no el punto exacto. </>
               )}
               {source ? (
                 <>
-                  Photo by{" "}
+                  Foto de{" "}
                   <a
                     href={source.url}
                     rel="nofollow noopener"
@@ -87,7 +92,7 @@ export function MissionImages({
                   {licence ? (
                     <>
                       {" "}
-                      under{" "}
+                      con licencia{" "}
                       <a
                         href={licence.url}
                         rel="noopener license"
@@ -100,7 +105,7 @@ export function MissionImages({
                   ) : grant ? (
                     /* A permission rather than a public licence, so the credit
                        names the party who gave it instead of a licence page. */
-                    <>, used with permission from {grant.holder}</>
+                    <>, usada con permiso de {grant.holder}</>
                   ) : null}
                   .
                 </>

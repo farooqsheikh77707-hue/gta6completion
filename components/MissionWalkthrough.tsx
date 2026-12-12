@@ -60,20 +60,18 @@ export function MissionWalkthrough({
   return (
     <section className="mt-8">
       <h2 className="text-section">
-        {missionName} walkthrough, step by step
+        {missionName}, paso a paso
       </h2>
 
-      {walkthrough.unlockedBy.length > 0 ? (
-        <p className="mt-2 text-sm text-muted">
-          Do these first: {walkthrough.unlockedBy.join(", ")}
-        </p>
-      ) : null}
+      {/* The prerequisites used to be listed here as raw ids
+          ("m-prologue"). The facts box at the top of the page already lists
+          them by name, with links, so this line is gone rather than fixed. */}
 
       {storySteps > 0 ? (
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span>
-            This walkthrough includes story details from {storySteps} of its{" "}
-            {walkthrough.steps.length} steps.
+            Esta guía incluye detalles de la historia en {storySteps} de sus{" "}
+            {walkthrough.steps.length} pasos.
           </span>
           <button
             type="button"
@@ -83,7 +81,7 @@ export function MissionWalkthrough({
             }}
             className="row-tap rounded-card border border-line-strong px-3 text-xs font-medium text-ink hover:border-accent"
           >
-            {hiding ? "Show story steps" : "Hide story steps"}
+            {hiding ? "Mostrar los pasos de la historia" : "Ocultar los pasos de la historia"}
           </button>
         </p>
       ) : null}
@@ -111,8 +109,8 @@ export function MissionWalkthrough({
                    */}
                   <h3 className="font-display text-base font-semibold text-ink">
                     {hidden
-                      ? `Step ${index + 1}`
-                      : (step.heading ?? `Step ${index + 1}`)}
+                      ? `Paso ${index + 1}`
+                      : (step.heading ?? `Paso ${index + 1}`)}
                   </h3>
 
                   {hidden ? (
@@ -120,9 +118,9 @@ export function MissionWalkthrough({
                       type="button"
                       onClick={() => reveal(index)}
                       className="row-tap mt-1 text-left text-sm text-muted italic underline decoration-dotted hover:text-ink"
-                      aria-label={`Reveal step ${index + 1} of ${missionName}`}
+                      aria-label={`Mostrar el paso ${index + 1} de ${missionName}`}
                     >
-                      Hidden by spoiler-free mode — tap to read
+                      Oculto por el modo sin spoilers: toca para leerlo
                     </button>
                   ) : (
                     <p className="mt-1 text-sm text-muted">{step.text}</p>
@@ -130,13 +128,13 @@ export function MissionWalkthrough({
 
                   {!hidden && step.optional ? (
                     <p className="mt-1.5 text-xs text-accent-2">
-                      Optional — you can skip this and still finish.
+                      Opcional: puedes saltártelo y terminar igual.
                     </p>
                   ) : null}
 
                   {!hidden && step.choice ? (
                     <p className="mt-1.5 border-l-2 border-highlight pl-3 text-xs text-muted">
-                      <strong className="text-highlight">Your choice:</strong>{" "}
+                      <strong className="text-highlight">Tú eliges:</strong>{" "}
                       {step.choice}
                     </p>
                   ) : null}

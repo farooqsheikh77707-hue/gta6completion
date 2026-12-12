@@ -150,7 +150,7 @@ export default function RequirementsPage() {
 
       <p className="mt-8 text-sm">
         <Link
-          href={PENDING_PATHS.missions}
+          href={PATHS.missions}
           className="font-medium hover:text-accent"
         >
           Sigue las misiones de la historia una a una →

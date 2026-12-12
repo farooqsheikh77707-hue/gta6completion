@@ -16,6 +16,7 @@ import {
 import type { ContentBundle, RawContent } from "./content-core";
 import { collectMissables } from "./missables";
 import { composeRegistry, ITEM_REGISTRY } from "./item-registry";
+import { localiseMissionsFile } from "./mission-copy";
 import type { TrackedGroup } from "./types";
 
 import activitiesJson from "../content/activities.json";
@@ -54,7 +55,8 @@ function readFixtureFile(name: string): unknown {
 function readRawContent(): RawContent {
   const production: RawContent = {
     manifest: manifestJson,
-    missions: missionsJson,
+    // The English file holds the facts; the site shows our Spanish wording.
+    missions: localiseMissionsFile(missionsJson),
     collectibles: collectiblesJson,
     activities: activitiesJson,
     changelog: changelogJson,

@@ -1,3 +1,5 @@
+import { PATHS } from "@/lib/paths";
+import { ui } from "@/lib/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -27,10 +29,10 @@ import { Container } from "@/components/Container";
 import { missionsWithPages } from "@/lib/missions";
 import { pageGraphJsonLd } from "@/lib/structured-data";
 
-const TITLE = "GTA 6 Mission List & Progress Tracker";
+const TITLE = "Misiones de GTA 6: lista completa y guías paso a paso";
 const DESCRIPTION =
-  "Every confirmed GTA 6 story mission, grouped by chapter, with a checkbox for each one and spoiler-free names until you reveal them.";
-const PATH = "/missions";
+  "Todas las misiones de la historia de GTA 6 por capítulo, con una casilla para cada una, guías paso a paso y nombres sin spoilers hasta que los muestres.";
+const PATH = PATHS.missions;
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -48,11 +50,11 @@ export default function MissionsPage() {
   return (
     <Container width="content">
       <h1 className="pt-6 text-page-title">
-        GTA 6 Mission List &amp; Progress Tracker
+        Misiones de GTA 6: lista completa y guías
       </h1>
       <p className="mt-2 text-sm text-muted">
-        Story missions grouped by chapter. Spoiler-free mode hides names until
-        you check a mission off or reveal it yourself.
+        Las misiones de la historia, agrupadas por capítulo. El modo sin
+        spoilers oculta los nombres hasta que marcas la misión o la muestras tú.
       </p>
 
       {/*
@@ -66,23 +68,24 @@ export default function MissionsPage() {
        */}
       <p className="mt-2 mb-5 text-sm text-muted">
         <strong className="text-ink">
-          {missions.flatMap((chapter) => chapter.items).length} missions listed,{" "}
+          {missions.flatMap((chapter) => chapter.items).length} misiones en la lista,{" "}
           {
             missions
               .flatMap((chapter) => chapter.items)
               .filter((m) => m.requiredFor100 === true).length
           }{" "}
-          counted toward 100%.
+          cuentan para el 100%.
         </strong>{" "}
-        The difference is{" "}
+        La diferencia son{" "}
         {
           missions
             .flatMap((chapter) => chapter.items)
             .filter((m) => m.requiredFor100 === null).length
         }{" "}
-        missions that guides classify differently — some call them story
-        missions, others side jobs. They are listed and tickable, but left out
-        of the percentage instead of being counted on a guess.
+        misiones que las guías clasifican de forma distinta: unas las llaman
+        misiones de la historia y otras, encargos secundarios. Están en la lista
+        y se pueden marcar, pero no entran en el porcentaje, en vez de contarlas
+        a ojo.
       </p>
 
       {/* Walkthroughs first. Someone searching for a mission by name wants
@@ -91,11 +94,12 @@ export default function MissionsPage() {
       {withWalkthroughs.length > 0 ? (
         <section className="mb-8">
           <h2 className="text-section">
-            Mission walkthroughs
+            Guías de cada misión
           </h2>
           <p className="mt-1 text-sm text-muted">
-            Written up step by step, with story beats hidden until you reveal
-            them. Grouped by chapter and numbered in the order you play them.
+            Escritas paso a paso, con los momentos de la historia ocultos hasta
+            que los muestres. Agrupadas por capítulo y numeradas en el orden en
+            que se juegan.
           </p>
 
           <WalkthroughIndex entries={withWalkthroughs} />
@@ -109,13 +113,13 @@ export default function MissionsPage() {
         displayGroups={missions}
         collapseGroups
         lastVerified={formatDate(manifest.updatedAt)}
-        emptyMessage="The story list is still being confirmed — check back"
+        emptyMessage="La lista de la historia todavía se está confirmando: vuelve más tarde"
       />
 
       {missions.length === 0 ? (
         <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-          No missions are published yet. They appear here as each one is
-          confirmed in game, so nothing on this page is guesswork.
+          Todavía no hay misiones publicadas. Aparecen aquí a medida que se
+          confirma cada una, así que nada de esta página es una suposición.
         </p>
       ) : null}
 
@@ -136,79 +140,81 @@ export default function MissionsPage() {
        */}
       <section className="mt-8 text-sm">
         <h2 className="text-base font-semibold">
-          A mission will not start, or will not progress
+          Una misión no empieza o no avanza
         </h2>
         <p className="mt-2 text-muted">
-          Usually nothing is broken. Several missions do not begin until a
-          contact rings you, and a few need in-game time to pass first — so
-          there is no marker to drive to yet. Sleeping advances the clock, and
-          you can often phone the contact yourself instead of waiting.
+          Casi nunca hay nada roto. Varias misiones no empiezan hasta que te
+          llama un contacto, y algunas necesitan que pase tiempo en el juego,
+          así que todavía no hay un marcador al que ir. Dormir adelanta el reloj,
+          y a menudo puedes llamar tú al contacto en vez de esperar.
         </p>
         <dl className="mt-3 space-y-2 text-muted">
           <div>
-            <dt className="font-medium text-ink">Update the game first</dt>
+            <dt className="font-medium text-ink">Primero, actualiza el juego</dt>
             <dd>
-              Rockstar&rsquo;s 01.002.002 on PS5 and 1.0.2.2 on Xbox Series X|S
-              fixes a bug that left players waiting on a story phone call that
-              never arrived. If a call never came, install it before loading
-              your save again.
+              La actualización 01.002.002 de Rockstar en PS5 y 1.0.2.2 en Xbox
+              Series X|S corrige un fallo que dejaba a los jugadores esperando una
+              llamada de la historia que nunca llegaba. Si la llamada no llegó,
+              instálala antes de volver a cargar tu partida.
             </dd>
           </div>
           <div>
             <dt className="font-medium text-ink">
-              Restart the console fully, not rest mode
+              Reinicia la consola del todo, no la dejes en reposo
             </dt>
             <dd>
-              Rest mode and Quick Resume can restore the broken state along with
-              everything else. Close the game and restart the machine.
+              El modo de reposo y Quick Resume pueden restaurar el estado roto
+              junto con todo lo demás. Cierra el juego y reinicia la consola.
             </dd>
           </div>
           <div>
             <dt className="font-medium text-ink">
-              Load a manual save, not the autosave
+              Carga una partida guardada a mano, no el autoguardado
             </dt>
             <dd>
-              An autosave can carry a stuck state forward, so go back to a
-              manual save from before the previous mission. This is the reason
-              to keep one per chapter.
+              Un autoguardado puede arrastrar el bloqueo, así que vuelve a una
+              partida guardada a mano de antes de la misión anterior. Por eso
+              conviene guardar una por capítulo.
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-ink">Check your phone</dt>
+            <dt className="font-medium text-ink">Mira el teléfono</dt>
             <dd>
-              A mission may be waiting on a call, a message or a payment landing
-              rather than on anything you do in the world.
+              Puede que la misión esté esperando una llamada, un mensaje o un
+              pago, y no algo que tengas que hacer en el mapa.
             </dd>
           </div>
         </dl>
         <p className="mt-3 text-muted">
-          Reported softlocks with no fix yet: an early Lucia bank mission that
-          will not progress after you leave the bank, control staying on Lucia
-          in Chapter 3 after the Kelly County missing-persons case, and Lucia
-          remaining handcuffed after an arrest when the pair have split onto
-          separate bikes. If none of the above clears it, Rockstar Support wants
-          the mission name, your platform and the exact point it stops.
+          Bloqueos reportados que aún no tienen solución: una de las primeras
+          misiones del banco con Lucia que no avanza al salir del banco, el
+          control que se queda en Lucia en el Capítulo 3 después del caso de
+          personas desaparecidas de Kelly County, y Lucia esposada tras una
+          detención cuando la pareja se ha separado en motos distintas. Si nada
+          de lo anterior lo arregla, el soporte de Rockstar pide el nombre de la
+          misión, tu plataforma y el punto exacto en que se queda parada.
         </p>
       </section>
 
       <section className="mt-8 text-sm">
-        <h2 className="text-base font-semibold">Missions cannot be replayed</h2>
+        <h2 className="text-base font-semibold">Las misiones no se pueden repetir</h2>
         <p className="mt-2 text-muted">
-          There is no mission replay in GTA 6, so anything tied to a mission or
-          a chapter is gone for that save once you move past it. The final
-          mission is a point of no return for whatever you have left undone.
+          GTA 6 no tiene repetición de misiones, así que lo que esté ligado a una
+          misión o a un capítulo se pierde en esa partida en cuanto lo pasas. La
+          última misión es un punto sin retorno para todo lo que hayas dejado
+          sin hacer.
         </p>
         <Link
           href="/missables"
           className="mt-1.5 inline-block font-medium hover:text-accent"
         >
-          What you can miss, and how well established each warning is →
+          Lo que puedes perderte, y cuánto respaldo tiene cada aviso →
         </Link>
       </section>
 
       <SubmitEvidence
         entityId="missions"
-        entityName="the mission list"
+        entityName="la lista de misiones"
         path={PATH}
         contentVersion={manifest.contentVersion}
       />
@@ -217,7 +223,7 @@ export default function MissionsPage() {
       <LastVerified updatedAt={manifest.updatedAt} />
 
       <JsonLd data={itemListJsonLd(TITLE, PATH, missions)} />
-      <JsonLd data={pageGraphJsonLd([{ name: "Missions", path: PATH }])} />
+      <JsonLd data={pageGraphJsonLd([{ name: ui.nav.links.missions, path: PATH }])} />
     </Container>
   );
 }

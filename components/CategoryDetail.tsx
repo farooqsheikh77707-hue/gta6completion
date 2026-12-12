@@ -251,7 +251,7 @@ export function CategoryTracking({
           </span>
         </li>
         <li>
-          <Link href="/missions" className="font-medium hover:text-accent">
+          <Link href={PATHS.missions} className="font-medium hover:text-accent">
             101 story missions
           </Link>
           <span className="text-muted"> — by chapter, with walkthroughs</span>

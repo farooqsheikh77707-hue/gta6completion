@@ -1,3 +1,4 @@
+import { PATHS } from "@/lib/paths";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,12 +48,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const found = findMission(getMissionGroups(), slug);
 
-  if (!found) return { title: "Not found", robots: { index: false } };
+  if (!found) return { title: ui.notFound.title, robots: { index: false } };
 
   const { mission, chapter } = found;
 
   return buildPageMetadata({
-    title: `GTA 6 ${mission.name} — Walkthrough`,
+    title: `${mission.name} en GTA 6: guía paso a paso`,
     /*
      * The spoiler-free summary doubles as the description, because it is
      * written for exactly the moment a search result is read: what kind of
@@ -60,9 +61,9 @@ export async function generateMetadata({
      * same thing on all 101 pages, which is worth nothing in a snippet.
      */
     description: mission.hint
-      ? `${mission.hint} Step-by-step walkthrough, sourced, with spoilers hidden until you reveal them.`
-      : `How to complete ${mission.name} in GTA 6, step by step. Part of ${chapter.name}, with what unlocks it and what it unlocks.`,
-    path: `/missions/${missionSlug(mission.id)}`,
+      ? `${mission.hint} Guía paso a paso, con fuentes y con los spoilers ocultos hasta que los muestres.`
+      : `Cómo completar ${mission.name} en GTA 6, paso a paso. Forma parte del ${chapter.name}, con lo que la desbloquea y lo que desbloquea.`,
+    path: `${PATHS.missions}/${missionSlug(mission.id)}`,
     indexable: missionPageIsIndexable(mission),
   });
 }
@@ -117,14 +118,14 @@ export default async function MissionPage({
   return (
     <Container width="reading">
       <nav className="pt-6 text-xs text-muted">
-        <Link href="/missions" className="hover:text-ink">
-          Missions
+        <Link href={PATHS.missions} className="hover:text-ink">
+          {ui.nav.links.missions}
         </Link>{" "}
         · {chapter.name}
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        GTA 6 {mission.name} walkthrough
+        {mission.name}: guía de la misión de GTA 6
       </h1>
 
       {/*
@@ -147,7 +148,7 @@ export default async function MissionPage({
         <VerificationBadge status={mission.verification.status} />
         {mission.character ? (
           <span className="text-xs text-muted">
-            Played as {mission.character}
+            Juegas con {characterName(mission.character)}
           </span>
         ) : null}
       </div>
@@ -156,24 +157,24 @@ export default async function MissionPage({
           left out rather than shown as blanks — an empty row tells a reader
           nothing and makes the page look unfinished. */}
       <dl className="mt-5 grid gap-x-6 gap-y-2 rounded-card border border-line bg-surface p-4 text-sm sm:grid-cols-2">
-        <Fact label="Chapter">{chapter.name}</Fact>
-        {mission.giver ? <Fact label="Given by">{mission.giver}</Fact> : null}
-        {mission.region ? <Fact label="Starts in">{mission.region}</Fact> : null}
+        <Fact label="Capítulo">{chapter.name}</Fact>
+        {mission.giver ? <Fact label="Te la da">{mission.giver}</Fact> : null}
+        {mission.region ? <Fact label="Empieza en">{mission.region}</Fact> : null}
         {mission.character ? (
-          <Fact label="Character">{mission.character}</Fact>
+          <Fact label="Personaje">{characterName(mission.character)}</Fact>
         ) : null}
         {mission.requiredFor100 !== null ? (
-          <Fact label="Needed for 100%">
-            {mission.requiredFor100 ? "Yes" : "No"}
+          <Fact label="Cuenta para el 100%">
+            {mission.requiredFor100 ? "Sí" : "No"}
           </Fact>
         ) : null}
         {needsFirst.length > 0 ? (
-          <Fact label="Do first">
+          <Fact label="Antes, completa">
             {needsFirst.map((item, i) => (
               <span key={item.id}>
-                {i > 0 ? " and " : ""}
+                {i > 0 ? " y " : ""}
                 <Link
-                  href={`/missions/${missionSlug(item.id)}`}
+                  href={`${PATHS.missions}/${missionSlug(item.id)}`}
                   className="text-accent hover:underline"
                 >
                   {item.name}
@@ -183,11 +184,11 @@ export default async function MissionPage({
           </Fact>
         ) : null}
         {trophies.length > 0 ? (
-          <Fact label="Trophy">
+          <Fact label="Trofeo">
             {trophies.map((trophy, i) => (
               <span key={trophy.id}>
                 {i > 0 ? ", " : ""}
-                {trophy.name} ({trophy.tier})
+                {trophy.name} ({ui.trophies.tier[trophy.tier]})
               </span>
             ))}
           </Fact>
@@ -213,14 +214,14 @@ export default async function MissionPage({
         >
           <h2 className="font-semibold">
             {mission.missable.permanent === true
-              ? "Do this before you start — it cannot be undone"
+              ? "Haz esto antes de empezar: no tiene vuelta atrás"
               : mission.missable.permanent === null
-                ? "Do this before you start — guides disagree on how final it is"
-                : "Worth doing before you start"}
+                ? "Haz esto antes de empezar: las guías no coinciden en si es definitivo"
+                : "Conviene hacerlo antes de empezar"}
           </h2>
           <p className="mt-1.5">{mission.missable.doBefore}</p>
           <p className="mt-2 text-muted">
-            Closes with{" "}
+            Se cierra con{" "}
             <strong className="text-ink">
               {mission.missable.lockedAfterLabel ?? mission.missable.lockedAfter}
             </strong>
@@ -238,16 +239,16 @@ export default async function MissionPage({
             href="/missables"
             className="mt-2 inline-block font-medium text-accent hover:underline"
           >
-            Everything you can miss, and how well established each warning is →
+            Todo lo que puedes perderte, y cuánto respaldo tiene cada aviso →
           </Link>
         </aside>
       ) : (
         /* Nothing is lost at this mission, which is worth saying rather than
            leaving the reader to wonder — and the full list is one click away. */
         <p className="mt-5 text-sm text-muted">
-          Nothing is reported to be permanently lost at this mission.{" "}
+          No se ha reportado nada que se pierda para siempre en esta misión.{" "}
           <Link href="/missables" className="font-medium text-accent hover:underline">
-            See what can be missed elsewhere →
+            Mira qué se puede perder en otras partes →
           </Link>
         </p>
       )}
@@ -294,7 +295,7 @@ export default async function MissionPage({
       ) : (
         <LandmarkPhoto
           region={mission.region}
-          context={mission.name}
+          context={`transcurre ${mission.name}`}
           priority
         />
       )}
@@ -320,7 +321,7 @@ export default async function MissionPage({
         </div>
       ) : (
         <p className="mt-6 rounded-card border border-line bg-surface p-4 text-sm text-muted">
-          No walkthrough written yet for this mission.
+          Todavía no hay guía escrita para esta misión.
         </p>
       )}
 
@@ -339,7 +340,7 @@ export default async function MissionPage({
           wrong one. */}
       {walkthrough && (walkthrough.evidence?.conflicts.length ?? 0) > 0 ? (
         <section className="mt-8 text-sm">
-          <h2 className="text-base font-semibold">Where guides disagree</h2>
+          <h2 className="text-base font-semibold">En qué no coinciden las guías</h2>
           <ul className="mt-2 space-y-2">
             {walkthrough.evidence?.conflicts.map((conflict) => (
               <li
@@ -359,7 +360,7 @@ export default async function MissionPage({
 
       {walkthrough && walkthrough.rewards.length > 0 ? (
         <section className="mt-8 text-sm">
-          <h2 className="text-base font-semibold">What you get</h2>
+          <h2 className="text-base font-semibold">Qué consigues</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
             {walkthrough.rewards.map((reward) => (
               <li key={reward}>{reward}</li>
@@ -374,7 +375,7 @@ export default async function MissionPage({
         <nav className="mt-8 flex flex-wrap justify-between gap-3 border-t border-line pt-4 text-sm">
           {previous ? (
             <Link
-              href={`/missions/${missionSlug(previous.id)}`}
+              href={`${PATHS.missions}/${missionSlug(previous.id)}`}
               className="font-medium text-accent hover:underline"
             >
               ← {previous.name}
@@ -384,7 +385,7 @@ export default async function MissionPage({
           )}
           {next ? (
             <Link
-              href={`/missions/${missionSlug(next.id)}`}
+              href={`${PATHS.missions}/${missionSlug(next.id)}`}
               className="text-right font-medium text-accent hover:underline"
             >
               {next.name} →
@@ -396,27 +397,27 @@ export default async function MissionPage({
       {/* Benchmarking found the ranking pages carry FAQPage here and we did
           not. Built from this mission's own record, so no two pages repeat
           the same answers. */}
-      <Faq path={`/missions/${missionSlug(mission.id)}`}
+      <Faq path={`${PATHS.missions}/${missionSlug(mission.id)}`}
         entries={[
           {
-            q: `How long is ${mission.name} in GTA 6?`,
-            a: `${walkthrough?.steps.length ?? 0} steps. Guides do not agree on a time, and the spread between them is too wide to be useful, so we do not publish one.`,
+            q: `¿Cuánto dura ${mission.name} en GTA 6?`,
+            a: `${walkthrough?.steps.length ?? 0} pasos. Las guías no coinciden en el tiempo y la diferencia entre ellas es demasiado grande para que sirva de algo, así que no publicamos ninguno.`,
           },
           {
-            q: `Can you fail ${mission.name}?`,
-            a: "Story missions can be restarted from the last checkpoint if things go wrong. Where a mission has a moment that looks like failure but is not — a scripted arrest, for instance — the step says so rather than letting you reload for nothing.",
+            q: `¿Se puede fallar ${mission.name.replace(/\?$/, "")}?`,
+            a: "Las misiones de la historia se pueden reiniciar desde el último punto de control si algo sale mal. Cuando una misión tiene un momento que parece un fallo pero no lo es, como una detención guionizada, el paso lo dice para que no recargues para nada.",
           },
           {
-            q: `Does ${mission.name} count toward 100% completion?`,
-            a: "Story missions count toward the official checklist as a group rather than individually. The 100% requirements page shows what the game actually scores you against.",
+            q: `¿${mission.name} cuenta para el 100%?`,
+            a: "Las misiones de la historia cuentan para la lista oficial como un bloque, no una a una. La página de requisitos del 100% muestra con qué te puntúa de verdad el juego.",
           },
           {
-            q: "Is anything here missable?",
-            a: "Guides agree the 100% requirements can still be finished in free roam after the story. A few other things are chapter-locked, and where that applies to this mission the step says so.",
+            q: "¿Hay algo que se pueda perder aquí?",
+            a: "Las guías coinciden en que los requisitos del 100% se pueden terminar en el modo libre después de la historia. Algunas otras cosas quedan cerradas al acabar el capítulo, y si eso afecta a esta misión, el paso lo dice.",
           },
           {
-            q: "Do I need an account to track this?",
-            a: "No. Tick missions off and it saves in this browser, in whichever playthrough is open. Nothing is sent to us.",
+            q: "¿Necesito una cuenta para seguir mi progreso?",
+            a: "No. Marca las misiones y se guarda en este navegador, en la partida que tengas abierta. No nos llega nada.",
           },
         ]}
         heading={fill(ui.common.questionsAbout, { name: mission.name })}
@@ -424,8 +425,8 @@ export default async function MissionPage({
       />
 
       <p className="mt-4 text-sm">
-        <Link href="/missions" className="font-medium hover:text-accent">
-          ← All missions and your progress
+        <Link href={PATHS.missions} className="font-medium hover:text-accent">
+          ← Todas las misiones y tu progreso
         </Link>
       </p>
 
@@ -433,15 +434,20 @@ export default async function MissionPage({
 
       <JsonLd
         data={pageGraphJsonLd([
-          { name: "Missions", path: "/missions" },
+          { name: ui.nav.links.missions, path: PATHS.missions },
           {
             name: mission.name,
-            path: `/missions/${missionSlug(mission.id)}`,
+            path: `${PATHS.missions}/${missionSlug(mission.id)}`,
           },
         ])}
       />
     </Container>
   );
+}
+
+/** The game spells its leads Jason and Lucia; the data stores them lowercase. */
+function characterName(id: string): string {
+  return id.charAt(0).toUpperCase() + id.slice(1);
 }
 
 function Fact({

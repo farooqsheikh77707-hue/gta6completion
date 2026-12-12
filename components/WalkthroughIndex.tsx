@@ -1,5 +1,6 @@
 "use client";
 
+import { PATHS } from "@/lib/paths";
 import Link from "next/link";
 
 import { useProgress } from "@/components/ProgressProvider";
@@ -68,7 +69,7 @@ export function WalkthroughIndex({ entries }: { entries: Entry[] }) {
               {chapter.name}
             </h3>
             <span className="shrink-0 text-xs tabular-nums text-muted">
-              {missions.length} with a walkthrough
+              {missions.length} con guía
             </span>
           </div>
 
@@ -94,7 +95,7 @@ export function WalkthroughIndex({ entries }: { entries: Entry[] }) {
               return (
                 <li key={mission.id}>
                   <Link
-                    href={`/missions/${missionSlug(mission.id)}`}
+                    href={`${PATHS.missions}/${missionSlug(mission.id)}`}
                     className="row-tap flex items-baseline gap-3 rounded border-b border-line/60 px-2 py-2 transition-colors last:border-0 hover:bg-surface-2"
                   >
                     <span className="w-7 shrink-0 text-right text-xs tabular-nums text-muted">
@@ -115,7 +116,7 @@ export function WalkthroughIndex({ entries }: { entries: Entry[] }) {
                     </span>
 
                     <span className="shrink-0 text-xs tabular-nums text-muted">
-                      {mission.walkthrough?.steps.length ?? 0} steps
+                      {mission.walkthrough?.steps.length ?? 0} pasos
                     </span>
                   </Link>
                 </li>

@@ -118,7 +118,7 @@ export default function CataloguePage() {
             the collectible cards
           </Link>{" "}
           with all 480 and directions to each, and{" "}
-          <Link href="/missions" className="font-medium hover:text-accent">
+          <Link href={PATHS.missions} className="font-medium hover:text-accent">
             the missions
           </Link>
           .

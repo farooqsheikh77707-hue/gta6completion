@@ -293,11 +293,11 @@ export type GroupKind =
 export function itemNoun(kind: GroupKind): string {
   switch (kind) {
     case "chapter":
-      return "Mission";
+      return "Misión";
     case "activity":
-      return "Activity";
+      return "Actividad";
     default:
-      return "Item";
+      return "Elemento";
   }
 }
 

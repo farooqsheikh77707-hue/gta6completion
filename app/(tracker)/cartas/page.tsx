@@ -155,11 +155,11 @@ export default async function CardsHubPage() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <LandmarkPhoto
           place="place-cipher-mall"
-          context="searching shops for cards"
+          context="buscar cartas en las tiendas"
         />
         <LandmarkPhoto
           place="place-pawn-and-gun"
-          context="selling duplicate cards"
+          context="vender las cartas repetidas"
         />
       </div>
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import locations from "@/lib/mission-locations.json";
+import { locationNoteEs } from "@/lib/mission-visuals-copy";
 import { PATHS } from "@/lib/paths";
 
 /**
@@ -64,7 +65,7 @@ export function MissionLocator({
   /* Walkthrough order, not authoring order: the caption reads as a list of
      steps, and listing step 5 above step 4 makes it look like a mistake. */
   const places = [...entry.places].sort((a, b) => a.step - b.step);
-  const note = entry.note;
+  const note = entry.note ? locationNoteEs(missionId, entry.note) : null;
   const anyArea = places.some((place) => place.kind === "area");
 
   return (
@@ -75,7 +76,7 @@ export function MissionLocator({
             src="/map-overview.jpg"
             /* The markers carry the meaning and they are described in the
                caption, so the base image is the island itself. */
-            alt="Map of Leonida, GTA 6, with this mission's locations marked."
+            alt="Mapa de Leonida, GTA 6, con los lugares de esta misión marcados."
             width={768}
             height={1024}
             sizes="(max-width: 480px) 100vw, 352px"
@@ -127,17 +128,17 @@ export function MissionLocator({
           return (
             <span key={`${place.landmarkId ?? place.region}-${place.step}`} className="block">
               <span className="font-semibold text-accent-2">
-                Step {place.step}
+                Paso {place.step}
                 {heading ? `: ${heading}` : ""} —
               </span>{" "}
               <strong className="text-ink">{place.name}</strong>
               {place.kind === "area" ? (
-                <>, an area rather than one address.</>
+                <>, una zona y no una dirección concreta.</>
               ) : (
-                <>{where ? ` in ${where}.` : "."}</>
+                <>{where ? ` en ${where}.` : "."}</>
               )}{" "}
               {place.status.length > 0 ? (
-                <>Recorded as {place.status.join(", ")}, so treat it as unconfirmed. </>
+                <>Consta como {place.status.join(", ")}, así que tómalo como no confirmado. </>
               ) : null}
             </span>
           );
@@ -145,15 +146,15 @@ export function MissionLocator({
 
         {anyArea ? (
           <span className="mt-1 block">
-            A dashed ring is an area, and the pin sits in the middle of it
-            rather than on a doorway.
+            Un círculo discontinuo es una zona, y el marcador está en su centro,
+            no en una puerta.
           </span>
         ) : null}
 
         {note ? <span className="mt-1 block">{note}</span> : null}
 
         <span className="mt-1 block">
-          Positions from the{" "}
+          Posiciones del conjunto de lugares de{" "}
           <a
             href="https://map.gtadb.org"
             rel="nofollow noopener"
@@ -161,8 +162,8 @@ export function MissionLocator({
             className="underline hover:text-ink"
           >
             gtadb.org
-          </a>{" "}
-          landmark set under{" "}
+          </a>
+          , con licencia{" "}
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
             rel="noopener license"
@@ -173,7 +174,7 @@ export function MissionLocator({
           </a>
           .{" "}
           <Link href={PATHS.map} className="underline hover:text-ink">
-            Open the full map
+            Abrir el mapa completo
           </Link>
           .
         </span>

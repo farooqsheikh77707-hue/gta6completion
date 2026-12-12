@@ -1,0 +1,63 @@
+{
+  "note": "Spanish wording for the mission map, photo and shape panels. The English data in lib/mission-*.json stays the source of facts and positions; this file only replaces the words a reader sees. tests/mission-visuals-copy.test.ts fails when an English entry has no Spanish here.",
+  "locationNotes": {
+    "m-team-building": "La pelea en la jaula es en un almacén sin nombre al que él la lleva en coche, así que solo se marca el punto de partida.",
+    "m-tie-up-loose-ends": "El conjunto de datos lo llama Y Vice City y lo clasifica como hotel; nuestra guía lo llama Y Hotel.",
+    "m-starting-from-zero": "Dos pasos posteriores mencionan una casa grande y un aparcamiento. Aquí son palabras corrientes y no los lugares del conjunto de datos con esos nombres, así que no se marca ninguno.",
+    "m-kitty-litter-labs": "Hay laboratorios por todo el mapa y ninguna fuente publica sus posiciones. Estos son los dos únicos que nombra la guía, así que el mapa muestra dónde están esos y no pretende ser un mapa completo de laboratorios."
+  },
+  "shows": {
+    "Phil's Ammu-Nation": "Phil's Ammu-Nation",
+    "Jason's house": "La casa de Jason",
+    "The Rusty Anchor": "The Rusty Anchor",
+    "The Starlet Motel": "El Starlet Motel",
+    "The Vault": "The Vault",
+    "Brian's Marina Workshop": "Brian's Marina Workshop"
+  },
+  "alt": {
+    "The lit storefront of Phil's Ammu-Nation gun shop at night, seen from the street.": "El escaparate iluminado de la armería Phil's Ammu-Nation de noche, visto desde la calle.",
+    "A weathered green timber house raised on stilts, with a wraparound deck and an external staircase, palms behind it and a faded teal muscle car parked underneath.": "Una casa de madera verde y desgastada sobre pilotes, con un porche que la rodea y una escalera exterior, palmeras detrás y un muscle car de color verde azulado descolorido aparcado debajo.",
+    "A low green and cream timber bar with its name on a board above the porch, drinkers along the rail, a Crab Festival banner on the fence and picnic tables out front.": "Un bar bajo de madera verde y crema con su nombre en un cartel sobre el porche, gente bebiendo en la barandilla, una pancarta del Crab Festival en la valla y mesas de pícnic delante.",
+    "A lit neon arrow sign reading Starlet Motel, Vacancy, King Size Beds, Low Rates, Pool and Wifi, standing over a low motel block at dusk, with palms, a swimming pool and a green pickup parked outside.": "Un letrero de neón con forma de flecha encendido que dice Starlet Motel, Vacancy, King Size Beds, Low Rates, Pool y Wifi, sobre un bloque bajo de motel al anochecer, con palmeras, una piscina y una camioneta verde aparcada fuera.",
+    "A packed nightclub dance floor lit red and blue, with a DJ raised in a booth at the back and the crowd dancing in front of it.": "La pista de una discoteca llena, con luces rojas y azules, un DJ en una cabina elevada al fondo y la gente bailando delante.",
+    "A waterside workshop and jetty at Brian's marina, with boats moored alongside.": "Un taller junto al agua y un embarcadero en el puerto deportivo de Brian, con barcos amarrados al lado."
+  },
+  "captions": {
+    "The gun shop the mission opens at. Andrew is inside.": "La armería donde empieza la misión. Andrew está dentro.",
+    "The marker appears here, so this one starts at home.": "El marcador aparece aquí, así que esta empieza en casa.",
+    "Lucia's call puts the marker here, out on Key Lento.": "La llamada de Lucia pone el marcador aquí, en Key Lento.",
+    "Lucia comes back here to collect Jason's things.": "Lucia vuelve aquí a recoger las cosas de Jason.",
+    "Sleep here until Lucia calls. The prison marker will not appear before that.": "Duerme aquí hasta que llame Lucia. El marcador de la cárcel no aparece antes.",
+    "Two Pindayho beers at the bar cost $6. Carry both out to Lucia.": "Dos cervezas Pindayho en la barra cuestan $6. Llévale las dos a Lucia.",
+    "Walking out of the room starts it. The ambulance is in a barn a little east of here.": "Empieza al salir de la habitación. La ambulancia está en un granero un poco al este de aquí.",
+    "The Alpha holding all eight of Lucia's supplies is directly across from here.": "El Alpha con los ocho suministros de Lucia está justo enfrente.",
+    "The search area opens here. Zach is between the room and reception.": "La zona de búsqueda se abre aquí. Zach está entre la habitación y la recepción.",
+    "Strip the place before you touch the marker. Starting this ends Chapter 2 and the motel stops being home for good.": "Vacía el lugar antes de tocar el marcador. Al empezarla termina el Capítulo 2 y el motel deja de ser tu casa para siempre.",
+    "The nightclub you escort him through, before the night turns.": "La discoteca por la que lo escoltas antes de que la noche se tuerza.",
+    "The mission ends back here.": "La misión termina aquí.",
+    "Where this one finishes, out on Key Lento.": "Donde termina esta, en Key Lento.",
+    "The mission opens here, where Burim takes the ankle monitor off.": "La misión empieza aquí, donde Burim le quita la tobillera electrónica.",
+    "Where the seaplane run ends, on the water at Key Lento.": "Donde termina el vuelo en hidroavión, en el agua de Key Lento."
+  },
+  "kinds": {
+    "prepare": "Algo que hacer antes de empezar",
+    "talk": "Una conversación o una cinemática",
+    "travel": "Ir a algún sitio",
+    "action": "Una pelea, una persecución o entrar sin ser visto",
+    "choice": "Una decisión que cambia algo"
+  },
+  "summaries": {
+    "m-lab-fees": "Un cobro de alquiler que se convierte en un robo y termina con un trayecto en coche.",
+    "m-another-life": "Tres pasos, todos dentro de la casa, con Lucia.",
+    "m-making-gainz": "El paso 4 cambia a Lucia para el resto del juego, y no se puede deshacer.",
+    "m-childs-play": "Dos formas distintas de fallarla y una persecución que cambia de vehículo dos veces.",
+    "m-blood-sweat-and-gear": "Tres pasos. No hay pelea que ganar ni nada que comprar.",
+    "m-doggie-bag": "El paso 1 es una bifurcación: si hablas con Mattia, empiezas el otro trabajo.",
+    "m-operation-savage-glory": "Según lo publicado, dura cerca de cincuenta minutos: la misión más larga del juego.",
+    "m-the-end-of-the-road": "Seis pasos, y termina con la decisión que elige qué final tienes.",
+    "m-clear-skies": "Una intercepción en hidroavión que termina en una persecución en moto. Si Donnie muere en el paso 4, la misión se acaba.",
+    "m-swamped": "Un viaje hasta el campamento de los Kingfishers que se convierte en una persecución en helicóptero, y puede terminar de dos maneras.",
+    "m-tourist-trap": "El único momento del Capítulo 1 en el que ir sin preparar te cuesta dinero que no recuperas.",
+    "m-dubious-provenance": "Si te niegas en el paso 2, la llamada opcional que la sustituye desaparece con el Capítulo 3, y se lleva con ella la segunda y la tercera parte."
+  }
+}

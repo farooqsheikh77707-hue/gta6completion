@@ -71,7 +71,7 @@ export function Footer({ updatedAt }: { updatedAt: string }) {
             </p>
             <ul className="mt-2 space-y-1.5">
               {[
-                { href: PENDING_PATHS.missions, label: ui.nav.links.missions },
+                { href: PATHS.missions, label: ui.nav.links.missions },
                 { href: PATHS.map, label: ui.nav.links.map },
                 { href: PENDING_PATHS.search, label: ui.footer.search },
                 { href: PENDING_PATHS.changelog, label: ui.footer.changelog },

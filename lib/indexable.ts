@@ -378,7 +378,7 @@ export function catalogueGroupIsIndexable(group: TrackedGroup): IndexDecision {
 }
 
 /**
- * For single pages that cover several groups (/missions, /activities): judge
+ * For single pages that cover several groups (/misiones, /activities): judge
  * the union of their items. The combined total only counts as confirmed when
  * every group's total is.
  */

@@ -443,7 +443,7 @@ export default function TrophiesPage() {
           trofeo que viniste a consultar.
         </p>
         <Link
-          href={PENDING_PATHS.missions}
+          href={PATHS.missions}
           className="mt-1.5 inline-block font-medium hover:text-accent"
         >
           Todas las misiones, capítulo por capítulo →
