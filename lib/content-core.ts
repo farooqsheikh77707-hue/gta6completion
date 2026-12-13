@@ -41,6 +41,7 @@ import type {
   TrackedItem,
   VehiclesData,
 } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * Platform-free content parsing and normalisation.
@@ -375,7 +376,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
   for (const group of allGroups) {
     labels.set(group.id, group.name);
     for (const item of group.items) {
-      labels.set(item.id, item.name);
+      labels.set(item.id, missionName(item));
       if (item.spoiler) hiddenIds.add(item.id);
     }
   }

@@ -113,9 +113,9 @@ export default async function CardSetPage({
       q: `¿Puedo saltarme el set de ${set.name}?`,
       a:
         set.cards.length >= 36
-          ? "Puede. Necesitas 15 de los 18 sets, y cinco sets tienen 36 cartas cada uno: este es " +
-            "uno de ellos. Termina dos cualesquiera de esos cinco y puedes dejar los otros tres, " +
-            "así que si este se puede saltar depende de cuáles cinco elijas."
+          ? "Sí, se puede. Necesitas 15 de los 18 sets, y los tres que puedes dejar salen de los " +
+            "cinco sets de 36 cartas. Este es uno de esos cinco, así que puedes saltártelo si " +
+            "terminas dos de los otros cuatro."
           : `No. Solo se pueden saltar tres de los dieciocho sets, y son los más grandes, con 36 ` +
             `cartas cada uno. Con ${set.cards.length} cartas, este set hay que hacerlo.`,
     },
@@ -123,11 +123,11 @@ export default async function CardSetPage({
       q: `¿Se puede perder alguna carta de ${set.name}?`,
       a:
         missable.length === 0
-          ? `No. Todas las cartas de este set se pueden coger también después de la historia, así que no hay ` +
-            `deadline on it.`
+          ? `No. Todas las cartas de este set se pueden recoger también después de la historia, así que no ` +
+            `hay prisa.`
           : `${missable.length === 1 ? "Una sí" : `${missable.length} sí`}. ` +
             `${missable.map((card) => card.name).join(", ")} está en un sitio que se cierra y no ` +
-            `tiene un segundo sitio reportado, así que cógela la primera vez que pases por ahí.`,
+            `tiene un segundo sitio reportado, así que recógela la primera vez que pases por ahí.`,
     },
   ];
 
@@ -210,16 +210,16 @@ export default async function CardSetPage({
               reader has to find, so it reads from the dictionary. */}
           Ningún set del juego se concentra en un solo sitio, así que no hay un
           único viaje que termine uno. Usa &laquo;{ui.cards.groupByArea}&raquo;
-          más abajo para coger las que tengas cerca.
+          más abajo para recoger las que tengas cerca.
         </p>
       </section>
 
       {missable.length > 0 ? (
-        <Callout tone="warn" heading="Cóge esta cuando pases por ahí">
+        <Callout tone="warn" heading="Recoge esta cuando pases por ahí">
           <p>
             {missable.map((card) => card.name).join(", ")} está en un sitio que
             se cierra durante la historia y no tiene un segundo sitio
-            reportado. Todo lo demás de este set se puede coger en cualquier
+            reportado. Todo lo demás de este set se puede recoger en cualquier
             momento.
           </p>
         </Callout>
@@ -300,7 +300,7 @@ export default async function CardSetPage({
       />
 
       <section className="mt-10">
-        <h2 className="text-section">Other sets</h2>
+        <h2 className="text-section">Otros sets</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {others.map((other) => (
             <li key={other.slug}>

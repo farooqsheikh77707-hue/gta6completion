@@ -23,6 +23,7 @@ import Link from "next/link";
 
 import { missionSlug } from "@/lib/missions";
 import type { TrackedGroup } from "@/lib/types";
+import { missionName } from "@/lib/mission-names";
 
 const ROW = 30;
 const TOP = 34;
@@ -60,7 +61,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
 
       return {
         id: item.id,
-        name: item.name,
+        name: missionName(item),
         spoiler: item.spoiler,
         from,
         to: Math.max(to, from),
