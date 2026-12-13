@@ -12,6 +12,15 @@ import {
 } from "@/lib/missables";
 import type { MissableClaim } from "@/lib/missables";
 
+/** `claim.kind` is an internal key; this is what the badge prints. */
+const KIND_LABEL: Record<string, string> = {
+  mission: "Misión",
+  activity: "Actividad",
+  collectible: "Coleccionable",
+  catalogue: "Catálogo",
+  trophy: "Trofeo",
+};
+
 /**
  * The missable list.
  *
@@ -27,8 +36,8 @@ export function MissableList({ claims }: { claims: MissableClaim[] }) {
   if (claims.length === 0) {
     return (
       <p className="rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-        Nothing is published here yet. A missable warning gets acted on, so we
-        only publish one once a source supports it.
+        Aún no hay nada publicado aquí. Un aviso de contenido perdible lleva a
+        actuar, así que solo publicamos uno cuando lo respalda una fuente.
       </p>
     );
   }
@@ -69,7 +78,7 @@ export function MissableList({ claims }: { claims: MissableClaim[] }) {
                     }
                     className="text-muted italic underline decoration-dotted hover:text-ink"
                   >
-                    Hidden by spoiler-free mode — tap to reveal
+                    Oculto por el modo sin spoilers: toca para mostrarlo
                   </button>
                 ) : (
                   claim.entityName
@@ -77,7 +86,7 @@ export function MissableList({ claims }: { claims: MissableClaim[] }) {
               </h2>
 
               <span className="flex shrink-0 flex-wrap items-center gap-1.5">
-                <Badge>{claim.kind}</Badge>
+                <Badge>{KIND_LABEL[claim.kind] ?? claim.kind}</Badge>
                 <Badge
                   tone={
                     claim.confidence === "permanent"
@@ -90,38 +99,38 @@ export function MissableList({ claims }: { claims: MissableClaim[] }) {
                 >
                   {CONFIDENCE_LABEL[claim.confidence]}
                 </Badge>
-                {done ? <Badge tone="accent">Done</Badge> : null}
+                {done ? <Badge tone="accent">Hecho</Badge> : null}
               </span>
             </div>
 
             <dl className="space-y-1.5 px-3 py-2.5 text-sm">
-              <Row label="Do this first">{claim.missable.doBefore}</Row>
-              <Row label="Locks after">
+              <Row label="Haz esto antes">{claim.missable.doBefore}</Row>
+              <Row label="Se bloquea tras">
                 {claim.missable.lockedAfterLabel ?? claim.missable.lockedAfter}
               </Row>
 
-              <Row label="Gone for good?">
+              <Row label="¿Se pierde para siempre?">
                 {claim.missable.permanent === null ? (
                   <span className="text-warn">
-                    Not established — see below
+                    No está establecido: mira abajo
                   </span>
                 ) : claim.missable.permanent ? (
                   <span className="text-danger">
-                    Reported yes, for that save
+                    Según los informes, sí, en esa partida
                   </span>
                 ) : (
-                  "No — it can still be done later"
+                  "No: todavía se puede hacer más tarde"
                 )}
               </Row>
 
               {claim.missable.alternative ? (
-                <Row label="Alternative">{claim.missable.alternative}</Row>
+                <Row label="Alternativa">{claim.missable.alternative}</Row>
               ) : null}
             </dl>
 
             {claim.missable.dispute ? (
               <div className="border-t border-line/60 bg-warn/5 px-3 py-2.5 text-xs text-muted">
-                <p className="font-medium text-warn">Why this is in doubt</p>
+                <p className="font-medium text-warn">Por qué hay dudas</p>
                 <p className="mt-1">{claim.missable.dispute}</p>
               </div>
             ) : null}
@@ -137,7 +146,7 @@ export function MissableList({ claims }: { claims: MissableClaim[] }) {
 
             <p className="border-t border-line/60 px-3 py-2 text-xs">
               <Link href={claim.href} className="text-muted hover:text-accent">
-                Track it →
+                Ir al seguimiento →
               </Link>
             </p>
           </li>

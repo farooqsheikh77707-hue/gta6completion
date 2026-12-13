@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-07",
+  "builtAt": "2026-12-13",
   "note": "Every collectible card in GTA 6, with where each one sits and how well that location is corroborated. Generated from data/cards/*.csv by scripts/build-cards.ts — edit the CSVs, never this file.",
   "provenance": "Las ubicaciones están recopiladas de las guías publicadas que figuran en `guides`, y se acreditan carta por carta. La redacción es nuestra; las observaciones son suyas. `agreement` registra cuántas de esas guías dicen lo mismo, y nada de esto da por hecho que lo comprobaran por separado: varias listas de la semana del lanzamiento podrían estar repitiéndose entre ellas, y por eso decimos que tres coinciden en vez de decir que está demostrado. Los precios solo están donde una guía ha publicado uno; 388 de las 480 cartas no tienen precio reportado, y lo dicen en vez de inventarlo.",
   "videoNote": "data/cards/videos.csv holds a candidate YouTube walkthrough per set. None is published yet: the CSV's own status column says to verify the embed and its timestamps first, and the channel behind each video could not be confirmed, so crediting a creator would be guesswork. Nothing is embedded until both are settled.",
@@ -166,7 +166,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "White house on Glenwood Avenue: bottom shelf of the cabinet in the detached garage",
+          "location": "Casa blanca en Glenwood Avenue: estante inferior del armario del garaje independiente",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "También se escribe Wordsworth",
@@ -194,7 +194,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Bugners Getaways on Sunset Drive: ground-floor patio of apartment 13",
+          "location": "Bugners Getaways en Sunset Drive: patio de la planta baja del apartamento 13",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -224,7 +224,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Blue house on Northbrook Drive: on the kitchen fridge. Alternate: open yellow box on a Key Lento waterfront porch",
+          "location": "Casa azul en Northbrook Drive: sobre la nevera de la cocina. Alternativa: caja amarilla abierta en el porche de una casa frente al agua en Key Lento",
           "safeLocation": null,
           "agreement": "two",
           "note": "El informe anterior de una caja cerrada junto al helipuerto de Gellhorn Speedway no lo respaldan las guías completas",
@@ -242,13 +242,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Blue house on Northbrook Drive: on the kitchen fridge",
+              "location": "Casa azul en Northbrook Drive: sobre la nevera de la cocina",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "open yellow box on a Key Lento waterfront porch",
+              "location": "caja amarilla abierta en el porche de una casa frente al agua en Key Lento",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -263,7 +263,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Second-floor balcony above the E-Z Kwik on SW 3rd Ave: ledge of the brick arch at the end",
+          "location": "Balcón de la segunda planta encima del E-Z Kwik en SW 3rd Ave: repisa del arco de ladrillo del fondo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -289,7 +289,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Baseball field in south Belville: edge of the dugout bench",
+          "location": "Campo de béisbol en el sur de Belville: borde del banco del banquillo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -315,7 +315,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "RON gas station on Omega Parkway: microwave in the staff break room",
+          "location": "Gasolinera RON en Omega Parkway: microondas de la sala de descanso del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -341,7 +341,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "White house on Grace Ave with the Cellerica flag: small file cabinet in the garage",
+          "location": "Casa blanca en Grace Ave con la bandera de Cellerica: archivador pequeño del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -369,7 +369,7 @@
           "regions": [
             "Abismo Key"
           ],
-          "location": "Beach toilets on the south shore: on a post of the back deck fence",
+          "location": "Baños de la playa en la costa sur: sobre un poste de la valla de la terraza trasera",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -401,7 +401,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "Xero gas station on Omega Parkway: microwave in the staff break room",
+          "location": "Gasolinera Xero en Omega Parkway: microondas de la sala de descanso del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -427,7 +427,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "JD's Fabrication detached garage: lower shelf of the workbench",
+          "location": "Garaje independiente de JD's Fabrication: estante inferior del banco de trabajo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -459,7 +459,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Behind the yellow condos: on the ground by the couch under the awning",
+          "location": "Detrás de los condominios amarillos: en el suelo junto al sofá bajo el toldo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -485,7 +485,7 @@
           "regions": [
             "Emerald Springs"
           ],
-          "location": "Railing of the hut at the end of the bridge over the Emerald River",
+          "location": "Barandilla de la caseta al final del puente sobre el Emerald River",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -511,7 +511,7 @@
           "regions": [
             "Grayson"
           ],
-          "location": "Wooden house near SR-45 with a US flag: by the porch rocking chair",
+          "location": "Casa de madera cerca de la SR-45 con una bandera de EE. UU.: junto a la mecedora del porche",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -537,7 +537,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Pink mansion on Flamingo Parkway: shelf on the back wall of the detached garage",
+          "location": "Mansión rosa en Flamingo Parkway: estante de la pared del fondo del garaje independiente",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -565,7 +565,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Behind Open Door Immigration Services on SW 8th Street: under a folding chair",
+          "location": "Detrás de Open Door Immigration Services en SW 8th Street: debajo de una silla plegable",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -591,7 +591,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Red-and-white mobile home in west Port Gellhorn: top of the bookshelf",
+          "location": "Casa móvil roja y blanca en el oeste de Port Gellhorn: encima de la estantería",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -617,7 +617,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Building on Sweetbay Road: top-level rear balcony (climb the scaffolding)",
+          "location": "Edificio en Sweetbay Road: balcón trasero del último piso (trepa por el andamio)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -649,7 +649,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Spire Theatre, south of Yasmani's: corkboard in the back office",
+          "location": "Spire Theatre, al sur de Yasmani's: tablón de corcho de la oficina trasera",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -681,7 +681,7 @@
           "regions": [
             "Frogswater"
           ],
-          "location": "Dino Golf Challenge: corner of batting cage #2",
+          "location": "Dino Golf Challenge: esquina de la jaula de bateo n.º 2",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -707,7 +707,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Green-and-white house on NW 11th Place, north of Zenon's: bedroom windowsill",
+          "location": "Casa verde y blanca en NW 11th Place, al norte de Zenon's: alféizar del dormitorio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -739,7 +739,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Big bird's nest on top of the Watson Bay water tower",
+          "location": "Gran nido de pájaro encima del depósito de agua de Watson Bay",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -771,7 +771,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Storage room between Nola and Oscar's Seafood on Beacon Circle: side of the corkboard",
+          "location": "Trastero entre Nola y Oscar's Seafood en Beacon Circle: lateral del tablón de corcho",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -797,7 +797,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Penny Haus rooftop helipad: lift up, then spiral stairs, under the chair",
+          "location": "Helipuerto en la azotea de Penny Haus: sube en ascensor y luego por la escalera de caracol; debajo de la silla",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -831,7 +831,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Fenced radio mast by Crystal Baseball Field: on top of the tower",
+          "location": "Antena de radio vallada junto a Crystal Baseball Field: en lo alto de la torre",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -867,7 +867,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Baller World: under the mannequin display",
+          "location": "Baller World: debajo del expositor de maniquíes",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -893,7 +893,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Basketball courts under the I-97 bridge: green bench",
+          "location": "Canchas de baloncesto bajo el puente de la I-97: banco verde",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -919,7 +919,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Powell's Construction office: corkboard behind the monitor",
+          "location": "Oficina de Powell's Construction: tablón de corcho detrás del monitor",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -945,7 +945,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Te Invito building: ledge of the arched tower",
+          "location": "Edificio Te Invito: repisa de la torre con arcos",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -973,7 +973,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Courthouse train station, western platform: edge of a bench",
+          "location": "Estación de tren de Courthouse, andén oeste: borde de un banco",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1001,7 +1001,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Red house by the bus stop: porch railing",
+          "location": "Casa roja junto a la parada de autobús: barandilla del porche",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1028,7 +1028,7 @@
             "Port Gellhorn",
             "Washington Beach"
           ],
-          "location": "Starlet Motel laundry room, on the washing machine (before 'Checking Out'). Alternate: magazine in the southern lifeguard booth, Washington Beach",
+          "location": "Lavandería del Starlet Motel, sobre la lavadora (antes de 'Checking Out'). Alternativa: revista en la caseta de socorrista del sur, Washington Beach",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Tiene un sitio alternativo: no se puede perder",
@@ -1056,13 +1056,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Starlet Motel laundry room, on the washing machine (before 'Checking Out')",
+              "location": "Lavandería del Starlet Motel, sobre la lavadora (antes de 'Checking Out')",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "magazine in the southern lifeguard booth, Washington Beach",
+              "location": "revista en la caseta de socorrista del sur, Washington Beach",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -1077,7 +1077,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Key Lento Public Park basketball court: on the ground by the bench and backpack",
+          "location": "Cancha de baloncesto de Key Lento Public Park: en el suelo junto al banco y la mochila",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1108,7 +1108,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Eris store in Sahara Arena: cabinet in the staff room behind the fitting rooms",
+          "location": "Tienda Eris en Sahara Arena: armario de la sala del personal detrás de los probadores",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1135,7 +1135,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Sahara Arena: base of the hoop sculpture",
+          "location": "Sahara Arena: base de la escultura del aro",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1161,7 +1161,7 @@
           "regions": [
             "Washington Beach"
           ],
-          "location": "Amphitrite Apartments, highest roof: by the electrical box",
+          "location": "Amphitrite Apartments, tejado más alto: junto a la caja eléctrica",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1189,7 +1189,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Fumigation-tented house on Azalea Street: on the TV stand",
+          "location": "Casa fumigada con carpa en Azalea Street: sobre el mueble del televisor",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1215,7 +1215,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Gap between This Grace Boutique and Antheia: table in the back corner",
+          "location": "Hueco entre This Grace Boutique y Antheia: mesa del rincón del fondo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1241,7 +1241,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Washburn Avenue courts: top row of the southern bleachers",
+          "location": "Canchas de Washburn Avenue: fila superior de las gradas del sur",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1267,7 +1267,7 @@
           "regions": [
             "Bayside"
           ],
-          "location": "Dynamix Fitness: purple bench in the back hallway by the showers",
+          "location": "Dynamix Fitness: banco morado en el pasillo trasero junto a las duchas",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes anteriores la llamaban 'Standard': es la carta Teal",
@@ -1300,7 +1300,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Royal Bay Marina: safe in the upstairs office",
+          "location": "Royal Bay Marina: caja fuerte de la oficina de arriba",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Ábrela con la combinación o con bombas adhesivas",
@@ -1333,7 +1333,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "House southeast of the Cellerica campus: bedroom closet safe",
+          "location": "Casa al sureste del campus de Cellerica: caja fuerte del armario del dormitorio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1365,7 +1365,7 @@
           "regions": [
             "South Vice-Dale"
           ],
-          "location": "Apollo Aggregates on Calderone Avenue: safe on the filing cabinets",
+          "location": "Apollo Aggregates en Calderone Avenue: caja fuerte sobre los archivadores",
           "safeLocation": null,
           "agreement": "two",
           "note": "Una fuente la situaba en un almacén de droga de Hamlet; sin respaldo",
@@ -1395,7 +1395,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Ortega Rooms rear rooftop: under the folding chair",
+          "location": "Azotea trasera de Ortega Rooms: debajo de la silla plegable",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1423,7 +1423,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Beach Rose Apartments rooftop court: beside the red gym bag",
+          "location": "Cancha de la azotea de Beach Rose Apartments: al lado de la bolsa de deporte roja",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1451,7 +1451,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Small blue house SW of Top Fun Drones: on the fridge",
+          "location": "Casa azul pequeña al suroeste de Top Fun Drones: sobre la nevera",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1483,7 +1483,7 @@
           "regions": [
             "Washington Island"
           ],
-          "location": "Bonita Court pink apartments: second-floor balcony railing",
+          "location": "Apartamentos rosas de Bonita Court: barandilla del balcón de la segunda planta",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1509,7 +1509,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "CBA Independent site: locker 13 in the rear storeroom",
+          "location": "Recinto de CBA Independent: taquilla 13 del almacén trasero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1535,7 +1535,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Vice City International Airport central terminal: on a black chair",
+          "location": "Terminal central del Vice City International Airport: sobre una silla negra",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1569,7 +1569,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Yellow house on NW 12th St: living-room wall beside the calendar",
+          "location": "Casa amarilla en NW 12th St: pared del salón, al lado del calendario",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1596,7 +1596,7 @@
           "regions": [
             "Vespucci Island"
           ],
-          "location": "Cream villa on Neptune Circle: counter in the pink garage",
+          "location": "Villa color crema en Neptune Circle: encimera del garaje rosa",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1624,7 +1624,7 @@
           "regions": [
             "Pelican Valley"
           ],
-          "location": "Swamp outpost: inside a magazine by the toilet",
+          "location": "Puesto del pantano: dentro de una revista junto al inodoro",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1650,7 +1650,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "New Avalon Apartments, 2nd-floor middle flat: side of the kitchen fridge",
+          "location": "New Avalon Apartments, apartamento central de la 2.ª planta: lateral de la nevera de la cocina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1676,7 +1676,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Wash House laundromat: storage room, drop in through the roof hole; shelf corner",
+          "location": "Lavandería Wash House: trastero, entra por el agujero del tejado; esquina del estante",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Esto resuelve el conflicto anterior: es la lavandería de Belville",
@@ -1709,7 +1709,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "247 at Indigo St & Atlantic Ave: back-room safe (rob the store for the combination)",
+          "location": "247 en Indigo St con Atlantic Ave: caja fuerte del cuarto trasero (atraca la tienda para conseguir la combinación)",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1737,7 +1737,7 @@
           "regions": [
             "Catalan Key"
           ],
-          "location": "Vice City Oceanarium: inside the shark mouth, under the turtle sign",
+          "location": "Vice City Oceanarium: dentro de la boca del tiburón, bajo el cartel de la tortuga",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1765,7 +1765,7 @@
           "regions": [
             "North Mariana County"
           ],
-          "location": "Construction site modular office: on a desk",
+          "location": "Oficina modular de la obra: sobre un escritorio",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -1790,7 +1790,7 @@
           "regions": [
             "Corsair Key"
           ],
-          "location": "Dock house upper patio: between two lawn chairs",
+          "location": "Patio superior de la casa del muelle: entre dos sillas de jardín",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -1817,7 +1817,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Light-blue house just west of Ambrosia: wooden ledge on the detached garage wall",
+          "location": "Casa azul claro justo al oeste de Ambrosia: repisa de madera en la pared del garaje independiente",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -1843,7 +1843,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Yellow waterfront house on Surfside Dr: side of the kitchen fridge",
+          "location": "Casa amarilla frente al agua en Surfside Dr: lateral de la nevera de la cocina",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1873,7 +1873,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Water tank near the Capri City Jackals stadium: under the railing edge on top",
+          "location": "Depósito de agua cerca del estadio de los Capri City Jackals: debajo del borde de la barandilla, arriba",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -1900,7 +1900,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Parking garage rooftop, south-west corner: on the railing",
+          "location": "Azotea del estacionamiento, esquina suroeste: sobre la barandilla",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -1927,7 +1927,7 @@
           "regions": [
             "Casanova Island"
           ],
-          "location": "Cream villa garage: on a poster on the floor",
+          "location": "Garaje de la villa color crema: sobre un póster en el suelo",
           "safeLocation": null,
           "agreement": "one",
           "note": "La fuente pone Dusty Pink y Green en el mismo garaje; está sin comprobar",
@@ -1952,7 +1952,7 @@
           "regions": [
             "Casanova Island"
           ],
-          "location": "Garage in the middle of the house row on the south edge of Casanova Island",
+          "location": "Garaje en mitad de la hilera de casas del extremo sur de Casanova Island",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -1979,7 +1979,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Condo on Mamey Circle: side patio by the sliding glass door",
+          "location": "Condominio en Mamey Circle: patio lateral junto a la puerta corredera de cristal",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2004,7 +2004,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Grand Majestic Aparthotel: bookshelf by the kitchenette",
+          "location": "Grand Majestic Aparthotel: estantería junto a la minicocina",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes anteriores lo llamaban por error 'Tusi Taufua'",
@@ -2034,7 +2034,7 @@
           "regions": [
             "Grayson"
           ],
-          "location": "Old house by SR-45: shelving under the roofed overhang, 2nd shelf from the bottom",
+          "location": "Casa vieja junto a la SR-45: estanterías bajo el voladizo techado, 2.º estante empezando por abajo",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2061,7 +2061,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Overkeel Boatyard & Marina entrance: side of the corkboard",
+          "location": "Entrada de Overkeel Boatyard & Marina: lateral del tablón de corcho",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -2088,7 +2088,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "White house on Reservoir St, NE Ambrosia: middle shelf in the back office",
+          "location": "Casa blanca en Reservoir St, noreste de Ambrosia: estante del medio de la oficina trasera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2113,7 +2113,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Southernmost storage unit in south Ocean Beach: locked safe on a filing cabinet",
+          "location": "El trastero más al sur del sur de Ocean Beach: caja fuerte cerrada con llave sobre un archivador",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes anteriores lo llamaban por error 'Makeek River'",
@@ -2142,7 +2142,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Vital Lines Telecommunications radio tower, north Ambrosia: on the electrical box at the top",
+          "location": "Torre de radio de Vital Lines Telecommunications, norte de Ambrosia: sobre la caja eléctrica de arriba",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2169,7 +2169,7 @@
           "regions": [
             "West Vice-Dale County"
           ],
-          "location": "Construction site on Riverbend Rd: side of the corkboard",
+          "location": "Obra en Riverbend Rd: lateral del tablón de corcho",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2195,7 +2195,7 @@
             "Rockridge",
             "Port Gellhorn"
           ],
-          "location": "Rockridge: under a bench on the elevated walkway between Fleeca Field and the train station",
+          "location": "Rockridge: debajo de un banco de la pasarela elevada entre Fleeca Field y la estación de tren",
           "safeLocation": null,
           "agreement": "conflict",
           "note": "CONFLICTO: otras dos fuentes dicen que está en el tejado del autocine de Port Gellhorn",
@@ -2232,7 +2232,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Shoreline Market, east Downtown: on the roof of the water taxi kiosk",
+          "location": "Shoreline Market, este de Downtown: en el techo del quiosco del taxi acuático",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2259,7 +2259,7 @@
           "regions": [
             "Gloriana Key"
           ],
-          "location": "Lifeguard boat on the east Gloriana Key beach: top shelf",
+          "location": "Bote de socorrismo en la playa del este de Gloriana Key: estante superior",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2286,7 +2286,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Zenith gym, south Downtown: corner of a bench in the women's locker room",
+          "location": "Gimnasio Zenith, sur de Downtown: esquina de un banco del vestuario de mujeres",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2311,7 +2311,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Raggity field, west Port Gellhorn: top row of the eastern bleachers, by a backpack",
+          "location": "Campo de Raggity, oeste de Port Gellhorn: fila superior de las gradas del este, junto a una mochila",
           "safeLocation": null,
           "agreement": "conflict",
           "note": "CONFLICTO: una fuente más antigua dice que está en un contenedor SCOOP amarillo al oeste de Roval Jewelry (Vice City)",
@@ -2336,7 +2336,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Rooftop soccer pitch on The Place building, north Tequesta: by a bench and backpack",
+          "location": "Campo de fútbol en la azotea del edificio The Place, norte de Tequesta: junto a un banco y una mochila",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2363,7 +2363,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Blue house in south Balsero: bedroom nightstand",
+          "location": "Casa azul en el sur de Balsero: mesita de noche del dormitorio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -2389,7 +2389,7 @@
           "regions": [
             "Tallaloko"
           ],
-          "location": "Campground cabin west of Lake Tallaloko: bottom shelf of the living-room bookcase",
+          "location": "Cabaña de camping al oeste de Lake Tallaloko: estante inferior de la estantería del salón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -2415,7 +2415,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Open hut on the mountain trails near the summit: loft, at the base of a wall",
+          "location": "Cabaña abierta en las rutas de montaña cerca de la cima: altillo, al pie de una pared",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -2443,7 +2443,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "White house on NW 10th Ave: top bookshelf in a bedroom",
+          "location": "Casa blanca en NW 10th Ave: estante superior de una estantería en un dormitorio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -2469,7 +2469,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Yellow house in west Belville: back patio stairs",
+          "location": "Casa amarilla en el oeste de Belville: escaleras del patio trasero",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2494,7 +2494,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Red house in west Ambrosia: second-from-bottom bookshelf",
+          "location": "Casa roja en el oeste de Ambrosia: segundo estante empezando por abajo",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2519,7 +2519,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Apartment in south Little Cuba: side of the kitchen fridge",
+          "location": "Apartamento en el sur de Little Cuba: lateral de la nevera de la cocina",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2544,7 +2544,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Venus Fitness: bench at the back",
+          "location": "Venus Fitness: banco del fondo",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2569,7 +2569,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Badger building, north Downtown: at the roof entrance under the white sphere",
+          "location": "Edificio Badger, norte de Downtown: en la entrada de la azotea, bajo la esfera blanca",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -2597,7 +2597,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Garage in south Waning Sands: on a toolbox",
+          "location": "Garaje en el sur de Waning Sands: sobre una caja de herramientas",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2622,7 +2622,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Lifeguard station in south Ocean Beach: magazine on the ledge",
+          "location": "Puesto de socorrista en el sur de Ocean Beach: revista en la repisa",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2647,7 +2647,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Adella Whittaker Condominium, 5th-floor south-east flat: desk in the storage closet",
+          "location": "Adella Whittaker Condominium, apartamento sureste de la 5.ª planta: escritorio del trastero",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes anteriores la llamaban Pink",
@@ -2678,7 +2678,7 @@
           "regions": [
             "Leaf Links"
           ],
-          "location": "Mansion on Delamore Drive west of the road: second shelf in the garage",
+          "location": "Mansión en Delamore Drive, al oeste de la carretera: segundo estante del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -2706,7 +2706,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Orange lifeguard post east of Ocean View Rooftop Bar: top wall shelf",
+          "location": "Puesto de socorrista naranja al este de Ocean View Rooftop Bar: estante de pared superior",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -2739,7 +2739,7 @@
           "regions": [
             "Washington Island"
           ],
-          "location": "Waterfront Suites, north Washington Island: middle shelf by the TV",
+          "location": "Waterfront Suites, norte de Washington Island: estante del medio junto al televisor",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2764,7 +2764,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Mansion on Ravella Drive, south Capri: upstairs marble TV stand",
+          "location": "Mansión en Ravella Drive, sur de Capri: mueble de mármol del televisor, arriba",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -2792,7 +2792,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Suites on Emory Ave: corkboard outside room 017 at the back",
+          "location": "Suites en Emory Ave: tablón de corcho a la puerta de la habitación 017, al fondo",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2817,7 +2817,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Red-and-grey mobile home opposite The Rusty Anchor: TV stand",
+          "location": "Casa móvil roja y gris enfrente de The Rusty Anchor: mueble del televisor",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "También aparece como Lupin de Juarez",
@@ -2849,7 +2849,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Waterfront warehouse in north Capri: corkboard in the 2nd-floor office",
+          "location": "Almacén frente al agua en el norte de Capri: tablón de corcho de la oficina de la 2.ª planta",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2874,7 +2874,7 @@
           "regions": [
             "Oldby Island"
           ],
-          "location": "Hadley apartment: second step of the patio stairs",
+          "location": "Apartamento Hadley: segundo escalón de la escalera del patio",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2899,7 +2899,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Mansion yard in east Belville: on the grate beside a soccer goal",
+          "location": "Jardín de una mansión en el este de Belville: sobre la rejilla junto a una portería de fútbol",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2924,7 +2924,7 @@
           "regions": [
             "Decor District"
           ],
-          "location": "Grassy rooftop above a Vangelico: on the ledge",
+          "location": "Azotea con césped encima de una tienda Vangelico: en la repisa",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -2951,7 +2951,7 @@
           "regions": [
             "Bluegrass"
           ],
-          "location": "By a grave next to a potted plant",
+          "location": "Junto a una tumba, al lado de una maceta",
           "safeLocation": null,
           "agreement": "one",
           "note": "El texto de la ubicación no está claro en la fuente; está sin comprobar",
@@ -2976,7 +2976,7 @@
           "regions": [
             "North Mariana County"
           ],
-          "location": "Rundown farm shed in the west: corner of the shed",
+          "location": "Cobertizo de granja destartalado en el oeste: esquina del cobertizo",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -3001,7 +3001,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Blue house entrance in north Southside: on the small blue wall",
+          "location": "Entrada de una casa azul en el norte de Southside: sobre el murete azul",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -3034,7 +3034,7 @@
           "regions": [
             "Lake Tallaloko"
           ],
-          "location": "Grey house on the east shore: shoe rack at the rear entrance (Rottweiler nearby)",
+          "location": "Casa gris en la orilla este: zapatero de la entrada trasera (hay un rottweiler cerca)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3062,7 +3062,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Krever-supporting white-and-blue house on Maple Lane: bedroom dresser corner",
+          "location": "Casa blanca y azul partidaria de Krever en Maple Lane: esquina de la cómoda del dormitorio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3090,7 +3090,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Pink house on Clovis Way: second shelf of the garage wall cabinet",
+          "location": "Casa rosa en Clovis Way: segundo estante del armario de pared del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3117,7 +3117,7 @@
           "regions": [
             "Shoeless Keys"
           ],
-          "location": "By the docks: on top of the stacked green lockers",
+          "location": "Junto a los muelles: encima de las taquillas verdes apiladas",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3147,7 +3147,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Vice Civic Center station, south platform: bench edge",
+          "location": "Estación Vice Civic Center, andén sur: borde del banco",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3177,7 +3177,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Blue apartment building on Longship Drive: ledge behind it",
+          "location": "Edificio de apartamentos azul en Longship Drive: cornisa detrás del edificio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Una fuente anterior la llamaba Blue",
@@ -3208,7 +3208,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Gellhorn Drive-In sign: highest catwalk",
+          "location": "Cartel de Gellhorn Drive-In: pasarela más alta",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3236,7 +3236,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Biker's brick house on Lakewood Way: garage counter",
+          "location": "Casa de ladrillo del motero en Lakewood Way: encimera del garaje",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3262,7 +3262,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Pollo Diablo rooftop: on the electrical box",
+          "location": "Azotea de Pollo Diablo: sobre la caja eléctrica",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3290,7 +3290,7 @@
           "regions": [
             "Breakwater Quarry"
           ],
-          "location": "Portable office in the middle of the quarry: on top of the filing cabinet",
+          "location": "Oficina portátil en medio de la cantera: encima del archivador",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3317,7 +3317,7 @@
             "Belville",
             "Watson Bay"
           ],
-          "location": "Yellow phone cabinet on the back wall of the Cellerica warehouse, east of Brilliant Cuts. Second copy: under the chair on a red-and-white mobile-home porch off Seabell Avenue, Watson Bay",
+          "location": "Armario telefónico amarillo en la pared trasera del almacén de Cellerica, al este de Brilliant Cuts. Segunda copia: debajo de la silla del porche de una casa móvil roja y blanca junto a Seabell Avenue, Watson Bay",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Dos sitios donde aparece; esto resuelve el conflicto anterior a cuatro bandas",
@@ -3341,13 +3341,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Yellow phone cabinet on the back wall of the Cellerica warehouse, east of Brilliant Cuts",
+              "location": "Armario telefónico amarillo en la pared trasera del almacén de Cellerica, al este de Brilliant Cuts",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "under the chair on a red-and-white mobile-home porch off Seabell Avenue, Watson Bay",
+              "location": "debajo de la silla del porche de una casa móvil roja y blanca cerca de Seabell Avenue, Watson Bay",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -3362,7 +3362,7 @@
           "regions": [
             "Vespucci Island"
           ],
-          "location": "Villa garage on Neptune Circle: plastic drawer unit",
+          "location": "Garaje de la villa en Neptune Circle: cajonera de plástico",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3391,7 +3391,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Garage on Mamey Circle: on the couch",
+          "location": "Garaje en Mamey Circle: sobre el sofá",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3417,8 +3417,8 @@
           "regions": [
             "Port Vice City"
           ],
-          "location": "Port VC Terminal E baggage room: on the large wooden table (passed during 'Doggie Bag', Chapter 5)",
-          "safeLocation": "Port VC Terminal E baggage room: on the large wooden table — you walk past it during a Chapter 5 story mission",
+          "location": "Sala de equipajes de la Terminal E de Port VC: sobre la mesa grande de madera (pasas por ahí durante 'Doggie Bag', capítulo 5)",
+          "safeLocation": "Sala de equipajes de la Terminal E de Port VC: sobre la mesa grande de madera (pasas por ahí durante una misión de la historia del capítulo 5)",
           "agreement": "three-plus",
           "note": "Cógela durante la misión; no está claro si se puede entrar después",
           "safeNote": null,
@@ -3451,7 +3451,7 @@
             "Downtown",
             "Key Lento"
           ],
-          "location": "Ground by the North Vice Avenue bus stop bench. Second copy: box in a garage in central Key Lento",
+          "location": "En el suelo junto al banco de la parada de autobús de North Vice Avenue. Segunda copia: caja en un garaje del centro de Key Lento",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Dos sitios donde aparece",
@@ -3472,13 +3472,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Ground by the North Vice Avenue bus stop bench",
+              "location": "Suelo junto al banco de la parada de autobús de North Vice Avenue",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "box in a garage in central Key Lento",
+              "location": "caja en un garaje del centro de Key Lento",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -3493,7 +3493,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Trailer on Spruce Lane: folder under the TV",
+          "location": "Tráiler en Spruce Lane: carpeta debajo de la tele",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3519,7 +3519,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "First house east of the beach (Ravella Drive): garage storage shelf",
+          "location": "Primera casa al este de la playa (Ravella Drive): estante de almacenaje del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3552,7 +3552,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Atlantis Hotel: end of the second-floor open walkway",
+          "location": "Atlantis Hotel: final del pasillo abierto de la segunda planta",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3579,7 +3579,7 @@
           "regions": [
             "Oldby Island"
           ],
-          "location": "Middle rooftop behind Sole Bros: under a chair",
+          "location": "Azotea del medio detrás de Sole Bros: debajo de una silla",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3607,7 +3607,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "White villa on Caravel Court: garage worktop",
+          "location": "Villa blanca en Caravel Court: encimera del garaje",
           "safeLocation": null,
           "agreement": "two",
           "note": "gtabase pone un Mario Rugama Navy Blue en un garaje de Waning Sands; está sin comprobar",
@@ -3633,7 +3633,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "Xero gas station on US-628: bench on the north side",
+          "location": "Gasolinera Xero en la US-628: banco del lado norte",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3661,7 +3661,7 @@
             "Emerald Springs",
             "Balsero"
           ],
-          "location": "Market entrance in Emerald Springs: desk beside the radio",
+          "location": "Entrada del mercado en Emerald Springs: escritorio junto a la radio",
           "safeLocation": null,
           "agreement": "conflict",
           "note": "CONFLICTO: theclick dice que está en la mesa este del Tisha-Wocka Flea Market, Balsero",
@@ -3688,7 +3688,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Hummingbird Park baseball stadium: upper catwalk above the bleachers (magazine under a chair)",
+          "location": "Estadio de béisbol de Hummingbird Park: pasarela superior sobre las gradas (revista debajo de una silla)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3722,7 +3722,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Wheeler Apartments: windowsill at the top lookout",
+          "location": "Wheeler Apartments: alféizar de la ventana en el mirador superior",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3758,7 +3758,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Apartments at Harborside Ave & Huevo St: under the couch on the 2nd-floor balcony by apartment 16",
+          "location": "Apartamentos en Harborside Ave y Huevo St: debajo del sofá del balcón de la 2.ª planta, junto al apartamento 16",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3785,7 +3785,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "LTD on Cicada Ave: employee break room (on the microwave)",
+          "location": "LTD en Cicada Ave: sala de descanso de los empleados (sobre el microondas)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Una fuente anterior la llamaba Blue",
@@ -3814,7 +3814,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "Mirimar Drive apartments west of Jack of Hearts: closet of apartment 204, top floor",
+          "location": "Apartamentos de Mirimar Drive al oeste de Jack of Hearts: armario del apartamento 204, última planta",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3843,7 +3843,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Vice Seven Condominiums on SW 4th St: top parking deck, ledge by the kiosk",
+          "location": "Vice Seven Condominiums en SW 4th St: último nivel del estacionamiento, cornisa junto a la caseta",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3870,7 +3870,7 @@
             "Waning Sands",
             "Key Lento"
           ],
-          "location": "Tan waterfront house on Catalan Blvd: L-shaped couch on the upper rear balcony. Second copy: box in the building south of The Rusty Anchor, Key Lento",
+          "location": "Casa beige frente al agua en Catalan Blvd: sofá en forma de L del balcón trasero superior. Segunda copia: caja en el edificio al sur de The Rusty Anchor, Key Lento",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Dos sitios donde aparece",
@@ -3890,13 +3890,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Tan waterfront house on Catalan Blvd: L-shaped couch on the upper rear balcony",
+              "location": "Casa color canela frente al agua en Catalan Blvd: sofá en L del balcón trasero superior",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "box in the building south of The Rusty Anchor, Key Lento",
+              "location": "caja en el edificio al sur de The Rusty Anchor, Key Lento",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -3911,7 +3911,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "SW 7th Ave: shelf in the easternmost storage container",
+          "location": "SW 7th Ave: estante del contenedor de almacenaje más al este",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3938,7 +3938,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Buck's Jewelry & Pawn: storeroom shelf",
+          "location": "Buck's Jewelry & Pawn: estante del almacén",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -3969,7 +3969,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Commercial rooftop on Thompson Ave: under the folding chair by the roof door",
+          "location": "Azotea comercial en Thompson Ave: debajo de la silla plegable junto a la puerta de la azotea",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -3997,7 +3997,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "North Belville basketball courts: bottom seat of the southernmost bleachers",
+          "location": "Canchas de baloncesto del norte de Belville: asiento inferior de las gradas más al sur",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4023,7 +4023,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Blue-and-white house on Northbrook Drive: side of the kitchen fridge",
+          "location": "Casa azul y blanca en Northbrook Drive: lateral de la nevera de la cocina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4049,7 +4049,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Imperial Plaza on NW 9th Ave, 3rd floor, 4th apartment: shelf by the TV",
+          "location": "Imperial Plaza en NW 9th Ave, 3.ª planta, 4.º apartamento: estante junto a la tele",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4077,7 +4077,7 @@
           "regions": [
             "Leaf Links"
           ],
-          "location": "Mansion on Delamore Drive facing Leaf Links: under the folding chair by the court",
+          "location": "Mansión en Delamore Drive frente a Leaf Links: debajo de la silla plegable junto a la pista",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4103,7 +4103,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Villa on the north-west Capri peninsula: countertop in the detached home gym",
+          "location": "Villa en la península del noroeste de Capri: encimera del gimnasio casero independiente",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4129,7 +4129,7 @@
           "regions": [
             "Vespucci Island"
           ],
-          "location": "Yellow waterfront mansion on the east coast: pool table in the garage",
+          "location": "Mansión amarilla frente al agua en la costa este: mesa de billar del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4157,7 +4157,7 @@
           "regions": [
             "Riquezas Keys"
           ],
-          "location": "Tower on the west coast of the southernmost island: under the blue chair",
+          "location": "Torre en la costa oeste de la isla más al sur: debajo de la silla azul",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4193,7 +4193,7 @@
           "regions": [
             "Tequesta Retreat"
           ],
-          "location": "Lotus Two roundabout on Bayside Dr: gazebo patio table",
+          "location": "Rotonda de Lotus Two en Bayside Dr: mesa de patio del cenador",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4219,7 +4219,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Small court behind the Crastenburg Key Lento Resort: by the white backpack",
+          "location": "Pista pequeña detrás del Crastenburg Key Lento Resort: junto a la mochila blanca",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4250,7 +4250,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Tan villa on Clovis Way (west of Volcano Coffee Co): counter in the garage home gym",
+          "location": "Villa beige en Clovis Way (al oeste de Volcano Coffee Co): encimera del gimnasio casero del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4279,7 +4279,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "El Lado Soleado Condominiums, east of Fast Cash: upstairs flat",
+          "location": "El Lado Soleado Condominiums, al este de Fast Cash: apartamento del piso de arriba",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4307,7 +4307,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "South tip of the eastern island: stone ledge by the water",
+          "location": "Punta sur de la isla del este: cornisa de piedra junto al agua",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4333,7 +4333,7 @@
           "regions": [
             "Penmarch Isle"
           ],
-          "location": "St. Vitus Medical Center, Hawthorne Wing back entrance: on a chair",
+          "location": "St. Vitus Medical Center, entrada trasera del Hawthorne Wing: sobre una silla",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4359,7 +4359,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "Lock 'N' Store under the I-97 bridge: shelf in unit 10",
+          "location": "Lock 'N' Store bajo el puente de la I-97: estante de la unidad 10",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Antes se describía como un garaje lleno de cajas de zapatillas",
@@ -4386,7 +4386,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Xero on SW 3rd Ave: back-office desk by the purple-screen computer",
+          "location": "Xero en SW 3rd Ave: escritorio de la oficina trasera junto a la computadora de pantalla morada",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4412,7 +4412,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Longship Drive by the Yellow Jack bar: electrical box on a platform over the water",
+          "location": "Longship Drive junto al bar Yellow Jack: caja eléctrica en una plataforma sobre el agua",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4452,7 +4452,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Yellow apartment complex near Mirimar Dr, east of Drip Drops: apt 16, 3rd floor, bookcase by the door",
+          "location": "Complejo de apartamentos amarillo cerca de Mirimar Dr, al este de Drip Drops: apartamento 16, 3.ª planta, estantería junto a la puerta",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4480,7 +4480,7 @@
           "regions": [
             "Oldby Island"
           ],
-          "location": "Ajax Gym on Vickery Drive: corkboard in the staff corridor behind the treadmills",
+          "location": "Ajax Gym en Vickery Drive: tablón de corcho en el pasillo del personal, detrás de las cintas de correr",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la llaman Red",
@@ -4508,7 +4508,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Villa with the U-shaped driveway off Emory Ave: top of the front steps",
+          "location": "Villa con la entrada en forma de U junto a Emory Ave: en lo alto de los escalones delanteros",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4535,7 +4535,7 @@
           "regions": [
             "Washington Beach"
           ],
-          "location": "North-east lifeguard building: on the counter",
+          "location": "Edificio de socorristas del noreste: sobre el mostrador",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4561,7 +4561,7 @@
           "regions": [
             "Gloriana Key"
           ],
-          "location": "South beach lifeguard station: desk beside the laptop",
+          "location": "Puesto de socorristas de la playa sur: escritorio junto al portátil",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4590,7 +4590,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Priscilla Kenedy Field on Discovery St: top seat of the north bleachers",
+          "location": "Priscilla Kenedy Field en Discovery St: asiento superior de las gradas norte",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4616,7 +4616,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "Cappa Appliance on NE 4th Ave: under a chair by the roof door",
+          "location": "Cappa Appliance en NE 4th Ave: debajo de una silla junto a la puerta de la azotea",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4644,7 +4644,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Billboard at NW 9th St & NW 5th St: corner of the catwalk",
+          "location": "Valla publicitaria en NW 9th St y NW 5th St: esquina de la pasarela",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "gtabase lo llama el cartel de Alpha Sports",
@@ -4673,7 +4673,7 @@
           "regions": [
             "Bobcat Key"
           ],
-          "location": "Perry's food truck at the Loggerhead Rd beach lot: ledge under the serving window",
+          "location": "Food truck de Perry's en el estacionamiento de la playa de Loggerhead Rd: repisa bajo la ventanilla de servicio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4701,7 +4701,7 @@
           "regions": [
             "Port Vice City"
           ],
-          "location": "Fire Rescue Station No. 35: top of the uniform shelving in the staff hallway",
+          "location": "Fire Rescue Station No. 35: encima de las estanterías de uniformes en el pasillo del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4727,7 +4727,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "247 at Emory Ave & US-82: corkboard in the back storage room",
+          "location": "247 en Emory Ave y la US-82: tablón de corcho en el almacén del fondo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4757,7 +4757,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Red-and-white apartments on Spirea Lane: under the rear stairs between landings",
+          "location": "Apartamentos rojos y blancos en Spirea Lane: debajo de la escalera trasera, entre los rellanos",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4783,7 +4783,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Jackals football field off US-183: top row of the east bleachers",
+          "location": "Campo de fútbol americano de los Jackals junto a la US-183: fila superior de las gradas este",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4810,7 +4810,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "White waterfront house on Sunset Dr: shelf under the TV",
+          "location": "Casa blanca frente al agua en Sunset Dr: estante debajo de la tele",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4842,7 +4842,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Pond off El Joven Blvd: under the bench on the north-west side",
+          "location": "Estanque junto a El Joven Blvd: debajo del banco del lado noroeste",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4872,7 +4872,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "House on Mamey Circle: on the covered hot tub on the back patio",
+          "location": "Casa en Mamey Circle: sobre el jacuzzi cubierto del patio trasero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4898,7 +4898,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Greenwood Tower South: under the chair by the rear first-level balcony door",
+          "location": "Greenwood Tower South: debajo de la silla junto a la puerta del balcón trasero del primer nivel",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4926,7 +4926,7 @@
           "regions": [
             "Catalan Key"
           ],
-          "location": "White mansion near Ocean Sound Rd, gated community: garage workbench",
+          "location": "Mansión blanca cerca de Ocean Sound Rd, en una urbanización cerrada: banco de trabajo del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -4955,7 +4955,7 @@
             "Crosstown",
             "La Perle"
           ],
-          "location": "Brown-and-tan camper under the I-97 bridge: safe on the bedroom dresser",
+          "location": "Autocaravana marrón y beige bajo el puente de la I-97: caja fuerte sobre la cómoda del dormitorio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -4983,7 +4983,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Stone Hills Sawmill on Forest Mill Road: ladder up to the office, desk corner",
+          "location": "Stone Hills Sawmill en Forest Mill Road: escalera hasta la oficina, esquina del escritorio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5013,7 +5013,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Partytown U.S.A. liquor store: stone railing on the rear 2nd-floor patio",
+          "location": "Licorería Partytown U.S.A.: barandilla de piedra del patio trasero de la 2.ª planta",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5039,7 +5039,7 @@
           "regions": [
             "Grayson"
           ],
-          "location": "Churchyard near SR-45: leaning on an unmarked headstone",
+          "location": "Cementerio de la iglesia cerca de la SR-45: apoyada en una lápida sin nombre",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5065,7 +5065,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Bitehouse on Longship Dr: ledge by the glass enclosure on the tallest tower",
+          "location": "Bitehouse en Longship Dr: cornisa junto al recinto de cristal de la torre más alta",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5098,7 +5098,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Big blue farmhouse near US-183: top of the front porch railing",
+          "location": "Gran casa de campo azul cerca de la US-183: en lo alto de la barandilla del porche delantero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5132,7 +5132,7 @@
           "regions": [
             "Frogswater"
           ],
-          "location": "Farmhouse off US-70: workbench in the barn-style garage",
+          "location": "Casa de campo junto a la US-70: banco de trabajo del garaje de estilo granero",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5162,7 +5162,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Sunrise Motel: safe in the south garage",
+          "location": "Sunrise Motel: caja fuerte del garaje sur",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5190,7 +5190,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Airport terminals: folder on the table behind Lost & Found",
+          "location": "Terminales del aeropuerto: carpeta sobre la mesa detrás de Lost & Found",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5216,7 +5216,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Aurora Theaters / mall with Nola: railing on the rooftop tower",
+          "location": "Aurora Theaters / centro comercial con Nola: barandilla de la torre de la azotea",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5245,7 +5245,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Park baseball field: western dugout, by the gym bag",
+          "location": "Campo de béisbol del parque: banquillo oeste, junto a la bolsa de deporte",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5272,7 +5272,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Yellow apartments on NW 9th St: under the lawn chair on the roof",
+          "location": "Apartamentos amarillos en NW 9th St: debajo de la tumbona de la azotea",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5301,7 +5301,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Mail warehouse in south Balsero: desk at the entrance",
+          "location": "Almacén de correos en el sur de Balsero: escritorio de la entrada",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5327,7 +5327,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Westernmost house of the northern row (west of Andy's): garage counter (break in)",
+          "location": "Casa más al oeste de la hilera norte (al oeste de Andy's): encimera del garaje (hay que entrar a la fuerza)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5357,7 +5357,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Mansion on Coconut Cove Court: upstairs dresser by the stairs",
+          "location": "Mansión en Coconut Cove Court: cómoda del piso de arriba junto a las escaleras",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5385,7 +5385,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Mansion on Catalan Blvd: garage corner counter",
+          "location": "Mansión en Catalan Blvd: encimera de la esquina del garaje",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5411,7 +5411,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Yellow apartments on Galerina Street: end of the balcony railing",
+          "location": "Apartamentos amarillos en Galerina Street: final de la barandilla del balcón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5437,7 +5437,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Blue shelter rec area: holder beside the chessboard",
+          "location": "Zona recreativa del refugio azul: soporte junto al tablero de ajedrez",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5463,7 +5463,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Sloppy Joe's Steakhouse rooftop: by the door",
+          "location": "Azotea de Sloppy Joe's Steakhouse: junto a la puerta",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5491,7 +5491,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Riverside house on the north island: table in the rear bedroom",
+          "location": "Casa junto al río en la isla norte: mesa del dormitorio trasero",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5523,7 +5523,7 @@
           "regions": [
             "Moreau"
           ],
-          "location": "State park ranger station: stone railing on the patio",
+          "location": "Puesto de guardabosques del parque estatal: barandilla de piedra del patio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5549,7 +5549,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "North Tequesta train station: west platform bench",
+          "location": "Estación de tren de North Tequesta: banco del andén oeste",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5578,7 +5578,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Wooden house on Seabell Ave: patio bench by the garden gnome",
+          "location": "Casa de madera en Seabell Ave: banco del patio junto al gnomo de jardín",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "gta6heists la llama Blue",
@@ -5608,7 +5608,7 @@
           "regions": [
             "Grassrivers"
           ],
-          "location": "Radio tower by the sheriff's office: on the electrical box",
+          "location": "Torre de radio junto a la oficina del sheriff: sobre la caja eléctrica",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5636,7 +5636,7 @@
           "regions": [
             "Washington Beach"
           ],
-          "location": "Closed Sandy Snacks kiosk: on the ledge",
+          "location": "Quiosco cerrado de Sandy Snacks: sobre la repisa",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5662,7 +5662,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Pink house east of Belville: between the beach chairs behind the pool house",
+          "location": "Casa rosa al este de Belville: entre las sillas de playa detrás de la caseta de la piscina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5688,7 +5688,7 @@
           "regions": [
             "Grassrivers"
           ],
-          "location": "Border/train station in North Mariana: on the ground by the bench and red bag",
+          "location": "Estación fronteriza/de tren en North Mariana: en el suelo junto al banco y la bolsa roja",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5714,7 +5714,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Ranch on Tallaloko Lake Road: wood stack inside the shipping container",
+          "location": "Rancho en Tallaloko Lake Road: pila de madera dentro del contenedor de transporte",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -5741,7 +5741,7 @@
             "Port Gellhorn",
             "Ambrosia"
           ],
-          "location": "Starlet Motel kitchen fridge (before 'Checking Out', Ch 2). Second copy reported: bench edge in a baseball dugout in west Ambrosia",
+          "location": "Nevera de la cocina del Starlet Motel (antes de 'Checking Out', capítulo 2). Segunda copia reportada: borde del banco en un banquillo de béisbol del oeste de Ambrosia",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "El sitio alternativo de Ambrosia está reportado pero sin confirmar; cógela en el motel para ir sobre seguro",
@@ -5769,13 +5769,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Starlet Motel kitchen fridge (before 'Checking Out', Ch 2)",
+              "location": "Nevera de la cocina del Starlet Motel (antes de 'Checking Out', capítulo 2)",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "bench edge in a baseball dugout in west Ambrosia",
+              "location": "borde del banco de un banquillo de béisbol en el oeste de Ambrosia",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -5790,7 +5790,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Hamlet Car Wash on Vine Street: side of the staff-room fridge",
+          "location": "Hamlet Car Wash en Vine Street: lateral de la nevera de la sala del personal",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Esto resuelve el conflicto: el informe del trailer sobre las vías está mal",
@@ -5829,7 +5829,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Colonel Crystal Recreation Center on Willow Ave: top row of the north bleachers",
+          "location": "Colonel Crystal Recreation Center en Willow Ave: fila superior de las gradas norte",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -5854,7 +5854,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Mobile home on Blue Meadowlark Road: on the fridge",
+          "location": "Casa móvil en Blue Meadowlark Road: sobre la nevera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -5879,7 +5879,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Waterfront villa on Flamingo Parkway, NW end of the Vinewood Beach strip: garage counter",
+          "location": "Villa frente al agua en Flamingo Parkway, extremo noroeste de la franja de Vinewood Beach: encimera del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -5906,7 +5906,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Payday Loans building on NW 4th Ave: roof edge by the ladder",
+          "location": "Edificio de Payday Loans en NW 4th Ave: borde del tejado junto a la escalera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -5933,7 +5933,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Yellow-and-teal apartments on Grape Street: balcony railing",
+          "location": "Apartamentos amarillos y verde azulado en Grape Street: barandilla del balcón",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -5958,7 +5958,7 @@
           "regions": [
             "Washington Beach"
           ],
-          "location": "Avast Apartments: cabinet in the rooftop courtyard",
+          "location": "Avast Apartments: armario del patio de la azotea",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -5985,7 +5985,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "I-97 billboard: on the service walkway",
+          "location": "Valla publicitaria de la I-97: sobre la pasarela de servicio",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6012,7 +6012,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "White house on NW 3rd Ave: upstairs balcony",
+          "location": "Casa blanca en NW 3rd Ave: balcón del piso de arriba",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6037,7 +6037,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "North station platform: on a bench",
+          "location": "Andén de la estación norte: sobre un banco",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6064,7 +6064,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Red-and-white apartments on Northbrook Drive: on the washing machine under the stairs",
+          "location": "Apartamentos rojos y blancos en Northbrook Drive: sobre la lavadora, debajo de las escaleras",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6089,7 +6089,7 @@
           "regions": [
             "Lake Tallaloko"
           ],
-          "location": "Grey house on the east shore: base of the basketball hoop",
+          "location": "Casa gris en la orilla este: base de la canasta de baloncesto",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6115,7 +6115,7 @@
             "Tequesta",
             "Downtown"
           ],
-          "location": "Catalan Boulevard canal bridge: desk in the control room",
+          "location": "Puente del canal de Catalan Boulevard: escritorio de la sala de control",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6140,7 +6140,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Kenton's Island Dreams on Dolphin Drive: barrel by the porch entrance",
+          "location": "Kenton's Island Dreams en Dolphin Drive: barril junto a la entrada del porche",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6172,7 +6172,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Villa on Mamey Circle: garage counter",
+          "location": "Villa en Mamey Circle: encimera del garaje",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6197,7 +6197,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Green house on Seabell Ave: covered outdoor cabinet",
+          "location": "Casa verde en Seabell Ave: armario exterior cubierto",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6227,7 +6227,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Pink house on SW 12th Street: rear patio railing",
+          "location": "Casa rosa en SW 12th Street: barandilla del patio trasero",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6252,7 +6252,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Yellow apartment block on NW 5th Street: desk on the ground floor",
+          "location": "Bloque de apartamentos amarillo en NW 5th Street: escritorio de la planta baja",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6277,7 +6277,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Red-and-beige riverside camper off I-297: safe on the mini fridge",
+          "location": "Autocaravana roja y beige junto al río, cerca de la I-297: caja fuerte sobre la mini nevera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6304,7 +6304,7 @@
           "regions": [
             "Emerald Springs"
           ],
-          "location": "Swamp house: safe on a crate",
+          "location": "Casa del pantano: caja fuerte sobre una caja de madera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6331,7 +6331,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Big Day Motel on US-35, room 115: safe (the man in the bathtub gives the combination; reported 4242)",
+          "location": "Big Day Motel en la US-35, habitación 115: caja fuerte (el hombre de la bañera te da la combinación; según se informa, 4242)",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6358,7 +6358,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Yellow-and-white mobile home on Peach Palm Drive: bedside table (near an ammo box)",
+          "location": "Casa móvil amarilla y blanca en Peach Palm Drive: mesita de noche (cerca de una caja de munición)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6389,7 +6389,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Locked storage unit behind Tropical Thrift on Del Rio Blvd: back shelf",
+          "location": "Trastero cerrado con llave detrás de Tropical Thrift en Del Rio Blvd: estante del fondo",
           "safeLocation": null,
           "agreement": "one",
           "note": "Fuente más antigua: un edificio cerrado al noroeste de Aunt Zola's Soul Food; puede que sea el mismo sitio",
@@ -6414,7 +6414,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Aguilar Apartments: upper roof ledge on the east tower",
+          "location": "Aguilar Apartments: cornisa del tejado superior de la torre este",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -6441,7 +6441,7 @@
           "regions": [
             "Decor District"
           ],
-          "location": "Brock's Antiques: clipboard on the staff-room wall",
+          "location": "Brock's Antiques: portapapeles en la pared de la sala del personal",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas: una oficina en un edificio vacío al oeste de Roval Jewelry; la misma zona",
@@ -6476,7 +6476,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Copperheads field on Reservoir St: pavilion windowsill",
+          "location": "Campo de los Copperheads en Reservoir St: alféizar de la ventana del pabellón",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6503,7 +6503,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Green-and-white mobile home off Gellhorn Ave: side of the fridge",
+          "location": "Casa móvil verde y blanca junto a Gellhorn Ave: lateral de la nevera",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6531,7 +6531,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Skeeter's bar: patio railing",
+          "location": "Bar Skeeter's: barandilla del patio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6557,7 +6557,7 @@
           "regions": [
             "Washington Beach"
           ],
-          "location": "Cubera Lane apartments: rear 2nd-floor balcony corner",
+          "location": "Apartamentos de Cubera Lane: esquina del balcón trasero de la 2.ª planta",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6583,7 +6583,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Outdoor beach gym: locker in the shipping container",
+          "location": "Gimnasio de playa al aire libre: taquilla dentro del contenedor",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6609,7 +6609,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Hoarder's house on Kingston Road: bedroom floor",
+          "location": "Casa del acaparador en Kingston Road: suelo del dormitorio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6641,7 +6641,7 @@
           "regions": [
             "Cottonmouth Lake"
           ],
-          "location": "Island SW of Cottonmouth Lake: camper safe on the mini fridge, code 44017 (from the postcards)",
+          "location": "Isla al suroeste de Cottonmouth Lake: caja fuerte de la autocaravana, sobre la mininevera; código 44017 (sacado de las postales)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6675,7 +6675,7 @@
           "regions": [
             "Casanova Island"
           ],
-          "location": "White mansion on north Casanova Island (Rialto Causeway): TV stand in the upstairs gym",
+          "location": "Mansión blanca en el norte de Casanova Island (Rialto Causeway): mueble del televisor en el gimnasio de arriba",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6703,7 +6703,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Light-blue apartments at Atlantic Ave & Viola St: rooftop, by the gym bag",
+          "location": "Apartamentos azul claro en Atlantic Ave con Viola St: azotea, junto a la bolsa de deporte",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6731,7 +6731,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Party house on north Dolphin Drive (by the Corsair Key bridge): on the bathroom toilet",
+          "location": "Casa de fiestas en el norte de Dolphin Drive (junto al puente de Corsair Key): sobre el inodoro del baño",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "El dato anterior del teclado de garaje 092319 se refiere a un coche de la misma casa",
@@ -6760,7 +6760,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Vice City Parking garage on SW 7th Ave: holder at the chess table",
+          "location": "Garaje de Vice City Parking en SW 7th Ave: soporte en la mesa de ajedrez",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "gta6heists la llama Red",
@@ -6790,7 +6790,7 @@
           "regions": [
             "Southwind"
           ],
-          "location": "Over-water house on Cangrejo St: under the TV stand",
+          "location": "Casa sobre el agua en Cangrejo St: debajo del mueble del televisor",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6820,7 +6820,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Villa on Flamingo Pkwy east of Pay 'n' Spray: back-wall garage shelf",
+          "location": "Villa en Flamingo Pkwy, al este de Pay 'n' Spray: estante de la pared del fondo del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -6847,7 +6847,7 @@
           "regions": [
             "Bluegrass"
           ],
-          "location": "Farm shed on Farmers Walk: under the folding chair",
+          "location": "Cobertizo de granja en Farmers Walk: debajo de la silla plegable",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6873,7 +6873,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Fenestra Plaza rooftop under the helipad: magazine by the roof door",
+          "location": "Azotea de Fenestra Plaza, bajo el helipuerto: revista junto a la puerta de la azotea",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6901,7 +6901,7 @@
           "regions": [
             "Manifest Canyon"
           ],
-          "location": "Farmer Scrumpy's orchard: crate in the back room",
+          "location": "Huerto de Farmer Scrumpy's: caja en el cuarto trasero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6927,7 +6927,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Red mobile home on NW 22nd Place: middle shelf of the bookcase",
+          "location": "Casa móvil roja en NW 22nd Place: estante del medio de la estantería",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6953,7 +6953,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Hummingbird Park Pool: base of the palm tree",
+          "location": "Piscina de Hummingbird Park: al pie de la palmera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -6979,7 +6979,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "Millport train station: between the bench and the payphone",
+          "location": "Estación de tren de Millport: entre el banco y el teléfono público",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7005,7 +7005,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Vice Seven Condominiums gym: bench in the south locker room",
+          "location": "Gimnasio de Vice Seven Condominiums: banco del vestuario sur",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la llaman Red",
@@ -7032,7 +7032,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Rialto Causeway apartments: table in the back room of flat 21",
+          "location": "Apartamentos de Rialto Causeway: mesa del cuarto trasero del apartamento 21",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7058,7 +7058,7 @@
           "regions": [
             "Grayson"
           ],
-          "location": "Stick's Bar deck: magazine by the side door",
+          "location": "Terraza de Stick's Bar: revista junto a la puerta lateral",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7084,7 +7084,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Farmhouse off I-297: detached garage counter",
+          "location": "Casa de campo cerca de la I-297: encimera del garaje independiente",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7110,7 +7110,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Pavilion on the north shore of the eastern island: stone railing behind it",
+          "location": "Pabellón en la orilla norte de la isla oriental: barandilla de piedra detrás de él",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7145,7 +7145,7 @@
           "regions": [
             "West Ambrosia"
           ],
-          "location": "On a black sofa in the back yard behind a green-and-white trailer",
+          "location": "Sobre un sofá negro en el patio trasero, detrás de un tráiler verde y blanco",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7172,7 +7172,7 @@
           "regions": [
             "Manifest Canyon"
           ],
-          "location": "Floor of the red-tarp treehouse in south Manifest Canyon, next to a pile of magazines",
+          "location": "Suelo de la casa del árbol con lona roja en el sur de Manifest Canyon, junto a un montón de revistas",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7199,7 +7199,7 @@
           "regions": [
             "Breakwater Quarry"
           ],
-          "location": "Inside the disused railway boxcar in the south corner of Breakwater Quarry",
+          "location": "Dentro del vagón de carga abandonado en la esquina sur de Breakwater Quarry",
           "safeLocation": null,
           "agreement": "two",
           "note": "Una fuente hablaba de un trailer sobre las vías, en North Mariana County",
@@ -7228,7 +7228,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Wooden bleachers beside the backyard wrestling ring behind the green-and-white house on Grisette Avenue",
+          "location": "Gradas de madera junto al ring de lucha del patio trasero, detrás de la casa verde y blanca de Grisette Avenue",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "En el mismo sitio que la Luchador Mask. El informe anterior de un garaje al noroeste de Xero Food Mart no lo respalda ninguna guía completa",
@@ -7257,7 +7257,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Front porch of the riverside Boulder Cabin, next to a backpack",
+          "location": "Porche delantero de Boulder Cabin, a orillas del río, junto a una mochila",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7284,7 +7284,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "North island of Watson Bay: under the red stilt house, beside a punching bag",
+          "location": "Isla norte de Watson Bay: debajo de la casa roja sobre pilotes, junto a un saco de boxeo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Una fuente la situaba en una cabina de teléfono de la Badger R&D Tower, en Key Lento; las guías completas no lo respaldan",
@@ -7317,7 +7317,7 @@
             "Grayson",
             "Grassrivers"
           ],
-          "location": "Yellow box on the back deck of a house just north of Pay 'n' Spray - Grayson. Second copy: inside the mouth of a headless alligator in a shack NE of the Manatee Motel, Grassrivers",
+          "location": "Caja amarilla en la terraza trasera de una casa justo al norte de Pay 'n' Spray (Grayson). Segunda copia: dentro de la boca de un caimán sin cabeza en una choza al noreste del Manatee Motel, Grassrivers",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Dos sitios donde aparece; vale cualquiera de los dos",
@@ -7340,13 +7340,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Yellow box on the back deck of a house just north of Pay 'n' Spray - Grayson",
+              "location": "Caja amarilla en la terraza trasera de una casa justo al norte de Pay 'n' Spray, Grayson",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "inside the mouth of a headless alligator in a shack NE of the Manatee Motel, Grassrivers",
+              "location": "dentro de la boca de un caimán sin cabeza en una choza al noreste del Manatee Motel, Grassrivers",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -7361,7 +7361,7 @@
           "regions": [
             "Gloriana Key"
           ],
-          "location": "Abandoned stadium: on the ledge/canopy above the waterside bleachers, beside garden gnomes (ladder up to the roof)",
+          "location": "Estadio abandonado: en la cornisa/marquesina sobre las gradas junto al agua, al lado de unos gnomos de jardín (escalera hasta el tejado)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7392,7 +7392,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Corner of the roof ledge above the entrance of Harper Simmons Legal Services",
+          "location": "Esquina de la cornisa del tejado sobre la entrada de Harper Simmons Legal Services",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7421,7 +7421,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Northwest Watson Bay: on a ledge under the waterfront crane, near a ladder",
+          "location": "Noroeste de Watson Bay: en una cornisa bajo la grúa del muelle, cerca de una escalera",
           "safeLocation": null,
           "agreement": "two",
           "note": "Una fuente hablaba de una torre oxidada",
@@ -7452,7 +7452,7 @@
           "regions": [
             "Southwest Lummox County"
           ],
-          "location": "Dresser beside the bed in a red-and-grey mobile home along SR-73",
+          "location": "Cómoda junto a la cama en una casa móvil roja y gris a lo largo de la SR-73",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7478,7 +7478,7 @@
           "regions": [
             "Wild Hog Point"
           ],
-          "location": "Side table between two chairs in the living room of the beach trailer",
+          "location": "Mesita entre dos sillas en el salón del tráiler de la playa",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7512,7 +7512,7 @@
           "regions": [
             "Sandbars"
           ],
-          "location": "Northernmost Sandbars island: ledge by the Blue Shell Oyster Farms kiosk on the pier",
+          "location": "Isla más al norte de Sandbars: cornisa junto al quiosco de Blue Shell Oyster Farms en el muelle",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7542,7 +7542,7 @@
           "regions": [
             "Catalan Island"
           ],
-          "location": "Mansion in the centre of the island: roof railing",
+          "location": "Mansión en el centro de la isla: barandilla de la azotea",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7571,7 +7571,7 @@
           "regions": [
             "Big Pine"
           ],
-          "location": "Walled electrical area behind the Dome Depot buildings: under a chair",
+          "location": "Zona eléctrica vallada detrás de los edificios de Dome Depot: debajo de una silla",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7597,7 +7597,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Alley behind Ciao Mangione! on Harborside Ave: ledge at the top of the stairs",
+          "location": "Callejón detrás de Ciao Mangione! en Harborside Ave: cornisa en lo alto de las escaleras",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7623,7 +7623,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Cell tower above the burning fields in west Belville: top platform, by a fallen chair",
+          "location": "Torre de telefonía sobre los campos en llamas del oeste de Belville: plataforma superior, junto a una silla caída",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7652,7 +7652,7 @@
           "regions": [
             "Riquezas Keys"
           ],
-          "location": "Tiny island in the north Riquezas Keys: on the sand by the lone chair",
+          "location": "Islote en el norte de Riquezas Keys: en la arena junto a la silla solitaria",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7685,7 +7685,7 @@
           "regions": [
             "Bluegrass"
           ],
-          "location": "Abandoned house on Farmers Walk: storage cabinet in the barn-style garage",
+          "location": "Casa abandonada en Farmers Walk: armario de almacenaje en el garaje de estilo granero",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuente más antigua: garaje pequeño al noroeste de South Vice-Dale County; probablemente mal",
@@ -7712,7 +7712,7 @@
           "regions": [
             "Washington Beach"
           ],
-          "location": "247/Xero on Atlantic Avenue: staff-room mattress",
+          "location": "247/Xero en Atlantic Avenue: colchón de la sala del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7738,7 +7738,7 @@
           "regions": [
             "North Mariana County"
           ],
-          "location": "Small building on the NW 3rd Ave lot: ledge at the entrance",
+          "location": "Edificio pequeño en el solar de NW 3rd Ave: cornisa de la entrada",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7764,7 +7764,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "Empty tank on Chestnut Drive: on the metal latch inside",
+          "location": "Tanque vacío en Chestnut Drive: sobre el pestillo metálico del interior",
           "safeLocation": null,
           "agreement": "two",
           "note": "Cómo se entra al tanque no está del todo confirmado",
@@ -7791,7 +7791,7 @@
             "Decor District",
             "Salton"
           ],
-          "location": "Neon garage full of robots NE of Stockyard Speedshop: back table",
+          "location": "Garaje de neón lleno de robots al noreste de Stockyard Speedshop: mesa del fondo",
           "safeLocation": null,
           "agreement": "conflict",
           "note": "CONFLICTO: showgamer dice que está bajo la mano de un maniquí, sobre un cubo de basura a la puerta de una tienda en el este de Salton (theclick pone Salton como alternativa menos segura)",
@@ -7817,7 +7817,7 @@
           "regions": [
             "North Kelly County"
           ],
-          "location": "Big red barn on SR-27 (SE of Bunch Farms): bathroom floor",
+          "location": "Gran granero rojo en la SR-27 (al sureste de Bunch Farms): suelo del baño",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7845,7 +7845,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "South Vice Avenue bridge control tower: inside a magazine",
+          "location": "Torre de control del puente de South Vice Avenue: dentro de una revista",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7873,7 +7873,7 @@
           "regions": [
             "Manifest Canyon"
           ],
-          "location": "Three Needles men's restroom, NE canyon by the eastbound bridge",
+          "location": "Baño de hombres de Three Needles, en el cañón del noreste junto al puente en dirección este",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7901,7 +7901,7 @@
           "regions": [
             "Moreau"
           ],
-          "location": "Rundown house by MacAlister Gold Mine: on the workbench",
+          "location": "Casa en ruinas junto a MacAlister Gold Mine: sobre el banco de trabajo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7929,7 +7929,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Island SE of Key Lento: sand by the chair and tent",
+          "location": "Isla al sureste de Key Lento: en la arena junto a la silla y la tienda de campaña",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -7963,7 +7963,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Woodland campsite off Forest Mill Road: on the sleeping bag",
+          "location": "Campamento en el bosque junto a Forest Mill Road: sobre el saco de dormir",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -7989,7 +7989,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Water tower in south-east Capri: on top",
+          "location": "Torre de agua en el sureste de Capri: en lo alto",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8017,7 +8017,7 @@
           "regions": [
             "Bonanza"
           ],
-          "location": "End of the concrete dock SW of Bonanza: on the mooring fitting",
+          "location": "Final del muelle de hormigón al suroeste de Bonanza: sobre la bita de amarre",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8045,7 +8045,7 @@
             "Crosstown",
             "Ocean Beach"
           ],
-          "location": "Big House Storage rooftop: phone box by the stairwell door. Second copy: lower centre roof/terrace of Harmony Plaza, south Ocean Beach",
+          "location": "Azotea de Big House Storage: caja telefónica junto a la puerta de la escalera. Segunda copia: tejado/terraza central inferior de Harmony Plaza, en el sur de Ocean Beach",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Dos sitios donde aparece",
@@ -8067,13 +8067,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Big House Storage rooftop: phone box by the stairwell door",
+              "location": "Azotea de Big House Storage: cabina telefónica junto a la puerta de la escalera",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "lower centre roof/terrace of Harmony Plaza, south Ocean Beach",
+              "location": "terraza/tejado central inferior de Harmony Plaza, sur de Ocean Beach",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -8088,7 +8088,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Farmhouse on Sycamore Avenue: nightstand in the basement bedroom",
+          "location": "Casa de campo en Sycamore Avenue: mesita de noche del dormitorio del sótano",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8114,7 +8114,7 @@
           "regions": [
             "Grassrivers"
           ],
-          "location": "Roadside stone tower in central Grassrivers: small ledge (use nearby terrain if the ladder is broken)",
+          "location": "Torre de piedra junto a la carretera en el centro de Grassrivers: repisa pequeña (usa el terreno cercano si la escalera está rota)",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8142,7 +8142,7 @@
           "regions": [
             "Moreau"
           ],
-          "location": "MacAlister mine area: trunk of the crushed car",
+          "location": "Zona de la mina MacAlister: maletero del coche aplastado",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8168,7 +8168,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Velvet Palm motel: under the pink chair by reception",
+          "location": "Motel Velvet Palm: debajo de la silla rosa junto a la recepción",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8202,7 +8202,7 @@
           "regions": [
             "South Leonard County"
           ],
-          "location": "Agricore mining tower: under a chair on the landing outside the door at the top of the stairs. Also reported: yellow phone box on Draper Island; rooftop west of Cafe Orquidea, Ocean Beach",
+          "location": "Torre minera de Agricore: debajo de una silla en el rellano frente a la puerta, en lo alto de las escaleras. Otras ubicaciones reportadas: caja telefónica amarilla en Draper Island; azotea al oeste de Cafe Orquidea, Ocean Beach",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Se han reportado varios sitios donde aparece",
@@ -8224,19 +8224,19 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Agricore mining tower: under a chair on the landing outside the door at the top of the stairs",
+              "location": "Torre minera de Agricore: debajo de una silla en el rellano frente a la puerta, en lo alto de las escaleras",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "Yellow phone box on the north side of a building by the guard posts, south edge of Draper Island",
+              "location": "Cabina telefónica amarilla en el lado norte de un edificio junto a las garitas, extremo sur de Draper Island",
               "safeLocation": null,
               "kind": "alternate"
             },
             {
               "no": 3,
-              "location": "Rooftop west of Cafe Orquidea, Ocean Beach",
+              "location": "Azotea al oeste de Cafe Orquidea, Ocean Beach",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -8251,7 +8251,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Riverside house off Kingston Road on the north island: on the bathroom toilet seat",
+          "location": "Casa junto al río saliendo de Kingston Road, en la isla norte: sobre la tapa del inodoro del baño",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8278,7 +8278,7 @@
           "regions": [
             "Kalaga Reservoir"
           ],
-          "location": "Small service building at the south end of the reservoir: supply closet, on the big battery on the back wall",
+          "location": "Pequeño edificio de servicio en el extremo sur del embalse: armario de suministros, sobre la batería grande de la pared del fondo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8305,7 +8305,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Alley off East Royale Street: on the stone balcony, under the chair",
+          "location": "Callejón junto a East Royale Street: en el balcón de piedra, debajo de la silla",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8333,7 +8333,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Park Apartments (east VCIA): top floor, second-to-last flat on the right, side of the kitchen fridge",
+          "location": "Park Apartments (este del VCIA): última planta, penúltimo apartamento a la derecha, en el lateral de la nevera de la cocina",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8361,7 +8361,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Xero gas station in north La Perle: corkboard in the staff kitchenette at the back",
+          "location": "Gasolinera Xero en el norte de La Perle: tablón de corcho en la cocina del personal, al fondo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "El informe anterior que ponía a Daisy en un tejado junto a la R&D Tower de Key Lento está mal: en esa torre está Thelma",
@@ -8391,7 +8391,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Delights Cabaret: seat of the small booth on the east wall past the stage",
+          "location": "Delights Cabaret: asiento del reservado pequeño en la pared este, pasado el escenario",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Si el club está cerrado después del capítulo 2, vuelve cuando reabra",
@@ -8425,7 +8425,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Delights Cabaret restroom: on the counter",
+          "location": "Baño de Delights Cabaret: sobre el mostrador",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Solo aparece después de ayudar a las bailarinas en 'Afternoon Delight' (cap. 2) y de recibir el mensaje de reapertura en el cap. 3",
@@ -8455,7 +8455,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Above Farmacia Tu Salud: first apartment on the second floor, on the bathroom toilet",
+          "location": "Encima de Farmacia Tu Salud: primer apartamento de la segunda planta, sobre el inodoro del baño",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8482,7 +8482,7 @@
           "regions": [
             "Vice Beach"
           ],
-          "location": "Yellow-and-red lifeguard stand on the south coast of Vice Beach: on the desk in the lookout",
+          "location": "Puesto de socorrista amarillo y rojo en la costa sur de Vice Beach: sobre el escritorio de la caseta de vigilancia",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8511,7 +8511,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Mobile home at Caldonia Blvd & NW 9th Ave: dresser beside the bed (same trip as Daisy)",
+          "location": "Casa móvil en Caldonia Blvd y NW 9th Ave: cómoda junto a la cama (en el mismo viaje que Daisy)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8539,7 +8539,7 @@
             "VCIA",
             "Southside"
           ],
-          "location": "Vice-Dale County Water and Sewage building: climb the outside ladder, card on the roof edge",
+          "location": "Edificio de Vice-Dale County Water and Sewage: sube por la escalera exterior; la carta está en el borde del tejado",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8568,7 +8568,7 @@
           "regions": [
             "Bonanza"
           ],
-          "location": "Barn split in half by a landslide in the hills above Bonanza: on the workbench",
+          "location": "Granero partido en dos por un desprendimiento en las colinas sobre Bonanza: sobre el banco de trabajo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8596,7 +8596,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Formosa Avenue apartments (central Hamlet): middle block, second flat from the right, table beside the bed",
+          "location": "Apartamentos de Formosa Avenue (centro de Hamlet): bloque central, segundo apartamento por la derecha, mesa junto a la cama",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8623,7 +8623,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Rail yard in north Balsero: on the electrical box against the raised control building",
+          "location": "Patio ferroviario en el norte de Balsero: sobre la caja eléctrica pegada al edificio de control elevado",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8650,7 +8650,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Tower beside the Badger warehouse: desk in the control room (next to the 'No Signal' TV)",
+          "location": "Torre junto al almacén de Badger: escritorio de la sala de control (al lado de la tele con 'No Signal')",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8683,7 +8683,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Vice-Dale Water Department on Westbrook Drive: ladder behind the east building, 2nd-floor storage room floor by the folding chair",
+          "location": "Vice-Dale Water Department en Westbrook Drive: escalera detrás del edificio este; suelo del almacén de la 2.ª planta, junto a la silla plegable",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8714,7 +8714,7 @@
             "Port Gellhorn",
             "Southside"
           ],
-          "location": "Starlet Motel office bathroom, on the floor by the toilet (Chapter 2). If missed: under the blue patio chair by the skylight on the highest Southside apartment roof, SW 10th Ave & SW 11th St",
+          "location": "Baño de la oficina del Starlet Motel, en el suelo junto al inodoro (capítulo 2). Si se te pasa: debajo de la silla de patio azul junto al tragaluz, en la azotea de apartamentos más alta de Southside, SW 10th Ave y SW 11th St",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "NO se puede perder: tiene un sitio alternativo después del capítulo 2",
@@ -8739,13 +8739,13 @@
           "spawns": [
             {
               "no": 1,
-              "location": "Starlet Motel office bathroom, on the floor by the toilet (Chapter 2)",
+              "location": "Baño de la oficina del Starlet Motel, en el suelo junto al inodoro (capítulo 2)",
               "safeLocation": null,
               "kind": "primary"
             },
             {
               "no": 2,
-              "location": "under the blue patio chair by the skylight on the highest Southside apartment roof, SW 10th Ave & SW 11th St",
+              "location": "debajo de la silla azul de patio junto al tragaluz, en la azotea de apartamentos más alta de Southside, SW 10th Ave con SW 11th St",
               "safeLocation": null,
               "kind": "alternate"
             }
@@ -8768,7 +8768,7 @@
           "regions": [
             "Pelican Valley"
           ],
-          "location": "Island compound in NW Pelican Valley / Gullet Marsh: shelf at the back of the north shed",
+          "location": "Recinto en una isla en el noroeste de Pelican Valley / Gullet Marsh: estante al fondo del cobertizo norte",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la llaman Red",
@@ -8795,7 +8795,7 @@
           "regions": [
             "Moreau"
           ],
-          "location": "Ruined cabin off Rockledge Rd: magazine under a chair",
+          "location": "Cabaña en ruinas junto a Rockledge Rd: revista debajo de una silla",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8821,7 +8821,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Xero at US-183 & South Cunningham Dr: corkboard in the staff room",
+          "location": "Xero en la US-183 y South Cunningham Dr: tablón de corcho en la sala del personal",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8849,7 +8849,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Tyrone's apartment building: railing on the south-west roof",
+          "location": "Edificio de apartamentos de Tyrone: barandilla del tejado suroeste",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la llaman Red",
@@ -8878,7 +8878,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "RON on NW 15th Ave: staff restroom toilet seat",
+          "location": "RON en NW 15th Ave: tapa del inodoro del baño del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8904,7 +8904,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Sixth & Harper roof (Shorefront Ave): under the chair by the lift machinery",
+          "location": "Azotea de Sixth & Harper (Shorefront Ave): debajo de la silla junto a la maquinaria del ascensor",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -8933,7 +8933,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Brown house on Pennwort Street: bedside table",
+          "location": "Casa marrón en Pennwort Street: mesita de noche",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -8959,7 +8959,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Radio tower in east Gellhorn: top platform",
+          "location": "Torre de radio en el este de Gellhorn: plataforma superior",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -8986,7 +8986,7 @@
           "regions": [
             "Bobcat Key"
           ],
-          "location": "Coast: sand by the gnome 'fishing' from a beach-chair toilet",
+          "location": "Costa: en la arena junto al gnomo que 'pesca' desde un inodoro hecho con una silla de playa",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9013,7 +9013,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Upper balcony railing above a food store sign",
+          "location": "Barandilla del balcón superior, encima del cartel de una tienda de alimentación",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9038,7 +9038,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Yellow apartment building in west Peacock Bay: roof railing",
+          "location": "Edificio de apartamentos amarillo en el oeste de Peacock Bay: barandilla de la azotea",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9065,7 +9065,7 @@
           "regions": [
             "Vice Beach"
           ],
-          "location": "Fairbanks Pharmacy: upstairs rear room, under the electrical box",
+          "location": "Fairbanks Pharmacy: sala trasera del piso de arriba, debajo de la caja eléctrica",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9091,7 +9091,7 @@
           "regions": [
             "Breakwater Quarry"
           ],
-          "location": "Abandoned train car on the tracks south of the quarry, by a rucksack",
+          "location": "Vagón de tren abandonado en las vías al sur de la cantera, junto a una mochila",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9117,7 +9117,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Red mobile home under the highway ramp SW of Pawn City: dirty mattress on the floor",
+          "location": "Casa móvil roja bajo la rampa de la autopista al suroeste de Pawn City: colchón sucio en el suelo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9145,7 +9145,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Abandoned garage in north Gellhorn: windowsill",
+          "location": "Garaje abandonado en el norte de Gellhorn: alféizar de la ventana",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9170,7 +9170,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Mobile home in north Port Gellhorn: bottom dresser drawer",
+          "location": "Casa móvil en el norte de Port Gellhorn: cajón inferior de la cómoda",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas: un trailer en la costa, al sur de la casa de alijo de Kolt",
@@ -9197,7 +9197,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Gas station in south Belville: employee bathroom floor",
+          "location": "Gasolinera en el sur de Belville: suelo del baño de empleados",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9223,7 +9223,7 @@
             "Tequesta",
             "Salton"
           ],
-          "location": "Shipping containers by the bridge, west of Vice Seven condos: under the chair",
+          "location": "Contenedores de transporte junto al puente, al oeste de los condominios Vice Seven: debajo de la silla",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9251,7 +9251,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Woodland bunker on the North Leonard County border: on the mattress",
+          "location": "Búnker en el bosque, en el límite de North Leonard County: sobre el colchón",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9276,7 +9276,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Abandoned drive-in theatre: safe in the storage room",
+          "location": "Autocine abandonado: caja fuerte en el almacén",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9306,7 +9306,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "Adult store: desk corner in the private room",
+          "location": "Tienda para adultos: esquina del escritorio en la sala privada",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9331,7 +9331,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "House in west Belville (northern row): under a mannequin's hand on the workbench",
+          "location": "Casa en el oeste de Belville (hilera norte): bajo la mano de un maniquí, sobre el banco de trabajo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la dividían en dos cartas de Malena, Red y Deep Red, en Belville; está sin comprobar",
@@ -9358,7 +9358,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Fire watch tower in NE Mount Kalaga NP: wall ledge",
+          "location": "Torre de vigilancia de incendios en el noreste de Mount Kalaga NP: repisa de la pared",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9385,7 +9385,7 @@
           "regions": [
             "Emerald Springs"
           ],
-          "location": "Cell/antenna tower in SE Emerald Springs: doorway at the top of the spiral stairs",
+          "location": "Torre de telefonía/antena en el sureste de Emerald Springs: puerta en lo alto de la escalera de caracol",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9413,7 +9413,7 @@
           "regions": [
             "South Kelly County"
           ],
-          "location": "Trail restroom (men's) in south South Kelly County",
+          "location": "Baño de un sendero (hombres) en el sur de South Kelly County",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9438,7 +9438,7 @@
           "regions": [
             "Abismo Key"
           ],
-          "location": "Small island SE of Abismo Key: under the lone chair by the beached boat",
+          "location": "Isla pequeña al sureste de Abismo Key: debajo de la silla solitaria junto a la barca varada",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9471,7 +9471,7 @@
           "regions": [
             "Featherstone Islands"
           ],
-          "location": "Stranded rusty freighter on the SE island: top deck by a backpack",
+          "location": "Carguero oxidado encallado en la isla del sureste: cubierta superior, junto a una mochila",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9500,7 +9500,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Pink house in NE Mount Kalaga NP: rear porch railing",
+          "location": "Casa rosa en el noreste de Mount Kalaga NP: barandilla del porche trasero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9526,7 +9526,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Tower behind the brewery warehouse (by Capri train station): on top",
+          "location": "Torre detrás del almacén de la cervecería (junto a la estación de tren de Capri): en lo alto",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9554,7 +9554,7 @@
           "regions": [
             "Permit Keys"
           ],
-          "location": "Beach party site on the middle Permit Keys island: library box ledge",
+          "location": "Lugar de la fiesta en la playa, en la isla central de Permit Keys: repisa de la minibiblioteca",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9583,7 +9583,7 @@
           "regions": [
             "North Leonard County"
           ],
-          "location": "Farm outhouse shed: on the shelf",
+          "location": "Caseta de la letrina de la granja: sobre el estante",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9608,7 +9608,7 @@
           "regions": [
             "Bayside"
           ],
-          "location": "Uncle Jack's Liquor (Velo Fino Dr & Catalan Blvd): back-room safe, code 7869",
+          "location": "Uncle Jack's Liquor (Velo Fino Dr y Catalan Blvd): caja fuerte de la trastienda, código 7869",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9637,7 +9637,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Apartment complex in south Salton: ledge on the highest roof",
+          "location": "Complejo de apartamentos en el sur de Salton: cornisa del tejado más alto",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9664,7 +9664,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Billboard by the gentlemen's club: on the catwalk",
+          "location": "Valla publicitaria junto al club de caballeros: sobre la pasarela",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9691,7 +9691,7 @@
           "regions": [
             "Little Hardin Island"
           ],
-          "location": "Peninsula on the south coast: sand by the lone chair and jet ski",
+          "location": "Península en la costa sur: en la arena junto a la silla solitaria y la moto de agua",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9721,7 +9721,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Yellow abandoned train car in south Port Gellhorn: corner, by a backpack",
+          "location": "Vagón de tren amarillo abandonado en el sur de Port Gellhorn: en una esquina, junto a una mochila",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -9754,7 +9754,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "Covered picnic shelter: on the bench",
+          "location": "Merendero cubierto: sobre el banco",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9783,7 +9783,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "The Rusty Anchor bar: men's restroom toilet",
+          "location": "Bar The Rusty Anchor: inodoro del baño de hombres",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "También se escribe Amie",
@@ -9812,7 +9812,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "House on Vela Rota Drive: daybed on the rear balcony",
+          "location": "Casa en Vela Rota Drive: diván del balcón trasero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9840,7 +9840,7 @@
           "regions": [
             "North Kelly County"
           ],
-          "location": "Hoffman Observatory on the west peak (climb the wreck and scaffold): upper floor by a magazine",
+          "location": "Hoffman Observatory en el pico oeste (trepa por los restos y el andamio): planta superior, junto a una revista",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9872,7 +9872,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Gellhorn Raceway: ledge of the Xero billboard",
+          "location": "Gellhorn Raceway: repisa de la valla publicitaria de Xero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9902,7 +9902,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "Ruined church on Bear Hollow Drive: upstairs by the mattress",
+          "location": "Iglesia en ruinas en Bear Hollow Drive: arriba, junto al colchón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -9930,7 +9930,7 @@
           "regions": [
             "Moreau"
           ],
-          "location": "MacAlister Gold Mine tunnel: by the red blanket",
+          "location": "Túnel de MacAlister Gold Mine: junto a la manta roja",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9959,7 +9959,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Red trailer on Baywood Road (east of Pay 'n' Spray): armchair cushions",
+          "location": "Tráiler rojo en Baywood Road (al este de Pay 'n' Spray): cojines del sillón",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -9989,7 +9989,7 @@
           "regions": [
             "Manifest Canyon"
           ],
-          "location": "Railway tunnel campsite NE of Port Gellhorn: by the rope and crate",
+          "location": "Campamento del túnel ferroviario al noreste de Port Gellhorn: junto a la cuerda y la caja",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10017,7 +10017,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "Yellow apartment block on NW 3rd Ave: rooftop by the white chairs (lift from the car park)",
+          "location": "Bloque de apartamentos amarillo en NW 3rd Ave: azotea, junto a las sillas blancas (sube en ascensor desde el estacionamiento)",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -10048,7 +10048,7 @@
           "regions": [
             "North Mariana County"
           ],
-          "location": "Leonida Industrial Services tower: on the roof",
+          "location": "Torre de Leonida Industrial Services: en el tejado",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "playcentral la sitúa cerca de Breakwater Quarry",
@@ -10079,7 +10079,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Yellow villa on the NW finger of Capri: garage worktop",
+          "location": "Villa amarilla en la punta noroeste de Capri: banco de trabajo del garaje",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -10109,7 +10109,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "White house/mobile home by Forest Mill Rd: near the entrance (under the lawn chair)",
+          "location": "Casa blanca/casa móvil junto a Forest Mill Rd: cerca de la entrada (debajo de la silla de jardín)",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10137,7 +10137,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Rundown dark-blue house at NW 11th St & NW 11th Pl: on the bed",
+          "location": "Casa azul oscuro destartalada en NW 11th St con NW 11th Pl: sobre la cama",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10164,7 +10164,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Steven Strachan Construction on Sunbelt Hwy: storage room by the big green container",
+          "location": "Steven Strachan Construction en Sunbelt Hwy: trastero junto al contenedor verde grande",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -10193,7 +10193,7 @@
           "regions": [
             "Vice City"
           ],
-          "location": "Industrial tank farm NW of the city: on top of a storage tank",
+          "location": "Parque de tanques industrial al noroeste de la ciudad: encima de un tanque de almacenamiento",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10220,7 +10220,7 @@
           "regions": [
             "Vespucci Island"
           ],
-          "location": "White mansion (with the dog) on Vespucci Island: upstairs beside the TV",
+          "location": "Mansión blanca (la del perro) en Vespucci Island: arriba, al lado del televisor",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas lo escriben Jesina",
@@ -10249,7 +10249,7 @@
           "regions": [
             "Permit Keys"
           ],
-          "location": "Sandbar north of Permit Keys: table under the pink umbrella",
+          "location": "Banco de arena al norte de Permit Keys: mesa bajo la sombrilla rosa",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10279,7 +10279,7 @@
           "regions": [
             "Wild Hog Point"
           ],
-          "location": "Wild Hog airfield: small red cabin below the control tower, floor by the folding chair",
+          "location": "Aeródromo Wild Hog: cabaña roja pequeña bajo la torre de control, en el suelo junto a la silla plegable",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10309,7 +10309,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Ocean Beach Apartments on Huevo St: rooftop courtyard, by the bed between two magazines",
+          "location": "Ocean Beach Apartments en Huevo St: patio de la azotea, junto a la cama, entre dos revistas",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10340,7 +10340,7 @@
             "Peacock Bay",
             "Vice Beach"
           ],
-          "location": "Rooftop lookout railing (theclick: Bounty Plaza, Peacock Bay)",
+          "location": "Barandilla del mirador de una azotea (theclick: Bounty Plaza, Peacock Bay)",
           "safeLocation": null,
           "agreement": "two",
           "note": "Las fuentes no se ponen de acuerdo en el edificio; está sin comprobar",
@@ -10370,7 +10370,7 @@
           "regions": [
             "Draper Island"
           ],
-          "location": "Xero Draper Refinery, restricted area: warehouse office desk by the monitor",
+          "location": "Xero Draper Refinery, zona restringida: escritorio de la oficina del almacén, junto al monitor",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -10401,7 +10401,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "Millport gas station: on the barrels inside",
+          "location": "Gasolinera de Millport: sobre los barriles del interior",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10428,7 +10428,7 @@
           "regions": [
             "Moreau"
           ],
-          "location": "Wrecked train carriage by the river south of Moreau: on the shelves",
+          "location": "Vagón de tren destrozado junto al río, al sur de Moreau: en las estanterías",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10455,7 +10455,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Saint Malo I Condominiums, Tequesta Retreat: on the yellow sofa",
+          "location": "Saint Malo I Condominiums, Tequesta Retreat: en el sofá amarillo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10483,7 +10483,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Apartments north of the hospital off Rialto Causeway: apt 21, room with the brown table",
+          "location": "Apartamentos al norte del hospital, cerca de Rialto Causeway: apartamento 21, habitación de la mesa marrón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10511,7 +10511,7 @@
           "regions": [
             "Vice City"
           ],
-          "location": "Basix Food & Pharmacy: red railing by the side door",
+          "location": "Basix Food & Pharmacy: barandilla roja junto a la puerta lateral",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10539,7 +10539,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Frayed Knot Boat Services east of the airport: rooftop, by a chair",
+          "location": "Frayed Knot Boat Services, al este del aeropuerto: azotea, junto a una silla",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10568,7 +10568,7 @@
           "regions": [
             "Vice City"
           ],
-          "location": "Merlin's Palace Casino: railing of the highest watchtower",
+          "location": "Merlin's Palace Casino: barandilla de la atalaya más alta",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10597,7 +10597,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Lake Leonida rest area: men's restroom toilet, by the garden gnome",
+          "location": "Área de descanso de Lake Leonida: inodoro del baño de hombres, junto al gnomo de jardín",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10624,7 +10624,7 @@
           "regions": [
             "Vice City"
           ],
-          "location": "Vice City Pawn: second-floor stockroom shelving (sets off the alarm)",
+          "location": "Vice City Pawn: estanterías del almacén de la segunda planta (salta la alarma)",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10653,7 +10653,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "King Gator billboard on US-183: grating on the upper platform",
+          "location": "Valla publicitaria de King Gator en la US-183: rejilla de la plataforma superior",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10682,7 +10682,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Octagonal house in SE Waning Sands: sand by the mattress and gnome",
+          "location": "Casa octogonal en el sureste de Waning Sands: arena junto al colchón y el gnomo",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10709,7 +10709,7 @@
           "regions": [
             "Dawson Dam"
           ],
-          "location": "Red barn SE of Dawson Dam: beside the blue couch",
+          "location": "Granero rojo al sureste de Dawson Dam: al lado del sofá azul",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10736,7 +10736,7 @@
           "regions": [
             "Peacock Estates"
           ],
-          "location": "Last mansion on Palladia Lane (Randy's Wish List garage): garage cabinet/counter by the apples",
+          "location": "Última mansión de Palladia Lane (garaje de Randy's Wish List): armario/encimera del garaje junto a las manzanas",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -10766,7 +10766,7 @@
           "regions": [
             "Grayson"
           ],
-          "location": "Beach SW of Grayson: on the brown leather armchair",
+          "location": "Playa al suroeste de Grayson: en el sillón de cuero marrón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10802,7 +10802,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Unfinished construction building north of TWA Ponya Tattoo: top floor (vagrants on lower floors)",
+          "location": "Edificio en obras sin terminar al norte de TWA Ponya Tattoo: planta superior (hay vagabundos en las plantas inferiores)",
           "safeLocation": null,
           "agreement": "conflict",
           "note": "CONFLICTO: showgamer dice que está en una cornisa del tejado de un aparcamiento abandonado de Del Rio Blvd",
@@ -10831,7 +10831,7 @@
           "regions": [
             "Corsair Key"
           ],
-          "location": "Coastal public restrooms: women's side, by the soap dispenser",
+          "location": "Baños públicos de la costa: lado de mujeres, junto al dispensador de jabón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10859,7 +10859,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Blue-and-teal house on NW 11th Place: back door step",
+          "location": "Casa azul y verde azulado en NW 11th Place: escalón de la puerta trasera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10885,7 +10885,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Crime-scene house on Surfside Dr: under the kitchen bookshelf",
+          "location": "Casa de la escena del crimen en Surfside Dr: debajo de la estantería de la cocina",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10910,7 +10910,7 @@
           "regions": [
             "Southside"
           ],
-          "location": "Green crime-scene house on SW 9th Ave: folder on the living-room cabinet",
+          "location": "Casa verde de la escena del crimen en SW 9th Ave: carpeta sobre el mueble del salón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -10936,7 +10936,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "Abandoned Marbelle Hotel (Silent Hill easter egg): cabinet/dresser by the upper staircase",
+          "location": "Marbelle Hotel abandonado (guiño a Silent Hill): armario/cómoda junto a la escalera superior",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -10963,7 +10963,7 @@
           "regions": [
             "Gloriana Key"
           ],
-          "location": "Under the bleachers: on the ground by the storage lockers",
+          "location": "Debajo de las gradas: en el suelo junto a las taquillas",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -10990,7 +10990,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Corn maze watchtower east of Capri: corner of the upper railing",
+          "location": "Atalaya del laberinto de maíz al este de Capri: esquina de la barandilla superior",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11017,7 +11017,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "Billboard at NE 2nd Ave & NE 9th St: catwalk corner",
+          "location": "Valla publicitaria en NE 2nd Ave con NE 9th St: esquina de la pasarela",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11044,7 +11044,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Spaceship House on Cedar St: ledge beside the orb",
+          "location": "Spaceship House en Cedar St: repisa junto a la esfera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11069,7 +11069,7 @@
           "regions": [
             "South Kelly County"
           ],
-          "location": "West beach: sand by the lone couch and wooden crate",
+          "location": "Playa oeste: arena junto al sofá solitario y la caja de madera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11094,7 +11094,7 @@
           "regions": [
             "North Mariana County"
           ],
-          "location": "Campground in the north-west: patio railing of building #2",
+          "location": "Camping del noroeste: barandilla del patio del edificio n.º 2",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11119,7 +11119,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "Maintenance building by the Dock Ring: roof ledge",
+          "location": "Edificio de mantenimiento junto al Dock Ring: repisa del tejado",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11146,7 +11146,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "House on Kingston Rd: windowsill of the rabbit castle in the back yard",
+          "location": "Casa en Kingston Rd: alféizar del castillo para conejos del patio trasero",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11171,7 +11171,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Red mobile home on NW 21st Pl: middle shelf of the bedroom bookcase",
+          "location": "Casa móvil roja en NW 21st Pl: estante del medio de la estantería del dormitorio",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11196,7 +11196,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Formosa Ave apartments (south of the prison): side of the kitchen fridge, 2nd-floor flat",
+          "location": "Apartamentos de Formosa Ave (al sur de la prisión): lateral de la nevera de la cocina, apartamento de la 2.ª planta",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -11223,7 +11223,7 @@
           "regions": [
             "Stockyard"
           ],
-          "location": "Rooftop under the mural: ledge by a garden gnome",
+          "location": "Azotea bajo el mural: repisa junto a un gnomo de jardín",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11250,7 +11250,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Break-in garage on Grace Ave, west of Andy's (same garage as the 'Foiled' magazine): right-hand board",
+          "location": "Garaje que hay que forzar en Grace Ave, al oeste de Andy's (el mismo garaje de la revista 'Foiled'): tablero de la derecha",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -11280,7 +11280,7 @@
           "regions": [
             "Gullet Marsh"
           ],
-          "location": "Marshland Animal Park: ledge behind the feed machine by the Python exhibit",
+          "location": "Marshland Animal Park: repisa detrás de la máquina de comida, junto al recinto de las pitones",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11305,7 +11305,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Villa on Coconut Cove Ct: dog bed on the doghouse roof",
+          "location": "Villa en Coconut Cove Ct: cama de perro sobre el tejado de la caseta",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11332,7 +11332,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Patriotic blue house at Tidewater Dr & Tallaloko Lake Rd: cat tree in the back yard",
+          "location": "Casa azul patriótica en Tidewater Dr con Tallaloko Lake Rd: rascador para gatos del patio trasero",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11357,7 +11357,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "LTD on Seaview Blvd: on the microwave in the staff room",
+          "location": "LTD en Seaview Blvd: sobre el microondas de la sala del personal",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11382,7 +11382,7 @@
           "regions": [
             "Bobcat Key"
           ],
-          "location": "Seaside car park off Loggerhead Rd: women's bathroom",
+          "location": "Estacionamiento junto al mar, cerca de Loggerhead Rd: baño de mujeres",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11409,7 +11409,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Blue house near Buckeye Rd, west of Top Fun Drones: on the chest freezer in the room underneath",
+          "location": "Casa azul cerca de Buckeye Rd, al oeste de Top Fun Drones: sobre el arcón congelador del cuarto de abajo",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -11436,7 +11436,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Juliet Terrance Apartments: picnic table on the south patio",
+          "location": "Juliet Terrance Apartments: mesa de pícnic del patio sur",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11461,7 +11461,7 @@
           "regions": [
             "Salton"
           ],
-          "location": "Train station in west Salton: behind the fire alarm by the lift",
+          "location": "Estación de tren del oeste de Salton: detrás de la alarma de incendios junto al ascensor",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11488,7 +11488,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Red mobile home in west Port Gellhorn: cassette display shelf in the living room",
+          "location": "Casa móvil roja en el oeste de Port Gellhorn: estante de casetes del salón",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11513,7 +11513,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "LTD on Vela Rota Dr: on the microwave in the staff room",
+          "location": "LTD en Vela Rota Dr: sobre el microondas de la sala del personal",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11538,7 +11538,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Maintenance building by the sewer door: under the blue chair",
+          "location": "Edificio de mantenimiento junto a la puerta de la alcantarilla: debajo de la silla azul",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11563,7 +11563,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "Observation tower by the alligator statue: railing between the binoculars",
+          "location": "Torre de observación junto a la estatua del caimán: barandilla entre los binoculares",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11591,7 +11591,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Xero on Bayside Dr: on a stool in the maintenance closet",
+          "location": "Xero en Bayside Dr: sobre un taburete del cuarto de mantenimiento",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11616,7 +11616,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "Villa on Fairview Dr: under the side table on the screened porch",
+          "location": "Villa en Fairview Dr: debajo de la mesa auxiliar del porche con mosquitera",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11641,7 +11641,7 @@
           "regions": [
             "Richard Barebone State Park"
           ],
-          "location": "Observation tower on the south beach: under the bench on the upper platform",
+          "location": "Torre de observación de la playa sur: debajo del banco de la plataforma superior",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11668,7 +11668,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Wonder Whale shop on Sunbelt Hwy: end of the white bench by the wall",
+          "location": "Tienda Wonder Whale en Sunbelt Hwy: extremo del banco blanco junto a la pared",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -11698,7 +11698,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Randy's Big Gas Mart: inside the filing cabinet in the staff hallway",
+          "location": "Randy's Big Gas Mart: dentro del archivador del pasillo del personal",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11723,7 +11723,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Ruth & Tamar's Market: on the pallet under the storeroom shelves",
+          "location": "Ruth & Tamar's Market: sobre el palé bajo las estanterías del almacén",
           "safeLocation": null,
           "agreement": "one",
           "note": null,
@@ -11756,7 +11756,7 @@
           "regions": [
             "Catalan Key"
           ],
-          "location": "Dock in north Catalan Key: railing by the soda can and bin",
+          "location": "Muelle en el norte de Catalan Key: barandilla junto a la lata de refresco y la papelera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11782,7 +11782,7 @@
           "regions": [
             "Grayson"
           ],
-          "location": "Williams Guest House: upper walkway bookcase, second shelf",
+          "location": "Williams Guest House: estantería de la pasarela superior, segundo estante",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -11809,7 +11809,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Paradise RV Park / campground: corkboard under the restroom awning",
+          "location": "Paradise RV Park/camping: tablón de corcho bajo el toldo de los baños",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -11836,7 +11836,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Xero in NE Ambrosia: table in the back office",
+          "location": "Xero en el noreste de Ambrosia: mesa de la oficina trasera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11862,7 +11862,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Derelict office in north Capri: canopy above the entrance, by a chair",
+          "location": "Oficina abandonada en el norte de Capri: marquesina sobre la entrada, junto a una silla",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11888,7 +11888,7 @@
           "regions": [
             "Waning Sands"
           ],
-          "location": "White house in south Waning Sands: garage key rack",
+          "location": "Casa blanca en el sur de Waning Sands: colgador de llaves del garaje",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11914,7 +11914,7 @@
           "regions": [
             "North Leonard County"
           ],
-          "location": "Farmhouse: workbench in the detached garage",
+          "location": "Casa de campo: banco de trabajo del garaje independiente",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11940,7 +11940,7 @@
           "regions": [
             "Oldby Island"
           ],
-          "location": "RON at SW 4th St & Oleander Blvd: staff toilet floor",
+          "location": "RON en SW 4th St con Oleander Blvd: suelo del baño del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11966,7 +11966,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Anakala Sam's tiki bar on the coast: entrance railing",
+          "location": "Bar tiki Anakala Sam's en la costa: barandilla de la entrada",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -11992,7 +11992,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Domestic Timbers warehouse roof: under the plastic chair",
+          "location": "Tejado del almacén de Domestic Timbers: debajo de la silla de plástico",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12020,7 +12020,7 @@
           "regions": [
             "Emerald Springs"
           ],
-          "location": "Country store: men's restroom floor at the back",
+          "location": "Tienda rural: suelo del baño de hombres, al fondo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12046,7 +12046,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Trailer in north Port Gellhorn (south of the stash house): on the washing machine",
+          "location": "Tráiler en el norte de Port Gellhorn (al sur de la casa del alijo): sobre la lavadora",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -12074,7 +12074,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Flag-painted water tower in north Ambrosia: by the folding chair on top",
+          "location": "Depósito de agua pintado con la bandera en el norte de Ambrosia: junto a la silla plegable de arriba",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12102,7 +12102,7 @@
           "regions": [
             "Abismo Key"
           ],
-          "location": "State park toilet block under the bridge, west Abismo Key",
+          "location": "Baños del parque estatal bajo el puente, oeste de Abismo Key",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Las fuentes no se ponen de acuerdo: baño de hombres o de mujeres. Mira en los dos. Fuentes más antiguas lo escriben Immigrantasma",
@@ -12135,7 +12135,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "House on NW 10th Ave: on the fridge",
+          "location": "Casa en NW 10th Ave: sobre la nevera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12161,7 +12161,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Battlefield re-enactment props just north of town: on the sofa",
+          "location": "Atrezo de recreación de batallas justo al norte del pueblo: en el sofá",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12187,7 +12187,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "I-404 billboard SE of town: catwalk corner",
+          "location": "Valla publicitaria de la I-404 al sureste del pueblo: esquina de la pasarela",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12215,7 +12215,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Cor Blimey! restaurant: windowsill",
+          "location": "Restaurante Cor Blimey!: alféizar",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12241,7 +12241,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Billboards above US-628: end of the catwalk",
+          "location": "Vallas publicitarias sobre la US-628: final de la pasarela",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12269,7 +12269,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Abandoned house on Vine Street: on the chimney",
+          "location": "Casa abandonada en Vine Street: en la chimenea",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12295,7 +12295,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Hunters' warehouse in the south-west: desk by the computer",
+          "location": "Almacén de los cazadores en el suroeste: escritorio junto a la computadora",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12321,7 +12321,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Old tower west of the prison, south Gellhorn: corner of the upper platform",
+          "location": "Torre antigua al oeste de la prisión, sur de Gellhorn: esquina de la plataforma superior",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12350,7 +12350,7 @@
             "Bayside",
             "Grassrivers"
           ],
-          "location": "Bayside Apartments lobby: small table in the pool-toy room",
+          "location": "Vestíbulo de Bayside Apartments: mesita en el cuarto de los juguetes de piscina",
           "safeLocation": null,
           "agreement": "conflict",
           "note": "CONFLICTO: showgamer dice que está en el estante de abajo del almacén del Xero de la US-82, Grassrivers (theclick lo pone como alternativa)",
@@ -12377,7 +12377,7 @@
           "regions": [
             "Mount Kalaga"
           ],
-          "location": "Redshaw's Gas & General Store: side of the noticeboard above the patio",
+          "location": "Redshaw's Gas & General Store: lateral del tablón de anuncios sobre el patio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12403,7 +12403,7 @@
           "regions": [
             "Watson Bay"
           ],
-          "location": "Abandoned Beachie's bar: barrel on the back patio",
+          "location": "Bar Beachie's abandonado: barril en el patio trasero",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12429,7 +12429,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Abandoned funfair: seat of a rusty bumper car",
+          "location": "Feria abandonada: asiento de un auto de choque oxidado",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -12457,7 +12457,7 @@
           "regions": [
             "Millport"
           ],
-          "location": "Construction site in north Millport: restroom floor by the toilet",
+          "location": "Obra en el norte de Millport: suelo del baño, junto al inodoro",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12483,7 +12483,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Ambrosia Raceway: magazine on the lower shelf in the dugout",
+          "location": "Ambrosia Raceway: revista en el estante inferior del banquillo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12509,7 +12509,7 @@
           "regions": [
             "Thrillbilly Mud Club"
           ],
-          "location": "Upper lookout: on top of the corner post",
+          "location": "Mirador superior: encima del poste de la esquina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12537,7 +12537,7 @@
           "regions": [
             "Bluegrass"
           ],
-          "location": "Red house on Farmers Walk: blue patio sofa",
+          "location": "Casa roja en Farmers Walk: sofá azul del patio",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12563,7 +12563,7 @@
           "regions": [
             "Crosstown"
           ],
-          "location": "Globe Oil: desk by the laptop in the staff office",
+          "location": "Globe Oil: escritorio junto al portátil en la oficina del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12589,7 +12589,7 @@
           "regions": [
             "Stockyard"
           ],
-          "location": "Rooftop in east Stockyard: ledge in front of the lawn chair",
+          "location": "Azotea en el este de Stockyard: repisa delante de la silla de jardín",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12617,7 +12617,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "Red-and-white trailer on Scuttlebutt Drive: front steps",
+          "location": "Tráiler rojo y blanco en Scuttlebutt Drive: escalones de la entrada",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12643,7 +12643,7 @@
           "regions": [
             "Little Cuba"
           ],
-          "location": "RON in east Little Cuba: side of the kitchenette fridge",
+          "location": "RON en el este de Little Cuba: lateral de la nevera de la minicocina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12669,7 +12669,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "Billboard over the Tisha-Wocka Flea Market: catwalk corner",
+          "location": "Valla publicitaria sobre el Tisha-Wocka Flea Market: esquina de la pasarela",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12697,7 +12697,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Aralia Court flat 6: side of the fridge",
+          "location": "Aralia Court, apartamento 6: lateral de la nevera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12731,7 +12731,7 @@
           "regions": [
             "Tequesta"
           ],
-          "location": "Apartment courtyard on SW 4th Ave: by the chess table",
+          "location": "Patio de apartamentos en SW 4th Ave: junto a la mesa de ajedrez",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12757,7 +12757,7 @@
           "regions": [
             "Belville"
           ],
-          "location": "Beach car park in east Belville: on the concrete barrier",
+          "location": "Estacionamiento de la playa en el este de Belville: sobre la barrera de hormigón",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12783,7 +12783,7 @@
           "regions": [
             "Ambrosia"
           ],
-          "location": "Green mobile home on Birch St: bathroom (on the toilet)",
+          "location": "Casa móvil verde en Birch St: baño (sobre el inodoro)",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12810,7 +12810,7 @@
             "Bayside",
             "La Perle"
           ],
-          "location": "Mobile home under the I-97 bridge: kitchen counter",
+          "location": "Casa móvil bajo el puente de la I-97: encimera de la cocina",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -12837,7 +12837,7 @@
           "regions": [
             "Grassrivers"
           ],
-          "location": "Grassrivers Visitor Center: bird's nest on the roof",
+          "location": "Grassrivers Visitor Center: nido de pájaro en el tejado",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12865,7 +12865,7 @@
           "regions": [
             "Bluegrass"
           ],
-          "location": "I-97 billboard in SE Bluegrass: maintenance catwalk",
+          "location": "Valla publicitaria de la I-97 en el sureste de Bluegrass: pasarela de mantenimiento",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12893,7 +12893,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Coin Laundry on NW 8th Ave (SW of Pay 'n' Spray La Perle): storeroom shelf",
+          "location": "Coin Laundry en NW 8th Ave (al suroeste de Pay 'n' Spray La Perle): estante del almacén",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la llaman Blue",
@@ -12921,7 +12921,7 @@
           "regions": [
             "West Vice-Dale County"
           ],
-          "location": "Abandoned hilltop garage on Sallow Springs Dr: second shelf from the bottom",
+          "location": "Garaje abandonado en lo alto de una colina en Sallow Springs Dr: segundo estante empezando por abajo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12947,7 +12947,7 @@
           "regions": [
             "Bayside"
           ],
-          "location": "RON gas station in north Bayside: bottom shelf in the stockroom",
+          "location": "Gasolinera RON en el norte de Bayside: estante inferior del almacén",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -12973,7 +12973,7 @@
           "regions": [
             "Maroon Key"
           ],
-          "location": "Rusted tower on Aerostat Rd (restricted area): blue chair on the upper platform",
+          "location": "Torre oxidada en Aerostat Rd (zona restringida): silla azul en la plataforma superior",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -13007,7 +13007,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Shop row off NW 11th St: on the metal roof vent",
+          "location": "Hilera de tiendas junto a NW 11th St: sobre la rejilla metálica de ventilación del tejado",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13035,7 +13035,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Green-and-white mobile home on SW 19th St, SW of Pawn City: washing machine or dresser",
+          "location": "Casa móvil verde y blanca en SW 19th St, al suroeste de Pawn City: lavadora o cómoda",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Las fuentes no se ponen de acuerdo: lavadora o cómoda. Busca en las dos",
@@ -13063,7 +13063,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "King Gator Adventure Golf: barrel in the course tower",
+          "location": "King Gator Adventure Golf: barril en la torre del recorrido",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13091,7 +13091,7 @@
           "regions": [
             "South Kelly County"
           ],
-          "location": "Xero gas station: on the trash can by the side entrance",
+          "location": "Gasolinera Xero: sobre el cubo de basura junto a la entrada lateral",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13117,7 +13117,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Shore off Pitchpole Rd, west Gellhorn: sand by the couch and garden gnome",
+          "location": "Orilla junto a Pitchpole Rd, en el oeste de Gellhorn: en la arena junto al sofá y el gnomo de jardín",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13143,7 +13143,7 @@
           "regions": [
             "Balsero"
           ],
-          "location": "White mobile home on NW 24th Pl: bottom kitchen drawer",
+          "location": "Casa móvil blanca en NW 24th Pl: cajón inferior de la cocina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13169,7 +13169,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Water tower near Old Post Rd, north Port Gellhorn: under the chair on top",
+          "location": "Torre de agua cerca de Old Post Rd, en el norte de Port Gellhorn: debajo de la silla de lo alto",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Algunas listas de la comunidad la llaman Bronze",
@@ -13199,7 +13199,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Globe Oil: staff restroom floor",
+          "location": "Globe Oil: suelo del baño del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13225,7 +13225,7 @@
           "regions": [
             "West Vice-Dale County"
           ],
-          "location": "247 gas station storage garage: corkboard",
+          "location": "Garaje de almacenaje de la gasolinera 247: tablón de corcho",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13251,7 +13251,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Leonida Truck Stop on Palmetto Ave: office shelf",
+          "location": "Leonida Truck Stop en Palmetto Ave: estante de la oficina",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13277,7 +13277,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Green trailer near Orchard Ave (behind Dirt Merchants): side of the fridge",
+          "location": "Tráiler verde cerca de Orchard Ave (detrás de Dirt Merchants): lateral de la nevera",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -13305,7 +13305,7 @@
           "regions": [
             "Buckskin Swamp"
           ],
-          "location": "Boardwalk/bridge into the swamp off Omega Pkwy: on a barrel",
+          "location": "Pasarela/puente hacia el pantano junto a Omega Pkwy: sobre un barril",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13331,7 +13331,7 @@
           "regions": [
             "Downtown"
           ],
-          "location": "The Snakepit rooftop: ledge behind a chair",
+          "location": "Azotea de The Snakepit: cornisa detrás de una silla",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13359,7 +13359,7 @@
           "regions": [
             "Decor District"
           ],
-          "location": "Black-and-white building at NE 17th St & NE 6th Ave: catwalk ledge behind the broken wall",
+          "location": "Edificio blanco y negro en NE 17th St y NE 6th Ave: cornisa de la pasarela detrás de la pared rota",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13387,7 +13387,7 @@
           "regions": [
             "La Perle"
           ],
-          "location": "Jeff's Discount Center on NW 8th Ave (west of Pay 'n' Spray): blue couch",
+          "location": "Jeff's Discount Center en NW 8th Ave (al oeste de Pay 'n' Spray): sofá azul",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -13415,7 +13415,7 @@
           "regions": [
             "Ocean Beach"
           ],
-          "location": "Vice Beach Police Station on Harborside Ave: top of the rooftop radio tower",
+          "location": "Vice Beach Police Station en Harborside Ave: en lo alto de la torre de radio de la azotea",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": null,
@@ -13443,7 +13443,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "Hamlet Town Hall on Cicada Ave: roof above the entrance, behind the low wall",
+          "location": "Hamlet Town Hall en Cicada Ave: tejado sobre la entrada, detrás del muro bajo",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13471,7 +13471,7 @@
           "regions": [
             "Key Lento"
           ],
-          "location": "247 on Sunbelt Hwy: wooden board under the giant cup sign",
+          "location": "247 en Sunbelt Hwy: tablón de madera bajo el cartel del vaso gigante",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13497,7 +13497,7 @@
           "regions": [
             "VCIA"
           ],
-          "location": "Park Apartments on El Joven Blvd: table by the door in a ground-floor flat",
+          "location": "Park Apartments en El Joven Blvd: mesa junto a la puerta en un apartamento de la planta baja",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13523,7 +13523,7 @@
           "regions": [
             "Peacock Bay"
           ],
-          "location": "Alley behind Totemica on SW 5th Ave: wooden crate",
+          "location": "Callejón detrás de Totemica en SW 5th Ave: caja de madera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13549,7 +13549,7 @@
           "regions": [
             "Port Gellhorn"
           ],
-          "location": "Red trailer near Crescent Ct (trailer park NW of Dunk's): top of the bedroom dresser",
+          "location": "Tráiler rojo cerca de Crescent Ct (parque de tráileres al noroeste de Dunk's): encima de la cómoda del dormitorio",
           "safeLocation": null,
           "agreement": "three-plus",
           "note": "Fuentes más antiguas la llaman Blue",
@@ -13577,7 +13577,7 @@
           "regions": [
             "Rockridge"
           ],
-          "location": "Xero on Northbrook Dr: staff restroom",
+          "location": "Xero en Northbrook Dr: baño del personal",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13603,7 +13603,7 @@
           "regions": [
             "East Lummox County"
           ],
-          "location": "Finn's Diner kiosk by the closed Tallaloko gas station: front ledge",
+          "location": "Quiosco de Finn's Diner junto a la gasolinera cerrada de Tallaloko: repisa delantera",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13629,7 +13629,7 @@
           "regions": [
             "Hamlet"
           ],
-          "location": "I-97 billboard in east Hamlet: catwalk corner",
+          "location": "Valla publicitaria de la I-97 en el este de Hamlet: esquina de la pasarela",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13657,7 +13657,7 @@
           "regions": [
             "Capri"
           ],
-          "location": "Yellow building behind Elegance salon on South Cunningham Dr: corner of the small roof",
+          "location": "Edificio amarillo detrás del salón Elegance en South Cunningham Dr: esquina del tejado pequeño",
           "safeLocation": null,
           "agreement": "two",
           "note": null,
@@ -13685,7 +13685,7 @@
           "regions": [
             "Grassrivers"
           ],
-          "location": "Lost Mines Souvenirs on US-82: second shelf in the shed behind it",
+          "location": "Lost Mines Souvenirs en la US-82: segundo estante del cobertizo de detrás",
           "safeLocation": null,
           "agreement": "two",
           "note": null,

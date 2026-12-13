@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { displayName } from "./display-name";
 import { fill, ui } from "./ui";
 
 import { DATE_LOCALE, HTML_LANG } from "./locale";
@@ -13,6 +14,7 @@ import {
 } from "./structured-data";
 import type { BreadcrumbTrail } from "./structured-data";
 import type { TrackedGroup } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * Indexing rules, in one place.
@@ -25,7 +27,7 @@ import type { TrackedGroup } from "./types";
 export type PageMetaInput = {
   title: string;
   description: string;
-  /** Route path, e.g. "/collectibles". */
+  /** Route path, e.g. "/coleccionables". */
   path: string;
   /** Whether this page's content passes the threshold in lib/indexable.ts. */
   indexable: boolean;
@@ -339,7 +341,7 @@ export function itemListJsonLd(
   const names = groups
     .flatMap((group) => group.items)
     .filter((item) => item.status === "active" && !item.spoiler)
-    .map((item) => item.name);
+    .map((item) => displayName(missionName(item)));
 
   if (names.length === 0) return null;
 

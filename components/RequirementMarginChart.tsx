@@ -20,6 +20,10 @@
  * validated accent/accent-2 pair.
  */
 
+import { formatCount } from "@/lib/locale";
+import { requirementName } from "@/lib/requirement-copy";
+import type { Requirement } from "@/lib/requirements";
+
 export type RequirementMargin = {
   id: string;
   name: string;
@@ -32,6 +36,14 @@ const BAR_H = 12;
 const LABEL_W = 250;
 const VALUE_W = 86;
 const WIDTH = 880;
+
+/**
+ * Our Spanish name for a row. `requirementName` reads only the id and the
+ * English name, which is all a margin row carries.
+ */
+function rowName(r: RequirementMargin): string {
+  return requirementName({ id: r.id, name: r.name } as Requirement);
+}
 
 export function RequirementMarginChart({
   requirements,
@@ -59,26 +71,25 @@ export function RequirementMarginChart({
   return (
     <figure className="mt-8">
       <figcaption className="text-section text-ink">
-        What official 100% lets you skip
+        Lo que el 100% oficial te deja saltarte
       </figcaption>
       <p className="mt-1 text-sm text-muted">
-        Across these {withMargin.length} requirements you need{" "}
-        {needed.toLocaleString("en-GB")} of {available.toLocaleString("en-GB")}{" "}
-        things — so{" "}
+        Entre estos {withMargin.length} requisitos necesitas{" "}
+        {formatCount(needed)} de {formatCount(available)} cosas, así que{" "}
         <strong className="text-ink">
-          {skippable.toLocaleString("en-GB")} of them can be left undone
+          puedes dejar {formatCount(skippable)} sin hacer
         </strong>{" "}
-        and the game still calls it 100%.
+        y el juego sigue dándolo por el 100%.
       </p>
 
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className="inline-block h-2.5 w-4 rounded-sm bg-accent-2" />
-          <span className="text-muted">What you have to do</span>
+          <span className="text-muted">Lo que tienes que hacer</span>
         </span>
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className="inline-block h-2.5 w-4 rounded-sm bg-accent" />
-          <span className="text-muted">What you can skip</span>
+          <span className="text-muted">Lo que te puedes saltar</span>
         </span>
       </p>
 
@@ -86,9 +97,12 @@ export function RequirementMarginChart({
         viewBox={`0 0 ${WIDTH} ${height}`}
         className="mt-3 w-full"
         role="img"
-        aria-label={`Stacked bar chart of ${withMargin.length} completion requirements. Together they need ${needed} of ${available} things, leaving ${skippable} that can be skipped. The largest margins are ${withMargin
+        aria-label={`Gráfico de barras apiladas de ${withMargin.length} requisitos de completado. Entre todos piden ${formatCount(needed)} de ${formatCount(available)} cosas, así que quedan ${formatCount(skippable)} que te puedes saltar. Los márgenes más grandes son ${withMargin
           .slice(0, 3)
-          .map((r) => `${r.name}, ${r.required} of ${r.totalAvailable}`)
+          .map(
+            (r) =>
+              `${rowName(r)}, ${formatCount(r.required)} de ${formatCount(r.totalAvailable)}`,
+          )
           .join("; ")}.`}
       >
         {withMargin.map((r, index) => {
@@ -105,7 +119,7 @@ export function RequirementMarginChart({
                 className="fill-muted"
                 style={{ fontSize: 11 }}
               >
-                {r.name}
+                {rowName(r)}
               </text>
 
               {/* The skippable remainder sits behind, so the two read as one
@@ -133,7 +147,7 @@ export function RequirementMarginChart({
                 className="fill-ink"
                 style={{ fontSize: 11, fontVariantNumeric: "tabular-nums" }}
               >
-                {r.required} of {r.totalAvailable}
+                {formatCount(r.required)} de {formatCount(r.totalAvailable)}
               </text>
             </g>
           );
@@ -141,9 +155,10 @@ export function RequirementMarginChart({
       </svg>
 
       <p className="mt-2 text-xs text-muted">
-        Sorted by how much each one lets you skip. The other {noMarginCount}{" "}
-        requirements have no margin at all — those ask for every single one, and
-        skipping any of them is the difference between 100% and not.
+        Ordenados por cuánto te deja saltarte cada uno. Los otros{" "}
+        {noMarginCount} requisitos no tienen ningún margen: piden hasta el
+        último, y saltarte cualquiera de ellos es la diferencia entre el 100% y
+        no llegar.
       </p>
     </figure>
   );

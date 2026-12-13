@@ -12,7 +12,7 @@ import { MissionLocator, missionLocations } from "@/components/MissionLocator";
 import { MissionShape, missionShape } from "@/components/MissionShape";
 import { missionImages } from "@/lib/mission-images";
 import { LastVerified } from "@/components/InfoSections";
-import { Faq } from "@/components/Faq";
+import { Faq, type FaqEntry } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { MissionWalkthrough } from "@/components/MissionWalkthrough";
@@ -25,6 +25,7 @@ import {
   missionsWithPages,
   nextInChapter,
 } from "@/lib/missions";
+import { missionName, missionTitleName } from "@/lib/mission-names";
 import { buildPageMetadata } from "@/lib/seo";
 import { cx } from "@/lib/cx";
 import { fill, ui } from "@/lib/ui";
@@ -53,7 +54,7 @@ export async function generateMetadata({
   const { mission, chapter } = found;
 
   return buildPageMetadata({
-    title: `${mission.name} en GTA 6: guía paso a paso`,
+    title: missionPageTitle(mission),
     /*
      * The spoiler-free summary doubles as the description, because it is
      * written for exactly the moment a search result is read: what kind of
@@ -62,7 +63,7 @@ export async function generateMetadata({
      */
     description: mission.hint
       ? `${mission.hint} Guía paso a paso, con fuentes y con los spoilers ocultos hasta que los muestres.`
-      : `Cómo completar ${mission.name} en GTA 6, paso a paso. Forma parte del ${chapter.name}, con lo que la desbloquea y lo que desbloquea.`,
+      : `Cómo completar ${missionName(mission)} en GTA 6, paso a paso. Forma parte del ${chapter.name}, con lo que la desbloquea y lo que desbloquea.`,
     path: `${PATHS.missions}/${missionSlug(mission.id)}`,
     indexable: missionPageIsIndexable(mission),
   });
@@ -115,6 +116,13 @@ export default async function MissionPage({
         .includes(mission.name.toLowerCase()),
   );
 
+  // What this mission opens, by name, wherever in the story it sits.
+  const allMissions = getMissionGroups().flatMap((group) => group.items);
+  const unlockedNames = (walkthrough?.unlocks ?? [])
+    .map((id) => allMissions.find((item) => item.id === id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .map((item) => missionName(item));
+
   return (
     <Container width="reading">
       <nav className="pt-6 text-xs text-muted">
@@ -125,7 +133,7 @@ export default async function MissionPage({
       </nav>
 
       <h1 className="mt-2 text-page-title">
-        {mission.name}: guía de la misión de GTA 6
+        {missionTitleName(mission)}: guía de la misión de GTA 6
       </h1>
 
       {/*
@@ -158,7 +166,9 @@ export default async function MissionPage({
           nothing and makes the page look unfinished. */}
       <dl className="mt-5 grid gap-x-6 gap-y-2 rounded-card border border-line bg-surface p-4 text-sm sm:grid-cols-2">
         <Fact label="Capítulo">{chapter.name}</Fact>
-        {mission.giver ? <Fact label="Te la da">{mission.giver}</Fact> : null}
+        {realGiver(mission.giver) ? (
+          <Fact label="Te la da">{realGiver(mission.giver)}</Fact>
+        ) : null}
         {mission.region ? <Fact label="Empieza en">{mission.region}</Fact> : null}
         {mission.character ? (
           <Fact label="Personaje">{characterName(mission.character)}</Fact>
@@ -177,7 +187,7 @@ export default async function MissionPage({
                   href={`${PATHS.missions}/${missionSlug(item.id)}`}
                   className="text-accent hover:underline"
                 >
-                  {item.name}
+                  {missionName(item)}
                 </Link>
               </span>
             ))}
@@ -236,7 +246,7 @@ export default async function MissionPage({
             </p>
           ) : null}
           <Link
-            href="/missables"
+            href="/que-se-puede-perder"
             className="mt-2 inline-block font-medium text-accent hover:underline"
           >
             Todo lo que puedes perderte, y cuánto respaldo tiene cada aviso →
@@ -247,7 +257,7 @@ export default async function MissionPage({
            leaving the reader to wonder — and the full list is one click away. */
         <p className="mt-5 text-sm text-muted">
           No se ha reportado nada que se pierda para siempre en esta misión.{" "}
-          <Link href="/missables" className="font-medium text-accent hover:underline">
+          <Link href="/que-se-puede-perder" className="font-medium text-accent hover:underline">
             Mira qué se puede perder en otras partes →
           </Link>
         </p>
@@ -295,7 +305,7 @@ export default async function MissionPage({
       ) : (
         <LandmarkPhoto
           region={mission.region}
-          context={`transcurre ${mission.name}`}
+          context={`transcurre ${missionName(mission)}`}
           priority
         />
       )}
@@ -317,7 +327,7 @@ export default async function MissionPage({
 
       {walkthrough ? (
         <div className="mt-6">
-          <MissionWalkthrough walkthrough={walkthrough} missionName={mission.name} />
+          <MissionWalkthrough walkthrough={walkthrough} missionName={missionName(mission)} />
         </div>
       ) : (
         <p className="mt-6 rounded-card border border-line bg-surface p-4 text-sm text-muted">
@@ -378,7 +388,7 @@ export default async function MissionPage({
               href={`${PATHS.missions}/${missionSlug(previous.id)}`}
               className="font-medium text-accent hover:underline"
             >
-              ← {previous.name}
+              ← {missionName(previous)}
             </Link>
           ) : (
             <span />
@@ -388,39 +398,32 @@ export default async function MissionPage({
               href={`${PATHS.missions}/${missionSlug(next.id)}`}
               className="text-right font-medium text-accent hover:underline"
             >
-              {next.name} →
+              {missionName(next)} →
             </Link>
           ) : null}
         </nav>
       ) : null}
 
       {/* Benchmarking found the ranking pages carry FAQPage here and we did
-          not. Built from this mission's own record, so no two pages repeat
-          the same answers. */}
+          not. Every question is built from this mission's own record and is
+          left out when the record has nothing to say, so no answer repeats
+          on another page. The questions every page used to share (how long,
+          can it fail, does it count, do I need an account) answered the same
+          way 101 times, which is the templated pattern Google's scaled
+          content policy describes, and they are gone. */}
       <Faq path={`${PATHS.missions}/${missionSlug(mission.id)}`}
-        entries={[
-          {
-            q: `¿Cuánto dura ${mission.name} en GTA 6?`,
-            a: `${walkthrough?.steps.length ?? 0} pasos. Las guías no coinciden en el tiempo y la diferencia entre ellas es demasiado grande para que sirva de algo, así que no publicamos ninguno.`,
-          },
-          {
-            q: `¿Se puede fallar ${mission.name.replace(/\?$/, "")}?`,
-            a: "Las misiones de la historia se pueden reiniciar desde el último punto de control si algo sale mal. Cuando una misión tiene un momento que parece un fallo pero no lo es, como una detención guionizada, el paso lo dice para que no recargues para nada.",
-          },
-          {
-            q: `¿${mission.name} cuenta para el 100%?`,
-            a: "Las misiones de la historia cuentan para la lista oficial como un bloque, no una a una. La página de requisitos del 100% muestra con qué te puntúa de verdad el juego.",
-          },
-          {
-            q: "¿Hay algo que se pueda perder aquí?",
-            a: "Las guías coinciden en que los requisitos del 100% se pueden terminar en el modo libre después de la historia. Algunas otras cosas quedan cerradas al acabar el capítulo, y si eso afecta a esta misión, el paso lo dice.",
-          },
-          {
-            q: "¿Necesito una cuenta para seguir mi progreso?",
-            a: "No. Marca las misiones y se guarda en este navegador, en la partida que tengas abierta. No nos llega nada.",
-          },
-        ]}
-        heading={fill(ui.common.questionsAbout, { name: mission.name })}
+        entries={missionFaq({
+          name: missionName(mission),
+          giver: realGiver(mission.giver),
+          character: mission.character ? characterName(mission.character) : null,
+          before: needsFirst.map((item) => missionName(item)),
+          unlocks: unlockedNames,
+          doBefore: mission.missable?.doBefore ?? null,
+          trophies: trophies.map(
+            (trophy) => `${trophy.name} (${ui.trophies.tier[trophy.tier]})`,
+          ),
+        })}
+        heading={fill(ui.common.questionsAbout, { name: missionName(mission) })}
         structured={missionPageIsIndexable(mission)}
       />
 
@@ -436,13 +439,72 @@ export default async function MissionPage({
         data={pageGraphJsonLd([
           { name: ui.nav.links.missions, path: PATHS.missions },
           {
-            name: mission.name,
+            name: missionTitleName(mission),
             path: `${PATHS.missions}/${missionSlug(mission.id)}`,
           },
         ])}
       />
     </Container>
   );
+}
+
+/**
+ * The data uses "None" for a mission nobody hands you, and that word was
+ * reaching the page in English. No giver is better shown as no row.
+ */
+function realGiver(giver: string | null | undefined): string | null {
+  return giver && giver !== "None" ? giver : null;
+}
+
+function joinNames(names: readonly string[]): string {
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}`;
+}
+
+/** Questions answered by this mission's own facts, and only those. */
+function missionFaq(facts: {
+  name: string;
+  giver: string | null;
+  character: string | null;
+  before: readonly string[];
+  unlocks: readonly string[];
+  doBefore: string | null;
+  trophies: readonly string[];
+}): FaqEntry[] {
+  const entries: FaqEntry[] = [];
+  if (facts.giver && facts.giver !== "La historia") {
+    entries.push({
+      q: `¿Quién te da ${facts.name} en GTA 6?`,
+      a: facts.character
+        ? `${facts.giver}. La juegas con ${facts.character}.`
+        : `${facts.giver}.`,
+    });
+  }
+  if (facts.before.length > 0) {
+    entries.push({
+      q: `¿Qué hay que hacer antes de ${facts.name}?`,
+      a: `Terminar ${joinNames(facts.before)}.`,
+    });
+  }
+  if (facts.unlocks.length > 0) {
+    entries.push({
+      q: `¿Qué desbloquea ${facts.name}?`,
+      a: `${joinNames(facts.unlocks)}.`,
+    });
+  }
+  if (facts.doBefore) {
+    entries.push({
+      q: `¿Qué se puede perder en ${facts.name}?`,
+      a: facts.doBefore,
+    });
+  }
+  if (facts.trophies.length > 0) {
+    entries.push({
+      q: `¿Qué trofeo da ${facts.name}?`,
+      a: `${joinNames(facts.trophies)}.`,
+    });
+  }
+  return entries;
 }
 
 /** The game spells its leads Jason and Lucia; the data stores them lowercase. */
@@ -463,4 +525,18 @@ function Fact({
       <dd className="font-medium text-ink">{children}</dd>
     </div>
   );
+}
+
+/*
+ * The title keeps the English name beside the Spanish one when it fits, since
+ * many players search the English name. Past 65 characters the search result
+ * cuts it, so it drops "paso a paso" first and then the English name.
+ */
+function missionPageTitle(mission: { id: string; name: string }): string {
+  const candidates = [
+    `${missionTitleName(mission)} en GTA 6: guía paso a paso`,
+    `${missionTitleName(mission)} en GTA 6: guía`,
+    `${missionName(mission)} en GTA 6: guía paso a paso`,
+  ];
+  return candidates.find((title) => title.length <= 65) ?? `${missionName(mission)} en GTA 6: guía`;
 }

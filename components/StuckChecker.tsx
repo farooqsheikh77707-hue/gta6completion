@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
+import { formatCount } from "@/lib/locale";
+import { requirementName } from "@/lib/requirement-copy";
 import {
   evaluateRequirements,
   requirementSlug,
@@ -60,20 +62,20 @@ export function StuckChecker({
   const format = (requirement: { type: string }, value: number) =>
     requirement.type === "currency"
       ? `$${value.toLocaleString("en-US")}`
-      : String(value);
+      : formatCount(value);
 
   return (
     <div>
       <fieldset className="rounded-lg border border-line bg-surface p-3 text-sm">
         <legend className="px-1 text-xs text-muted/70 uppercase">
-          Where the numbers come from
+          De dónde salen las cifras
         </legend>
 
         <div className="flex flex-wrap gap-4">
           {(
             [
-              ["tracker", "What I have tracked here"],
-              ["typed", "I will type my counts in"],
+              ["tracker", "Lo que he marcado aquí"],
+              ["typed", "Voy a escribir mis cifras"],
             ] as const
           ).map(([value, label]) => (
             <label key={value} className="row-tap flex cursor-pointer items-center gap-2">
@@ -93,10 +95,10 @@ export function StuckChecker({
 
       {!useTracker ? (
         <section className="mt-4">
-          <h2 className="text-base font-semibold">Your counts</h2>
+          <h2 className="text-base font-semibold">Tus cifras</h2>
           <p className="mt-1 text-xs text-muted">
-            Read these off your own in-game menus. Anything you leave blank
-            counts as zero. Nothing here is saved or sent anywhere.
+            Léelas en los menús de tu propio juego. Lo que dejes en blanco
+            cuenta como cero. Nada de esto se guarda ni se envía a ningún sitio.
           </p>
 
           <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
@@ -106,9 +108,9 @@ export function StuckChecker({
                 className="flex items-center gap-3 px-3 py-2"
               >
                 <label className="min-w-0 flex-1 text-sm" htmlFor={`in-${requirement.id}`}>
-                  {requirement.name}
+                  {requirementName(requirement)}
                   <span className="ml-1.5 text-xs text-muted">
-                    needs {format(requirement, requirement.required)}
+                    hacen falta {format(requirement, requirement.required)}
                   </span>
                 </label>
                 <input
@@ -138,22 +140,22 @@ export function StuckChecker({
       <section className="mt-6">
         <h2 className="text-base font-semibold">
           {ready || !useTracker
-            ? `${summary.met} of ${summary.total} requirements met`
-            : "Reading your progress…"}
+            ? `${summary.met} de ${summary.total} requisitos cumplidos`
+            : "Leyendo tu progreso…"}
         </h2>
 
         {unmet.length === 0 && (ready || !useTracker) ? (
           <p className="mt-2 rounded-lg border border-accent/40 bg-accent/10 px-3 py-6 text-center text-sm">
-            Every requirement on this list is met. If the game still has not
-            given you 100%, the gap is in something we have not published —
-            tell us what, and we will look into it.
+            Cumples todos los requisitos de esta lista. Si el juego todavía no
+            te ha dado el 100%, lo que falta está en algo que no hemos
+            publicado: dinos qué es y lo investigaremos.
           </p>
         ) : null}
 
         {unmet.length > 0 ? (
           <>
             <p className="mt-1 text-xs text-muted">
-              Largest gap first.
+              Primero lo que más falta.
             </p>
             <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
               {[...unmet]
@@ -169,17 +171,17 @@ export function StuckChecker({
                   return (
                     <li key={state.requirement.id}>
                       <Link
-                        href={`/requirements/${requirementSlug(state.requirement.id)}`}
+                        href={`/requisitos/${requirementSlug(state.requirement.id)}`}
                         className="row-tap flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-surface-2"
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm">
-                            {state.requirement.name}
+                            {requirementName(state.requirement)}
                           </span>
                           <span className="mt-0.5 block text-xs text-muted">
                             {state.requirement.derivedFrom === "missions"
-                              ? "Finish the story missions"
-                              : `${format(state.requirement, state.value)} of ${format(state.requirement, state.requirement.required)}`}
+                              ? "Termina las misiones de la historia"
+                              : `${format(state.requirement, state.value)} de ${format(state.requirement, state.requirement.required)}`}
                           </span>
                         </span>
 
@@ -191,8 +193,8 @@ export function StuckChecker({
                         >
                           {state.requirement.type === "boolean" ||
                           state.requirement.derivedFrom === "missions"
-                            ? "not met"
-                            : `${format(state.requirement, gap)} short`}
+                            ? "sin cumplir"
+                            : `faltan ${format(state.requirement, gap)}`}
                         </span>
                       </Link>
                     </li>
@@ -204,10 +206,10 @@ export function StuckChecker({
       </section>
 
       <p className="mt-4 text-xs text-muted">
-        This cannot read your save file — GTA 6 is console-only and there is no
-        way to. It compares the numbers you give it against the{" "}
-        {summary.total} requirements we publish, each of which is labelled with
-        how well evidenced it is.
+        Esto no puede leer tu archivo de guardado: GTA 6 es solo para consola y
+        no hay forma de hacerlo. Compara las cifras que le das con los{" "}
+        {summary.total} requisitos que publicamos, y cada uno lleva una etiqueta
+        que indica cuántas pruebas lo respaldan.
       </p>
     </div>
   );

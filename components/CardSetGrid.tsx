@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 
+import { cardTypeLabel } from "@/components/SetSizeChart";
 import { useCardProgress } from "@/components/useCardProgress";
 import { cardKey, countFound } from "@/lib/card-progress";
 import { corroborationPercent, setEffort } from "@/lib/cards";
@@ -112,9 +113,10 @@ export function CardSetGrid({
                 </div>
 
                 <p className="mt-0.5 text-xs text-muted">
-                  {/* set.type comes from the content files and is still
-                      English; the fallback is ours, so it is translated. */}
-                  {set.type ?? COPY.typeFallback} ·{" "}
+                  {/* set.type comes from the content files in English,
+                      where validators compare it, so it is translated here;
+                      the fallback is ours. */}
+                  {set.type ? cardTypeLabel(set.type) : COPY.typeFallback} ·{" "}
                   {fill(COPY.areas, { count: String(effort.regions) })} ·{" "}
                   {fill(COPY.corroborated, {
                     percent: String(corroborationPercent(effort)),

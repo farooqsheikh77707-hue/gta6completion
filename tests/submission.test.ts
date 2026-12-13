@@ -18,7 +18,7 @@ function submission(patch: Partial<Submission> = {}): Submission {
   return {
     entityId: "cocaine-flamingos",
     entityName: "Cocaine Flamingos",
-    path: "/collectibles/cocaine-flamingos",
+    path: "/coleccionables/cocaine-flamingos",
     kind: "correction",
     platform: "ps5",
     note: "The count here is wrong, I found one more behind the marina.",
@@ -60,7 +60,7 @@ describe("the report body", () => {
 
     expect(body).toContain("cocaine-flamingos");
     expect(body).toContain("Cocaine Flamingos");
-    expect(body).toContain("/collectibles/cocaine-flamingos");
+    expect(body).toContain("/coleccionables/cocaine-flamingos");
     // Platform names are products, so they are not translated.
     expect(body).toContain("PlayStation 5");
     // Read through the dictionary rather than hardcoded: the label is

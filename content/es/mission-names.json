@@ -1,0 +1,465 @@
+{
+  "note": "Spanish names for story missions, keyed by mission id. A name is listed under `missions` only when two of the three Spanish guides below print it the same way; none has been checked against a Spanish screenshot of the game, so every one is a guides' name, not a confirmed one. Missions in `open` have Spanish guides that disagree, or only one guide naming them, and keep their English name on the site until a screenshot settles it. Red Bull's Spanish list is left out on purpose: its names read as a translation of the English (\"A pescar\", \"Dale caña\") rather than the game's text. content/missions.json keeps the English name, because trophy requirements and the validators match against it.",
+  "checkedAt": "2026-12-13",
+  "sources": {
+    "vandal": {
+      "name": "Vandal — Guía Grand Theft Auto VI, misiones por capítulo",
+      "url": "https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/capitulo-1",
+      "covers": "Chapters 1 to 3, and Chapter 4 as far as Coches de empresa"
+    },
+    "eliteguias": {
+      "name": "EliteGuías — Guía Grand Theft Auto VI, historia principal",
+      "url": "https://www.eliteguias.com/guias/g/gta6/grand-theft-auto-vi_historia-principal.php",
+      "covers": "All five chapters"
+    },
+    "gtabase-es": {
+      "name": "GTABase en español — páginas de misiones",
+      "url": "https://www.gtabase.com/es/gta-6/misiones/",
+      "covers": "Read from the address of each mission page; the site keeps some duplicate pages with machine-translated names and no votes, which were not counted"
+    }
+  },
+  "missions": {
+    "m-prologue": {
+      "name": "Prólogo",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-gone-fishing": {
+      "name": "Día de pesca",
+      "sources": [
+        "vandal",
+        "eliteguias",
+        "gtabase-es"
+      ]
+    },
+    "m-gear-up": {
+      "name": "Equípate",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-just-a-scratch": {
+      "name": "Es solo un rasguño",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-lab-fees": {
+      "name": "Costes de laboratorio",
+      "sources": [
+        "vandal",
+        "eliteguias",
+        "gtabase-es"
+      ]
+    },
+    "m-unwanted-attention": {
+      "name": "Atención no deseada",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-pipework": {
+      "name": "Fontanería",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-hey-arnold": {
+      "name": "¡Oye, Arnold!",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-island-dreams": {
+      "name": "Island Dreams",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-feng-shui": {
+      "name": "Feng Shui",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-coming-home": {
+      "name": "De vuelta a casa",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-buck-me": {
+      "name": "BuckMe",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-clean-up-after-donnie": {
+      "name": "Entrega de Donnie",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-down-to-earth": {
+      "name": "Con los pies en la tierra",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-clear-skies": {
+      "name": "Cielos despejados",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-day-release": {
+      "name": "Libertad por un día",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-swamped": {
+      "name": "Terreno pantanoso",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-don-gone": {
+      "name": "Don desaparecido",
+      "sources": [
+        "vandal",
+        "eliteguias",
+        "gtabase-es"
+      ]
+    },
+    "m-recalibration": {
+      "name": "Recalibración",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-tourist-trap": {
+      "name": "Trampa para turistas",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-home-sweet-home": {
+      "name": "Hogar, dulce hogar",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-discharge-time": {
+      "name": "Hora del alta",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-whats-in-the-bag": {
+      "name": "¿Qué hay en la bolsa?",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-ambulance-chaser": {
+      "name": "Persiguiendo ambulancias",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-just-moved-in": {
+      "name": "Recién mudados",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-girls-trip": {
+      "name": "Viaje de chicas",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-moses": {
+      "name": "Moses",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-breakfast-run": {
+      "name": "Desayuno turbulento",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-coffee-break": {
+      "name": "Pausa para el café",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-afternoon-delight": {
+      "name": "Delicias vespertinas",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-welcome-to-vice-city": {
+      "name": "Bienvenidos a Vice City",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-dealers-choice": {
+      "name": "A elección del repartidor",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-mami-knows-best": {
+      "name": "Sabiduría materna",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-south-leonida-real-estate": {
+      "name": "La vivienda en Leónida sur",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-boobie-time": {
+      "name": "Intimando con Boobie",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-here-kitty-kitty": {
+      "name": "Ven, gatito, gatito",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-meet-the-heders": {
+      "name": "De cena con los Heder",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-car-service": {
+      "name": "Servicio de vehículos",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-top-billing": {
+      "name": "Artista principal",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-first-impressions": {
+      "name": "Primeras impresiones",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-crosstown-traffic": {
+      "name": "Tráfico en Crosstown",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-credit-check": {
+      "name": "Comprobación de crédito",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-security-expert": {
+      "name": "Especialista en seguridad",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-company-property": {
+      "name": "Propiedad de la empresa",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-safe-word": {
+      "name": "Palabra de seguridad",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-the-missing-link": {
+      "name": "El eslabón perdido",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-hidden-charges": {
+      "name": "Costes explosivos",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-the-cartel-heist": {
+      "name": "El golpe del cártel",
+      "sources": [
+        "vandal",
+        "gtabase-es"
+      ]
+    },
+    "m-ocean-beach": {
+      "name": "Ocean Beach",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-another-life": {
+      "name": "Otra vida",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-pool-day": {
+      "name": "Día de piscina",
+      "sources": [
+        "vandal",
+        "eliteguias"
+      ]
+    },
+    "m-company-cars": {
+      "name": "Coches de empresa",
+      "sources": [
+        "vandal",
+        "eliteguias",
+        "gtabase-es"
+      ]
+    },
+    "m-adventures-in-babysitting": {
+      "name": "Aventuras de canguro",
+      "sources": [
+        "eliteguias",
+        "gtabase-es"
+      ]
+    },
+    "m-headliners": {
+      "name": "Cabezas de cartel",
+      "sources": [
+        "eliteguias",
+        "gtabase-es"
+      ]
+    }
+  },
+  "open": {
+    "m-daily-driver": {
+      "vandal": "Vehículo de diario",
+      "eliteguias": "Coche de diario"
+    },
+    "m-slam-dunk": {
+      "vandal": "Donde las Dunk, las toman",
+      "eliteguias": "Mate"
+    },
+    "m-checking-out": {
+      "vandal": "Hora de salida",
+      "eliteguias": "Dejar la habitación"
+    },
+    "m-dubious-provenance": {
+      "vandal": "De dudosa procedencia",
+      "eliteguias": "Procedencia dudosa"
+    },
+    "m-bricked-up": {
+      "vandal": "Fardo a fardo",
+      "eliteguias": "Tapiados"
+    },
+    "m-caught-slipping": {
+      "vandal": "Pillados",
+      "eliteguias": "Pillados desprevenidos"
+    },
+    "m-ride-or-die": {
+      "vandal": "Correr o morir",
+      "eliteguias": "Hasta la muerte"
+    },
+    "m-cooties": {
+      "vandal": "Cooties",
+      "eliteguias": "Piojos"
+    },
+    "m-sinfrontera-national-bank": {
+      "vandal": "Sinfrontera National Bank",
+      "eliteguias": "Banco Nacional Sinfrontera"
+    },
+    "m-yasmanis-jewelry-jobs": {
+      "vandal": "Trabajos de joyerías de Yasmani",
+      "eliteguias": "Los golpes de joyería de Yasmani"
+    },
+    "m-encrypted-hard-drive": {
+      "eliteguias": "Disco duro cifrado"
+    },
+    "m-meet-karim": {
+      "eliteguias": "Conoce a Karim"
+    },
+    "m-lawyer-up": {
+      "eliteguias": "Buscad abogado"
+    },
+    "m-party-hard": {
+      "eliteguias": "Fiesta a lo grande"
+    },
+    "m-cash-injections": {
+      "eliteguias": "Inyecciones de efectivo"
+    },
+    "m-bird-in-the-hand": {
+      "eliteguias": "Más vale pájaro en mano"
+    }
+  }
+}

@@ -10,7 +10,7 @@ import {
   LegalSection,
 } from "@/components/Legal";
 import { agreementBlurb, agreementLabel } from "@/lib/agreement";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { ADS_ENABLED, siteConfig } from "@/lib/site-config";
 import type { SourceAgreement } from "@/lib/types";
@@ -106,7 +106,7 @@ export default function DisclaimerPage() {
           Varias guías repitiéndose entre ellas son una sola afirmación, no
           tres.{" "}
           <Link
-            href={PENDING_PATHS.howItWorks}
+            href={PATHS.howItWorks}
             className="text-accent hover:underline"
           >
             Cómo funciona este rastreador
@@ -159,7 +159,7 @@ export default function DisclaimerPage() {
           ubicación que eran correctos en el lanzamiento pueden cambiar, y
           también puede cambiar si algo se puede perder para siempre. El{" "}
           <Link
-            href={PENDING_PATHS.changelog}
+            href={PATHS.changelog}
             className="text-accent hover:underline"
           >
             registro de cambios

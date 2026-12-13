@@ -11,13 +11,15 @@
  * write path at all.
  */
 
+import { formatCount } from "./locale";
+
 export const OVERLAY_THEMES = ["dark", "light", "transparent"] as const;
 export type OverlayTheme = (typeof OVERLAY_THEMES)[number];
 
 export const OVERLAY_THEME_LABEL: Record<OverlayTheme, string> = {
-  dark: "Dark",
-  light: "Light",
-  transparent: "Transparent (for OBS)",
+  dark: "Oscuro",
+  light: "Claro",
+  transparent: "Transparente (para OBS)",
 };
 
 export function parseTheme(value: string | null | undefined): OverlayTheme {
@@ -125,22 +127,22 @@ export function overlayRows(
   return panels.map((panel) => {
     if (panel === "requirements") {
       return {
-        label: "Official 100%",
-        value: `${counts.requirementsMet}/${counts.requirementsTotal}`,
-        sub: "requirements met",
+        label: "100% oficial",
+        value: `${formatCount(counts.requirementsMet)}/${formatCount(counts.requirementsTotal)}`,
+        sub: "requisitos cumplidos",
       };
     }
     if (panel === "items") {
       return {
         label: "Atlas",
-        value: `${counts.itemsDone}/${counts.itemsTotal}`,
-        sub: "tracked items",
+        value: `${formatCount(counts.itemsDone)}/${formatCount(counts.itemsTotal)}`,
+        sub: "elementos registrados",
       };
     }
     return {
-      label: "Trophies",
-      value: `${counts.trophiesEarned}/${counts.trophiesTotal}`,
-      sub: "earned",
+      label: "Trofeos",
+      value: `${formatCount(counts.trophiesEarned)}/${formatCount(counts.trophiesTotal)}`,
+      sub: "conseguidos",
     };
   });
 }
@@ -175,7 +177,7 @@ export function renderOverlayHtml(options: {
   const px = (value: number) => `${(value * scale).toFixed(1)}px`;
 
   const body = !options.decoded
-    ? `<p class="none">No progress in this overlay link.</p>`
+    ? `<p class="none">Este enlace de overlay no lleva ningún progreso.</p>`
     : options.rows
         .map(
           (row) => `<div class="row">
@@ -186,7 +188,7 @@ export function renderOverlayHtml(options: {
         .join("\n    ");
 
   return `<!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -96,7 +96,7 @@ export function RegionMap({
         viewBox={`0 0 ${W} ${H}`}
         className="w-full max-w-sm rounded-card border border-line"
         role="img"
-        aria-label={`Map of Leonida with ${name} highlighted, the area where ${label} takes place.`}
+        aria-label={`Mapa de Leonida con ${name} resaltado: la zona donde transcurre ${label}.`}
       >
         {tiles.map((tile) => (
           <image
@@ -130,9 +130,9 @@ export function RegionMap({
       </svg>
 
       <figcaption className="mt-2 max-w-sm text-xs text-muted">
-        {label} takes place in <strong className="text-ink">{name}</strong>.
-        The box is the area, not an exact spot. Map tiles and the region data
-        are by{" "}
+        {label} transcurre en <strong className="text-ink">{name}</strong>. El
+        recuadro marca la zona, no un punto exacto. Las teselas del mapa y los
+        datos de las regiones son de{" "}
         <a
           href="https://map.gtadb.org"
           rel="nofollow noopener"
@@ -141,7 +141,7 @@ export function RegionMap({
         >
           gtadb.org
         </a>{" "}
-        under{" "}
+        con licencia{" "}
         <a
           href="https://creativecommons.org/licenses/by/4.0/"
           rel="noopener license"

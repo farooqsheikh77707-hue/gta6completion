@@ -55,7 +55,7 @@ export function SourceThresholdChart({
   return (
     <figure className="mt-8">
       <figcaption className="text-section text-ink">
-        Neither half gets you there
+        Ninguna de las dos mitades basta
       </figcaption>
       <p className="mt-1 text-sm text-muted">{caption}</p>
 
@@ -63,7 +63,7 @@ export function SourceThresholdChart({
         viewBox={`0 0 ${WIDTH} 268`}
         className="mt-3 w-full"
         role="img"
-        aria-label={`${sources[0].label} total ${sources[0].value} and ${sources[1].label} total ${sources[1].value}, against a requirement of ${threshold}. Neither clears it alone — ${sources[0].label} is ${threshold - sources[0].value} short and ${sources[1].label} is ${threshold - sources[1].value} short. Together they reach ${total}, ${total - threshold} more than needed.`}
+        aria-label={`${sources[0].label}: ${sources[0].value} en total, y ${sources[1].label}: ${sources[1].value} en total, frente a un requisito de ${threshold}. Ninguno llega por sí solo: a ${sources[0].label} le faltan ${threshold - sources[0].value} y a ${sources[1].label} le faltan ${threshold - sources[1].value}. Juntos suman ${total}, ${total - threshold} más de los necesarios.`}
       >
         {/* The bar to clear. Drawn at its real height on the same scale as the
             bars, which is the one thing a threshold line has to get right. */}
@@ -83,7 +83,7 @@ export function SourceThresholdChart({
           className="fill-accent"
           style={{ fontSize: 11.5, fontWeight: 700 }}
         >
-          need {threshold} of {total}
+          necesitas {threshold} de {total}
         </text>
 
         {bars.map((bar) => (
@@ -113,7 +113,7 @@ export function SourceThresholdChart({
               className="fill-accent"
               style={{ fontSize: 10.5, fontWeight: 600 }}
             >
-              {threshold - bar.value} short
+              faltan {threshold - bar.value}
             </text>
             <text
               x={bar.x + bar.w / 2}
@@ -181,7 +181,7 @@ export function SourceThresholdChart({
             className="fill-accent-2"
             style={{ fontSize: 10.5, fontWeight: 600 }}
           >
-            clears it by {total - threshold}
+            lo supera por {total - threshold}
           </text>
           <text
             x={570}
@@ -190,7 +190,7 @@ export function SourceThresholdChart({
             className="fill-ink"
             style={{ fontSize: 11.5, fontWeight: 600 }}
           >
-            Both
+            Los dos
           </text>
           <text
             x={570}
@@ -199,7 +199,7 @@ export function SourceThresholdChart({
             className="fill-muted"
             style={{ fontSize: 10.5 }}
           >
-            {total}, {total - threshold} spare
+            {total}, {total - threshold} de sobra
           </text>
         </g>
 

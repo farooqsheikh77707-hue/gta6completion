@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 import { PATHS } from "@/lib/paths";
+import { nameInSentence } from "@/lib/item-label";
+import { displayName } from "@/lib/display-name";
+import { cardTypeLabel } from "@/components/SetSizeChart";
 import { isCrossChecked } from "@/lib/types";
 import type { TrackedGroup } from "@/lib/types";
 
@@ -19,15 +22,15 @@ export function CategoryEvidence({ group }: { group: TrackedGroup }) {
 
   return (
     <section className="mt-8 text-sm">
-      <h2 className="text-base font-semibold">How we checked these numbers</h2>
+      <h2 className="text-base font-semibold">Cómo hemos comprobado estas cifras</h2>
       {/* Says what we did, not what we have not done. The previous wording
           ended "Not confirmed in game by us", which is a disclaimer no
           competitor makes and which buries the real signal: that several
           guides were compared and they agree. */}
       <p className="mt-2 text-muted">
         {isCrossChecked(group.evidence)
-          ? `Compared across ${agreement} guides, which agree on this figure. Where any of them disagreed, it is noted on the page rather than smoothed over.`
-          : `Currently from ${agreement} source${agreement === 1 ? "" : "s"}. We publish it as a single-source figure until another guide corroborates it.`}
+          ? `Comparado entre ${agreement} guías, que coinciden en esta cifra. Donde alguna discrepa, lo señalamos en la página en lugar de disimularlo.`
+          : `Por ahora viene de ${agreement} ${agreement === 1 ? "fuente" : "fuentes"}. La publicamos como cifra de una sola fuente hasta que otra guía la respalde.`}
       </p>
       {conflicts.length > 0 ? (
         <ul className="mt-2 space-y-1 rounded border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn">
@@ -79,7 +82,7 @@ export function CategoryBreakdown({
   return (
     <section className="mt-8 text-sm">
       <h2 className="text-section">
-        {heading ?? "What the total is made of"}
+        {heading ?? "De qué se compone el total"}
       </h2>
 
       {classes.length > 0 ? (
@@ -94,7 +97,7 @@ export function CategoryBreakdown({
                 stop adding up to the category total. */}
             {reconciles ? (
               <li className="flex items-baseline justify-between gap-3 bg-surface-2 px-3 py-2 font-medium text-ink">
-                <span>Adds up to</span>
+                <span>En total</span>
                 <span className="shrink-0 tabular-nums">{classTotal}</span>
               </li>
             ) : null}
@@ -103,12 +106,12 @@ export function CategoryBreakdown({
           {excluded.length > 0 ? (
             <>
               <h3 className="mt-6 text-sm font-semibold text-ink">
-                Counted separately, and not part of that total
+                Se cuentan aparte y no forman parte de ese total
               </h3>
               <p className="mt-1 text-xs text-muted">
-                Reported as not counting toward the {group.name.toLowerCase()}{" "}
-                requirement. Listed because they exist and people look for
-                them, not because they add to the {group.total}.
+                Según lo reportado, no cuentan para el requisito de{" "}
+                {nameInSentence(group.name)}. Aparecen porque existen y
+                la gente los busca, no porque se sumen al total de {group.total}.
               </p>
               <ul className="mt-2 divide-y divide-line rounded-card border border-line bg-surface">
                 {excluded.map((part) => (
@@ -138,10 +141,10 @@ function BreakdownRow({ part }: { part: BreakdownPart }) {
           gets its own line. */}
       <span className="min-w-0">
         <span className="flex flex-wrap items-baseline gap-x-2">
-          <span>{part.name}</span>
+          <span>{displayName(part.name)}</span>
           {part.type ? (
             <span className="rounded border border-line px-1.5 text-[11px] text-muted">
-              {part.type}
+              {cardTypeLabel(part.type)}
             </span>
           ) : null}
         </span>
@@ -152,7 +155,7 @@ function BreakdownRow({ part }: { part: BreakdownPart }) {
         ) : null}
       </span>
       <span className="shrink-0 tabular-nums text-muted">
-        {part.total ?? "not counted"}
+        {part.total ?? "sin contar"}
       </span>
     </li>
   );
@@ -172,22 +175,23 @@ export function CategoryTracking({
 }) {
   if (!group.trackedVia) return null;
 
-  const lower = group.name.toLowerCase();
+  const lower = nameInSentence(group.name);
 
   return (
     <section className="mt-8 text-sm">
-      <h2 className="text-base font-semibold">How to track this</h2>
+      <h2 className="text-base font-semibold">Cómo llevar la cuenta</h2>
       {records ? (
         <p className="mt-2 text-muted">
-          Every one of these is now listed by name, with the guides reporting
-          it. This page is the count the 100% requirement asks for; the list
-          is where you look one up.
+          Ahora todos aparecen por su nombre, con las guías que reportan cada
+          uno. Esta página es la cifra que pide el requisito del 100%; la lista
+          es donde buscas uno concreto.
         </p>
       ) : (
         <p className="mt-2 text-muted">
-          Individual entries are not published yet — nobody has a verified full
-          list, and we will not invent one. In the meantime this is counted
-          through its 100% requirement, where you can record how many you have.
+          Las entradas una a una todavía no están publicadas: nadie tiene una
+          lista completa verificada, y no vamos a inventarnos una. Mientras
+          tanto, esto se cuenta con su requisito del 100%, donde puedes anotar
+          cuántos tienes.
         </p>
       )}
 
@@ -204,7 +208,7 @@ export function CategoryTracking({
           href="/gta-6-100-por-ciento"
           className="font-medium hover:text-accent"
         >
-          Track it on the 100% requirements page →
+          Llévalo en la página de requisitos del 100% →
         </Link>
       </p>
 
@@ -215,46 +219,46 @@ export function CategoryTracking({
         owed somewhere to go.
       */}
       <h3 className="mt-6 text-base font-semibold">
-        What is listed one by one
+        Qué está listado uno a uno
       </h3>
       <p className="mt-2 text-muted">
         {records
-          ? `Elsewhere on the site, these also name every entry:`
-          : `The ${lower} count is a total, not a list. These are the parts of the site that do name every entry:`}
+          ? `En otras partes del sitio, estas también nombran cada entrada:`
+          : `La cifra de ${lower} es un total, no una lista. Estas son las partes del sitio que sí nombran cada entrada:`}
       </p>
       <ul className="mt-2 space-y-1">
         <li>
           <Link href="/vehiculos" className="font-medium hover:text-accent">
-            558 vehicles
+            558 vehículos
           </Link>
           <span className="text-muted">
             {" "}
-            — 277 base models and 281 standout one-offs, by name
+            (277 modelos base y 281 standout únicos, por su nombre)
           </span>
         </li>
         <li>
           <Link href={PATHS.map} className="font-medium hover:text-accent">
-            4,102 places on the map
+            4102 sitios en el mapa
           </Link>
           <span className="text-muted">
             {" "}
-            — named, with their district and what kind of place each is
+            (con nombre, su barrio y qué tipo de sitio es cada uno)
           </span>
         </li>
         <li>
           <Link href="/cartas" className="font-medium hover:text-accent">
-            480 collectible cards
+            480 cartas coleccionables
           </Link>
           <span className="text-muted">
             {" "}
-            — each with directions and how many guides agree on them
+            (cada una con indicaciones y cuántas guías coinciden en ellas)
           </span>
         </li>
         <li>
           <Link href={PATHS.missions} className="font-medium hover:text-accent">
-            101 story missions
+            101 misiones de la historia
           </Link>
-          <span className="text-muted"> — by chapter, with walkthroughs</span>
+          <span className="text-muted"> (por capítulo, con guías paso a paso)</span>
         </li>
       </ul>
     </section>

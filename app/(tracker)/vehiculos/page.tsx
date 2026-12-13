@@ -32,7 +32,7 @@ import { pageGraphJsonLd } from "@/lib/structured-data";
 /**
  * The vehicle database the catalogue page could only promise.
  *
- * /catalogue/vehicles answers "how many are there and how many must I scan",
+ * /catalogo/vehicles answers "how many are there and how many must I scan",
  * which is the 100% question. This answers "which ones, and where", which is
  * the question somebody types a vehicle name into a search box to ask. The
  * two link to each other and neither repeats the other's job.

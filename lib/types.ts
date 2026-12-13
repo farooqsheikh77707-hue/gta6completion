@@ -353,7 +353,7 @@ export type TrackedGroup = {
   id: string;
   name: string;
   kind: GroupKind;
-  /** URL segment for /collectibles/[category]; null when the group has no page. */
+  /** URL segment for /coleccionables/[category]; null when the group has no page. */
   slug: string | null;
   /** Group-level default; an item's own value overrides it. */
   requiredFor100: RequiredFor100;

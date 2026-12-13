@@ -823,7 +823,7 @@ describe("collectRecentChanges", () => {
   it("links a collectible item to its own category page", () => {
     const [brief] = collectRecentChanges(bundle())[0].added;
 
-    expect(brief.href).toBe("/collectibles/c1");
+    expect(brief.href).toBe("/coleccionables/c1");
   });
 
   it("caps how many items one version can list", () => {

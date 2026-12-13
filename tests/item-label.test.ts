@@ -72,15 +72,15 @@ describe("itemLabel", () => {
 describe("groupHref", () => {
   it("sends chapters and activities to their single page", () => {
     expect(groupHref("chapter", null)).toBe("/misiones");
-    expect(groupHref("activity", null)).toBe("/activities");
+    expect(groupHref("activity", null)).toBe("/actividades");
   });
 
   it("sends a collectible category to its own page", () => {
-    expect(groupHref("collectible", "murals")).toBe("/collectibles/murals");
+    expect(groupHref("collectible", "murals")).toBe("/coleccionables/murals");
   });
 
   it("falls back to the hub when a category has no slug", () => {
-    expect(groupHref("collectible", null)).toBe("/collectibles");
+    expect(groupHref("collectible", null)).toBe("/coleccionables");
   });
 });
 

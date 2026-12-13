@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import { cardTypeLabel } from "@/components/SetSizeChart";
 import { PATHS } from "@/lib/paths";
+import { displayName } from "@/lib/display-name";
 import type { TrackedGroup } from "@/lib/types";
 import { fill, ui } from "@/lib/ui";
 
@@ -73,15 +75,15 @@ export function CardSetTable({
   return (
     <section className="mt-10">
       <h2 className="text-section">
-        All {sets.length} collectible card sets
+        Los {sets.length} sets de cartas coleccionables
       </h2>
       <p className="mt-1 max-w-2xl text-sm text-muted">
-        {mandatory.length} of the {sets.length} sets have to be done whatever
-        route you take. {hasChoice ? (
+        Hay que hacer {mandatory.length} de los {sets.length} sets sí o sí,
+        elijas la ruta que elijas. {hasChoice ? (
           <>
-            The other {tied.length} are the same size, so finish any{" "}
-            {mustDoOfTied} of them and leave the rest. That is {cheapest} cards
-            instead of {totalCards}.
+            Los otros {tied.length} tienen el mismo tamaño, así que termina{" "}
+            {mustDoOfTied} cualesquiera de ellos y deja el resto. Eso son{" "}
+            {cheapest} cartas en lugar de {totalCards}.
           </>
         ) : null}
       </p>
@@ -129,14 +131,14 @@ export function CardSetTable({
                     scope="row"
                     className="px-3 py-2 text-left font-medium text-ink"
                   >
-                    {row.name}
+                    {displayName(row.name)}
                     {row.note ? (
                       <span className="mt-0.5 block text-xs font-normal text-muted/80">
                         {row.note}
                       </span>
                     ) : null}
                   </th>
-                  <td className="px-3 py-2 text-muted">{row.type ?? "—"}</td>
+                  <td className="px-3 py-2 text-muted">{row.type ? cardTypeLabel(row.type) : "—"}</td>
                   <td className="px-3 py-2 text-right tabular-nums text-ink">
                     {row.total}
                   </td>
@@ -159,7 +161,7 @@ export function CardSetTable({
               className="rounded-card border border-line bg-surface p-3"
             >
               <div className="flex items-baseline justify-between gap-3">
-                <span className="font-medium text-ink">{row.name}</span>
+                <span className="font-medium text-ink">{displayName(row.name)}</span>
                 <span className="shrink-0 tabular-nums text-ink">
                   {row.total}
                   <span className="text-muted">{ui.cards.cardsSuffix}</span>
@@ -168,7 +170,7 @@ export function CardSetTable({
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 {row.type ? (
                   <span className="rounded border border-line px-1.5 text-[11px] text-muted">
-                    {row.type}
+                    {cardTypeLabel(row.type)}
                   </span>
                 ) : null}
                 <StatusTag tone={state.tone} label={state.label} />

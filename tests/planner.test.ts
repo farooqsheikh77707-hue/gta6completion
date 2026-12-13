@@ -90,7 +90,7 @@ describe("the planner", () => {
     );
 
     expect(flamingos?.gap).toBe(2);
-    expect(flamingos?.reason).toContain("2 short");
+    expect(flamingos?.reason).toContain("faltan 2 de");
   });
 
   it("suggests story missions only once a chapter is given", () => {
@@ -179,9 +179,9 @@ describe("what the planner admits it cannot do", () => {
   it("reports the tiers it cannot answer rather than skipping them", () => {
     const tiers = limits.map((limit) => limit.tier);
 
-    expect(tiers).toContain("Nearby objectives");
-    expect(tiers).toContain("Region exploration");
-    expect(tiers).toContain("Unlock dependencies");
+    expect(tiers).toContain("Objetivos cercanos");
+    expect(tiers).toContain("Exploración por regiones");
+    expect(tiers).toContain("Dependencias de desbloqueo");
   });
 
   it("says what data each gap needs", () => {
@@ -191,9 +191,9 @@ describe("what the planner admits it cannot do", () => {
   });
 
   it("mentions that routes are off for the same reason", () => {
-    const nearby = limits.find((limit) => limit.tier === "Nearby objectives");
+    const nearby = limits.find((limit) => limit.tier === "Objetivos cercanos");
 
-    expect(nearby?.reason.toLowerCase()).toContain("route");
+    expect(nearby?.reason.toLowerCase()).toContain("ruta");
   });
 
   it("stops reporting a limit once the data exists", () => {
@@ -215,7 +215,7 @@ describe("what the planner admits it cannot do", () => {
     );
 
     expect(fewer.map((limit) => limit.tier)).not.toContain(
-      "Nearby objectives",
+      "Objetivos cercanos",
     );
   });
 });

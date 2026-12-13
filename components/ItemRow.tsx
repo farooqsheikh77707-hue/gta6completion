@@ -23,6 +23,7 @@ import {
 } from "@/lib/types";
 import type { GroupKind, TrackedItem } from "@/lib/types";
 import { fill, ui } from "@/lib/ui";
+import { missionName } from "@/lib/mission-names";
 
 /**
  * One checklist row.
@@ -48,9 +49,9 @@ export function ItemRow({
     !revealed && isSpoilerHidden(item.spoiler, settings.spoilers, checked);
 
   const placeholder = spoilerPlaceholder(groupName, groupKind, item.ordinal);
-  const label = hidden ? placeholder : item.name;
+  const label = hidden ? placeholder : missionName(item);
 
-  const secondary = [item.hint, item.notes].filter(Boolean).join(" — ");
+  const secondary = [item.hint, item.notes].filter(Boolean).join("; ");
   const meta = [item.character, item.giver, item.region]
     .filter(Boolean)
     .join(" · ");
@@ -316,7 +317,7 @@ export function RemovedItemRow({ item }: { item: TrackedItem }) {
     <li className="flex items-center gap-3 border-b border-line px-3 py-2 last:border-b-0">
       <span className="min-w-0 flex-1">
         <span className="block text-sm text-muted line-through">
-          {item.name}
+          {missionName(item)}
         </span>
         <span className="mt-0.5 block text-xs text-muted/80">
           {ui.item.removedNote}

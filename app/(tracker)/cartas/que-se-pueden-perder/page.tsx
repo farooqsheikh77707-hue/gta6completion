@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LastVerified } from "@/components/InfoSections";
 import { cardAvailability, cardLocation, timeLimitedCards } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
-import { cardSetPath, PATHS, PENDING_PATHS } from "@/lib/paths";
+import { cardSetPath, PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
 import { pageGraphJsonLd } from "@/lib/structured-data";
@@ -170,7 +170,7 @@ export default async function MissableCardsPage() {
           </h2>
           <p className="mt-1 text-sm text-muted">
             Estas están en sitios que se cierran, pero cada una tiene un segundo
-            sitio reportado que sigue disponible. Aun así vale la pena cogerlas
+            sitio reportado que sigue disponible. Aun así vale la pena recogerlas
             pronto: la alternativa suele estar más lejos.
           </p>
           <ul className="mt-3 space-y-2">
@@ -235,7 +235,7 @@ export default async function MissableCardsPage() {
           Hay una lista más amplia que cubre también misiones, actividades y
           trofeos:{" "}
           <Link
-            href={PENDING_PATHS.missables}
+            href={PATHS.missables}
             className="text-accent hover:underline"
           >
             todo lo que se puede perder para siempre en GTA 6

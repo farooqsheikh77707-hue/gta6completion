@@ -21,7 +21,8 @@ import {
   getSources,
 } from "@/lib/content";
 import { requirementsPageIsIndexable } from "@/lib/indexable";
-import { PATHS, PENDING_PATHS, requirementPath } from "@/lib/paths";
+import { PATHS, requirementPath } from "@/lib/paths";
+import { requirementName } from "@/lib/requirement-copy";
 import { requirementSlug } from "@/lib/requirements";
 import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
@@ -101,7 +102,7 @@ export default function RequirementsPage() {
         que medirte. Todo lo que haces cuenta igual. Esto es un sitio donde
         llevar la cuenta hasta entonces.{" "}
         <Link
-          href={PENDING_PATHS.stuckAt99}
+          href={PATHS.stuckAt99}
           className="font-medium hover:text-accent"
         >
           ¿Ya casi al final?
@@ -192,7 +193,7 @@ export default function RequirementsPage() {
                 .flatMap((group) => group.requirements)
                 .filter((requirement) => requirement.status === "active")
                 .map((requirement) => ({
-                  name: requirement.name,
+                  name: requirementName(requirement),
                   url: requirementPath(requirementSlug(requirement.id)),
                 })),
             ),

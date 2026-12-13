@@ -23,6 +23,7 @@ import Link from "next/link";
 
 import { missionSlug } from "@/lib/missions";
 import type { TrackedGroup } from "@/lib/types";
+import { missionName } from "@/lib/mission-names";
 
 const ROW = 30;
 const TOP = 34;
@@ -60,7 +61,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
 
       return {
         id: item.id,
-        name: item.name,
+        name: missionName(item),
         spoiler: item.spoiler,
         from,
         to: Math.max(to, from),
@@ -68,7 +69,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
         closesAtChapterEnd: target === undefined,
         deadlineHidden,
         deadline: deadlineHidden
-          ? "a later mission"
+          ? "una misión posterior"
           : (item.missable.lockedAfterLabel ?? item.missable.lockedAfter),
       };
     })
@@ -92,18 +93,18 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
   return (
     <figure className="mt-6">
       <figcaption className="font-semibold text-ink">
-        {chapter.name} — how long you have
+        {chapter.name}: cuánto margen tienes
       </figcaption>
 
       <svg
         viewBox={`0 0 ${WIDTH} ${height}`}
         className="mt-2 w-full"
         role="img"
-        aria-label={`Timeline of ${chapter.name}'s ${items.length} missions, showing ${windows.length} windows that close. ${windows
+        aria-label={`Cronología de las ${items.length} misiones de ${chapter.name}, con ${windows.length} plazos que se cierran. ${windows
           .map(
             (w) =>
-              `${w.spoiler ? "A hidden mission" : w.name} closes ${
-                w.closesAtChapterEnd ? "when the chapter ends" : `at ${w.deadline}`
+              `${w.spoiler ? "Una misión oculta" : w.name}: el plazo se cierra ${
+                w.closesAtChapterEnd ? "al terminar el capítulo" : `con ${w.deadline}`
               }`,
           )
           .join(". ")}.`}
@@ -127,7 +128,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
               className="fill-accent"
               style={{ fontSize: 10.5, fontWeight: 700 }}
             >
-              {cliff[1]} windows shut here
+              Aquí se cierran {cliff[1]} plazos
             </text>
           </>
         ) : null}
@@ -155,7 +156,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
                 className="fill-ink"
                 style={{ fontSize: 11.5 }}
               >
-                {w.spoiler ? "Hidden until revealed" : w.name}
+                {w.spoiler ? "Oculta hasta que la muestres" : w.name}
               </text>
               <rect x={x1} y={y} width={barW} height={17} rx={4} className={tone} strokeWidth={1.2} />
               <text
@@ -165,10 +166,10 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
                 style={{ fontSize: 10.5 }}
               >
                 {w.closesAtChapterEnd
-                  ? "to chapter end"
+                  ? "hasta el final del capítulo"
                   : w.to === w.from
-                    ? "before it starts"
-                    : `until ${w.deadline}`}
+                    ? "antes de que empiece"
+                    : `hasta ${w.deadline}`}
               </text>
             </g>
           );
@@ -209,17 +210,18 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
           className="fill-muted"
           style={{ fontSize: 10 }}
         >
-          mission number in this chapter
+          número de misión en este capítulo
         </text>
       </svg>
 
       <p className="mt-2 text-xs text-muted">
-        Bar colour follows how final the loss is: coral for gone for good, amber
-        where guides disagree, teal where it can be recovered later. Each bar is
-        also labelled, so the colour is never the only signal.{" "}
+        El color de cada barra indica lo definitiva que es la pérdida: coral si
+        se pierde para siempre, ámbar donde las guías no coinciden y verde
+        azulado donde se puede recuperar más tarde. Cada barra lleva además su
+        etiqueta, así que el color nunca es la única señal.{" "}
         {windows.some((w) => !w.spoiler) ? (
           <>
-            Mission pages:{" "}
+            Páginas de las misiones:{" "}
             {windows
               .filter((w) => !w.spoiler)
               .map((w, index) => (

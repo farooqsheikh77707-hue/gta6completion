@@ -100,6 +100,8 @@ export function VehicleTable({
         vehicle.whereFound ?? "",
         vehicle.request ?? "",
         vehicle.availability,
+        // The Spanish label is what the row prints, so it is searchable too.
+        availabilityLabel(vehicle.availability),
       ]
         .join(" ")
         .toLowerCase();
@@ -127,11 +129,11 @@ export function VehicleTable({
         <p className="text-sm text-muted tabular-nums" aria-live="polite">
           {ready ? (
             <>
-              <span className="font-semibold text-ink">{scanned}</span> of{" "}
-              {vehicles.length} scanned
+              <span className="font-semibold text-ink">{scanned}</span> de{" "}
+              {vehicles.length} escaneados
             </>
           ) : (
-            <span className="opacity-0">loading</span>
+            <span className="opacity-0">{ui.cards.grid.loading}</span>
           )}
         </p>
       </div>
@@ -267,7 +269,7 @@ function VehicleRow({
           checked={scanned}
           onChange={onToggle}
           className="mt-1 size-5 shrink-0 accent-[var(--color-accent)]"
-          aria-label={`Scanned ${vehicle.name}`}
+          aria-label={fill(ui.vehicles.ariaScanned, { name: vehicle.name })}
         />
 
         <div className="min-w-0 flex-1">

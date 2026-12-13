@@ -10,7 +10,7 @@ import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { getCards, getManifest, getRequirementGroups } from "@/lib/content";
 import { cardTotals, trophyPlan } from "@/lib/cards";
-import { cardSetPath, PATHS, PENDING_PATHS } from "@/lib/paths";
+import { cardSetPath, PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
 import {
@@ -22,7 +22,7 @@ import {
 /**
  * The card hub: what the collection actually asks of you, then every set.
  *
- * Deliberately a separate URL from /collectibles/collectible-card-sets rather
+ * Deliberately a separate URL from /coleccionables/collectible-card-sets rather
  * than a replacement for it. That page answers "what are the eighteen sets and
  * which can I skip", which is the question the 100% requirement poses, and it
  * keeps its rankings in search. This one answers "where is each of the 480
@@ -265,7 +265,7 @@ export default async function CardsHubPage() {
           Los dieciocho sets también se siguen como parte del 100%, donde
           cuentan como sets terminados y no como cartas sueltas:{" "}
           <Link
-            href={`${PENDING_PATHS.collectibles}/collectible-card-sets`}
+            href={`${PATHS.collectibles}/collectible-card-sets`}
             className="text-accent hover:underline"
           >
             mira el desglose set a set

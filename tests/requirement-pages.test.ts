@@ -220,11 +220,11 @@ describe("the requirements sitemap section", () => {
     const paths = (section?.entries() ?? []).map((entry) => entry.path);
 
     expect(paths).toContain("/gta-6-100-por-ciento");
-    expect(paths).toContain("/stuck-at-99");
-    expect(paths).toContain("/true-completion");
+    expect(paths).toContain("/atascado-en-el-99");
+    expect(paths).toContain("/completado-real");
 
     for (const entry of all) {
-      expect(paths).toContain(`/requirements/${requirementSlug(entry.id)}`);
+      expect(paths).toContain(`/requisitos/${requirementSlug(entry.id)}`);
     }
   });
 
@@ -254,7 +254,7 @@ describe("the requirements sitemap section", () => {
       (entry) => entry.path === "/gta-6-100-por-ciento",
     );
     const leaf = entries.find((entry) =>
-      entry.path.startsWith("/requirements/"),
+      entry.path.startsWith("/requisitos/"),
     );
 
     expect(hub?.priority).toBeGreaterThan(leaf?.priority ?? 1);

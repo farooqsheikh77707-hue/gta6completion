@@ -9,7 +9,7 @@ import {
   LegalHeader,
   LegalSection,
 } from "@/components/Legal";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   ADS_ENABLED,
@@ -88,14 +88,14 @@ export default function TermsPage() {
           desfasados tras una actualización, y una cifra que se apoya en una
           sola fuente puede cambiar perfectamente.{" "}
           <Link
-            href={PENDING_PATHS.howItWorks}
+            href={PATHS.howItWorks}
             className="text-accent hover:underline"
           >
             Cómo funciona este rastreador
           </Link>{" "}
           explica las etiquetas a fondo, y el{" "}
           <Link
-            href={PENDING_PATHS.changelog}
+            href={PATHS.changelog}
             className="text-accent hover:underline"
           >
             registro de cambios

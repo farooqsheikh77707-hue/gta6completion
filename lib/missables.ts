@@ -1,6 +1,7 @@
 import type { ContentBundle } from "./content-core";
 import { groupHref } from "./routes";
 import type { Evidence, Missable } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * Everything that can be locked out of a playthrough, gathered in one place.
@@ -46,18 +47,18 @@ export function missableConfidence(missable: Missable): MissableConfidence {
 }
 
 export const CONFIDENCE_LABEL: Record<MissableConfidence, string> = {
-  permanent: "Permanently missable",
-  recoverable: "Missable, but recoverable",
-  disputed: "Sources disagree",
+  permanent: "Se puede perder para siempre",
+  recoverable: "Se puede perder, pero se recupera",
+  disputed: "Las fuentes no coinciden",
 };
 
 export const CONFIDENCE_HELP: Record<MissableConfidence, string> = {
   permanent:
-    "Reported to be gone for good in that save once the deadline passes.",
+    "Según los informes, desaparece para siempre en esa partida una vez pasado el plazo.",
   recoverable:
-    "You can still get it later, or there is another way to the same thing.",
+    "Todavía puedes conseguirlo más tarde, o hay otra forma de llegar a lo mismo.",
   disputed:
-    "Guides contradict each other and nobody has shown it from gameplay. Treat the safe option as the safe option.",
+    "Las guías se contradicen y nadie lo ha demostrado jugando. La opción segura sigue siendo la opción segura.",
 };
 
 /**
@@ -80,7 +81,7 @@ export function collectMissables(bundle: ContentBundle): MissableClaim[] {
 
       claims.push({
         entityId: item.id,
-        entityName: item.name,
+        entityName: missionName(item),
         kind: group.kind === "chapter" ? "mission" : group.kind,
         href: groupHref(group.kind, group.slug),
         spoiler: item.spoiler,

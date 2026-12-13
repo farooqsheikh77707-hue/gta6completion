@@ -4,6 +4,7 @@ import { isPubliclyVisible } from "./map";
 import { groupHref } from "./routes";
 import type { SearchDocument, SearchKind } from "./search-core";
 import type { TrackedGroup, TrackedItem, VerificationStatus } from "./types";
+import { missionAltNames, missionName } from "./mission-names";
 
 /**
  * Builds the search index from published content.
@@ -85,8 +86,8 @@ function itemDocument(
 
   return {
     id: item.id,
-    name: item.name,
-    altNames: [],
+    name: missionName(item),
+    altNames: missionAltNames(item),
     placeholder: item.spoiler
       ? spoilerPlaceholder(group.name, group.kind, item.ordinal)
       : null,

@@ -148,14 +148,14 @@ export function CardChecklist({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-section">
-            All {set.cards.length} cards in this set
+            Las {set.cards.length} cartas de este set
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {effort.agreement["three-plus"]} backed by three or more guides,{" "}
-            {effort.agreement.two} by two, {effort.agreement.one} by one
+            {effort.agreement["three-plus"]} respaldadas por tres guías o más,{" "}
+            {effort.agreement.two} por dos
             {effort.agreement.conflict > 0
-              ? `, and ${effort.agreement.conflict} where guides disagree`
-              : ""}
+              ? `, ${effort.agreement.one} por una y ${effort.agreement.conflict} en las que las guías no coinciden`
+              : ` y ${effort.agreement.one} por una`}
             .
           </p>
         </div>
@@ -168,12 +168,12 @@ export function CardChecklist({
         >
           {ready ? (
             <>
-              <span className="font-semibold text-ink">{found}</span> of{" "}
-              {set.cards.length} found
+              <span className="font-semibold text-ink">{found}</span> de{" "}
+              {set.cards.length} encontradas
               {found > 0 ? ` · ${percent}%` : ""}
             </>
           ) : (
-            <span className="opacity-0">loading</span>
+            <span className="opacity-0">{ui.cards.grid.loading}</span>
           )}
         </p>
       </div>
@@ -313,7 +313,7 @@ function CardRow({
           checked={checked}
           onChange={onToggle}
           className="mt-1 size-5 shrink-0 accent-[var(--color-accent)]"
-          aria-label={`Found ${card.name}${
+          aria-label={`Encontrada: ${card.name}${
             card.variant === "Standard" ? "" : ` (${card.variant})`
           }`}
         />
@@ -343,7 +343,7 @@ function CardRow({
           </div>
 
           <p className="mt-1 text-sm text-muted">
-            <span className="text-ink">{card.region}</span> — {location}
+            <span className="text-ink">{card.region}</span>: {location}
           </p>
 
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -364,7 +364,7 @@ function CardRow({
                 </Tag>
               ))}
             {card.spawns.length > 1 ? (
-              <Tag tone="plain">{card.spawns.length} spots</Tag>
+              <Tag tone="plain">{card.spawns.length} sitios</Tag>
             ) : null}
           </div>
 

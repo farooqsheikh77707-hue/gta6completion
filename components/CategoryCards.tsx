@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Icon, categoryIcon } from "@/components/Icon";
+import { displayName } from "@/lib/display-name";
 import type { TrackedGroup } from "@/lib/types";
 
 /**
@@ -38,10 +39,10 @@ export function CategoryCards({
                   name={categoryIcon(group.slug)}
                   className="size-5 shrink-0 text-accent-2"
                 />
-                {group.name}
+                {displayName(group.name)}
               </span>
               <span className="shrink-0 text-sm text-muted tabular-nums">
-                {group.total === null ? "total unknown" : group.total}
+                {group.total === null ? "total desconocido" : group.total}
               </span>
             </span>
 
@@ -53,15 +54,15 @@ export function CategoryCards({
 
             <span className="mt-3 block text-sm font-medium text-accent">
               {hasGuide
-                ? `Read the guide →`
+                ? `Leer la guía →`
                 : href
-                  ? "Open the category →"
+                  ? "Abrir la categoría →"
                   : ""}
             </span>
 
             {!hasGuide ? (
               <span className="mt-1 block text-xs text-muted">
-                No guide written yet, and no full list published anywhere.
+                Todavía no hay guía escrita, ni una lista completa publicada en ningún sitio.
               </span>
             ) : null}
           </>

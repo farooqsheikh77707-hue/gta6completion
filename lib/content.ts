@@ -17,6 +17,7 @@ import type { ContentBundle, RawContent } from "./content-core";
 import { collectMissables } from "./missables";
 import { composeRegistry, ITEM_REGISTRY } from "./item-registry";
 import { localiseMissionsFile } from "./mission-copy";
+import { localiseProseFile } from "./prose-copy";
 import type { TrackedGroup } from "./types";
 
 import activitiesJson from "../content/activities.json";
@@ -57,15 +58,15 @@ function readRawContent(): RawContent {
     manifest: manifestJson,
     // The English file holds the facts; the site shows our Spanish wording.
     missions: localiseMissionsFile(missionsJson),
-    collectibles: collectiblesJson,
-    activities: activitiesJson,
-    changelog: changelogJson,
+    collectibles: localiseProseFile(collectiblesJson),
+    activities: localiseProseFile(activitiesJson),
+    changelog: localiseProseFile(changelogJson),
     sizes: sizesJson,
     sources: sourcesJson,
-    requirements: requirementsJson,
-    trophies: trophiesJson,
-    regions: regionsJson,
-    catalogue: catalogueJson,
+    requirements: localiseProseFile(requirementsJson),
+    trophies: localiseProseFile(trophiesJson),
+    regions: localiseProseFile(regionsJson),
+    catalogue: localiseProseFile(catalogueJson),
     cards: cardsJson,
     vehicles: vehiclesJson,
   };

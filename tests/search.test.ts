@@ -37,7 +37,7 @@ function doc(
     placeholder: null,
     spoiler: false,
     text: null,
-    href: "/collectibles",
+    href: "/coleccionables",
     anchor: null,
     facets: {
       kind: "collectible",

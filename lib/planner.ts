@@ -1,8 +1,11 @@
+import { formatCount } from "./locale";
 import type { MissableClaim } from "./missables";
+import { requirementName } from "./requirement-copy";
 import type { RequirementGroup, RequirementState } from "./requirements";
 import { evaluateRequirements, requirementSlug } from "./requirements";
 import { groupHref } from "./routes";
 import type { TrackedGroup } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * The next-best-action planner.
@@ -133,10 +136,10 @@ function missableSuggestions(input: PlannerInput): Suggestion[] {
       kind: "missable" as const,
       reason:
         claim.confidence === "disputed"
-          ? `Sources disagree about whether this can be missed after ${after}. The safe option costs nothing, so it is worth doing now.`
+          ? `Las fuentes no coinciden en si esto se puede perder después de ${after}. La opción segura no cuesta nada, así que vale la pena hacerlo ahora.`
           : claim.confidence === "permanent"
-            ? `Reported to be gone for good after ${after}.`
-            : `Missable after ${after}, though recoverable later.`,
+            ? `Según los informes, se pierde para siempre después de ${after}.`
+            : `Se puede perder después de ${after}, aunque luego se recupera.`,
       href: claim.href,
       tier: TIER.missable + (claim.confidence === "disputed" ? 0.5 : 0),
       gap: null,
@@ -177,12 +180,12 @@ function storySuggestions(input: PlannerInput): Suggestion[] {
 
   return next.map((item) => ({
     id: item.id,
-    title: item.name,
+    title: missionName(item),
     kind: "story" as const,
     reason:
       item.character !== null && character !== null
-        ? `Next unticked mission in ${group.name}, and it is one of ${item.character === "jason" ? "Jason" : "Lucia"}'s.`
-        : `Next unticked mission in ${group.name}.`,
+        ? `Siguiente misión sin marcar en ${group.name}, y es una de las de ${item.character === "jason" ? "Jason" : "Lucia"}.`
+        : `Siguiente misión sin marcar en ${group.name}.`,
     href: groupHref(group.kind, group.slug),
     tier: TIER.story,
     gap: null,
@@ -223,13 +226,13 @@ function requirementSuggestions(input: PlannerInput): Suggestion[] {
 
       return {
         id: state.requirement.id,
-        title: state.requirement.name,
+        title: requirementName(state.requirement),
         kind: "requirement" as const,
         reason:
           state.value > 0
-            ? `${gap} short of the ${state.requirement.required} needed for official 100%.`
-            : `Needed for official 100%, and you have not started it.`,
-        href: `/requirements/${requirementSlug(state.requirement.id)}`,
+            ? `Te faltan ${formatCount(gap)} de los ${formatCount(state.requirement.required)} necesarios para el 100% oficial.`
+            : `Hace falta para el 100% oficial, y todavía no lo has empezado.`,
+        href: `/requisitos/${requirementSlug(state.requirement.id)}`,
         tier: TIER.requirement,
         gap,
         spoiler: false,
@@ -256,7 +259,7 @@ function unfinishedSuggestions(input: PlannerInput): Suggestion[] {
       id: entry.group.id,
       title: entry.group.name,
       kind: "unfinished" as const,
-      reason: `Already started: ${entry.done} of ${entry.active} ticked, so ${entry.active - entry.done} left.`,
+      reason: `Ya empezado: ${formatCount(entry.done)} de ${formatCount(entry.active)} marcados, así que quedan ${formatCount(entry.active - entry.done)}.`,
       href: groupHref(entry.group.kind, entry.group.slug),
       tier: TIER.unfinished,
       gap: entry.active - entry.done,
@@ -285,14 +288,14 @@ export function plannerLimits(input: PlannerInput): PlannerLimit[] {
 
   if (!anyLocation) {
     limits.push({
-      tier: "Nearby objectives",
+      tier: "Objetivos cercanos",
       reason:
-        "No verified coordinates are published yet, so there is no way to know what is close to you. Route planning is off for the same reason — calling a route efficient without locations would be guesswork.",
+        "Todavía no se han publicado coordenadas verificadas, así que no hay forma de saber qué tienes cerca. La planificación de rutas está desactivada por el mismo motivo: llamar eficiente a una ruta sin ubicaciones sería adivinar.",
     });
     limits.push({
-      tier: "Region exploration",
+      tier: "Exploración por regiones",
       reason:
-        "No item records carry a region yet, so the planner cannot suggest somewhere to go and sweep.",
+        "Ningún registro de elemento tiene todavía una región, así que el planificador no puede sugerirte una zona a la que ir y recorrerla entera.",
     });
   }
 
@@ -302,9 +305,9 @@ export function plannerLimits(input: PlannerInput): PlannerLimit[] {
 
   if (!anyPrerequisite) {
     limits.push({
-      tier: "Unlock dependencies",
+      tier: "Dependencias de desbloqueo",
       reason:
-        "No mission records state what unlocks what, so suggestions follow chapter order rather than a real dependency graph. The planner will not invent an unlock condition.",
+        "Ningún registro de misión indica qué desbloquea qué, así que las sugerencias siguen el orden de los capítulos y no un grafo de dependencias real. El planificador no se inventará una condición de desbloqueo.",
     });
   }
 

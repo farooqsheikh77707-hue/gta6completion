@@ -356,6 +356,27 @@ describe("the tracker machinery", () => {
       "components/MissionShape.tsx",
       "components/HeistChainDiagram.tsx",
       "components/VideoEmbed.tsx",
+      /*
+       * The last thirteen routes, translated and moved to Spanish addresses
+       * in December 2026. Their prose comes from content/es/prose.json and
+       * content/es/names.json (checked in tests/prose-copy.test.ts); these
+       * are the page templates.
+       */
+      "app/(tracker)/actividades/page.tsx",
+      "app/(tracker)/atascado-en-el-99/page.tsx",
+      "app/(tracker)/buscar/page.tsx",
+      "app/(tracker)/cambios/page.tsx",
+      "app/(tracker)/catalogo/page.tsx",
+      "app/(tracker)/catalogo/[category]/page.tsx",
+      "app/(tracker)/coleccionables/page.tsx",
+      "app/(tracker)/coleccionables/[category]/page.tsx",
+      "app/(tracker)/overlay-streaming/page.tsx",
+      "app/(tracker)/que-hacer-ahora/page.tsx",
+      "app/(tracker)/que-se-puede-perder/page.tsx",
+      "app/(tracker)/regiones/page.tsx",
+      "app/(tracker)/regiones/[slug]/page.tsx",
+      "app/(static)/como-funciona/page.tsx",
+      "app/(static)/completado-real/page.tsx",
   ];
 
   /**
@@ -875,9 +896,9 @@ describe("prose that names a control", () => {
     // accidentally right; it is interpolated when how-it-works is done.
     "provisional",
     // Illustrations of what a number looks like, not labels.
-    "20 of\n          35 met",
-    "57% complete",
-    "three weighted\n            groups",
+    "20 de 35 cumplidos",
+    "57% completado",
+    "tres grupos ponderados",
     /*
      * Concepts, discussed in prose. "no price reported" and "reported but
      * unconfirmed" came off this list with the card pages -- the first was

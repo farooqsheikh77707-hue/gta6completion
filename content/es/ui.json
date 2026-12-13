@@ -511,8 +511,8 @@
   },
 
   "cards": {
-    "riskyBlurbOne": "Con fecha límite, y sin ningún segundo sitio reportado en ninguna parte. Cógela la primera vez que pases por ahí.",
-    "riskyBlurbMany": "Con fecha límite, y sin ningún segundo sitio reportado en ninguna parte. Cógelas la primera vez que pases por ahí.",
+    "riskyBlurbOne": "Con fecha límite, y sin ningún segundo sitio reportado en ninguna parte. Recógela la primera vez que pases por ahí.",
+    "riskyBlurbMany": "Con fecha límite, y sin ningún segundo sitio reportado en ninguna parte. Recógelas la primera vez que pases por ahí.",
     "all": "Todas",
     "grid": {
       "allSets": "Los {count} sets",

@@ -19,7 +19,7 @@ import { siteConfig } from "@/lib/site-config";
  * own, so one file covers all 64 pages.
  */
 
-export const alt = "Completion Atlas — the GTA 6 100% completion tracker";
+export const alt = "Completion Atlas, el seguimiento del 100% de GTA 6";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -105,11 +105,11 @@ export default function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            The complete GTA 6 100% completion tracker
+            Todo lo que necesitas para el 100% de GTA 6
           </div>
 
           <div style={{ marginTop: 24, fontSize: 32, color: MUTED }}>
-            Explore Leonida. Discover everything.
+            Explora Leonida. Descúbrelo todo.
           </div>
         </div>
 
@@ -124,23 +124,23 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", gap: 44 }}>
             <Stat
               value={String(requirements)}
-              label="100% requirements"
+              label="requisitos del 100%"
               accent={ACCENT}
             />
             <Stat
               value={String(items)}
-              label="tracked items"
+              label="elementos seguidos"
               accent={SAGE}
             />
             <Stat
               value={String(trophies)}
-              label="trophies"
+              label="trofeos"
               accent={WARN}
             />
           </div>
 
           <div style={{ display: "flex", fontSize: 24, color: MUTED }}>
-            Free · no signup · spoiler-safe
+            Gratis · sin registro · sin spoilers
           </div>
         </div>
       </div>

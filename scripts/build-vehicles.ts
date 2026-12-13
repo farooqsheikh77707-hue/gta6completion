@@ -399,7 +399,7 @@ function main(): void {
       requestSoleSource: row.requests.includes("(1 guide)"),
       nameAgreement,
       nameGuides: toGuideIds(splitUrls(row.source_urls), guides, where),
-      whereFound: row.where_found === "" ? null : row.where_found,
+      whereFound: row.where_found === "" ? null : es(row, "where_found"),
       whereAgreement: agreementOf(row.where_status, where, "where_status"),
       whereNote:
         es(row, "where_notes") === "" ? null : es(row, "where_notes"),
@@ -492,7 +492,12 @@ function main(): void {
       gameClass: row.game_class === "" ? null : row.game_class,
       manufacturer: row.manufacturer === "" ? null : row.manufacturer,
       area: row.area === "" ? null : row.area,
-      location: row.location_en === "" ? null : row.location_en,
+      location:
+        row.location_en === ""
+          ? null
+          : row.location_es?.trim()
+            ? row.location_es
+            : row.location_en,
       access: es(row, "access") === "" ? null : es(row, "access"),
       availability: row.availability === "" ? "World" : row.availability,
       nameAgreement,

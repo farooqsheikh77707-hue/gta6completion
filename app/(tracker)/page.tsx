@@ -57,7 +57,9 @@ import {
 import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 import { formatCount } from "@/lib/locale";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
+import { displayName } from "@/lib/display-name";
+import type { ItemBrief, VersionChanges } from "@/lib/content-core";
 import { fill, ui } from "@/lib/ui";
 
 const COPY = ui.home;
@@ -88,6 +90,37 @@ function itemCount(groups: { items: { status: string }[] }[]): number {
   );
 }
 
+
+/** A category or chapter name as the content stores it, in Spanish. */
+function groupLabel(name: string): string {
+  return displayName(name.replace(/^Chapter (\d+):/, "Capítulo $1:"));
+}
+
+/**
+ * The "what's new" briefs with their group names in Spanish. Done here, on
+ * the server, so the client panel does not have to ship the whole name
+ * dictionary. The spoiler placeholder starts with the same group name, so it
+ * gets the same treatment.
+ */
+function localiseBrief(brief: ItemBrief): ItemBrief {
+  const groupName = groupLabel(brief.groupName);
+  const prefix = `${brief.groupName} · `;
+  return {
+    ...brief,
+    groupName,
+    placeholder: brief.placeholder.startsWith(prefix)
+      ? `${groupName} · ${brief.placeholder.slice(prefix.length)}`
+      : brief.placeholder,
+  };
+}
+
+function localiseChanges(changes: VersionChanges[]): VersionChanges[] {
+  return changes.map((change) => ({
+    ...change,
+    added: change.added.map(localiseBrief),
+    verified: change.verified.map(localiseBrief),
+  }));
+}
 
 export default function HomePage() {
   const manifest = getManifest();
@@ -163,7 +196,7 @@ export default function HomePage() {
       what: COPY.systemOfficialWhat,
     },
     {
-      href: PENDING_PATHS.catalogue,
+      href: PATHS.catalogue,
       label: COPY.systemCatalogue,
       count: atlasItemCount,
       unit: COPY.systemCatalogueUnit,
@@ -198,7 +231,7 @@ export default function HomePage() {
       count: itemCount(missions),
     },
     {
-      href: PENDING_PATHS.collectibles,
+      href: PATHS.collectibles,
       title: COPY.dbCollectibles,
       icon: "cards",
       blurb: COPY.dbCollectiblesBlurb,
@@ -213,14 +246,14 @@ export default function HomePage() {
       count: cardFigures.cards,
     },
     {
-      href: PENDING_PATHS.activities,
+      href: PATHS.activities,
       title: COPY.dbActivities,
       icon: "flag",
       blurb: COPY.dbActivitiesBlurb,
       count: itemCount(activities),
     },
     {
-      href: PENDING_PATHS.catalogue,
+      href: PATHS.catalogue,
       title: COPY.dbCatalogue,
       icon: "car",
       blurb: COPY.dbCatalogueBlurb,
@@ -235,7 +268,7 @@ export default function HomePage() {
       count: trophyCount,
     },
     {
-      href: PENDING_PATHS.missables,
+      href: PATHS.missables,
       title: COPY.dbMissables,
       icon: "warning",
       blurb: COPY.dbMissablesBlurb,
@@ -283,7 +316,7 @@ export default function HomePage() {
       }),
     },
     {
-      href: PENDING_PATHS.catalogue,
+      href: PATHS.catalogue,
       name: COPY.datasetItems,
       size: fill(COPY.datasetItemsSize, {
         items: formatCount(atlasItemCount),
@@ -305,18 +338,18 @@ export default function HomePage() {
       groupIds: missions.map((group) => group.id),
     },
     {
-      href: PENDING_PATHS.collectibles,
+      href: PATHS.collectibles,
       title: COPY.overviewCollectibles,
       groupIds: collectibles.map((group) => group.id),
     },
     {
-      href: PENDING_PATHS.activities,
+      href: PATHS.activities,
       title: COPY.overviewActivities,
       groupIds: activities.map((group) => group.id),
     },
     ...collectibles.map((group) => ({
-      href: `${PENDING_PATHS.collectibles}/${group.slug}`,
-      title: group.name,
+      href: `${PATHS.collectibles}/${group.slug}`,
+      title: displayName(group.name),
       groupIds: [group.id],
     })),
   ].filter((card) =>
@@ -379,7 +412,7 @@ export default function HomePage() {
             section deliberately has no wrapper heading of its own. */}
         <div className="mt-10">
           <WhatsNew
-            changes={getRecentChanges()}
+            changes={localiseChanges(getRecentChanges())}
             contentVersion={manifest.contentVersion}
           />
           {/* Three, not ten. The full history is a page of its own. */}

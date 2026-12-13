@@ -6,7 +6,7 @@ import { useProgress } from "@/components/ProgressProvider";
 import { computeGroupCompletion } from "@/lib/completion";
 import type { CompletionGroupInput } from "@/lib/completion";
 import { formatCount } from "@/lib/locale";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { groupHref } from "@/lib/routes";
 import { fill, ui } from "@/lib/ui";
 
@@ -121,7 +121,7 @@ export function JourneyPanel({
               number={3}
               title={COPY.step3Title}
               blurb={COPY.step3Blurb}
-              href={PENDING_PATHS.howItWorks}
+              href={PATHS.howItWorks}
               action={COPY.step3Action}
             />
           </ol>
@@ -130,13 +130,13 @@ export function JourneyPanel({
 
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link
-          href={PENDING_PATHS.whatNext}
+          href={PATHS.whatNext}
           className="text-accent hover:underline"
         >
           {COPY.whatNext}
         </Link>
         <Link
-          href={PENDING_PATHS.stuckAt99}
+          href={PATHS.stuckAt99}
           className="text-accent hover:underline"
         >
           {COPY.stuck}

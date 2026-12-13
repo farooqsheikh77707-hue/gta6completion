@@ -95,11 +95,11 @@ export function StandoutChecklist({
         <p className="text-sm text-muted tabular-nums" aria-live="polite">
           {ready ? (
             <>
-              <span className="font-semibold text-ink">{found}</span> of {total}{" "}
-              found
+              <span className="font-semibold text-ink">{found}</span> de {total}{" "}
+              encontrados
             </>
           ) : (
-            <span className="opacity-0">loading</span>
+            <span className="opacity-0">{ui.cards.grid.loading}</span>
           )}
         </p>
       </div>
@@ -164,7 +164,7 @@ export function StandoutChecklist({
                       checked={checked}
                       onChange={() => toggle(key)}
                       className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]"
-                      aria-label={`Found ${entry.name}`}
+                      aria-label={fill(ui.vehicles.ariaFound, { name: entry.name })}
                     />
 
                     <div className="min-w-0 flex-1">
@@ -224,7 +224,7 @@ export function StandoutChecklist({
                         entry.baseModel &&
                         baseHrefs[entry.baseSlug] ? (
                           <>
-                            Built on{" "}
+                            Hecho sobre el{" "}
                             <Link
                               href={baseHrefs[entry.baseSlug]}
                               className="text-accent hover:underline"

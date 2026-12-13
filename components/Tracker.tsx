@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { itemLabel } from "@/lib/item-label";
+import { itemLabel, nameInSentence } from "@/lib/item-label";
+import { displayName } from "@/lib/display-name";
 
 import { Badge } from "@/components/Badge";
 import Link from "next/link";
@@ -17,7 +18,7 @@ import {
   computeCompletion,
 } from "@/lib/completion";
 import type { CompletionGroupInput, GroupCompletion } from "@/lib/completion";
-import { PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { isDisputed } from "@/lib/types";
 import type { TrackedGroup } from "@/lib/types";
 import { fill, ui } from "@/lib/ui";
@@ -299,7 +300,7 @@ export function Tracker({
                       name={categoryIcon(group.slug)}
                       className="size-5 shrink-0 text-accent-2"
                     />
-                    {group.name}
+                    {displayName(group.name)}
                   </h2>
                   <GroupCounts group={group} result={result} />
                 </div>
@@ -318,7 +319,7 @@ export function Tracker({
               {group.guide.length > 0 ? (
                 <div className="border-b border-line bg-surface-2/40 px-3 py-3">
                   <h3 className="text-sm font-semibold text-ink">
-                    Before you leave {group.name.split(":")[0]}
+                    {beforeYouLeave(group)}
                   </h3>
                   <div className="mt-2 space-y-3">
                     {group.guide.map((section) => (
@@ -525,9 +526,9 @@ function StickyHeader({
 
       {activeGroup ? (
         <p className="mt-1.5 truncate text-xs text-muted">
-          <span className="text-ink/80">{activeGroup.name}</span>
-          {" — "}
-          {`${activeGroup.requiredCompleted} of ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`}
+          <span className="text-ink/80">{displayName(activeGroup.name)}</span>
+          {": "}
+          {`${activeGroup.requiredCompleted} ${ui.common.of} ${activeGroup.requiredEffectiveTotal} (${activeGroup.percent}%)`}
         </p>
       ) : null}
 
@@ -670,6 +671,21 @@ function trackedNoun(groups: readonly TrackedGroup[]): string {
 }
 
 /**
+ * The heading over a group's preparation guide.
+ *
+ * A chapter reads "Antes de dejar atrás el capítulo 3": the part before the
+ * colon, with "capítulo" lower-cased because it sits mid-sentence. Any other
+ * group is named as it reads in a sentence.
+ */
+function beforeYouLeave(group: TrackedGroup): string {
+  const head = group.name.split(":")[0];
+  if (group.kind === "chapter") {
+    return `Antes de dejar atrás el ${head.charAt(0).toLowerCase()}${head.slice(1)}`;
+  }
+  return `Antes de dejar atrás ${nameInSentence(head)}`;
+}
+
+/**
  * The category's own page. Written out rather than pluralising `kind`, which
  * would send "catalogue" to /catalogues/ and 404. Chapters have no page.
  */
@@ -678,11 +694,11 @@ function categoryHref(group: TrackedGroup): string | null {
 
   switch (group.kind) {
     case "collectible":
-      return `${PENDING_PATHS.collectibles}/${group.slug}`;
+      return `${PATHS.collectibles}/${group.slug}`;
     case "activity":
-      return PENDING_PATHS.activities;
+      return PATHS.activities;
     case "catalogue":
-      return `${PENDING_PATHS.catalogue}/${group.slug}`;
+      return `${PATHS.catalogue}/${group.slug}`;
     case "chapter":
       return null;
   }
@@ -728,7 +744,7 @@ function EmptyGroup({
                 dangling preposition. Two phrasings rather than one with a
                 blank in it. */}
             {name
-              ? fill(ui.tracker.readGuide, { name: name.toLowerCase() })
+              ? fill(ui.tracker.readGuide, { name: nameInSentence(name) })
               : ui.tracker.readGuideBare}
           </Link>
         </>

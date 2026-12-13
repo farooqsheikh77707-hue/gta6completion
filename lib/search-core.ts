@@ -28,12 +28,12 @@ export type SearchKind =
   | "trophy";
 
 export const SEARCH_KIND_LABEL: Record<SearchKind, string> = {
-  mission: "Missions",
-  collectible: "Collectibles",
-  activity: "Activities",
-  catalogue: "Vehicles, animals & weapons",
-  requirement: "100% requirements",
-  trophy: "Trophies",
+  mission: "Misiones",
+  collectible: "Coleccionables",
+  activity: "Actividades",
+  catalogue: "Vehículos, animales y armas",
+  requirement: "Requisitos del 100%",
+  trophy: "Trofeos",
 };
 
 /**

@@ -22,7 +22,7 @@
  *     change; the data did.
  */
 
-import { PATHS, PENDING_PATHS } from "./paths";
+import { PATHS } from "./paths";
 import { ui } from "./ui";
 
 export type NavLink = {
@@ -54,19 +54,19 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: sections.tracker,
     children: [
       { href: PATHS.completion, label: links.official100 },
-      { href: PENDING_PATHS.catalogue, label: links.catalogue },
+      { href: PATHS.catalogue, label: links.catalogue },
       { href: PATHS.trophies, label: links.trophies },
-      { href: PENDING_PATHS.missables, label: links.missables },
+      { href: PATHS.missables, label: links.missables },
     ],
   },
   {
     id: "database",
     // No /database hub exists yet; the catalogue is the broadest real page.
     // A hub is M4 work, and inventing one now would be an empty page.
-    href: PENDING_PATHS.catalogue,
+    href: PATHS.catalogue,
     label: sections.database,
     children: [
-      { href: PENDING_PATHS.catalogue, label: links.catalogueShort },
+      { href: PATHS.catalogue, label: links.catalogueShort },
       // The 558 named vehicles, as opposed to the counts the catalogue
       // category tracks. Two different questions, two pages.
       { href: PATHS.vehicles, label: links.vehicles },
@@ -74,11 +74,11 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       // moved them to their own top-level route, and a top-level route with
       // 281 pages under it belongs in the nav rather than only in body links.
       { href: PATHS.rareCars, label: links.rareCars },
-      { href: PENDING_PATHS.collectibles, label: links.collectibles },
+      { href: PATHS.collectibles, label: links.collectibles },
       // The 480 individual cards, as opposed to the eighteen sets the
       // collectibles category tracks. Two different questions, two pages.
       { href: PATHS.cards, label: links.cards },
-      { href: PENDING_PATHS.activities, label: links.activities },
+      { href: PATHS.activities, label: links.activities },
       { href: PATHS.trophies, label: links.trophies },
     ],
   },
@@ -94,19 +94,19 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: sections.map,
     children: [
       { href: PATHS.map, label: links.map },
-      { href: PENDING_PATHS.regions, label: links.regions },
+      { href: PATHS.regions, label: links.regions },
     ],
   },
   {
     id: "guides",
-    href: PENDING_PATHS.howItWorks,
+    href: PATHS.howItWorks,
     label: sections.guides,
     children: [
-      { href: PENDING_PATHS.stuckAt99, label: links.stuckAt99 },
-      { href: PENDING_PATHS.trueCompletion, label: links.trueCompletion },
-      { href: PENDING_PATHS.whatNext, label: links.whatNext },
-      { href: PENDING_PATHS.overlaySetup, label: links.overlaySetup },
-      { href: PENDING_PATHS.howItWorks, label: links.howItWorks },
+      { href: PATHS.stuckAt99, label: links.stuckAt99 },
+      { href: PATHS.trueCompletion, label: links.trueCompletion },
+      { href: PATHS.whatNext, label: links.whatNext },
+      { href: PATHS.overlaySetup, label: links.overlaySetup },
+      { href: PATHS.howItWorks, label: links.howItWorks },
     ],
   },
 ] as const;
@@ -114,8 +114,8 @@ export const NAV_SECTIONS: readonly NavSection[] = [
 /**
  * Which section a path belongs to.
  *
- * Matched on the longest path that fits, so `/requirements/card-sets` lands on
- * the tracker and `/catalogue/vehicles` on the database. `/` is special-cased:
+ * Matched on the longest path that fits, so `/requisitos/card-sets` lands on
+ * the tracker and `/catalogo/vehicles` on the database. `/` is special-cased:
  * as a prefix it matches everything.
  */
 export function activeSectionId(pathname: string): string | null {
@@ -136,7 +136,7 @@ export function activeSectionId(pathname: string): string | null {
       // Longest match wins. Two sections can list the same page — trophies
       // are both a completion system and a database — so a section whose own
       // href is this page outranks one that merely cross-links to it. That
-      // makes /catalogue resolve to Database rather than depending on the
+      // makes /catalogo resolve to Database rather than depending on the
       // order of this array.
       const score = candidate.length * 2 + (candidate === section.href ? 1 : 0);
 
@@ -149,7 +149,7 @@ export function activeSectionId(pathname: string): string | null {
 
   // Requirement detail pages belong to the tracker, and share the prefix of
   // nothing in the nav.
-  if (bestId === null && isUnder(path, "/requirements")) return "tracker";
+  if (bestId === null && isUnder(path, "/requisitos")) return "tracker";
 
   return bestId;
 }

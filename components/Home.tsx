@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon";
 import { formatCount } from "@/lib/locale";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { fill, ui } from "@/lib/ui";
 
 const COPY = ui.home;
@@ -115,7 +115,7 @@ export function Hero({ children }: { children?: React.ReactNode }) {
           <HeroAction href={PATHS.completion}>
             {COPY.actionTracker}
           </HeroAction>
-          <HeroAction href={PENDING_PATHS.catalogue}>
+          <HeroAction href={PATHS.catalogue}>
             {COPY.actionDatabase}
           </HeroAction>
         </div>
@@ -506,7 +506,7 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
 
       <p className="mt-3 text-xs text-muted">
         <Link
-          href={PENDING_PATHS.changelog}
+          href={PATHS.changelog}
           className="underline hover:text-ink"
         >
           {COPY.freshnessHistory}

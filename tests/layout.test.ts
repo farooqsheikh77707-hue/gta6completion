@@ -22,13 +22,13 @@ const APP = join(process.cwd(), "app");
 /** Width per route. `reading` is the component default and may be implicit. */
 const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "page.tsx": "content", // homepage
-  "activities/page.tsx": "content",
+  "actividades/page.tsx": "content",
   // Prose, read top to bottom, so it takes the narrow measure.
-  "changelog/page.tsx": "reading",
-  "catalogue/page.tsx": "content",
-  "catalogue/[category]/page.tsx": "content",
-  "collectibles/page.tsx": "content",
-  "collectibles/[category]/page.tsx": "content",
+  "cambios/page.tsx": "reading",
+  "catalogo/page.tsx": "content",
+  "catalogo/[category]/page.tsx": "content",
+  "coleccionables/page.tsx": "content",
+  "coleccionables/[category]/page.tsx": "content",
   // Card pages are checklists with filter rows and stat grids, so they take
   // the same measure as every other checklist rather than the prose width.
   "cartas/page.tsx": "content",
@@ -50,21 +50,21 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   // The map takes the widest measure on the site: it is a workspace with a
   // sidebar, not a document.
   "mapa/page.tsx": "wide",
-  "missables/page.tsx": "content",
+  "que-se-puede-perder/page.tsx": "content",
   "misiones/page.tsx": "content",
   // Mission walkthroughs are prose to read while playing, so they take the
   // narrow reading width like requirement pages do.
   "misiones/[slug]/page.tsx": "reading",
   // Region pages are image-led, so they need the room a gallery wants.
-  "regions/page.tsx": "content",
-  "regions/[slug]/page.tsx": "content",
+  "regiones/page.tsx": "content",
+  "regiones/[slug]/page.tsx": "content",
   "trofeos/page.tsx": "content",
-  "what-next/page.tsx": "content",
-  "how-it-works/page.tsx": "reading",
-  "overlay-setup/page.tsx": "reading",
-  "requirements/[slug]/page.tsx": "reading",
-  "stuck-at-99/page.tsx": "reading",
-  "true-completion/page.tsx": "reading",
+  "que-hacer-ahora/page.tsx": "content",
+  "como-funciona/page.tsx": "reading",
+  "overlay-streaming/page.tsx": "reading",
+  "requisitos/[slug]/page.tsx": "reading",
+  "atascado-en-el-99/page.tsx": "reading",
+  "completado-real/page.tsx": "reading",
   // The legal pages are prose, read top to bottom, so they take the narrow
   // measure like every other prose page here.
   "privacidad/page.tsx": "reading",
@@ -73,7 +73,7 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   "aviso-legal/page.tsx": "reading",
   "contacto/page.tsx": "reading",
   "map/page.tsx": "wide",
-  "search/page.tsx": "wide",
+  "buscar/page.tsx": "wide",
   "share/page.tsx": "reading",
 };
 

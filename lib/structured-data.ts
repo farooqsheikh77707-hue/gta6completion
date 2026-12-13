@@ -1,5 +1,5 @@
 import { HTML_LANG } from "./locale";
-import { PATHS, PENDING_PATHS } from "./paths";
+import { PATHS } from "./paths";
 import { absoluteUrl, siteConfig } from "./site-config";
 import { ui } from "./ui";
 
@@ -118,8 +118,8 @@ function publisherNode(): Record<string, unknown> {
 /**
  * The site itself, with the search box declared.
  *
- * `potentialAction` points at `/search?q=`, which is the parameter
- * `app/(tracker)/search/page.tsx` actually reads — verified rather than
+ * `potentialAction` points at `/buscar?q=`, which is the parameter
+ * `app/(tracker)/buscar/page.tsx` actually reads — verified rather than
  * assumed, because a `SearchAction` naming the wrong parameter is a feature
  * that silently does nothing.
  */
@@ -136,7 +136,7 @@ function websiteNode(): Record<string, unknown> {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${absoluteUrl(PENDING_PATHS.search)}?q={search_term_string}`,
+        urlTemplate: `${absoluteUrl(PATHS.search)}?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
