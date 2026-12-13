@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseContentBundle } from "../lib/content-core";
 import { isSpoilerHidden, itemLabel } from "../lib/item-label";
+import { missionName } from "../lib/mission-names";
 import { productionContent } from "./helpers";
 
 /**
@@ -55,7 +56,7 @@ describe("walkthrough index spoilers", () => {
     for (const { mission, chapter } of missions) {
       if (!mission.spoiler) continue;
       expect(itemLabel(mission, chapter.name, chapter.kind, true, true)).toBe(
-        mission.name,
+        missionName(mission),
       );
     }
   });

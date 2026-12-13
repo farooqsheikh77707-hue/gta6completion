@@ -14,6 +14,7 @@ import {
 } from "./structured-data";
 import type { BreadcrumbTrail } from "./structured-data";
 import type { TrackedGroup } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * Indexing rules, in one place.
@@ -340,7 +341,7 @@ export function itemListJsonLd(
   const names = groups
     .flatMap((group) => group.items)
     .filter((item) => item.status === "active" && !item.spoiler)
-    .map((item) => displayName(item.name));
+    .map((item) => displayName(missionName(item)));
 
   if (names.length === 0) return null;
 

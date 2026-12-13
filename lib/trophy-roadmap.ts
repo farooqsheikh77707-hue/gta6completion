@@ -7,6 +7,7 @@ import type { Trophy } from "./trophies";
 import type { TrackedGroup, TrackedItem } from "./types";
 import { formatCount } from "./locale";
 import { fill, ui } from "./ui";
+import { missionName } from "./mission-names";
 
 /*
  * The roadmap's own strings.
@@ -289,7 +290,7 @@ export function trophyTarget(
         return {
           kind: "mission",
           missionId: mission.id,
-          missionName: mission.name,
+          missionName: missionName(mission),
           spoiler: mission.spoiler,
           chapterName: chapter.name,
           where: missionWhere(mission),

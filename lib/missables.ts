@@ -1,6 +1,7 @@
 import type { ContentBundle } from "./content-core";
 import { groupHref } from "./routes";
 import type { Evidence, Missable } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * Everything that can be locked out of a playthrough, gathered in one place.
@@ -80,7 +81,7 @@ export function collectMissables(bundle: ContentBundle): MissableClaim[] {
 
       claims.push({
         entityId: item.id,
-        entityName: item.name,
+        entityName: missionName(item),
         kind: group.kind === "chapter" ? "mission" : group.kind,
         href: groupHref(group.kind, group.slug),
         spoiler: item.spoiler,

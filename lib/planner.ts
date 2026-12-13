@@ -5,6 +5,7 @@ import type { RequirementGroup, RequirementState } from "./requirements";
 import { evaluateRequirements, requirementSlug } from "./requirements";
 import { groupHref } from "./routes";
 import type { TrackedGroup } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * The next-best-action planner.
@@ -179,7 +180,7 @@ function storySuggestions(input: PlannerInput): Suggestion[] {
 
   return next.map((item) => ({
     id: item.id,
-    title: item.name,
+    title: missionName(item),
     kind: "story" as const,
     reason:
       item.character !== null && character !== null

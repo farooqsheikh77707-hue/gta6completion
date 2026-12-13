@@ -1,6 +1,7 @@
 import { displayName } from "./display-name";
 import { itemNoun } from "./types";
 import type { GroupKind } from "./types";
+import { missionName } from "./mission-names";
 
 /**
  * One definition of what an item is called on screen, so the checklist, the
@@ -42,6 +43,8 @@ export function isSpoilerHidden(
 
 export function itemLabel(
   item: {
+    /** Present on real items; it is how a mission gets its Spanish name. */
+    id?: string;
     name: string;
     spoiler: boolean;
     ordinal: number;
@@ -53,5 +56,7 @@ export function itemLabel(
 ): string {
   return isSpoilerHidden(item.spoiler, spoilersOn, checked)
     ? spoilerPlaceholder(groupName, kind, item.ordinal)
-    : item.name;
+    : item.id
+      ? missionName({ id: item.id, name: item.name })
+      : item.name;
 }

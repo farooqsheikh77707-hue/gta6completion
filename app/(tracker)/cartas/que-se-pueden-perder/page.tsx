@@ -170,7 +170,7 @@ export default async function MissableCardsPage() {
           </h2>
           <p className="mt-1 text-sm text-muted">
             Estas están en sitios que se cierran, pero cada una tiene un segundo
-            sitio reportado que sigue disponible. Aun así vale la pena cogerlas
+            sitio reportado que sigue disponible. Aun así vale la pena recogerlas
             pronto: la alternativa suele estar más lejos.
           </p>
           <ul className="mt-3 space-y-2">
