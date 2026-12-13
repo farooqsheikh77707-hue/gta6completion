@@ -73,24 +73,44 @@ export const PATHS = {
   terms: "/terminos",
   disclaimer: "/aviso-legal",
   contact: "/contacto",
+
+  /*
+   * The guides and tracker pages that stayed English until December 2026.
+   * Each was translated and renamed in the same change; the English paths
+   * redirect (see RENAMED). Slugs follow the same rules as above: what a
+   * Spanish player would search for, ASCII, no filler words.
+   */
+  activities: "/actividades",
+  catalogue: "/catalogo",
+  changelog: "/cambios",
+  collectibles: "/coleccionables",
+  howItWorks: "/como-funciona",
+  missables: "/que-se-puede-perder",
+  /** "overlay" is the word Spanish streamers use; "streaming" says for whom. */
+  overlaySetup: "/overlay-streaming",
+  regions: "/regiones",
+  search: "/buscar",
+  stuckAt99: "/atascado-en-el-99",
+  trueCompletion: "/completado-real",
+  whatNext: "/que-hacer-ahora",
 } as const;
 
-/** Routes still in English, each one a later phase. Listed so nothing is lost. */
-export const PENDING_PATHS = {
-  activities: "/activities",
-  catalogue: "/catalogue",
-  changelog: "/changelog",
-  collectibles: "/collectibles",
-  howItWorks: "/how-it-works",
-  missables: "/missables",
-  overlaySetup: "/overlay-setup",
-  regions: "/regions",
-  requirements: "/requirements",
-  search: "/search",
-  stuckAt99: "/stuck-at-99",
-  trueCompletion: "/true-completion",
-  whatNext: "/what-next",
-} as const;
+/**
+ * The parent of the requirement pages. Not in PATHS because it is not a page
+ * of its own: there is no /requisitos index, only /requisitos/<slug>. The
+ * list of requirements is the 100% hub, so the old bare English path
+ * redirects there.
+ */
+export const REQUIREMENTS_BASE = "/requisitos";
+
+/**
+ * Routes still in English, each one a later phase. Listed so nothing is lost.
+ *
+ * Empty since December 2026, when the last thirteen were translated. Kept,
+ * with the gate below, so the next English page added to the site has
+ * somewhere to wait without being indexed.
+ */
+export const PENDING_PATHS: Readonly<Record<string, string>> = {};
 
 /**
  * True while a route's copy is still English.
@@ -137,24 +157,22 @@ export function rareCarPath(slug: string): string {
  * One requirement's page, by slug.
  *
  * `/requirements/${slug}` was written out in seven places across five files.
- * The route is still English and still on `PENDING_PATHS`, which is exactly
- * why it wants a helper now: when it is translated, seven literals are seven
- * chances to miss one, and a missed one is a 404 that nothing fails on.
+ * The helper is why translating the route to /requisitos was a one-line change.
  */
 export function requirementPath(slug: string): string {
-  return `${PENDING_PATHS.requirements}/${slug}`;
+  return `${REQUIREMENTS_BASE}/${slug}`;
 }
 
 /**
  * A catalogue category, by slug.
  *
- * Exists because `${PENDING_PATHS.catalogue}/vehicles` written inline leaves a
+ * Exists because `${PATHS.catalogue}/vehicles` written inline leaves a
  * bare `/vehicles` in the source, which is indistinguishable from the retired
  * English vehicle route — `tests/paths.test.ts` flags it, correctly. Passing
  * the slug without a leading slash keeps the one literal unambiguous.
  */
 export function cataloguePath(category: string): string {
-  return `${PENDING_PATHS.catalogue}/${category}`;
+  return `${PATHS.catalogue}/${category}`;
 }
 
 /**
@@ -195,6 +213,31 @@ export const RENAMED: readonly { from: string; to: string }[] = [
   { from: OLD("/ter", "ms"), to: PATHS.terms },
   { from: OLD("/discl", "aimer"), to: PATHS.disclaimer },
   { from: OLD("/con", "tact"), to: PATHS.contact },
+  { from: OLD("/activ", "ities"), to: PATHS.activities },
+  { from: OLD("/catal", "ogue/:category"), to: `${PATHS.catalogue}/:category` },
+  { from: OLD("/catal", "ogue"), to: PATHS.catalogue },
+  { from: OLD("/change", "log"), to: PATHS.changelog },
+  {
+    from: OLD("/collect", "ibles/:category"),
+    to: `${PATHS.collectibles}/:category`,
+  },
+  { from: OLD("/collect", "ibles"), to: PATHS.collectibles },
+  { from: OLD("/how-it", "-works"), to: PATHS.howItWorks },
+  { from: OLD("/miss", "ables"), to: PATHS.missables },
+  { from: OLD("/overlay", "-setup"), to: PATHS.overlaySetup },
+  /*
+   * The region photos are still served from public/regions/*.jpg, and Next
+   * runs redirects before it looks in public/. The slug pattern has no dot,
+   * so it matches a region page and never an image file.
+   */
+  { from: OLD("/reg", "ions/:slug([a-z0-9-]+)"), to: `${PATHS.regions}/:slug` },
+  { from: OLD("/reg", "ions"), to: PATHS.regions },
+  { from: OLD("/require", "ments/:slug"), to: `${REQUIREMENTS_BASE}/:slug` },
+  { from: OLD("/require", "ments"), to: PATHS.completion },
+  { from: OLD("/sea", "rch"), to: PATHS.search },
+  { from: OLD("/stuck", "-at-99"), to: PATHS.stuckAt99 },
+  { from: OLD("/true", "-completion"), to: PATHS.trueCompletion },
+  { from: OLD("/what", "-next"), to: PATHS.whatNext },
 ] as const;
 
 /**
@@ -218,4 +261,21 @@ export const RETIRED_PREFIXES: readonly string[] = [
    * is two live API routes. All three would match a naive search for "/map".
    */
   OLD("/ma", "p"),
+  OLD("/activ", "ities"),
+  OLD("/catal", "ogue"),
+  OLD("/change", "log"),
+  OLD("/collect", "ibles"),
+  OLD("/how-it", "-works"),
+  OLD("/miss", "ables"),
+  OLD("/overlay", "-setup"),
+  /*
+   * Retired as a page, still live as a folder of photos: public/regions/*.jpg.
+   * The source test allows `/regions/<file>.jpg` for that reason.
+   */
+  OLD("/reg", "ions"),
+  OLD("/require", "ments"),
+  OLD("/sea", "rch"),
+  OLD("/stuck", "-at-99"),
+  OLD("/true", "-completion"),
+  OLD("/what", "-next"),
 ] as const;

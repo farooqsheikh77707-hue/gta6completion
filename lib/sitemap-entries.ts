@@ -27,6 +27,7 @@ import {
   missionsWithPages,
 } from "@/lib/missions";
 import { awaitingTranslation, missionPath, PATHS } from "@/lib/paths";
+import { allRegions, regionIsIndexable } from "@/lib/regions-content";
 import { requirementSlug } from "@/lib/requirements";
 import {
   standoutHref,
@@ -52,7 +53,7 @@ export type SitemapEntry = {
 export type SitemapSection = {
   /** Also the filename: /sitemaps/<id>.xml */
   id: string;
-  /** Human label, used in the report at /how-it-works and in tests. */
+  /** Human label, used in tests and server logs, never shown to readers. */
   label: string;
   entries: () => SitemapEntry[];
 };
@@ -81,10 +82,16 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
        */
       { path: PATHS.map, indexable: true, priority: 0.9 },
       // Original explanatory writing, so it does not depend on item counts.
-      { path: "/how-it-works", indexable: true, priority: 0.5 },
+      { path: "/como-funciona", indexable: true, priority: 0.5 },
       // A working tool plus original setup writing, so it does not depend on
       // item counts. /overlay itself is the stream graphic and stays out.
-      { path: "/overlay-setup", indexable: true, priority: 0.6 },
+      { path: "/overlay-streaming", indexable: true, priority: 0.6 },
+      /*
+       * The record of corrections. Its page has always set `indexable: true`
+       * but sat behind the translation gate under its English address, so it was never
+       * listed. Low priority: it is there for trust, not traffic.
+       */
+      { path: PATHS.changelog, indexable: true, priority: 0.3 },
     ],
   },
   {
@@ -101,22 +108,22 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           priority: 0.95,
         },
         {
-          path: "/stuck-at-99",
+          path: "/atascado-en-el-99",
           indexable: hubIndexable,
           priority: 0.9,
         },
         {
-          path: "/what-next",
+          path: "/que-hacer-ahora",
           indexable: hubIndexable,
           priority: 0.85,
         },
         // Original explanatory writing, so it does not depend on counts.
-        { path: "/true-completion", indexable: true, priority: 0.8 },
+        { path: "/completado-real", indexable: true, priority: 0.8 },
         ...groups
           .flatMap((group) => group.requirements)
           .filter((requirement) => requirement.status === "active")
           .map((requirement) => ({
-            path: `/requirements/${requirementSlug(requirement.id)}`,
+            path: `/requisitos/${requirementSlug(requirement.id)}`,
             indexable: requirementPageIsIndexable(requirement),
             priority: 0.75,
           })),
@@ -133,7 +140,7 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
         priority: 0.9,
       },
       {
-        path: "/missables",
+        path: "/que-se-puede-perder",
         indexable: missablesPageIsIndexable(getMissables()).indexable,
         priority: 0.85,
       },
@@ -157,12 +164,12 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
       const groups = getCollectibleGroups();
       return [
         {
-          path: "/collectibles",
+          path: "/coleccionables",
           indexable: hubIsIndexable(groups).indexable,
           priority: 0.9,
         },
         ...groups.map((group) => ({
-          path: `/collectibles/${group.slug}`,
+          path: `/coleccionables/${group.slug}`,
           indexable: groupIsIndexable(group).indexable,
           priority: 0.7,
         })),
@@ -238,13 +245,13 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
       const groups = getCatalogueGroups();
       return [
         {
-          path: "/catalogue",
+          path: "/catalogo",
           indexable: hubIsIndexable(groups, catalogueGroupIsIndexable)
             .indexable,
           priority: 0.8,
         },
         ...groups.map((group) => ({
-          path: `/catalogue/${group.slug}`,
+          path: `/catalogo/${group.slug}`,
           indexable: catalogueGroupIsIndexable(group).indexable,
           priority: 0.7,
         })),
@@ -256,10 +263,30 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
     label: "Activities",
     entries: () => [
       {
-        path: "/activities",
+        path: "/actividades",
         indexable: aggregateIsIndexable(getActivityGroups()).indexable,
         priority: 0.8,
       },
+    ],
+  },
+  {
+    id: "regions",
+    label: "Regions",
+    /*
+     * Listed once the pages were translated (December 2026). Before that they
+     * were English and held back by the translation gate. Each
+     * region page is only built when it passes regionIsIndexable, so the same
+     * filter decides what is listed.
+     */
+    entries: () => [
+      { path: PATHS.regions, indexable: true, priority: 0.6 },
+      ...allRegions()
+        .filter(regionIsIndexable)
+        .map((region) => ({
+          path: `${PATHS.regions}/${region.slug}`,
+          indexable: true,
+          priority: 0.5,
+        })),
     ],
   },
   {

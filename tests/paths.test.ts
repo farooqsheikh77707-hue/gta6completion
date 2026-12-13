@@ -80,7 +80,10 @@ describe("the retired English routes", () => {
     // keeps it off /mapa, /map-tiles and the two /api/map/* routes, and the
     // leading one keeps it off every `@/lib/map` import.
     const retired =
-      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|map|missions|gta-6-100-percent-completion)(?![\w-])/;
+      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|map|missions|gta-6-100-percent-completion|activities|catalogue|changelog|collectibles|how-it-works|missables|overlay-setup|regions|requirements|search|stuck-at-99|true-completion|what-next)(?![\w-])/;
+    // public/regions/*.jpg is still where the region photos live, so an image
+    // path is not a link to the retired /regions page.
+    const image = /\/regions\/[\w-]+\.(?:jpg|png|webp)/g;
 
     const found: string[] = [];
     for (const file of FILES) {
@@ -92,7 +95,7 @@ describe("the retired English routes", () => {
       fs.readFileSync(file, "utf8")
         .split("\n")
         .forEach((line, i) => {
-          if (!retired.test(line)) return;
+          if (!retired.test(line.replace(image, ""))) return;
           found.push(
             `${path.relative(ROOT, file).replace(/\\/g, "/")}:${i + 1}  ${line.trim()}`,
           );
@@ -142,6 +145,17 @@ describe("the retired English routes", () => {
     });
   });
 
+  it("sends old region pages to /regiones but leaves the region photos alone", () => {
+    const regionPage = RENAMED.find((entry) => entry.to === `${PATHS.regions}/:slug`);
+    expect(regionPage, "no redirect for region pages").toBeDefined();
+    // Next matches `:slug(pattern)` against the whole segment, so a pattern
+    // without a dot can never match `vice-city-l2473.jpg`.
+    const pattern = /\(([^)]*)\)/.exec(regionPage!.from)![1];
+    const segment = new RegExp(`^${pattern}$`);
+    expect(segment.test("vice-city")).toBe(true);
+    expect(segment.test("vice-city-l2473.jpg")).toBe(false);
+  });
+
   it("is what next.config.ts actually serves", async () => {
     const config = (await import("../next.config")).default;
     const redirects = await config.redirects!();
@@ -173,6 +187,10 @@ describe("the translation gate", () => {
     }
   });
 
+  it("has nothing left waiting since the last thirteen were translated", () => {
+    expect(Object.keys(PENDING_PATHS)).toEqual([]);
+  });
+
   it("no longer holds back the policy pages", () => {
     // They were the first entries on the pending list and came off it by
     // being translated, which is what coming off the list means. A reader
@@ -183,16 +201,11 @@ describe("the translation gate", () => {
   });
 
   it("is not fooled by a trailing slash or a query", () => {
-    expect(awaitingTranslation("/collectibles/")).toBe(true);
-    expect(awaitingTranslation("/collectibles?x=1")).toBe(true);
-    expect(awaitingTranslation("/collectibles#top")).toBe(true);
+    expect(awaitingTranslation(`${PATHS.collectibles}/`)).toBe(false);
+    expect(awaitingTranslation(`${PATHS.collectibles}?x=1`)).toBe(false);
+    expect(awaitingTranslation(`${PATHS.collectibles}#top`)).toBe(false);
     expect(awaitingTranslation(`${PATHS.missions}/`)).toBe(false);
     expect(awaitingTranslation(`${PATHS.cards}/`)).toBe(false);
-  });
-
-  it("does not catch a route that merely starts the same way", () => {
-    // /collectibles is pending; a hypothetical /collectibles-faq is not the same route.
-    expect(awaitingTranslation("/collectibles-faq")).toBe(false);
   });
 
   it("gates nothing that does not exist", () => {

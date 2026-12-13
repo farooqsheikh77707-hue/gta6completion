@@ -12,25 +12,25 @@ import { NAV_SECTIONS, activeSectionId, isActiveLink } from "../lib/nav";
 const PRE_M2_ENTRY_POINTS = [
   "/",
   "/gta-6-100-por-ciento",
-  "/what-next",
-  "/stuck-at-99",
+  "/que-hacer-ahora",
+  "/atascado-en-el-99",
   "/misiones", // was /missions before the Spanish move
-  "/missables",
-  "/collectibles",
-  "/catalogue",
-  "/activities",
+  "/que-se-puede-perder",
+  "/coleccionables",
+  "/catalogo",
+  "/actividades",
   "/trofeos",
   "/mapa",
-  "/how-it-works",
+  "/como-funciona",
 ] as const;
 
 /**
- * `/search` was a nav item and is now the global search field, which sits in
+ * `/buscar` was a nav item and is now the global search field, which sits in
  * the header on every page and is also reachable with Ctrl+K. It is exempted
  * here deliberately, with that reason, rather than being quietly dropped from
  * the list above.
  */
-const EXEMPT = ["/search"] as const;
+const EXEMPT = ["/buscar"] as const;
 
 function allNavHrefs(): string[] {
   return NAV_SECTIONS.flatMap((section) => [
@@ -62,8 +62,8 @@ describe("the navigation model", () => {
     // Both were in the sitemap but unreachable from the nav.
     const hrefs = new Set(allNavHrefs());
 
-    expect(hrefs).toContain("/true-completion");
-    expect(hrefs).toContain("/overlay-setup");
+    expect(hrefs).toContain("/completado-real");
+    expect(hrefs).toContain("/overlay-streaming");
   });
 
   it("has six primary sections", () => {
@@ -120,21 +120,21 @@ describe("the active section", () => {
   });
 
   it("follows a child page up to its section", () => {
-    expect(activeSectionId("/catalogue/vehicles")).toBe("database");
-    expect(activeSectionId("/collectibles/flamingos")).toBe("database");
+    expect(activeSectionId("/catalogo/vehicles")).toBe("database");
+    expect(activeSectionId("/coleccionables/flamingos")).toBe("database");
   });
 
   it("puts requirement detail pages under the tracker", () => {
     // These share a prefix with nothing in the nav, so they are handled
     // explicitly rather than falling through to null.
-    expect(activeSectionId("/requirements/card-sets")).toBe("tracker");
-    expect(activeSectionId("/requirements")).toBe("tracker");
+    expect(activeSectionId("/requisitos/card-sets")).toBe("tracker");
+    expect(activeSectionId("/requisitos")).toBe("tracker");
   });
 
   it("resolves a page listed by two sections in favour of its owner", () => {
     // /catalogue is the Database section's own href and a cross-link under
     // the tracker. The owner wins, independent of array order.
-    expect(activeSectionId("/catalogue")).toBe("database");
+    expect(activeSectionId("/catalogo")).toBe("database");
   });
 
   it("pins where a genuinely shared page lands", () => {
@@ -160,7 +160,7 @@ describe("active link marking", () => {
   });
 
   it("marks an ancestor of the page", () => {
-    expect(isActiveLink("/catalogue/vehicles", "/catalogue")).toBe(true);
+    expect(isActiveLink("/catalogo/vehicles", "/catalogo")).toBe(true);
   });
 
   it("does not let the homepage match everything", () => {

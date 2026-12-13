@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { evaluateRequirements } from "@/lib/requirements";
 import type { RequirementGroup } from "@/lib/requirements";
 import {
@@ -269,7 +269,7 @@ export function PlatinumRoadmap({
       <p className="mt-4 text-xs text-muted">
         {COPY.noRatings}
         <Link
-          href={PENDING_PATHS.howItWorks}
+          href={PATHS.howItWorks}
           className="text-accent hover:underline"
         >
           {COPY.howWeDecide}

@@ -37,19 +37,19 @@ export function WhatsNew({
   return (
     <section className="mb-4 rounded-lg border border-accent/40 bg-accent/5 p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-sm font-semibold">Since your last visit</h2>
+        <h2 className="text-sm font-semibold">Desde tu última visita</h2>
         <button
           type="button"
           onClick={markContentSeen}
           className="row-tap rounded border border-line px-2.5 text-xs text-muted transition-colors hover:text-ink"
         >
-          Mark as read
+          Marcar como leído
         </button>
       </div>
 
       {added.length > 0 ? (
         <ItemGroup
-          heading={`${added.length} newly added`}
+          heading={`${added.length} ${added.length === 1 ? "recién añadido" : "recién añadidos"}`}
           items={added}
           spoilersOn={settings.spoilers}
         />
@@ -57,7 +57,7 @@ export function WhatsNew({
 
       {verified.length > 0 ? (
         <ItemGroup
-          heading={`${verified.length} newly confirmed`}
+          heading={`${verified.length} ${verified.length === 1 ? "recién confirmado" : "recién confirmados"}`}
           items={verified}
           spoilersOn={settings.spoilers}
         />
@@ -96,7 +96,7 @@ function ItemGroup({
 
       {items.length > shown.length ? (
         <p className="mt-1 text-xs text-muted">
-          and {items.length - shown.length} more
+          y {items.length - shown.length} más
         </p>
       ) : null}
     </div>

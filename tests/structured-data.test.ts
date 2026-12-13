@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { getManifest, getVehicles } from "@/lib/content";
 import { HTML_LANG } from "@/lib/locale";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 import {
@@ -92,12 +92,12 @@ describe("the site-wide nodes", () => {
     const target = action.target as Node;
     const template = target.urlTemplate as string;
 
-    expect(template.startsWith(absoluteUrl(PENDING_PATHS.search))).toBe(true);
+    expect(template.startsWith(absoluteUrl(PATHS.search))).toBe(true);
     expect(template).toContain("?q={search_term_string}");
     expect(action["query-input"]).toBe("required name=search_term_string");
 
     const source = fs.readFileSync(
-      path.join(process.cwd(), "app", "(tracker)", "search", "page.tsx"),
+      path.join(process.cwd(), "app", "(tracker)", "buscar", "page.tsx"),
       "utf8",
     );
     expect(source, "the search page no longer reads ?q=").toContain("q?:");
@@ -327,7 +327,7 @@ describe("the tracker and the FAQs", () => {
   /*
    * The same tripwire one level up: an indexable page is on the graph.
    *
-   * `/overlay-setup` was the page that proved this was needed. It was the only
+   * `/overlay-streaming` was the page that proved this was needed. It was the only
    * route that never had a breadcrumb, so when every breadcrumb call site
    * moved onto `pageGraphJsonLd` there was nothing there to convert, and it
    * came out of the migration as the one real page a crawler would read as
@@ -339,7 +339,7 @@ describe("the tracker and the FAQs", () => {
    * that asks not to be indexed is markup for nobody.
    */
   it("puts every indexable page on the graph", () => {
-    const noindex = ["(tracker)/search/page.tsx", "share/page.tsx"];
+    const noindex = ["(tracker)/buscar/page.tsx", "share/page.tsx"];
 
     const missing = fs
       .readdirSync(path.join(process.cwd(), "app"), {

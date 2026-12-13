@@ -159,8 +159,8 @@ describe("overlay rows", () => {
     const rows = overlayRows(["trophies", "requirements"], COUNTS);
 
     expect(rows.map((row) => row.label)).toEqual([
-      "Trophies",
-      "Official 100%",
+      "Trofeos",
+      "100% oficial",
     ]);
     expect(rows[0].value).toBe("7/55");
     expect(rows[1].value).toBe("12/35");
@@ -188,7 +188,7 @@ describe("the overlay document", () => {
 
   it("is a complete standalone document", () => {
     expect(html.startsWith("<!doctype html>")).toBe(true);
-    expect(html).toContain("<html lang=\"en\">");
+    expect(html).toContain("<html lang=\"es\">");
     expect(html).toContain("charset=\"utf-8\"");
   });
 
@@ -199,8 +199,8 @@ describe("the overlay document", () => {
   it("carries none of the site chrome", () => {
     // A page would inherit the nav and footer and composite them over
     // someone's gameplay. This is why the overlay is a route handler.
-    expect(html).not.toContain("Sections");
-    expect(html).not.toContain("Unofficial fan-made");
+    expect(html).not.toContain("Secciones");
+    expect(html).not.toContain("Herramienta no oficial");
   });
 
   it("is noindex in the document itself, not only in a header", () => {
@@ -210,7 +210,7 @@ describe("the overlay document", () => {
   it("shows the numbers it was given", () => {
     expect(html).toContain("12/35");
     expect(html).toContain("7/55");
-    expect(html).toContain("Official 100%");
+    expect(html).toContain("100% oficial");
   });
 
   it("says so plainly when the link carried no progress", () => {
@@ -221,7 +221,7 @@ describe("the overlay document", () => {
       decoded: false,
     });
 
-    expect(empty).toContain("No progress in this overlay link");
+    expect(empty).toContain("Este enlace de overlay no lleva ningún progreso");
     expect(empty).not.toContain("0/35");
   });
 

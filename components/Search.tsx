@@ -7,6 +7,8 @@ import { Badge, VERIFICATION_LABEL } from "@/components/Badge";
 import { useProgress } from "@/components/ProgressProvider";
 import { track } from "@/lib/analytics";
 import { cx } from "@/lib/cx";
+import { formatCount } from "@/lib/locale";
+import { displayName } from "@/lib/display-name";
 import {
   EMPTY_FILTERS,
   facetOptions,
@@ -36,6 +38,12 @@ import type { VerificationStatus } from "@/lib/types";
  */
 
 const RESULT_LIMIT = 60;
+
+/** A category or chapter name as stored in the index, in Spanish. */
+function categoryLabel(name: string): string {
+  if (name === "Trophies") return "Trofeos";
+  return displayName(name.replace(/^Chapter (\d+):/, "Capítulo $1:"));
+}
 
 type IndexState =
   | { status: "idle" }
@@ -135,7 +143,7 @@ export function Search({ initialQuery }: { initialQuery: string }) {
   return (
     <div>
       <label htmlFor="site-search" className="sr-only">
-        Search everything
+        Buscar en todo
       </label>
       <input
         id="site-search"
@@ -146,7 +154,7 @@ export function Search({ initialQuery }: { initialQuery: string }) {
           load();
         }}
         onFocus={load}
-        placeholder="Search missions, collectibles, trophies, requirements…"
+        placeholder="Busca misiones, coleccionables, trofeos, requisitos…"
         autoComplete="off"
         className="w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-[16px] outline-none focus:border-accent/60"
       />
@@ -160,20 +168,20 @@ export function Search({ initialQuery }: { initialQuery: string }) {
 
       {index.status === "failed" ? (
         <p className="mt-4 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2.5 text-sm">
-          The search index could not be loaded.{" "}
+          No se ha podido cargar el índice de búsqueda.{" "}
           <button
             type="button"
             onClick={() => setIndex({ status: "idle" })}
             className="font-medium underline hover:text-accent"
           >
-            Try again
+            Inténtalo de nuevo
           </button>
-          , or use the section pages in the menu above.
+          , o usa las páginas de cada sección en el menú de arriba.
         </p>
       ) : null}
 
       {loading ? (
-        <p className="mt-4 text-sm text-muted">Loading the index…</p>
+        <p className="mt-4 text-sm text-muted">Cargando el índice…</p>
       ) : null}
 
       {index.status === "ready" && (hasQuery || filtersActive) ? (
@@ -182,10 +190,11 @@ export function Search({ initialQuery }: { initialQuery: string }) {
 
       {index.status === "ready" && !hasQuery && !filtersActive ? (
         <p className="mt-4 text-sm text-muted">
-          {documents.length} entries are searchable: every mission, collectible,
-          activity and catalogue entry we have published, plus the 35 official
-          requirements and all 55 trophies. Partial words and misspellings are
-          fine.
+          Puedes buscar entre {formatCount(documents.length)} entradas: todas
+          las misiones, coleccionables, actividades y entradas del catálogo que
+          hemos publicado, además de los 35 requisitos oficiales y los 55
+          trofeos. Las palabras incompletas y las faltas de ortografía no son un
+          problema.
         </p>
       ) : null}
     </div>
@@ -202,9 +211,9 @@ function Results({
   if (results.length === 0) {
     return (
       <p className="mt-4 rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-        Nothing matches. Spoiler-free mode hides unchecked mission names, so
-        those are only findable by their chapter and number until you reveal
-        them.
+        No hay resultados. El modo sin spoilers oculta los nombres de las
+        misiones que no has marcado, así que solo se encuentran por su capítulo
+        y número hasta que los muestres.
       </p>
     );
   }
@@ -213,8 +222,8 @@ function Results({
     <>
       <p className="mt-4 mb-2 text-xs text-muted">
         {results.length === RESULT_LIMIT
-          ? `First ${RESULT_LIMIT} matches`
-          : `${results.length} match${results.length === 1 ? "" : "es"}`}
+          ? `Primeros ${RESULT_LIMIT} resultados`
+          : `${results.length} resultado${results.length === 1 ? "" : "s"}`}
       </p>
 
       <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
@@ -261,7 +270,7 @@ function ResultRow({
 
           {doc.facets.category && doc.facets.category !== label ? (
             <span className="mt-0.5 block text-xs text-muted">
-              {[doc.facets.category, doc.facets.region]
+              {[categoryLabel(doc.facets.category), doc.facets.region]
                 .filter(Boolean)
                 .join(" · ")}
             </span>
@@ -276,11 +285,11 @@ function ResultRow({
           {/* Why an unexpected result is here. */}
           {matchedOn === "fuzzy" ? (
             <span className="mt-0.5 block text-[11px] text-muted/70">
-              Close match on the name
+              Coincidencia aproximada con el nombre
             </span>
           ) : matchedOn === "text" ? (
             <span className="mt-0.5 block text-[11px] text-muted/70">
-              Matched our notes, not the name
+              Coincide con nuestras notas, no con el nombre
             </span>
           ) : null}
         </span>
@@ -289,11 +298,11 @@ function ResultRow({
           {/* `ready` guards against claiming "not done" before storage is read. */}
           {ready && doc.trackable ? (
             <Badge tone={checked ? "accent" : "neutral"}>
-              {checked ? "Done" : "Not done"}
+              {checked ? "Hecho" : "Sin hacer"}
             </Badge>
           ) : null}
 
-          {doc.location ? <Badge>On the map</Badge> : null}
+          {doc.location ? <Badge>En el mapa</Badge> : null}
 
           {verification && !isConfirmed(verification) ? (
             <span className="text-[10px] text-muted/70">
@@ -305,12 +314,12 @@ function ResultRow({
 
       {doc.trackedVia ? (
         <p className="px-3 pb-2 text-[11px] text-muted/70">
-          Counted through a 100% requirement —{" "}
+          Cuenta a través de un requisito del 100%:{" "}
           <Link
             href={`/gta-6-100-por-ciento#${doc.trackedVia}`}
             className="underline hover:text-accent"
           >
-            record your count there
+            anota tu cifra allí
           </Link>
         </p>
       ) : null}
@@ -350,34 +359,36 @@ function Filters({
   return (
     <div className="mt-3 space-y-2.5">
       <FacetRow
-        label="Type"
+        label="Tipo"
         options={options.kinds}
         selected={filters.kinds}
         onToggle={(value) => toggle("kinds", value)}
         format={(value) => SEARCH_KIND_LABEL[value as SearchKind]}
       />
       <FacetRow
-        label="Chapter"
+        label="Capítulo"
         options={options.chapters}
         selected={filters.chapters}
         onToggle={(value) => toggle("chapters", value)}
+        format={categoryLabel}
       />
       <FacetRow
-        label="Character"
+        label="Personaje"
         options={options.characters}
         selected={filters.characters}
         onToggle={(value) => toggle("characters", value)}
         format={(value) => (value === "jason" ? "Jason" : value === "lucia" ? "Lucia" : value)}
       />
       <FacetRow
-        label="Category"
+        label="Categoría"
         options={options.categories}
         selected={filters.categories}
         onToggle={(value) => toggle("categories", value)}
+        format={categoryLabel}
         max={12}
       />
       <FacetRow
-        label="Region"
+        label="Región"
         options={options.regions}
         selected={filters.regions}
         onToggle={(value) => toggle("regions", value)}
@@ -385,19 +396,19 @@ function Filters({
       {/* Vehicle class and animal group appear here the moment per-item data
           for them exists; nothing is invented to fill them in. */}
       <FacetRow
-        label="Class"
+        label="Clase"
         options={options.classNames}
         selected={filters.classNames}
         onToggle={(value) => toggle("classNames", value)}
       />
       <FacetRow
-        label="Group"
+        label="Grupo"
         options={options.groups}
         selected={filters.groups}
         onToggle={(value) => toggle("groups", value)}
       />
       <FacetRow
-        label="Verification"
+        label="Verificación"
         options={options.verification}
         selected={filters.verification}
         onToggle={(value) => toggle("verification", value)}
@@ -405,9 +416,9 @@ function Filters({
       />
 
       <fieldset className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <legend className="sr-only">Your progress</legend>
+        <legend className="sr-only">Tu progreso</legend>
         <span className="w-20 shrink-0 text-[11px] text-muted/70 uppercase">
-          Progress
+          Progreso
         </span>
         {(["any", "remaining", "completed"] as const).map((value) => (
           <Chip
@@ -416,10 +427,10 @@ function Filters({
             onClick={() => onChange({ ...filters, completion: value })}
           >
             {value === "any"
-              ? "Any"
+              ? "Todo"
               : value === "remaining"
-                ? "Not done"
-                : "Done"}
+                ? "Sin hacer"
+                : "Hecho"}
           </Chip>
         ))}
       </fieldset>
@@ -476,7 +487,7 @@ function FacetRow({
           onClick={() => setExpanded(!expanded)}
           className="text-[11px] text-muted underline hover:text-accent"
         >
-          {expanded ? "fewer" : `+${options.length - max} more`}
+          {expanded ? "menos" : `+${options.length - max} más`}
         </button>
       ) : null}
     </fieldset>

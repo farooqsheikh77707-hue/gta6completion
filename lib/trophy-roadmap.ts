@@ -205,7 +205,7 @@ export function trophyTarget(
         demand: trophyDemand(need, requirement.required),
         where: {
           label: COPY.whereEnterCount,
-          href: `/requirements/${requirementSlug(requirement.id)}`,
+          href: `/requisitos/${requirementSlug(requirement.id)}`,
         },
         category:
           category && category.guide.length > 0

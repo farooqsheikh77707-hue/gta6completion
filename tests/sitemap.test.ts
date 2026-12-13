@@ -83,6 +83,7 @@ describe("the sitemap sections", () => {
       "vehicles",
       "catalogue",
       "activities",
+      "regions",
       "legal",
       "trophies",
     ]);
@@ -98,7 +99,7 @@ describe("the sitemap sections", () => {
     );
 
     expect(core).toContain("/");
-    expect(core).toContain("/how-it-works");
+    expect(core).toContain("/como-funciona");
   });
 
   it("never publish a URL whose page is still in English", () => {
@@ -137,8 +138,11 @@ describe("the sitemap sections", () => {
    */
   it("publishes every route whose page is in Spanish", () => {
     const published = new Set(indexableEntries().map((entry) => entry.path));
+    // The search page lists results for whatever was typed. It is `noindex`
+    // on purpose: a search result page in a search result helps nobody.
+    const NOT_LISTED: readonly string[] = [PATHS.search];
     const missing = Object.entries(PATHS).filter(
-      ([, path]) => !published.has(path),
+      ([, path]) => !published.has(path) && !NOT_LISTED.includes(path),
     );
 
     expect(

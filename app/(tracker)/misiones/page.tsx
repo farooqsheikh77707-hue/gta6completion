@@ -205,7 +205,7 @@ export default function MissionsPage() {
           sin hacer.
         </p>
         <Link
-          href="/missables"
+          href="/que-se-puede-perder"
           className="mt-1.5 inline-block font-medium hover:text-accent"
         >
           Lo que puedes perderte, y cuánto respaldo tiene cada aviso →

@@ -5,6 +5,8 @@ import { Badge } from "@/components/Badge";
 import { ShareViewTracker } from "@/components/ShareViewTracker";
 import { COMPLETION_LABEL_TEXT, computeCompletion } from "@/lib/completion";
 import { getAllGroups, getRegistry, toSlimGroups } from "@/lib/content";
+import { formatCount } from "@/lib/locale";
+import { displayName } from "@/lib/display-name";
 import { firstParam, parseVersion } from "@/lib/share-params";
 import { decodeSharePayload, shareErrorMessage, SHARE_VERSION } from "@/lib/share";
 import { absoluteUrl } from "@/lib/site-config";
@@ -45,8 +47,8 @@ export async function generateMetadata({
 
   if (!decoded.ok) {
     return {
-      title: "Shared GTA 6 progress",
-      description: "This shared progress link could not be read.",
+      title: "Progreso compartido de GTA 6",
+      description: "No se ha podido leer este enlace de progreso compartido.",
       robots,
     };
   }
@@ -56,8 +58,8 @@ export async function generateMetadata({
     new Set(decoded.checked),
   );
 
-  const title = `Shared GTA 6 progress: ${overall.percent}% of known items`;
-  const description = `${overall.requiredCompleted} of ${overall.requiredEffectiveTotal} known required items checked off. Track your own 100% run — no signup.`;
+  const title = `Progreso compartido de GTA 6: ${overall.percent}% de los elementos conocidos`;
+  const description = `${formatCount(overall.requiredCompleted)} de ${formatCount(overall.requiredEffectiveTotal)} elementos obligatorios conocidos marcados. Lleva el seguimiento de tu propio 100%, sin registrarte.`;
   const image = absoluteUrl(
     `/api/og?v=${SHARE_VERSION}&p=${encodeURIComponent(payload ?? "")}`,
   );
@@ -92,7 +94,7 @@ export default async function SharePage({
     return (
       <Container>
         <div className="py-16 text-center">
-          <h1 className="text-page-title">This link is damaged</h1>
+          <h1 className="text-page-title">Este enlace está dañado</h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
             {shareErrorMessage(decoded.reason)}
           </p>
@@ -112,11 +114,11 @@ export default async function SharePage({
   return (
     <Container>
       <h1 className="pt-6 text-page-title">
-        Shared GTA 6 progress
+        Progreso compartido de GTA 6
       </h1>
       <p className="mt-2 mb-5 text-sm text-muted">
-        Someone shared their completion progress with you. This is a read-only
-        view — your own progress is untouched.
+        Alguien ha compartido contigo su progreso. Es una vista de solo
+        lectura: tu propio progreso no se ha tocado.
       </p>
 
       <section className="rounded-lg border border-line bg-surface p-4">
@@ -128,7 +130,7 @@ export default async function SharePage({
           <div className="min-w-0 flex-1">
             <div
               role="progressbar"
-              aria-label="Shared completion of known items"
+              aria-label="Progreso compartido de los elementos conocidos"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={overall.percent}
@@ -141,8 +143,9 @@ export default async function SharePage({
             </div>
 
             <p className="mt-2 text-sm text-muted">
-              {overall.requiredCompleted} of {overall.requiredEffectiveTotal}{" "}
-              known required items
+              {formatCount(overall.requiredCompleted)} de{" "}
+              {formatCount(overall.requiredEffectiveTotal)} elementos
+              obligatorios conocidos
             </p>
 
             <div className="mt-2">
@@ -171,10 +174,11 @@ export default async function SharePage({
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="truncate text-sm font-medium">
-                  {group.name}
+                  {displayName(group.name)}
                 </span>
                 <span className="shrink-0 text-xs tabular-nums text-muted">
-                  {group.requiredCompleted}/{group.requiredEffectiveTotal} ·{" "}
+                  {formatCount(group.requiredCompleted)}/
+                  {formatCount(group.requiredEffectiveTotal)} ·{" "}
                   {group.percent}%
                 </span>
               </div>
@@ -190,7 +194,8 @@ export default async function SharePage({
         </ul>
       ) : (
         <p className="mt-4 rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-          Nothing in this link matches an item published on the site yet.
+          Nada de este enlace coincide todavía con un elemento publicado en el
+          sitio.
         </p>
       )}
 
@@ -207,10 +212,10 @@ function StartYourOwn() {
         href="/"
         className="row-tap inline-flex items-center rounded bg-accent px-5 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
       >
-        Start your own
+        Empieza el tuyo
       </Link>
       <p className="mt-2 text-xs text-muted">
-        Free, no signup. Your progress stays in your browser.
+        Gratis y sin registro. Tu progreso se queda en tu navegador.
       </p>
     </div>
   );

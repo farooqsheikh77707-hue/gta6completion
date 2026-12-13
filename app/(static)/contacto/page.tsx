@@ -9,7 +9,7 @@ import {
   LegalHeader,
   LegalSection,
 } from "@/components/Legal";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, LEGAL_ENTITY, siteConfig } from "@/lib/site-config";
 import { submissionDestination } from "@/lib/submission";
@@ -94,7 +94,7 @@ export default function ContactPage() {
             ? "Todos los mensajes se leen. No todos reciben respuesta, y una corrección suele aparecer como una página cambiada y no como un correo de vuelta: mira el"
             : "Cuando haya una vía de entrada, todos los mensajes se leerán, y una corrección aparecerá normalmente como una página cambiada y no como una respuesta: mira el"}{" "}
           <Link
-            href={PENDING_PATHS.changelog}
+            href={PATHS.changelog}
             className="text-accent hover:underline"
           >
             registro de cambios

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/Icon";
 import { cx } from "@/lib/cx";
 import { activeSectionId } from "@/lib/nav";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { ui } from "@/lib/ui";
 
 /**
@@ -70,7 +70,7 @@ export const BOTTOM_NAV: readonly Destination[] = [
     section: "map",
   },
   {
-    href: PENDING_PATHS.search,
+    href: PATHS.search,
     label: ui.nav.bottom.search,
     icon: "search",
     section: "search",
@@ -88,10 +88,10 @@ export function BottomNav() {
     >
       <ul className="mx-auto flex max-w-content items-stretch">
         {BOTTOM_NAV.map((destination) => {
-          // /search has no nav section of its own, so match it on the path.
+          // /buscar has no nav section of its own, so match it on the path.
           const active =
             destination.section === "search"
-              ? pathname.startsWith("/search")
+              ? pathname.startsWith("/buscar")
               : current === destination.section;
 
           return (

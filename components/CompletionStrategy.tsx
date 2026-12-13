@@ -6,10 +6,20 @@ import type {
   StrategyEntry,
   StrategyList,
 } from "@/lib/completion-strategy";
-import { PENDING_PATHS } from "@/lib/paths";
+import { PATHS, requirementPath } from "@/lib/paths";
+import { requirementName } from "@/lib/requirement-copy";
+import type { Requirement } from "@/lib/requirements";
 import { fill, ui } from "@/lib/ui";
 
 const COPY = ui.strategy;
+
+/**
+ * The Spanish name for a strategy entry. `requirementName` only reads the id,
+ * falling back to the name, so the entry's own two fields are enough.
+ */
+function entryName(entry: StrategyEntry): string {
+  return requirementName({ id: entry.id, name: entry.name } as Requirement);
+}
 
 /**
  * Which of the 35 to plan around, and where the deadlines are.
@@ -73,7 +83,7 @@ export function CompletionStrategyPanel({
           </p>
           <p className="mt-2">
             <Link
-              href={PENDING_PATHS.missables}
+              href={PATHS.missables}
               className="font-medium text-accent hover:underline"
             >
               {COPY.deadlineLink}
@@ -155,7 +165,7 @@ export function CompletionStrategyPanel({
         <p className="mt-1 text-muted">{COPY.nextBody}</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           <Link
-            href={PENDING_PATHS.whatNext}
+            href={PATHS.whatNext}
             className="font-medium text-accent hover:underline"
           >
             {COPY.nextLink}
@@ -163,7 +173,7 @@ export function CompletionStrategyPanel({
           {/* The nav's own wording, not a second copy of it: the same
               question asked two ways would drift apart. */}
           <Link
-            href={PENDING_PATHS.stuckAt99}
+            href={PATHS.stuckAt99}
             className="font-medium text-accent hover:underline"
           >
             {ui.nav.links.stuckAt99} →
@@ -219,10 +229,10 @@ function StrategyCard({
             className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5"
           >
             <Link
-              href={`${PENDING_PATHS.requirements}/${entry.slug}`}
+              href={requirementPath(entry.slug)}
               className="text-ink hover:text-accent"
             >
-              {entry.name}
+              {entryName(entry)}
             </Link>
             <span className="flex items-baseline gap-2">
               <span className="text-xs text-muted tabular-nums">
@@ -233,7 +243,7 @@ function StrategyCard({
                 <Link
                   href={entry.findHref}
                   className="text-xs text-accent hover:underline"
-                  aria-label={fill(COPY.whereToFind, { name: entry.name })}
+                  aria-label={fill(COPY.whereToFind, { name: entryName(entry) })}
                 >
                   {COPY.find}
                 </Link>

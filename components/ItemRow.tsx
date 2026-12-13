@@ -50,7 +50,7 @@ export function ItemRow({
   const placeholder = spoilerPlaceholder(groupName, groupKind, item.ordinal);
   const label = hidden ? placeholder : item.name;
 
-  const secondary = [item.hint, item.notes].filter(Boolean).join(" — ");
+  const secondary = [item.hint, item.notes].filter(Boolean).join("; ");
   const meta = [item.character, item.giver, item.region]
     .filter(Boolean)
     .join(" · ");

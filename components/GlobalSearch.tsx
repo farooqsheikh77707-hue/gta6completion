@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cx } from "@/lib/cx";
-import { PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
+import { displayName as categoryDisplayName } from "@/lib/display-name";
 import { fill, ui } from "@/lib/ui";
 
 /**
@@ -21,7 +22,7 @@ import { fill, ui } from "@/lib/ui";
  * a deliberate trade: the palette is slightly less useful to someone who has
  * opted into spoilers, and it cannot leak a story beat because of a context
  * boundary. /api/search returns both fields and says the caller must apply
- * this rule; the full /search page runs inside the provider and honours the
+ * this rule; the full /buscar page runs inside the provider and honours the
  * visitor's actual setting.
  */
 
@@ -165,7 +166,7 @@ export function GlobalSearch() {
       if (flat.length > 0) go(flat[cursor]);
       else if (term !== "") {
         hide();
-        router.push(`${PENDING_PATHS.search}?q=${encodeURIComponent(term)}`);
+        router.push(`${PATHS.search}?q=${encodeURIComponent(term)}`);
       }
     }
   }
@@ -227,7 +228,7 @@ export function GlobalSearch() {
               {ui.search.unavailable}{" "}
               <a
                 className="underline"
-                href={`${PENDING_PATHS.search}?q=${encodeURIComponent(term)}`}
+                href={`${PATHS.search}?q=${encodeURIComponent(term)}`}
               >
                 {ui.search.openPage}
               </a>
@@ -268,7 +269,7 @@ export function GlobalSearch() {
                             </span>
                             {item.category ? (
                               <span className="shrink-0 text-[11px] text-muted">
-                                {item.category}
+                                {categoryLabel(item.category)}
                               </span>
                             ) : null}
                           </button>
@@ -280,7 +281,7 @@ export function GlobalSearch() {
               ))}
 
               <a
-                href={`${PENDING_PATHS.search}?q=${encodeURIComponent(term)}`}
+                href={`${PATHS.search}?q=${encodeURIComponent(term)}`}
                 className="row-tap flex items-center rounded px-2 text-sm text-accent hover:underline"
               >
                 {fill(ui.search.seeAll, { term })}
@@ -301,6 +302,22 @@ export function GlobalSearch() {
 function displayName(result: ApiResult): string {
   if (!result.spoiler) return result.name;
   return result.placeholder ?? ui.search.hidden;
+}
+
+/**
+ * Category names the prose dictionary has no entry for. Keyed by the English
+ * value the API sends, which is data, not a label.
+ */
+const EXTRA_CATEGORY_LABEL: Record<string, string> = {
+  Trophies: ui.search.kinds.trophy,
+};
+
+/** A category or chapter name from the API, in Spanish. */
+function categoryLabel(name: string): string {
+  return (
+    EXTRA_CATEGORY_LABEL[name] ??
+    categoryDisplayName(name.replace(/^Chapter (\d+):/, "Capítulo $1:"))
+  );
 }
 
 function groupResults(

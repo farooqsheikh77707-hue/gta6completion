@@ -11,7 +11,12 @@ import {
   regionPoints,
   toPixels,
 } from "@/lib/map";
-import type { Dimensions, MapMarker, MapRegion } from "@/lib/map";
+import type {
+  Dimensions,
+  LocationAccuracy,
+  MapMarker,
+  MapRegion,
+} from "@/lib/map";
 
 /**
  * The atlas.
@@ -24,6 +29,15 @@ import type { Dimensions, MapMarker, MapRegion } from "@/lib/map";
  */
 
 const SIZE: Dimensions = { width: 1000, height: 1000 };
+
+/** How each accuracy level reads to a visitor. */
+const ACCURACY_LABEL: Record<LocationAccuracy, string> = {
+  exact: "exacta",
+  high: "alta",
+  approximate: "aproximada",
+  unknown: "desconocida",
+  disputed: "en disputa",
+};
 
 export function AtlasMap({
   regions,
@@ -51,7 +65,7 @@ export function AtlasMap({
     <>
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm">
         <span className="tabular-nums text-muted">
-          {found} of {markers.length} markers found
+          {found} de {markers.length} marcadores encontrados
         </span>
         <label className="row-tap flex cursor-pointer items-center gap-2">
           <input
@@ -61,7 +75,7 @@ export function AtlasMap({
             style={{ accentColor: "var(--accent)" }}
             className="size-4 cursor-pointer"
           />
-          Show ones I&rsquo;ve found
+          Mostrar los que ya encontré
         </label>
       </div>
 
@@ -69,7 +83,7 @@ export function AtlasMap({
         <svg
           viewBox={`0 0 ${SIZE.width} ${SIZE.height}`}
           role="img"
-          aria-label="Schematic atlas of Leonida. The shapes are abstract and do not describe real in-game geography."
+          aria-label="Atlas esquemático de Leonida. Las formas son abstractas y no describen la geografía real del juego."
           className="block h-auto w-full"
         >
           <rect width={SIZE.width} height={SIZE.height} fill="var(--surface-2)" />
@@ -137,8 +151,9 @@ export function AtlasMap({
         </svg>
 
         <figcaption className="border-t border-line px-3 py-2 text-xs text-muted">
-          Schematic. These shapes are our own abstract outlines, not a map of
-          Leonida, and nothing here is traced from any other map. Positions use{" "}
+          Esquema. Estas formas son contornos abstractos nuestros, no un mapa de
+          Leonida, y nada de esto está calcado de ningún otro mapa. Las
+          posiciones usan{" "}
           <code>{COORDINATE_SYSTEM}</code>.
         </figcaption>
       </figure>
@@ -151,7 +166,7 @@ export function AtlasMap({
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-semibold">
               {selected.spoiler && settings.spoilers
-                ? "Hidden by spoiler mode"
+                ? "Oculto por el modo sin spoilers"
                 : selected.name}
             </h2>
             <button
@@ -159,18 +174,18 @@ export function AtlasMap({
               onClick={() => setSelected(null)}
               className="row-tap rounded border border-line px-2.5 text-xs text-muted hover:text-ink"
             >
-              Close
+              Cerrar
             </button>
           </div>
           <p className="mt-1 text-xs text-muted">
-            Location accuracy: {selected.accuracy}
+            Precisión de la ubicación: {ACCURACY_LABEL[selected.accuracy]}
           </p>
           <button
             type="button"
             onClick={() => toggle(selected.entityId, selected.name)}
             className="row-tap mt-2 rounded bg-accent px-3 text-sm font-semibold text-bg"
           >
-            {checked.has(selected.entityId) ? "Mark as not found" : "Mark as found"}
+            {checked.has(selected.entityId) ? "Marcar como no encontrado" : "Marcar como encontrado"}
           </button>
         </div>
       ) : null}
@@ -187,9 +202,9 @@ function MarkerList({ markers }: { markers: MapMarker[] }) {
   if (markers.length === 0) {
     return (
       <p className="mt-6 rounded-lg border border-line bg-surface px-3 py-8 text-center text-sm text-muted">
-        No markers are published yet. Locations appear here once someone has a
-        verified position for them — we would rather show nothing than put a
-        pin in the wrong place.
+        Todavía no hay marcadores publicados. Las ubicaciones aparecen aquí
+        cuando alguien tiene una posición comprobada para ellas: preferimos no
+        mostrar nada antes que poner un marcador en el sitio equivocado.
       </p>
     );
   }
@@ -211,10 +226,10 @@ function MarkerList({ markers }: { markers: MapMarker[] }) {
                 className="size-5 shrink-0 cursor-pointer"
               />
               <span className={cx("flex-1 text-sm", hidden && "text-muted italic")}>
-                {hidden ? "Hidden by spoiler mode" : marker.name}
+                {hidden ? "Oculto por el modo sin spoilers" : marker.name}
               </span>
               <span className="shrink-0 text-xs text-muted">
-                {marker.accuracy}
+                {ACCURACY_LABEL[marker.accuracy]}
               </span>
             </label>
           </li>

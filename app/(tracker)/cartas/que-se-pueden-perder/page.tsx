@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LastVerified } from "@/components/InfoSections";
 import { cardAvailability, cardLocation, timeLimitedCards } from "@/lib/cards";
 import { getCards, getManifest } from "@/lib/content";
-import { cardSetPath, PATHS, PENDING_PATHS } from "@/lib/paths";
+import { cardSetPath, PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
 import { pageGraphJsonLd } from "@/lib/structured-data";
@@ -235,7 +235,7 @@ export default async function MissableCardsPage() {
           Hay una lista más amplia que cubre también misiones, actividades y
           trofeos:{" "}
           <Link
-            href={PENDING_PATHS.missables}
+            href={PATHS.missables}
             className="text-accent hover:underline"
           >
             todo lo que se puede perder para siempre en GTA 6

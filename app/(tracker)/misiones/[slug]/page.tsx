@@ -236,7 +236,7 @@ export default async function MissionPage({
             </p>
           ) : null}
           <Link
-            href="/missables"
+            href="/que-se-puede-perder"
             className="mt-2 inline-block font-medium text-accent hover:underline"
           >
             Todo lo que puedes perderte, y cuánto respaldo tiene cada aviso →
@@ -247,7 +247,7 @@ export default async function MissionPage({
            leaving the reader to wonder — and the full list is one click away. */
         <p className="mt-5 text-sm text-muted">
           No se ha reportado nada que se pierda para siempre en esta misión.{" "}
-          <Link href="/missables" className="font-medium text-accent hover:underline">
+          <Link href="/que-se-puede-perder" className="font-medium text-accent hover:underline">
             Mira qué se puede perder en otras partes →
           </Link>
         </p>

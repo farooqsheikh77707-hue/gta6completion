@@ -1,3 +1,5 @@
+import { displayName } from "@/lib/display-name";
+
 /**
  * Which card sets to complete, drawn rather than described.
  *
@@ -19,6 +21,28 @@
  *   The pair was run through the palette validator: ΔE 32.4 normal vision and
  *   11.1 under deuteranopia, both comfortably above the floor.
  */
+
+/**
+ * The Spanish for a card set's type ("Baseball", "Comic"...).
+ *
+ * The type is a generic word stored in English in the content files, where
+ * validators compare it, so it is translated where it is printed. Kept here
+ * because this file imports nothing server-only, so the client components
+ * that also print the type can share it. An unknown type comes back as it is.
+ */
+const CARD_TYPES: Readonly<Record<string, string>> = {
+  Baseball: "Béisbol",
+  Basketball: "Baloncesto",
+  Football: "Fútbol americano",
+  Soccer: "Fútbol",
+  Novelty: "Curiosidades",
+  Dancers: "Baile",
+  Comic: "Cómic",
+};
+
+export function cardTypeLabel(type: string): string {
+  return CARD_TYPES[type] ?? type;
+}
 
 export type SetSize = {
   name: string;
@@ -88,7 +112,7 @@ export function SetSizeChart({
   return (
     <figure className="mt-8">
       <figcaption className="text-section text-ink">
-        Which sets to do, and which to skip
+        Qué sets hacer y cuáles saltarte
       </figcaption>
       <p className="mt-1 text-sm text-muted">{caption}</p>
 
@@ -102,8 +126,8 @@ export function SetSizeChart({
           />
           <span className="text-muted">
             {hasChoice
-              ? `Skip any ${slotsLeft} of these ${tied.length} — all ${cutoff} cards`
-              : `Skip these ${skipCount} — the biggest`}
+              ? `Sáltate ${slotsLeft} cualesquiera de estos ${tied.length}: todos tienen ${cutoff} cartas`
+              : `Sáltate estos ${skipCount}: los más grandes`}
           </span>
         </span>
         <span className="flex items-center gap-1.5">
@@ -112,7 +136,7 @@ export function SetSizeChart({
             className="inline-block h-2.5 w-4 rounded-sm bg-accent-2"
           />
           <span className="text-muted">
-            Complete these {kept.length} — {keptTotal} cards
+            Completa estos {kept.length}: {keptTotal} cartas
           </span>
         </span>
       </p>
@@ -123,8 +147,8 @@ export function SetSizeChart({
         role="img"
         aria-label={
           hasChoice
-            ? `Bar chart of ${sized.length} card sets by size. ${tied.length} sets hold ${cutoff} cards each, the largest any set has; skipping any ${slotsLeft} of them leaves ${keptTotal} cards across ${kept.length} sets instead of ${allTotal}.`
-            : `Bar chart of ${sized.length} card sets by size. The ${skipCount} largest hold ${allTotal - keptTotal} cards between them and can be skipped, leaving ${keptTotal} cards across ${kept.length} sets.`
+            ? `Gráfico de barras de ${sized.length} sets de cartas por tamaño. ${tied.length} sets tienen ${cutoff} cartas cada uno, el máximo de cualquier set; si te saltas ${slotsLeft} cualesquiera de ellos, quedan ${keptTotal} cartas en ${kept.length} sets en lugar de ${allTotal}.`
+            : `Gráfico de barras de ${sized.length} sets de cartas por tamaño. Los ${skipCount} más grandes suman ${allTotal - keptTotal} cartas entre todos y se pueden saltar, así que quedan ${keptTotal} cartas en ${kept.length} sets.`
         }
       >
         {sized.map((set, index) => {
@@ -141,7 +165,7 @@ export function SetSizeChart({
                 className="fill-muted"
                 style={{ fontSize: 11 }}
               >
-                {set.name}
+                {displayName(set.name)}
               </text>
 
               {/* A "choose" bar is the skip colour, outlined rather than
@@ -181,19 +205,19 @@ export function SetSizeChart({
       {/* The same numbers as text, for anyone who cannot use the chart. */}
       <details className="mt-2 text-xs text-muted">
         <summary className="row-tap inline-flex cursor-pointer items-center hover:text-ink">
-          Read the sizes as a list
+          Ver los tamaños como lista
         </summary>
         <ul className="mt-2 space-y-0.5 pl-4">
           {sized.map((set) => {
             const kind = state(set);
             return (
               <li key={set.name}>
-                {set.name}
-                {set.type ? ` (${set.type})` : ""} — {set.total} cards
+                {displayName(set.name)}
+                {set.type ? ` (${cardTypeLabel(set.type)})` : ""}: {set.total} cartas
                 {kind === "skip"
-                  ? " (skip)"
+                  ? " (saltar)"
                   : kind === "choose"
-                    ? ` (one of ${tied.length} you may skip ${slotsLeft} of)`
+                    ? ` (uno de los ${tied.length}, de los que puedes saltarte ${slotsLeft})`
                     : ""}
               </li>
             );

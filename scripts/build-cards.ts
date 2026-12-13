@@ -144,6 +144,19 @@ function es(row: Record<string, string>, column: string): string {
 }
 
 /**
+ * The Spanish location for a card or spawn row, falling back to the English.
+ *
+ * Its own function rather than `es(row, "location_en")`, because the English
+ * column carries the `_en` suffix and `es()` would look for `location_en_es`.
+ * The Spanish sits in `location_es`, beside the English it was translated from.
+ */
+function esLocation(row: Record<string, string>): string {
+  const spanish = row.location_es;
+  if (spanish !== undefined && spanish.trim() !== "") return spanish;
+  return row.location_en ?? "";
+}
+
+/**
  * Replacement wording for any card text that names a mission we treat as a
  * spoiler, shown in place of the original while spoilers are hidden.
  *
@@ -177,6 +190,8 @@ const SPOILER_SAFE_TEXT: Record<string, string> = {
    */
   "Recógela durante la misión 'Doggie Bag' (capítulo 5)":
     "Recógela durante una misión de la historia del capítulo 5: no se puede coger en modo libre",
+  "Sala de equipajes de la Terminal E de Port VC: sobre la mesa grande de madera (pasas por ahí durante 'Doggie Bag', capítulo 5)":
+    "Sala de equipajes de la Terminal E de Port VC: sobre la mesa grande de madera (pasas por ahí durante una misión de la historia del capítulo 5)",
 };
 
 const AGREEMENT: Record<string, string> = {
@@ -518,9 +533,9 @@ function main(): void {
     const list = spawnsByCard.get(key) ?? [];
     list.push({
       no: Number(row.spawn_no),
-      location: row.location_en,
+      location: esLocation(row),
       safeLocation: redact(
-        row.location_en,
+        esLocation(row),
         `${key} spawn ${row.spawn_no}`,
       ),
       kind: row.spawn_status === "primary" ? "primary" : "alternate",
@@ -577,8 +592,8 @@ function main(): void {
         .split("/")
         .map((part) => part.trim())
         .filter((part) => part !== ""),
-      location: row.location_en,
-      safeLocation: redact(row.location_en, `${where} location`),
+      location: esLocation(row),
+      safeLocation: redact(esLocation(row), `${where} location`),
       agreement,
       note: es(row, "notes") === "" ? null : es(row, "notes"),
       safeNote:

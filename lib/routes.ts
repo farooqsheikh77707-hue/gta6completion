@@ -7,10 +7,10 @@ export function groupHref(kind: GroupKind, slug: string | null): string {
     case "chapter":
       return PATHS.missions;
     case "activity":
-      return "/activities";
+      return "/actividades";
     case "catalogue":
-      return slug ? `/catalogue/${slug}` : "/catalogue";
+      return slug ? `/catalogo/${slug}` : "/catalogo";
     default:
-      return slug ? `/collectibles/${slug}` : "/collectibles";
+      return slug ? `/coleccionables/${slug}` : "/coleccionables";
   }
 }

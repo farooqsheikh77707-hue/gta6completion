@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 import { VERIFICATION_HELP, VERIFICATION_LABEL } from "@/components/Badge";
-import { PENDING_PATHS } from "@/lib/paths";
+import { displayName } from "@/lib/display-name";
+import { PATHS } from "@/lib/paths";
 import { formatDate } from "@/lib/seo";
 import type {
   ChangelogEntry,
@@ -14,7 +15,7 @@ import { fill, ui } from "@/lib/ui";
  * Reference sections that sit BELOW the tracker. The tool always comes first,
  * so a phone user reaches the checkboxes without scrolling.
  *
- * The long methodology lives on /how-it-works and is summarised everywhere
+ * The long methodology lives on /como-funciona and is summarised everywhere
  * else: repeating it in full on every checklist page was duplicate boilerplate
  * competing with the one thing each page should be unique for.
  */
@@ -75,7 +76,7 @@ export function MethodologySummary() {
         />
       </p>
       <Link
-        href={PENDING_PATHS.howItWorks}
+        href={PATHS.howItWorks}
         className="mt-1.5 inline-block font-medium hover:text-accent"
       >
         {ui.info.summaryLink}
@@ -84,7 +85,7 @@ export function MethodologySummary() {
   );
 }
 
-/** The full explanation. Only rendered on /how-it-works. */
+/** The full explanation. Only rendered on /como-funciona. */
 export function Methodology() {
   return (
     <div className="space-y-8 text-sm leading-relaxed">
@@ -158,7 +159,7 @@ export function Methodology() {
  * each one was written.
  *
  * So the count is the caller's decision, and the homepage asks for three.
- * The full list lives at /changelog, which is where someone who actually
+ * The full list lives at /cambios, which is where someone who actually
  * wants the history is going.
  */
 export function Changelog({
@@ -196,7 +197,7 @@ export function Changelog({
       {showAllLink && hidden > 0 ? (
         <p className="mt-3">
           <Link
-            href={PENDING_PATHS.changelog}
+            href={PATHS.changelog}
             className="font-medium text-accent hover:underline"
           >
             {fill(ui.info.allUpdates, { count: String(entries.length) })}
@@ -221,10 +222,10 @@ export function RelatedCategories({
         {categories.map((group) => (
           <li key={group.id}>
             <Link
-              href={`${PENDING_PATHS.collectibles}/${group.slug}`}
+              href={`${PATHS.collectibles}/${group.slug}`}
               className="row-tap inline-flex items-center rounded border border-line bg-surface px-3 transition-colors hover:border-accent/50 hover:text-accent"
             >
-              {group.name}
+              {displayName(group.name)}
             </Link>
           </li>
         ))}

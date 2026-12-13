@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clusterPoints } from "@/lib/cluster";
 import { formatCount } from "@/lib/locale";
 import { matchBoxedRegion, regionBox } from "@/lib/map-areas";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import boxes from "@/lib/region-boxes.json";
 import regionsData from "@/lib/regions-data.json";
 import {
@@ -284,8 +284,8 @@ export function LeonidaMap() {
         noWrap: true,
         bounds,
         attribution:
-          'Tiles and landmark data by <a href="https://map.gtadb.org" rel="noopener">gtadb.org</a> and contributors, ' +
-          '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a> — zoom levels 0–4 only',
+          'Teselas y datos de los sitios de <a href="https://map.gtadb.org" rel="noopener">gtadb.org</a> y sus colaboradores, ' +
+          '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a> (solo niveles de zoom del 0 al 4)',
       }).addTo(instance);
 
       const zones = L.layerGroup();
@@ -489,7 +489,7 @@ export function LeonidaMap() {
               )}</span>`
             : "",
           slug
-            ? `<br><a href="${PENDING_PATHS.regions}/${slug}">${escapeHtml(
+            ? `<br><a href="${PATHS.regions}/${slug}">${escapeHtml(
                 fill(COPY.openRegion, { name: p.region as string }),
               )}</a>`
             : "",

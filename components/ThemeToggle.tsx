@@ -46,7 +46,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={apply}
-      aria-label={`Switch to ${next} theme`}
+      aria-label={next === "light" ? "Cambiar al tema claro" : "Cambiar al tema oscuro"}
       className="row-tap flex w-11 items-center justify-center rounded border border-line text-muted transition-colors hover:text-ink"
     >
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}

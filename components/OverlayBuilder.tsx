@@ -54,7 +54,7 @@ export function OverlayBuilder() {
 
   return (
     <div className="rounded-lg border border-line bg-surface p-3">
-      <Fieldset legend="Theme">
+      <Fieldset legend="Tema">
         {OVERLAY_THEMES.map((value) => (
           <Chip
             key={value}
@@ -69,7 +69,7 @@ export function OverlayBuilder() {
         ))}
       </Fieldset>
 
-      <Fieldset legend="Size">
+      <Fieldset legend="Tamaño">
         {OVERLAY_SIZES.map((value) => (
           <Chip
             key={value}
@@ -79,12 +79,12 @@ export function OverlayBuilder() {
               setCopied(false);
             }}
           >
-            {value === "s" ? "Small" : value === "m" ? "Medium" : "Large"}
+            {value === "s" ? "Pequeño" : value === "m" ? "Mediano" : "Grande"}
           </Chip>
         ))}
       </Fieldset>
 
-      <Fieldset legend="Show">
+      <Fieldset legend="Mostrar">
         {OVERLAY_PANELS.map((value) => (
           <Chip
             key={value}
@@ -95,10 +95,10 @@ export function OverlayBuilder() {
             }}
           >
             {value === "requirements"
-              ? "Official 100%"
+              ? "100% oficial"
               : value === "items"
-                ? "Atlas items"
-                : "Trophies"}
+                ? "Elementos del Atlas"
+                : "Trofeos"}
           </Chip>
         ))}
       </Fieldset>
@@ -115,10 +115,10 @@ export function OverlayBuilder() {
           className="row-tap rounded border border-accent/50 bg-accent/10 px-3 text-xs font-medium transition-colors hover:bg-accent/20 disabled:opacity-40"
         >
           {shareLink.status === "building"
-            ? "Building…"
+            ? "Generando…"
             : url
-              ? "Rebuild from current progress"
-              : "Build my overlay URL"}
+              ? "Volver a generar con tu progreso actual"
+              : "Generar la URL de mi overlay"}
         </button>
 
         {url ? (
@@ -132,23 +132,23 @@ export function OverlayBuilder() {
             }}
             className="row-tap rounded border border-line px-3 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
           >
-            {copied ? "Copied" : "Copy URL"}
+            {copied ? "Copiada" : "Copiar URL"}
           </button>
         ) : null}
       </div>
 
       {ready && checkedCount === 0 ? (
         <p className="mt-2 text-xs text-muted">
-          Tick something off first — an overlay with no progress in it would
-          just read zero.
+          Marca algo primero: un overlay sin ningún progreso solo mostraría
+          cero.
         </p>
       ) : null}
 
       {shareLink.status === "too-large" ? (
         <p className="mt-2 text-xs text-warn">
-          Your progress is too long to fit in a URL ({shareLink.chars}
-          characters). The overlay carries progress in the link itself, so
-          there is no way round this yet.
+          Tu progreso es demasiado largo para caber en una URL ({shareLink.chars}{" "}
+          caracteres). El overlay lleva el progreso dentro del propio enlace,
+          así que de momento no hay forma de evitarlo.
         </p>
       ) : null}
 
@@ -156,7 +156,7 @@ export function OverlayBuilder() {
         <>
           <label className="mt-3 block">
             <span className="text-[11px] text-muted/70 uppercase">
-              Browser source URL
+              URL de la fuente de navegador
             </span>
             <textarea
               readOnly
@@ -169,16 +169,17 @@ export function OverlayBuilder() {
 
           {shareLink.status === "ready" && shareLink.omittedCount > 0 ? (
             <p className="mt-1 text-xs text-muted">
-              {shareLink.omittedCount} newer{" "}
-              {shareLink.omittedCount === 1 ? "item" : "items"} could not fit
-              in the link and are not counted in the overlay.
+              {shareLink.omittedCount}{" "}
+              {shareLink.omittedCount === 1
+                ? "elemento más reciente no ha cabido en el enlace y no se cuenta en el overlay."
+                : "elementos más recientes no han cabido en el enlace y no se cuentan en el overlay."}
             </p>
           ) : null}
 
           <p className="mt-2 text-xs text-muted">
-            It is a snapshot, not a live feed: the numbers are fixed at the
-            moment you build it. Rebuild and update the source in OBS when you
-            want it to catch up.
+            Es una instantánea, no una emisión en directo: las cifras quedan
+            fijadas en el momento en que lo generas. Vuelve a generarlo y
+            actualiza la fuente en OBS cuando quieras ponerlo al día.
           </p>
         </>
       ) : null}

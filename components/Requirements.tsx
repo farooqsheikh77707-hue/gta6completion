@@ -11,9 +11,9 @@ import {
 } from "@/components/Badge";
 import { useProgress } from "@/components/ProgressProvider";
 import { cx } from "@/lib/cx";
+import { requirementGroupName, requirementName } from "@/lib/requirement-copy";
 import {
   evaluateRequirements,
-  formatRequirementTarget,
   formatRequirementValue,
   requirementSlug,
 } from "@/lib/requirements";
@@ -60,6 +60,26 @@ const FILTER_LABEL: Record<RequirementFilter, string> = {
   met: ui.requirements.met,
   disputed: ui.requirements.conflictsOnly,
 };
+
+/**
+ * "5 de 7 disponibles", or just the required amount when there is no spare
+ * or no known total. The same rule as `formatRequirementTarget`, in Spanish.
+ */
+function requirementTarget(requirement: Requirement): string {
+  const required = formatRequirementValue(requirement, requirement.required);
+
+  if (
+    requirement.totalAvailable !== null &&
+    requirement.totalAvailable > requirement.required
+  ) {
+    return `${required} de ${formatRequirementValue(
+      requirement,
+      requirement.totalAvailable,
+    )} disponibles`;
+  }
+
+  return required;
+}
 
 function requirementDisagrees(requirement: Requirement): boolean {
   return (requirement.evidence?.conflicts.length ?? 0) > 0;
@@ -200,10 +220,10 @@ export function Requirements({
             <header className="border-b border-line px-3 py-2.5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h2 className="text-base font-semibold">
-                  {groupState.group.name}
+                  {requirementGroupName(groupState.group)}
                 </h2>
                 <span className="text-xs tabular-nums text-muted">
-                  {groupState.met} of {groupState.total} met
+                  {groupState.met} de {groupState.total} cumplidos
                 </span>
               </div>
 
@@ -215,16 +235,14 @@ export function Requirements({
 
               {groupState.group.weightPercent !== null ? (
                 <p className="mt-1 text-[11px] text-muted/80">
-                  Reported to be {groupState.group.weightPercent}% of in-game
-                  completion
+                  Según se ha publicado, vale el{" "}
+                  {groupState.group.weightPercent}% del completado del juego
                   {groupState.group.weightEvidence
-                    ? ` (reported by ${groupState.group.weightEvidence.agreement} source${
-                        groupState.group.weightEvidence.agreement === 1
-                          ? ""
-                          : "s"
-                      })`
+                    ? groupState.group.weightEvidence.agreement === 1
+                      ? " (lo publica 1 fuente)"
+                      : ` (lo publican ${groupState.group.weightEvidence.agreement} fuentes)`
                     : ""}
-                  . Not used to calculate anything here.
+                  . Aquí no se usa para calcular nada.
                 </p>
               ) : null}
             </header>
@@ -252,7 +270,7 @@ function RequirementRow({ state }: { state: RequirementState }) {
   // the box fills the amount rather than setting a second, separate flag.
   const onToggle = () => {
     if (requirement.type === "boolean" || derived) {
-      toggle(requirement.id, requirement.name);
+      toggle(requirement.id, requirementName(requirement));
       return;
     }
     setRequirementCount(requirement.id, met ? 0 : requirement.required);
@@ -269,7 +287,7 @@ function RequirementRow({ state }: { state: RequirementState }) {
           style={{ accentColor: "var(--accent)" }}
           className="row-tap mt-0.5 size-5 shrink-0 cursor-pointer disabled:opacity-60"
           aria-label={fill(ui.requirements.markAsMet, {
-            name: requirement.name,
+            name: requirementName(requirement),
           })}
         />
 
@@ -278,13 +296,13 @@ function RequirementRow({ state }: { state: RequirementState }) {
             {/* Each requirement has its own page with the gap, the menu path
                 and a counter bound to this same record. */}
             <Link
-              href={`/requirements/${requirementSlug(requirement.id)}`}
+              href={`/requisitos/${requirementSlug(requirement.id)}`}
               className={cx(
                 "text-[15px] leading-snug font-medium hover:text-accent",
                 met && "text-muted line-through",
               )}
             >
-              {requirement.name}
+              {requirementName(requirement)}
             </Link>
 
             <span className="flex flex-wrap items-center gap-1">
@@ -311,10 +329,10 @@ function RequirementRow({ state }: { state: RequirementState }) {
           </div>
 
           <p className="mt-0.5 text-xs text-muted">
-            Needs {formatRequirementTarget(requirement)}
+            Necesitas {requirementTarget(requirement)}
             {requirement.totalAvailable === null &&
             requirement.type !== "boolean"
-              ? " · total available not confirmed"
+              ? " · el total disponible no está confirmado"
               : ""}
           </p>
 
@@ -358,7 +376,7 @@ function AmountInput({
             type="button"
             onClick={() => onChange(value - 1)}
             disabled={value <= 0}
-            aria-label={fill(ui.item.oneFewer, { label: requirement.name })}
+            aria-label={fill(ui.item.oneFewer, { label: requirementName(requirement) })}
             className="row-tap w-9 shrink-0 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
           >
             <span aria-hidden="true">−</span>
@@ -368,8 +386,8 @@ function AmountInput({
         <label className="flex items-center gap-1">
           <span className="sr-only">
             {fill(ui.requirements.amountFor, {
-              name: requirement.name,
-              required: String(requirement.required),
+              name: requirementName(requirement),
+              required: formatRequirementValue(requirement, requirement.required),
             })}
           </span>
           {isCurrency ? (
@@ -393,7 +411,7 @@ function AmountInput({
             type="button"
             onClick={() => onChange(value + 1)}
             disabled={value >= requirement.required}
-            aria-label={fill(ui.item.oneMore, { label: requirement.name })}
+            aria-label={fill(ui.item.oneMore, { label: requirementName(requirement) })}
             className="row-tap w-9 shrink-0 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
           >
             <span aria-hidden="true">+</span>
@@ -401,7 +419,7 @@ function AmountInput({
         ) : null}
 
         <span className="text-xs tabular-nums text-muted">
-          {formatRequirementValue(requirement, value)} of{" "}
+          {formatRequirementValue(requirement, value)} de{" "}
           {formatRequirementValue(requirement, requirement.required)}
         </span>
       </div>

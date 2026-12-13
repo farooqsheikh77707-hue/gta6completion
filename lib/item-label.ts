@@ -1,3 +1,4 @@
+import { displayName } from "./display-name";
 import { itemNoun } from "./types";
 import type { GroupKind } from "./types";
 
@@ -12,7 +13,21 @@ export function spoilerPlaceholder(
   kind: GroupKind,
   ordinal: number,
 ): string {
-  return `${groupName} · ${itemNoun(kind)} ${ordinal}`;
+  return `${displayName(groupName)} · ${itemNoun(kind)} ${ordinal}`;
+}
+
+/**
+ * A group's name as it reads inside a Spanish sentence.
+ *
+ * A generic name we translate is lower-cased at its first letter ("Lleva la
+ * cuenta de tus estilos", "sets de Kenton"), which keeps the in-game words
+ * inside it as written. A name with no translation is an in-game name, such
+ * as "Strangers & Freaks", and stays exactly as it is.
+ */
+export function nameInSentence(name: string): string {
+  const spanish = displayName(name);
+  if (spanish === name) return name;
+  return spanish.charAt(0).toLowerCase() + spanish.slice(1);
 }
 
 /** True when spoiler mode should hide this item's real name right now. */

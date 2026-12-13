@@ -10,7 +10,7 @@ import {
 } from "@/lib/completion";
 import type { CompletionGroupInput } from "@/lib/completion";
 import { formatCount } from "@/lib/locale";
-import { PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { fill, ui } from "@/lib/ui";
 
 const COPY = ui.overview;
@@ -108,7 +108,7 @@ export function Overview({
                 unclear: formatCount(overall.unclearCount),
               })}{" "}
               <Link
-                href={PENDING_PATHS.trueCompletion}
+                href={PATHS.trueCompletion}
                 className="underline hover:text-ink"
               >
                 {COPY.whyTwoNumbers}

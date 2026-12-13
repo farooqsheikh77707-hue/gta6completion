@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { resolveRequiredFor100 } from "./completion";
 import type { CompletionGroupInput } from "./completion";
+import { displayName } from "./display-name";
 import { spoilerPlaceholder } from "./item-label";
 import { groupHref } from "./routes";
 import {
@@ -398,7 +399,7 @@ export function parseContentBundle(raw: RawContent): ContentBundle {
    */
   const labelFor = (deadlineId: string) =>
     hiddenIds.has(deadlineId)
-      ? "a later mission"
+      ? "una misión posterior"
       : (labels.get(deadlineId) ?? deadlineId);
 
   for (const group of allGroups) {
@@ -1098,7 +1099,9 @@ export function toSlimGroups(
 ): CompletionGroupInput[] {
   return groups.map((group) => ({
     id: group.id,
-    name: group.name,
+    // Shown on the home page's resume card; generic category names are
+    // English in the data (validators match them), so translate them here.
+    name: displayName(group.name),
     kind: group.kind,
     slug: group.slug,
     requiredFor100: group.requiredFor100,

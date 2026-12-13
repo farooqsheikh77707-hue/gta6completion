@@ -64,6 +64,63 @@ const PLACES = manifest.places as Record<string, Photo>;
  */
 const DISTRICTS = (manifest.districts ?? {}) as Record<string, string>;
 
+/**
+ * Spanish for the generic landmark subjects in the photo sets.
+ *
+ * The subjects come from gtadb.org's landmark names, in English. Named places
+ * (shops, bars, malls, towns) stay as written; only the generic words are
+ * translated, and a name beside a generic word keeps the name. A subject with
+ * no entry here is a name and comes back unchanged. The trailing "?" on some
+ * subjects is the source's own doubt and is kept.
+ */
+const SUBJECTS: Readonly<Record<string, string>> = {
+  Footbridge: "Pasarela peatonal",
+  "Xero Gas Station": "Gasolinera Xero",
+  "Arrow Gas Station": "Gasolinera Arrow",
+  "Guard Booth": "Garita de vigilancia",
+  "Train Bridge": "Puente del tren",
+  Bridge: "Puente",
+  "Liquor Store": "Licorería",
+  Park: "Parque",
+  "Water Tower": "Depósito de agua",
+  Warehouse: "Almacén",
+  "Office Building": "Edificio de oficinas",
+  "Brian's Marina Boat Racks": "Estantes para barcos de Brian's Marina",
+  '"House B"': '"Casa B"',
+  "24/7 Supermarket": "Supermercado 24/7",
+  "Grassrivers Visitor Center": "Centro de visitantes de Grassrivers",
+  "Tennis Court": "Pista de tenis",
+  Pool: "Piscina",
+  "Starlet Motel Sign": "Cartel del Starlet Motel",
+  "Outdoor Movie Screen?": "¿Pantalla de cine al aire libre?",
+  Marina: "Puerto deportivo",
+  "Giant Fish Building": "Edificio del pez gigante",
+  Hangars: "Hangares",
+  "Electric Substation": "Subestación eléctrica",
+  "Construction Site": "Obra",
+  "Fire Danger Sign": "Cartel de peligro de incendio",
+  Intersection: "Cruce",
+  "Tunnel Entrance": "Entrada del túnel",
+  "Hamlet Correctional watchtower":
+    "Torre de vigilancia de Hamlet Correctional",
+  "Brian's Marina Workshop": "Taller de Brian's Marina",
+};
+
+/** Generic district labels in the photo set; real district names stay. */
+const DISTRICT_NAMES: Readonly<Record<string, string>> = {
+  Prison: "Prisión",
+};
+
+/** The Spanish caption for a landmark subject, or the name as it is. */
+export function landmarkSubject(subject: string): string {
+  return SUBJECTS[subject] ?? subject;
+}
+
+/** The Spanish for a generic district label, or the district name as it is. */
+export function landmarkDistrict(district: string): string {
+  return DISTRICT_NAMES[district] ?? district;
+}
+
 /** Content and the photo set do not always spell a region identically. */
 function lookup(region: string): Photo | null {
   const direct = PHOTOS[region];
@@ -118,9 +175,10 @@ export function LandmarkPhoto({
    */
   const isExact = exact !== null;
 
+  const subject = landmarkSubject(photo.subject);
   const where = photo.district
-    ? `${photo.subject}, ${photo.district}`
-    : photo.subject;
+    ? `${subject}, ${landmarkDistrict(photo.district)}`
+    : subject;
 
   return (
     <figure className="mt-6">

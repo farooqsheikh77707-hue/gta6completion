@@ -25,17 +25,24 @@ import {
 } from "@/lib/content";
 import { trophiesPageIsIndexable } from "@/lib/indexable";
 import { formatCount } from "@/lib/locale";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 import { TIER_LABEL, TIER_ORDER } from "@/lib/trophies";
-import { termWithGloss, ui } from "@/lib/ui";
+import { displayName } from "@/lib/display-name";
+import { requirementName } from "@/lib/requirement-copy";
+import type { Requirement } from "@/lib/requirements";
+import { fill, termWithGloss, ui } from "@/lib/ui";
 import {
   genuinelyMissable,
   roadmapRows,
   trophySourceIds,
 } from "@/lib/trophy-roadmap";
-import type { RoadmapContent } from "@/lib/trophy-roadmap";
+import type {
+  RoadmapContent,
+  RoadmapRow,
+  TrophyWhere,
+} from "@/lib/trophy-roadmap";
 import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 
@@ -65,6 +72,61 @@ function joinEs(parts: string[]): string {
   return `${parts.slice(0, -1).join(", ")} y ${parts[parts.length - 1]}`;
 }
 
+/*
+ * The roadmap rows name what a trophy depends on with the English names the
+ * content stores: a requirement ("Stunts Completed") or a category ("Meditation
+ * Spots"), and the category guide link says "Guía de Meditation Spots". The
+ * rows are built in a lib, so they are put into Spanish here, on the server,
+ * before either component gets them. Names with no Spanish entry (Strangers &
+ * Freaks) come back unchanged.
+ */
+const [GUIDE_LEAD, GUIDE_TAIL] =
+  ui.trophies.roadmap.whereCategoryGuide.split("{name}");
+
+function localiseGuide(where: TrophyWhere | null): TrophyWhere | null {
+  if (where === null) return null;
+  const { label } = where;
+  if (
+    GUIDE_LEAD === undefined ||
+    GUIDE_TAIL === undefined ||
+    !label.startsWith(GUIDE_LEAD) ||
+    !label.endsWith(GUIDE_TAIL)
+  ) {
+    return where;
+  }
+  const name = label.slice(GUIDE_LEAD.length, label.length - GUIDE_TAIL.length);
+  return {
+    ...where,
+    label: fill(ui.trophies.roadmap.whereCategoryGuide, {
+      name: displayName(name),
+    }),
+  };
+}
+
+function localiseRows(
+  rows: RoadmapRow[],
+  requirements: ReadonlyMap<string, Requirement>,
+): RoadmapRow[] {
+  return rows.map((row) => {
+    let dependsOn = row.dependsOn;
+    const requirement =
+      row.spec.kind === "counter" && row.spec.requirementId !== null
+        ? requirements.get(row.spec.requirementId)
+        : undefined;
+    if (requirement) dependsOn = requirementName(requirement);
+    else if (row.spec.kind === "group" && dependsOn !== null) {
+      dependsOn = displayName(dependsOn);
+    }
+
+    return {
+      ...row,
+      dependsOn,
+      where: localiseGuide(row.where),
+      category: localiseGuide(row.category),
+    };
+  });
+}
+
 export default function TrophiesPage() {
   const manifest = getManifest();
   const trophies = getTrophies();
@@ -85,7 +147,12 @@ export default function TrophiesPage() {
   const hidden = active.filter((trophy) => trophy.hidden).length;
   const unknown = active.filter((trophy) => !trophy.requirement).length;
 
-  const rows = roadmapRows(trophies, content);
+  const requirementsById = new Map(
+    content.requirementGroups
+      .flatMap((group) => group.requirements)
+      .map((requirement) => [requirement.id, requirement] as const),
+  );
+  const rows = localiseRows(roadmapRows(trophies, content), requirementsById);
   const losable = genuinelyMissable(active, content);
   const disputed = active.filter(
     (trophy) => trophy.missable?.permanent === null,
@@ -415,7 +482,7 @@ export default function TrophiesPage() {
           sumar a una cuenta no es lo mismo que quedarse sin poder alcanzarla.
         </p>
         <Link
-          href={PENDING_PATHS.missables}
+          href={PATHS.missables}
           className="mt-1.5 inline-block font-medium hover:text-accent"
         >
           La lista completa de lo que puedes perder →

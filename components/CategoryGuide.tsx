@@ -1,3 +1,4 @@
+import { nameInSentence } from "@/lib/item-label";
 import type { GuideSection, SourceRecord } from "@/lib/types";
 
 /**
@@ -52,7 +53,7 @@ export function CategoryGuide({
   return (
     <section className="mt-6">
       <h2 className="text-section">
-        How to find {categoryName.toLowerCase()}
+        Cómo encontrar {nameInSentence(categoryName)}
       </h2>
 
       <div className="mt-4 space-y-5">
@@ -67,7 +68,7 @@ export function CategoryGuide({
             {section.conflict ? (
               <p className="mt-3 border-l-2 border-disputed pl-3 text-sm">
                 <strong className="font-semibold text-disputed">
-                  Worth knowing:
+                  Merece la pena saberlo:
                 </strong>{" "}
                 <span className="text-muted">{section.conflict}</span>
               </p>
@@ -79,7 +80,7 @@ export function CategoryGuide({
       {cited.length > 0 ? (
         <details className="mt-4 text-xs text-muted">
           <summary className="row-tap inline-flex cursor-pointer items-center hover:text-ink">
-            Sources checked for this guide ({cited.length})
+            Fuentes consultadas para esta guía ({cited.length})
           </summary>
           <ul className="mt-2 space-y-1 pl-4">
             {cited.map((source) => (

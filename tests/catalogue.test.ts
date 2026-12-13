@@ -31,7 +31,7 @@ describe("the catalogue domains in the repo", () => {
       expect(group.kind).toBe("catalogue");
       expect(group.slug).toBeTruthy();
       expect(groupHref(group.kind, group.slug)).toBe(
-        `/catalogue/${group.slug}`,
+        `/catalogo/${group.slug}`,
       );
     }
   });

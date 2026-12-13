@@ -49,7 +49,7 @@ export function RequirementTracker({
         ) : null}
         <button
           type="button"
-          onClick={() => toggle(requirement.id, requirement.name, null)}
+          onClick={() => toggle(requirement.id, requirementName(requirement), null)}
           className="row-tap mt-3 rounded border border-line px-3 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-ink"
         >
           {ticked ? COPY.trackerClearManual : COPY.trackerTickByHand}
@@ -65,7 +65,9 @@ export function RequirementTracker({
           <input
             type="checkbox"
             checked={ticked}
-            onChange={() => toggle(requirement.id, requirement.name, null)}
+            onChange={() =>
+              toggle(requirement.id, requirementName(requirement), null)
+            }
             style={{ accentColor: "var(--accent)" }}
             className="size-5 cursor-pointer"
           />
@@ -87,7 +89,7 @@ export function RequirementTracker({
 
   const step = isCurrency ? 1000 : 1;
   const format = (amount: number) =>
-    isCurrency ? `$${amount.toLocaleString("en-US")}` : String(amount);
+    isCurrency ? `$${amount.toLocaleString("en-US")}` : formatCount(amount);
 
   return (
     <section className="rounded-lg border border-line bg-surface p-4">
@@ -106,7 +108,11 @@ export function RequirementTracker({
             remaining === 0 ? "text-accent" : "text-muted",
           )}
         >
-          {!ready ? "" : remaining === 0 ? "Met" : `${format(remaining)} to go`}
+          {!ready
+            ? ""
+            : remaining === 0
+              ? COPY.trackerMet
+              : `${remaining === 1 ? "Falta" : "Faltan"} ${format(remaining)}`}
         </p>
       </div>
 
@@ -124,7 +130,7 @@ export function RequirementTracker({
             setRequirementCount(requirement.id, Math.max(0, value - step))
           }
           disabled={value <= 0}
-          aria-label={`Fewer for ${requirement.name}`}
+          aria-label={`Menos en ${requirementName(requirement)}`}
           className="row-tap w-11 rounded border border-line text-sm transition-colors hover:bg-surface-2 disabled:opacity-40"
         >
           <span aria-hidden="true">−</span>
@@ -152,7 +158,7 @@ export function RequirementTracker({
         <button
           type="button"
           onClick={() => setRequirementCount(requirement.id, value + step)}
-          aria-label={`More for ${requirement.name}`}
+          aria-label={`Más en ${requirementName(requirement)}`}
           className="row-tap w-11 rounded border border-line text-sm transition-colors hover:bg-surface-2"
         >
           <span aria-hidden="true">+</span>
@@ -163,7 +169,8 @@ export function RequirementTracker({
           clamping would throw away a real number they entered. */}
       {value > requirement.required ? (
         <p className="mt-2 text-xs text-muted">
-          Above what this requirement needs. It still counts as met once.
+          Por encima de lo que pide este requisito. Igualmente cuenta como
+          cumplido una sola vez.
         </p>
       ) : null}
 

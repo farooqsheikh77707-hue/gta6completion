@@ -194,12 +194,12 @@ export function decodeSharePayload(
 export function shareErrorMessage(reason: ShareDecodeReason): string {
   switch (reason) {
     case "too-large":
-      return "This link is damaged — it is longer than a progress link can be.";
+      return "Este enlace está dañado: es más largo de lo que puede ser un enlace de progreso.";
     case "bad-version":
-      return "This link is damaged — it uses a share format this site no longer reads.";
+      return "Este enlace está dañado: usa un formato para compartir que este sitio ya no lee.";
     case "out-of-range":
-      return "This link is damaged — it refers to items this site doesn't know about. It may have been made by a newer version.";
+      return "Este enlace está dañado: hace referencia a elementos que este sitio no conoce. Puede que lo haya creado una versión más reciente.";
     default:
-      return "This link is damaged — the progress in it could not be read.";
+      return "Este enlace está dañado: no se ha podido leer el progreso que contiene.";
   }
 }

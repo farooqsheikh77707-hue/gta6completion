@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { ui } from "@/lib/ui";
 
 /**
@@ -25,7 +25,7 @@ export default function NotFound() {
   // moves again should not leave three dead links on the 404 page itself.
   const ways = [
     { href: PATHS.home, label: ui.nav.sections.overview },
-    { href: PENDING_PATHS.search, label: ui.search.label },
+    { href: PATHS.search, label: ui.search.label },
     { href: PATHS.completion, label: ui.search.kinds.requirement },
   ];
 

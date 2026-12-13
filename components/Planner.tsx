@@ -22,16 +22,16 @@ import type { TrackedGroup } from "@/lib/types";
  */
 
 const KIND_LABEL: Record<SuggestionKind, string> = {
-  missable: "Could be lost",
-  story: "Story",
-  requirement: "Official 100%",
-  unfinished: "Already started",
+  missable: "Se puede perder",
+  story: "Historia",
+  requirement: "100% oficial",
+  unfinished: "Ya empezado",
 };
 
 const GOALS: { value: PlannerGoal; label: string }[] = [
-  { value: "official-100", label: "Official 100%" },
-  { value: "trophies", label: "Trophies" },
-  { value: "everything", label: "Everything" },
+  { value: "official-100", label: "100% oficial" },
+  { value: "trophies", label: "Trofeos" },
+  { value: "everything", label: "Todo" },
 ];
 
 export function Planner({
@@ -86,17 +86,17 @@ export function Planner({
     <div>
       <div className="rounded-lg border border-line bg-surface p-3">
         <p className="text-xs text-muted">
-          Tell it where you are. Nothing is read from your console — GTA 6 has
-          no save export, so this works from what you type plus what you have
-          ticked off here.
+          Dile dónde estás. No se lee nada de tu consola: GTA 6 no permite
+          exportar la partida, así que esto funciona con lo que indicas más lo
+          que hayas marcado aquí.
         </p>
 
-        <Row label="Chapter">
+        <Row label="Capítulo">
           <Chip
             active={context.chapter === null}
             onClick={() => setContext((c) => ({ ...c, chapter: null }))}
           >
-            Not sure
+            No lo sé
           </Chip>
           {missionChapters.map((chapter) => (
             <Chip
@@ -111,12 +111,12 @@ export function Planner({
           ))}
         </Row>
 
-        <Row label="Playing as">
+        <Row label="Juegas con">
           <Chip
             active={context.character === null}
             onClick={() => setContext((c) => ({ ...c, character: null }))}
           >
-            Either
+            Cualquiera
           </Chip>
           {(["jason", "lucia"] as const).map((who) => (
             <Chip
@@ -129,7 +129,7 @@ export function Planner({
           ))}
         </Row>
 
-        <Row label="Chasing">
+        <Row label="Buscas">
           {GOALS.map((goal) => (
             <Chip
               key={goal.value}
@@ -145,17 +145,17 @@ export function Planner({
       <section className="mt-5">
         <h2 className="text-base font-semibold">
           {!ready
-            ? "Reading your progress…"
+            ? "Leyendo tu progreso…"
             : suggestions.length > 0
-              ? "Do these next"
-              : "Nothing to suggest"}
+              ? "Haz esto ahora"
+              : "Nada que sugerir"}
         </h2>
 
         {ready && suggestions.length === 0 ? (
           <p className="mt-2 rounded-lg border border-line bg-surface px-3 py-6 text-center text-sm text-muted">
             {context.goals.length === 0
-              ? "Pick at least one thing you are chasing."
-              : "Everything the planner can see is either done or not yet published. Try selecting a chapter, or widen what you are chasing."}
+              ? "Elige al menos una cosa que quieras conseguir."
+              : "Todo lo que el planificador puede ver está hecho o todavía no se ha publicado. Prueba a elegir un capítulo, o amplía lo que buscas."}
           </p>
         ) : null}
 
@@ -188,7 +188,7 @@ export function Planner({
                             hidden && "text-muted italic",
                           )}
                         >
-                          {hidden ? "Hidden by spoiler-free mode" : suggestion.title}
+                          {hidden ? "Oculto por el modo sin spoilers" : suggestion.title}
                         </span>
                         <Badge
                           tone={
@@ -216,11 +216,11 @@ export function Planner({
       {limits.length > 0 ? (
         <section className="mt-6 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm">
           <h2 className="text-base font-semibold">
-            What this cannot work out yet
+            Lo que todavía no puede calcular
           </h2>
           <p className="mt-1 text-xs text-muted">
-            Listed rather than quietly skipped, so you know what the advice is
-            and is not based on.
+            Lo enumeramos en lugar de omitirlo sin decir nada, para que sepas en
+            qué se basan los consejos y en qué no.
           </p>
           <dl className="mt-2 space-y-1.5 text-xs">
             {limits.map((limit) => (

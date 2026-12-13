@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getManifest } from "@/lib/content";
 import landmarkSummary from "@/lib/landmark-summary.json";
 import { formatCount } from "@/lib/locale";
-import { PATHS, PENDING_PATHS } from "@/lib/paths";
+import { PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { fill, ui } from "@/lib/ui";
 import { pageGraphJsonLd } from "@/lib/structured-data";
@@ -132,7 +132,7 @@ export default function MapPage() {
         <p className="mt-2 text-muted">{COPY.collectiblesPages}</p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           <Link
-            href={PENDING_PATHS.collectibles}
+            href={PATHS.collectibles}
             className="font-medium text-accent hover:underline"
           >
             {COPY.browseCollectibles}

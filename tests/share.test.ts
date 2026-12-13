@@ -298,7 +298,7 @@ describe("error messages", () => {
       "bad-compression",
       "out-of-range",
     ] as const) {
-      expect(shareErrorMessage(reason)).toMatch(/damaged/i);
+      expect(shareErrorMessage(reason)).toMatch(/dañado/i);
     }
   });
 });
