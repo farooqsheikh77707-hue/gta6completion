@@ -7163,7 +7163,7 @@
               ],
               "agreement": 3,
               "conflicts": [
-                "GTABase numbers it 76 and PowerPyx 77th. Guides place it third in the chapter, which our list order does not reflect.",
+                "GTABase numbers it 76 and PowerPyx 77th.",
                 "GTABase calls Pool Day optional, missable and not needed for 100%. games.gg calls it a required story mission that counts toward 100%."
               ]
             }
@@ -9286,271 +9286,10 @@
           "hint": "Steal a catering truck off an airport lot, then fill bags back at base. No cash reward."
         },
         {
-          "id": "m-vcia-takedown",
-          "status": "active",
-          "name": "VCIA Takedown",
-          "requiredFor100": true,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "games-gg",
-              "space4games",
-              "technerdiness"
-            ],
-            "agreement": 3,
-            "trophyCorroborated": true
-          },
-          "character": null,
-          "giver": "Raul",
-          "region": "Vice City International Airport",
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "All the airport prep and Headliners first",
-                "text": "Finish the airport prep jobs and Dre'Quan's Headliners first. Then go to Raul's planning room in Stockyard as either character and pick Start the Airport Heist. One guide says to make a manual save before you go in, since autosave locks in your choices.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "theclick-vcia-takedown"
-              },
-              {
-                "heading": "Knock Janice out in the restroom",
-                "text": "As Lucia, follow Nate through the terminal. Jason then drives the stolen catering truck to the cargo terminal. Nate spills a drink on Janice, and she heads to the restroom. Follow her, get behind her and press R2/RT. Lucia hides her in a stall and takes her uniform.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "powerpyx-vcia-takedown"
-              },
-              {
-                "heading": "Answer the wine question in the lift",
-                "text": "Follow Nate and the wine crate behind the vault manager. In the freight lift, he asks what a \"hot\" wine means. One guide says \"Overly Ripe Grapes\" keeps him calm and \"It's an Old Term\" makes him suspicious. VGC recommends \"It's an Old Term\" instead. The first guide also says neither answer fails the heist.",
-                "spoiler": false,
-                "optional": false,
-                "choice": "\"Overly Ripe Grapes\" or \"It's an Old Term\"",
-                "sourceId": "keengamer-vcia-takedown"
-              },
-              {
-                "heading": "Jason's rooftop run: five minutes, stay quiet",
-                "text": "You have five minutes to reach the network terminal in the middle of the roof. Guards stand on higher platforms, so use the silenced pistol or melee takedowns. Climb the ladder to the upper walkway and use the terminal in the fenced area. One guide says being spotted locks down the airport and fails the mission. Another says to put the timer ahead of clearing guards.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "vgc-vcia-takedown"
-              },
-              {
-                "heading": "Two buttons open the vault gates",
-                "text": "Follow the vault manager in and inspect the wine crate. When Kordell gives the signal, knock the manager out. Run back down the hallway and press both buttons to open the gates. Lucia ties up the guards, then grab the bags and follow Francisco to the lift. One guide says the number of bags does not change the payout.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "powerpyx-vcia-takedown"
-              },
-              {
-                "heading": "Hide Omar in a baggage container",
-                "text": "As Jason, sneak up on Omar and knock him out with R2/RT. Pick him up and put him in the marked container before anyone sees. Next, Lucia drives the baggage cart with Kordell's crew to the plane at the south terminal, though VGC says Jason drives. Load the bags onto the ramp one at a time.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "theclick-vcia-takedown"
-              },
-              {
-                "heading": "Fight to the plane, then chase it",
-                "text": "Police flood the runway, and VGC puts the wanted level at four stars. As Jason, use vehicles and containers as cover and head for Lucia, who then holds off the police. Next, Jason chases the moving plane in a truck. Pull up on its right side by the landing gear so Lucia can climb in. Stay close and do not race past the wing.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "theclick-vcia-takedown"
-              },
-              {
-                "heading": "Beat Raina, then stop the truck",
-                "text": "Inside the plane, Lucia fights Raina hand to hand. Guides call her easier than the big fighter from Headliners. As Jason, chase the getaway truck to the highway. When Cisco throws things out the back, use Focus (L3 + R3) to shoot him. The truck then crashes.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "powerpyx-vcia-takedown"
-              },
-              {
-                "heading": "Spare Omar for the Professional bonus",
-                "text": "Run to the wreck, where Omar crawls out. Shoot him in the leg or knock him out instead of killing him to earn the Professional bonus. One guide says killing him adds negative points to your Criminal Profile.",
-                "spoiler": true,
-                "optional": true,
-                "choice": "Spare Omar, or kill him",
-                "sourceId": "games-gg-vcia-takedown"
-              },
-              {
-                "heading": "Break free when Kordell grabs Lucia",
-                "text": "As Lucia, fight toward the front of the plane to reach Raul. Some of the gunmen hide between the seats. When Kordell grabs you, press Square/X again and again. Then shoot him as he is pulled toward the open door.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "theclick-vcia-takedown"
-              },
-              {
-                "heading": "Defend Andrea and grab Francisco's LMG-6",
-                "text": "As Jason, hold off the NOOSE agents while Andrea loads the bags into the van. Francisco's LMG-6 is on the ground here. Pick it up now, because you cannot get it after the mission. Get in the van when Andrea calls you.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "vgc-vcia-takedown"
-              },
-              {
-                "heading": "Land the plane in the bay",
-                "text": "In the cockpit with Raul, hold R2/RT and pull the left stick down to keep the plane steady. It comes down in Vice City Bay. Afterwards, Raul tells everyone to lie low while the hard drive is sold. You earn $250,000 and the Hi-Jacked trophy.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "gtabase-es-vcia-takedown"
-              }
-            ],
-            "unlockedBy": [
-              "m-fully-catered",
-              "m-headliners",
-              "m-delivery-method",
-              "m-close-surveillance"
-            ],
-            "unlocks": [
-              "m-tie-up-loose-ends"
-            ],
-            "rewards": [
-              "$250,000",
-              "The Hi-Jacked trophy",
-              "Francisco's LMG-6, if you pick it up during the final shootout"
-            ],
-            "evidence": {
-              "sources": [
-                "powerpyx-vcia-takedown",
-                "games-gg-vcia-takedown",
-                "theclick-vcia-takedown",
-                "gtabase-es-vcia-takedown",
-                "vgc-vcia-takedown",
-                "keengamer-vcia-takedown"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "Guides differ on who drives the baggage cart to the plane.",
-                "KeenGamer says \"Overly Ripe Grapes\" is the safe wine answer. VGC recommends \"It's an Old Term\".",
-                "Only KeenGamer says being spotted on the roof fails the mission. Other guides only mention the five-minute timer.",
-                "PowerPyx counts 13 required prep missions and GTABase 12. VGC names only Delivery Method, Fully Catered and Team Building.",
-                "GTABase lists Sunset as the next mission. PowerPyx links Tie Up Loose Ends as next."
-              ]
-            }
-          },
-          "hint": "The airport heist. Five quiet minutes on the roof, then a loud escape. Spare Omar for the bonus and grab the LMG-6."
-        },
-        {
-          "id": "m-tie-up-loose-ends",
-          "status": "active",
-          "name": "Tie Up Loose Ends",
-          "requiredFor100": null,
-          "addedIn": 4,
-          "verification": {
-            "status": "community-reported",
-            "verifiedAt": null
-          },
-          "evidence": {
-            "sources": [
-              "technerdiness"
-            ],
-            "agreement": 1,
-            "conflicts": [
-              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
-            ]
-          },
-          "character": null,
-          "giver": "Raul",
-          "region": null,
-          "walkthrough": {
-            "steps": [
-              {
-                "heading": "There is no marker. This is a waiting period",
-                "text": "It starts right after VCIA Takedown. It shows in the map's Story list with a pink icon, but there is no marker to follow. Raul has the hard drive and is meant to get in touch about selling it. You can be Jason or Lucia while you wait.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "powerpyx-tie-up-loose-ends"
-              },
-              {
-                "heading": "Raul's call never comes",
-                "text": "However long you wait, Raul does not call. Valentina phones instead about selling the hard drive. Abe may also call Jason about buyers, but one guide says that call does not move this on.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "sourceId": "gtabase-es-tie-up-loose-ends"
-              },
-              {
-                "heading": "Call Valentina back to speed it up",
-                "text": "When Call Valentina Back appears, ring her from Jason's or Lucia's phone. You can also pick the objective on the map to mark her. It is optional, but it brings the next mission much sooner. If you skip it, the story still moves on after a longer wait.",
-                "spoiler": false,
-                "optional": true,
-                "choice": null,
-                "sourceId": "gtabase-es-tie-up-loose-ends"
-              },
-              {
-                "heading": "Pass the time",
-                "text": "Guides give no fixed wait time. Sleeping moves the clock forward, and other missions or side jobs help too. One guide suggests putting spare cash into Family Savings while you wait.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "theclick-tie-up-loose-ends"
-              },
-              {
-                "heading": "Yasmani has a bank job while you wait",
-                "text": "If Yasmani's tip about a security van comes through, That's Where the Money Is opens up. It starts at Cafe Orquidea in Ocean Beach. You tail the van, follow a guard into a Lombank branch and blast through a locked door. One guide puts the take at about $80,000 if you grab all the marked bills. It is not needed for the story, but another guide says it unlocks the other big bank vault jobs.",
-                "spoiler": false,
-                "optional": true,
-                "choice": null,
-                "sourceId": "games-gg-thats-where-the-money-is"
-              },
-              {
-                "heading": "The note at the Y Hotel front desk ends it",
-                "text": "After a while, a message is left at the Y Hotel's main reception in Washington Beach. It is not Santino's desk. Picking it up completes this and starts Sunset.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "theclick-tie-up-loose-ends"
-              },
-              {
-                "heading": "Save before you pick up the note",
-                "text": "Sunset moves the story into Chapter 5. Most of that chapter must be done before free roam opens again. Finish anything you want in Chapter 4 and make a manual save first.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null,
-                "sourceId": "powerpyx-sunset-front-desk"
-              }
-            ],
-            "unlockedBy": [
-              "m-vcia-takedown"
-            ],
-            "unlocks": [
-              "m-sunset"
-            ],
-            "rewards": [],
-            "evidence": {
-              "sources": [
-                "powerpyx-tie-up-loose-ends",
-                "theclick-tie-up-loose-ends",
-                "questduo-tie-up-loose-ends",
-                "gtabase-es-tie-up-loose-ends",
-                "games-gg-thats-where-the-money-is",
-                "powerpyx-sunset-front-desk"
-              ],
-              "agreement": 3,
-              "conflicts": [
-                "GTABase names Raul as the giver, PowerPyx names Jason or Lucia, and The Click names Valentina. GTABase numbers it 98 and 107, QuestDuo 110."
-              ]
-            }
-          },
-          "hint": "A waiting period with no marker at all. Calling Valentina back shortens it considerably."
-        },
-        {
           "id": "m-its-a-date",
           "status": "active",
           "name": "It's a Date!",
-          "requiredFor100": null,
+          "requiredFor100": false,
           "addedIn": 4,
           "verification": {
             "status": "community-reported",
@@ -9627,7 +9366,7 @@
               ],
               "agreement": 3,
               "conflicts": [
-                "Whether this counts toward 100% is unclear. PowerPyx, The Click and GTABase's own mission page call it optional. EGamers says GTABase lists it among the mandatory Chapter 4 missions for 100%. It is quick, so do it anyway."
+                "We count it as optional, as PowerPyx, The Click and GTABase's own mission page do. EGamers says GTABase lists it among the mandatory Chapter 4 missions for 100%. It is quick, so do it anyway."
               ]
             }
           },
@@ -10072,6 +9811,267 @@
             }
           },
           "hint": "A photography job from the shipping containers opposite a motel. No reward and nothing missable."
+        },
+        {
+          "id": "m-vcia-takedown",
+          "status": "active",
+          "name": "VCIA Takedown",
+          "requiredFor100": true,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "games-gg",
+              "space4games",
+              "technerdiness"
+            ],
+            "agreement": 3,
+            "trophyCorroborated": true
+          },
+          "character": null,
+          "giver": "Raul",
+          "region": "Vice City International Airport",
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "All the airport prep and Headliners first",
+                "text": "Finish the airport prep jobs and Dre'Quan's Headliners first. Then go to Raul's planning room in Stockyard as either character and pick Start the Airport Heist. One guide says to make a manual save before you go in, since autosave locks in your choices.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "theclick-vcia-takedown"
+              },
+              {
+                "heading": "Knock Janice out in the restroom",
+                "text": "As Lucia, follow Nate through the terminal. Jason then drives the stolen catering truck to the cargo terminal. Nate spills a drink on Janice, and she heads to the restroom. Follow her, get behind her and press R2/RT. Lucia hides her in a stall and takes her uniform.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "powerpyx-vcia-takedown"
+              },
+              {
+                "heading": "Answer the wine question in the lift",
+                "text": "Follow Nate and the wine crate behind the vault manager. In the freight lift, he asks what a \"hot\" wine means. One guide says \"Overly Ripe Grapes\" keeps him calm and \"It's an Old Term\" makes him suspicious. VGC recommends \"It's an Old Term\" instead. The first guide also says neither answer fails the heist.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "\"Overly Ripe Grapes\" or \"It's an Old Term\"",
+                "sourceId": "keengamer-vcia-takedown"
+              },
+              {
+                "heading": "Jason's rooftop run: five minutes, stay quiet",
+                "text": "You have five minutes to reach the network terminal in the middle of the roof. Guards stand on higher platforms, so use the silenced pistol or melee takedowns. Climb the ladder to the upper walkway and use the terminal in the fenced area. One guide says being spotted locks down the airport and fails the mission. Another says to put the timer ahead of clearing guards.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "vgc-vcia-takedown"
+              },
+              {
+                "heading": "Two buttons open the vault gates",
+                "text": "Follow the vault manager in and inspect the wine crate. When Kordell gives the signal, knock the manager out. Run back down the hallway and press both buttons to open the gates. Lucia ties up the guards, then grab the bags and follow Francisco to the lift. One guide says the number of bags does not change the payout.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "powerpyx-vcia-takedown"
+              },
+              {
+                "heading": "Hide Omar in a baggage container",
+                "text": "As Jason, sneak up on Omar and knock him out with R2/RT. Pick him up and put him in the marked container before anyone sees. Next, Lucia drives the baggage cart with Kordell's crew to the plane at the south terminal, though VGC says Jason drives. Load the bags onto the ramp one at a time.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "theclick-vcia-takedown"
+              },
+              {
+                "heading": "Fight to the plane, then chase it",
+                "text": "Police flood the runway, and VGC puts the wanted level at four stars. As Jason, use vehicles and containers as cover and head for Lucia, who then holds off the police. Next, Jason chases the moving plane in a truck. Pull up on its right side by the landing gear so Lucia can climb in. Stay close and do not race past the wing.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "theclick-vcia-takedown"
+              },
+              {
+                "heading": "Beat Raina, then stop the truck",
+                "text": "Inside the plane, Lucia fights Raina hand to hand. Guides call her easier than the big fighter from Headliners. As Jason, chase the getaway truck to the highway. When Cisco throws things out the back, use Focus (L3 + R3) to shoot him. The truck then crashes.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "powerpyx-vcia-takedown"
+              },
+              {
+                "heading": "Spare Omar for the Professional bonus",
+                "text": "Run to the wreck, where Omar crawls out. Shoot him in the leg or knock him out instead of killing him to earn the Professional bonus. One guide says killing him adds negative points to your Criminal Profile.",
+                "spoiler": true,
+                "optional": true,
+                "choice": "Spare Omar, or kill him",
+                "sourceId": "games-gg-vcia-takedown"
+              },
+              {
+                "heading": "Break free when Kordell grabs Lucia",
+                "text": "As Lucia, fight toward the front of the plane to reach Raul. Some of the gunmen hide between the seats. When Kordell grabs you, press Square/X again and again. Then shoot him as he is pulled toward the open door.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "theclick-vcia-takedown"
+              },
+              {
+                "heading": "Defend Andrea and grab Francisco's LMG-6",
+                "text": "As Jason, hold off the NOOSE agents while Andrea loads the bags into the van. Francisco's LMG-6 is on the ground here. Pick it up now, because you cannot get it after the mission. Get in the van when Andrea calls you.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "vgc-vcia-takedown"
+              },
+              {
+                "heading": "Land the plane in the bay",
+                "text": "In the cockpit with Raul, hold R2/RT and pull the left stick down to keep the plane steady. It comes down in Vice City Bay. Afterwards, Raul tells everyone to lie low while the hard drive is sold. You earn $250,000 and the Hi-Jacked trophy.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "gtabase-es-vcia-takedown"
+              }
+            ],
+            "unlockedBy": [
+              "m-fully-catered",
+              "m-headliners",
+              "m-delivery-method",
+              "m-close-surveillance"
+            ],
+            "unlocks": [
+              "m-tie-up-loose-ends"
+            ],
+            "rewards": [
+              "$250,000",
+              "The Hi-Jacked trophy",
+              "Francisco's LMG-6, if you pick it up during the final shootout"
+            ],
+            "evidence": {
+              "sources": [
+                "powerpyx-vcia-takedown",
+                "games-gg-vcia-takedown",
+                "theclick-vcia-takedown",
+                "gtabase-es-vcia-takedown",
+                "vgc-vcia-takedown",
+                "keengamer-vcia-takedown"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "Guides differ on who drives the baggage cart to the plane.",
+                "KeenGamer says \"Overly Ripe Grapes\" is the safe wine answer. VGC recommends \"It's an Old Term\".",
+                "Only KeenGamer says being spotted on the roof fails the mission. Other guides only mention the five-minute timer.",
+                "PowerPyx counts 13 required prep missions and GTABase 12. VGC names only Delivery Method, Fully Catered and Team Building.",
+                "GTABase lists Sunset as the next mission. PowerPyx links Tie Up Loose Ends as next."
+              ]
+            }
+          },
+          "hint": "The airport heist. Five quiet minutes on the roof, then a loud escape. Spare Omar for the bonus and grab the LMG-6."
+        },
+        {
+          "id": "m-tie-up-loose-ends",
+          "status": "active",
+          "name": "Tie Up Loose Ends",
+          "requiredFor100": null,
+          "addedIn": 4,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "technerdiness"
+            ],
+            "agreement": 1,
+            "conflicts": [
+              "Only one list includes this. It may be a step inside another mission rather than a mission of its own."
+            ]
+          },
+          "character": null,
+          "giver": "Raul",
+          "region": null,
+          "walkthrough": {
+            "steps": [
+              {
+                "heading": "There is no marker. This is a waiting period",
+                "text": "It starts right after VCIA Takedown. It shows in the map's Story list with a pink icon, but there is no marker to follow. Raul has the hard drive and is meant to get in touch about selling it. You can be Jason or Lucia while you wait.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "powerpyx-tie-up-loose-ends"
+              },
+              {
+                "heading": "Raul's call never comes",
+                "text": "However long you wait, Raul does not call. Valentina phones instead about selling the hard drive. Abe may also call Jason about buyers, but one guide says that call does not move this on.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "sourceId": "gtabase-es-tie-up-loose-ends"
+              },
+              {
+                "heading": "Call Valentina back to speed it up",
+                "text": "When Call Valentina Back appears, ring her from Jason's or Lucia's phone. You can also pick the objective on the map to mark her. It is optional, but it brings the next mission much sooner. If you skip it, the story still moves on after a longer wait.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "sourceId": "gtabase-es-tie-up-loose-ends"
+              },
+              {
+                "heading": "Pass the time",
+                "text": "Guides give no fixed wait time. Sleeping moves the clock forward, and other missions or side jobs help too. One guide suggests putting spare cash into Family Savings while you wait.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "theclick-tie-up-loose-ends"
+              },
+              {
+                "heading": "Yasmani has a bank job while you wait",
+                "text": "If Yasmani's tip about a security van comes through, That's Where the Money Is opens up. It starts at Cafe Orquidea in Ocean Beach. You tail the van, follow a guard into a Lombank branch and blast through a locked door. One guide puts the take at about $80,000 if you grab all the marked bills. It is not needed for the story, but another guide says it unlocks the other big bank vault jobs.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "sourceId": "games-gg-thats-where-the-money-is"
+              },
+              {
+                "heading": "The note at the Y Hotel front desk ends it",
+                "text": "After a while, a message is left at the Y Hotel's main reception in Washington Beach. It is not Santino's desk. Picking it up completes this and starts Sunset.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "theclick-tie-up-loose-ends"
+              },
+              {
+                "heading": "Save before you pick up the note",
+                "text": "Sunset moves the story into Chapter 5. Most of that chapter must be done before free roam opens again. Finish anything you want in Chapter 4 and make a manual save first.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "sourceId": "powerpyx-sunset-front-desk"
+              }
+            ],
+            "unlockedBy": [
+              "m-vcia-takedown"
+            ],
+            "unlocks": [
+              "m-sunset"
+            ],
+            "rewards": [],
+            "evidence": {
+              "sources": [
+                "powerpyx-tie-up-loose-ends",
+                "theclick-tie-up-loose-ends",
+                "questduo-tie-up-loose-ends",
+                "gtabase-es-tie-up-loose-ends",
+                "games-gg-thats-where-the-money-is",
+                "powerpyx-sunset-front-desk"
+              ],
+              "agreement": 3,
+              "conflicts": [
+                "GTABase names Raul as the giver, PowerPyx names Jason or Lucia, and The Click names Valentina. GTABase numbers it 98 and 107, QuestDuo 110."
+              ]
+            }
+          },
+          "hint": "A waiting period with no marker at all. Calling Valentina back shortens it considerably."
         },
         {
           "id": "m-sunset",
