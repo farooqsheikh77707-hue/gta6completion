@@ -83,8 +83,8 @@ const REVIEWED: Record<string, { note?: string; places: Entry[] }> = {
   },
   "m-kitty-litter-labs": {
     places: [
-      { region: "Grayson", step: 5, quote: "meet Tyrone at the diner outside Grayson" },
-      { region: "Balsero", step: 4, quote: "The Balsero lab has a keypad" },
+      { region: "Grayson", step: 8, quote: "meet Tyrone at the diner outside Grayson" },
+      { region: "Balsero", step: 6, quote: "The Balsero lab has a keypad" },
     ],
     note: "Labs appear across the map and no source publishes their positions. These are the only two the walkthrough names, so the map shows where those are rather than claiming to be a complete lab map.",
   },

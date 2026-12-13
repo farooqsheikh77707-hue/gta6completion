@@ -19,13 +19,25 @@
           "kind": "talk"
         },
         {
+          "kind": "choice"
+        },
+        {
           "kind": "action"
         },
         {
           "kind": "action"
+        },
+        {
+          "kind": "talk"
         },
         {
           "kind": "travel"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "prepare"
         }
       ],
       "reason": "moves"
@@ -281,10 +293,24 @@
     },
     "m-clear-skies": {
       "reason": "no-photo",
-      "summary": "A seaplane intercept that ends in a bike chase. If Donnie dies at step 4, the mission is over.",
+      "summary": "A seaplane escort and landing, a rescue at a biker airstrip, then a bike chase after the plane. Losing Pete, crashing the plane or letting Donnie die all fail it.",
       "steps": [
         {
           "kind": "travel"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action",
+          "canFail": true
         },
         {
           "kind": "action"
@@ -297,13 +323,20 @@
           "canFail": true
         },
         {
+          "kind": "action",
+          "canFail": true
+        },
+        {
           "kind": "action"
+        },
+        {
+          "kind": "talk"
         }
       ]
     },
     "m-swamped": {
       "reason": "no-photo",
-      "summary": "A drive out to the Kingfishers camp that turns into a helicopter chase, and you can end it two ways.",
+      "summary": "A drive to the Kingfishers camp turns into a shootout, a helicopter chase and an airboat chase. You choose how to stop Lori's boat and what to tell Lucia.",
       "steps": [
         {
           "kind": "travel"
@@ -312,13 +345,28 @@
           "kind": "travel"
         },
         {
+          "kind": "talk"
+        },
+        {
           "kind": "prepare"
         },
         {
-          "kind": "action"
+          "kind": "action",
+          "canFail": true
         },
         {
           "kind": "action"
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "choice"
         },
         {
           "kind": "choice"
@@ -338,10 +386,26 @@
           "sticks": true
         },
         {
+          "kind": "talk"
+        },
+        {
           "kind": "travel"
         },
         {
-          "kind": "action"
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action",
+          "canFail": true
+        },
+        {
+          "kind": "action",
+          "canFail": true
         },
         {
           "kind": "action"
@@ -350,8 +414,11 @@
     },
     "m-dubious-provenance": {
       "reason": "no-photo",
-      "summary": "Refuse at step 2 and the optional call that replaces it dies with Chapter 3, taking parts two and three with it.",
+      "summary": "Refuse Halifax at step 3 and you must call him back (step 4) before Chapter 3 ends, or the rest of the job is lost.",
       "steps": [
+        {
+          "kind": "travel"
+        },
         {
           "kind": "travel"
         },
@@ -363,10 +430,25 @@
           "sticks": true
         },
         {
-          "kind": "travel"
+          "kind": "talk"
         },
         {
           "kind": "action"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "travel"
+        },
+        {
+          "kind": "choice"
+        },
+        {
+          "kind": "action"
+        },
+        {
+          "kind": "choice"
         }
       ]
     }
