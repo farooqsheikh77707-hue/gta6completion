@@ -55,18 +55,18 @@ type Entry = {
 const REVIEWED: Record<string, { note?: string; places: Entry[] }> = {
   "m-heavy-lifting": {
     places: [
-      { landmarkId: "L1869", step: 2, quote: "Ajax Gym" },
+      { landmarkId: "L1869", step: 4, quote: "Ajax Gym" },
     ],
   },
   "m-team-building": {
     places: [
       { landmarkId: "L1869", step: 1, quote: "Kordell calls Lucia to Ajax Gym" },
     ],
-    note: "The cage fight itself is in an unnamed warehouse he drives her to, so only the starting point is marked.",
+    note: "The cage fight itself is in a warehouse on Northwest 8th Avenue that is not a named landmark, so only the starting point is marked.",
   },
   "m-tie-up-loose-ends": {
     places: [
-      { landmarkId: "L16", step: 5, quote: "The note at the Y Hotel front desk" },
+      { landmarkId: "L16", step: 6, quote: "The note at the Y Hotel front desk" },
     ],
     note: "The dataset calls it Y Vice City and tags it as a hotel; our walkthrough calls it the Y Hotel.",
   },
@@ -79,7 +79,7 @@ const REVIEWED: Record<string, { note?: string; places: Entry[] }> = {
     places: [
       { landmarkId: "L524", step: 1, quote: "Buckme" },
     ],
-    note: "Two later steps mention a big house and a car park. Both are ordinary words here rather than the dataset's landmarks of those names, so neither is marked.",
+    note: "Later steps name the Aqua Stadium and Big House Storage Inc. Neither is marked yet, because we have not matched them to the landmark dataset.",
   },
   "m-kitty-litter-labs": {
     places: [
@@ -97,16 +97,16 @@ const REVIEWED: Record<string, { note?: string; places: Entry[] }> = {
  */
 const REJECTED: Record<string, string> = {
   "m-making-gainz":
-    "Names the Trauma Floor, which is not in the dataset. It is probably inside Ajax Gym, since the strand's earlier mission is set there, but our walkthrough never says so and inferring it would be us deciding a fact about the game.",
-  "m-blood-sweat-and-gear": "Same as Making Gainz: the Trauma Floor, not a named building.",
+    "Moves between Ajax Gym, its Trauma Floor and Raul's Stockyard planning room. The December 2026 rewrite names Ajax Gym, which the dataset has, but pins for the deeper Chapter 4 and 5 guides have not been reviewed yet, so it keeps its step shape.",
+  "m-blood-sweat-and-gear": "The Trauma Floor inside Ajax Gym. Same as Making Gainz: the gym is now named in the steps, but the pin has not been reviewed yet.",
   "m-another-life":
     "A flashback in Lucia's house. The dataset has a Lucia's Apartment in Crosstown; a house and an apartment are not obviously the same place, so this is left unmarked.",
   "m-lab-fees": "A boutique and Brian's lockup, neither named nor in the dataset.",
-  "m-childs-play": "A plant and a factory, both generic.",
+  "m-childs-play": "Starts at Megamundo HQ, then a quarry and a factory that are not named. The Megamundo pin has not been reviewed yet.",
   "m-doggie-bag": "A cruise ship, which is not a fixed position.",
   "m-operation-savage-glory":
     "A bridge, a cargo ship and a penthouse. The dataset has a point called Containers that matched on text, but it is in Leonida and the mission's containers are on a ship, so it is a false match.",
-  "m-the-end-of-the-road": "A penthouse and a bridge, neither named.",
+  "m-the-end-of-the-road": "Brian's hangar, Giorgio's penthouse and the Fleming Key bridge. None of these is matched to the dataset yet.",
 };
 
 type Point = {

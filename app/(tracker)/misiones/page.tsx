@@ -60,9 +60,10 @@ export default function MissionsPage() {
       {/*
        * Why two numbers appear on this page.
        *
-       * The list holds 101 missions and the counter says 91, because ten are
-       * classified differently by different guides and are deliberately left
-       * out of the percentage rather than quietly counted. Both figures are
+       * The list holds 101 missions and the counter says 91, because nine are
+       * classified differently by different guides and one is optional, and
+       * they are deliberately left out of the percentage rather than quietly
+       * counted. Both figures are
        * right; without a line saying so they look like an error, which on a
        * completion site is the fastest way to lose a reader.
        */}

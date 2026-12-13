@@ -2679,6 +2679,468 @@
       "url": "https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/trabajos-de-joyerias-de-yasmani",
       "accessedAt": "2026-12-13",
       "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "gtabase-es-pool-day",
+      "name": "GTABase — Día de piscina | Guía y tutorial de la misión de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/pool-day",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "games-gg-pool-day",
+      "name": "games.gg — Pool Day Walkthrough: Grand Theft Auto 6 Mission Guide",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-pool-day-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-29"
+    },
+    {
+      "id": "vgc-party-hard",
+      "name": "VGC — GTA 6 Party Hard mission walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-party-hard-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "games-gg-party-hard",
+      "name": "games.gg — Grand Theft Auto 6: Party Hard Mission Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-party-hard-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-24"
+    },
+    {
+      "id": "gtabase-es-party-hard",
+      "name": "GTABase — ¡Fiesta a tope! | Guía y tutorial de misiones de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/misiones/fiesta-a-tope",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-ch4",
+      "name": "VGC — GTA 6 Chapter 4 Mission List: Every Mission in Order & Point of No Return",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-4-mission-list/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "vgc-photo-shoot",
+      "name": "VGC — GTA 6 Photo/Shoot walkthrough: How to complete the mission and get all rewards",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-photo-shoot-walkthrough-how-to-complete-the-mission-and-get-all-rewards/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "games-gg-photo-shoot",
+      "name": "games.gg — Grand Theft Auto 6 Photoshoot Mission: Photo/Shoot Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-photoshoot-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "gtabase-es-photo-shoot",
+      "name": "GTABase — Foto/Sesión fotográfica | Guía y tutorial de misiones de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/photo-shoot",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-heavy-lifting",
+      "name": "VGC — GTA 6 Heavy Lifting walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-heavy-lifting-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "id": "games-gg-heavy-lifting",
+      "name": "games.gg — Grand Theft Auto 6 Heavy Lifting Mission: Ajax Gym Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-heavy-lifting-mission-ajax-gym-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "games-gg-ch4",
+      "name": "games.gg — GTA 6 Chapter 4 Missions: Walkthrough and Mission Order",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-chapter-4-walkthrough-mission-order/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-25"
+    },
+    {
+      "id": "vgc-watch-it",
+      "name": "VGC — GTA 6 Watch It mission walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-watch-it-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "id": "games-gg-watch-it",
+      "name": "games.gg — Grand Theft Auto 6 Watch It Mission Walkthrough: Nola Outfit Choice",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-watch-it-mission-walkthrough-nola-outfit-choice/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "powerpyx-watch-it",
+      "name": "PowerPyx — GTA 6 Watch It Walkthrough",
+      "url": "https://www.powerpyx.com/gta-6-watch-it-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-20"
+    },
+    {
+      "id": "gtabase-es-watch-it",
+      "name": "GTABase — Míralo | Guía de la misión de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/watch-it",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-headliners",
+      "name": "VGC — GTA 6 Headliners walkthrough: Pick the best VIP table guests",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-headliners-walkthrough-pick-the-best-vip-table-guests/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "gtabase-es-too-much-baggage",
+      "name": "GTABase — Demasiado equipaje | Guía y tutorial de la misión de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/too-much-baggage",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-too-much-baggage",
+      "name": "VideoGamesChronicle — GTA 6 Too Much Baggage mission walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-too-much-baggage-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "gtabase-es-adventures-in-babysitting",
+      "name": "GTABase — Aventuras cuidando niños | Guía y tutorial de la misión de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/adventures-in-babysitting",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-adventures-in-babysitting",
+      "name": "VideoGamesChronicle — GTA 6 Adventures in Babysitting walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-adventures-in-babysitting-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "vgc-fresh-evidence",
+      "name": "VideoGamesChronicle — GTA 6 Fresh Evidence walkthrough: How to complete the puzzle",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-fresh-evidence-walkthrough-how-to-complete-the-puzzle/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "powerpyx-fresh-evidence",
+      "name": "PowerPyx — GTA 6 Fresh Evidence Walkthrough",
+      "url": "https://www.powerpyx.com/?p=369842",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-20"
+    },
+    {
+      "id": "gtabase-es-childs-play",
+      "name": "GTABase — Juego de niños | Guía y tutorial de la misión de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/childs-play",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-childs-play",
+      "name": "VideoGamesChronicle — GTA 6 Child's Play mission walkthrough: How to rescue Rafa and deal with Gustavo",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-childs-play-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-06"
+    },
+    {
+      "id": "powerpyx-childs-play",
+      "name": "PowerPyx — GTA 6 Child's Play (Rescue Rafa from Kidnappers) Walkthrough",
+      "url": "https://www.powerpyx.com/gta-6-childs-play/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-20"
+    },
+    {
+      "id": "gtabase-es-power-play",
+      "name": "GTABase — Power Play | Guía y tutorial de misiones de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/power-play",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-close-surveillance",
+      "name": "VideoGamesChronicle — GTA 6 Close Surveillance walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-close-surveillance-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "vgc-delivery-method",
+      "name": "VideoGamesChronicle — GTA 6 Delivery Method walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-delivery-method-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "gtabase-es-team-building",
+      "name": "GTABase — Desarrollo de equipos (Team Building), GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/team-building",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-team-building",
+      "name": "VGC — GTA 6 Team Building walkthrough: How to beat the cage fight",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-team-building-walkthrough-how-to-beat-the-cage-fight/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "vgc-fully-catered",
+      "name": "VGC — GTA 6 Fully Catered walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-fully-catered-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "games-gg-fully-catered",
+      "name": "games.gg — Grand Theft Auto 6 Fully Catered Mission Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-fully-catered-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "gtabase-es-vcia-takedown",
+      "name": "GTABase — Desmantelamiento de VCIA (VCIA Takedown), GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/vcia-takedown",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-vcia-takedown",
+      "name": "VGC — GTA 6 VCIA Takedown walkthrough: All rewards and missable weapons",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-vcia-takedown-walkthrough-all-rewards-and-missable-weapons/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "keengamer-vcia-takedown",
+      "name": "KeenGamer — GTA 6 VCIA Takedown Walkthrough: Airport Heist, Wine Answer, and Hi-Jacked Trophy",
+      "url": "https://www.keengamer.com/articles/guides/gta-6-vcia-takedown-walkthrough-airport-heist-wine-answer-and-hi-jacked-trophy/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "gtabase-es-tie-up-loose-ends",
+      "name": "GTABase — Atar cabos sueltos (Tie Up Loose Ends), GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/tie-up-loose-ends",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "games-gg-thats-where-the-money-is",
+      "name": "games.gg — GTA 6 That's Where the Money Is: Bank Vault Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-thats-where-the-money-is-mission-bank-vault-guide/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "powerpyx-sunset-front-desk",
+      "name": "PowerPyx — GTA 6 Sunset (Stop by the Front Desk) Walkthrough",
+      "url": "https://powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-21"
+    },
+    {
+      "id": "gtabase-es-its-a-date",
+      "name": "GTABase — ¡Es una cita! (It's a Date!), GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/its-a-date",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "powerpyx-its-a-date",
+      "name": "PowerPyx — GTA 6 It's A Date! Walkthrough",
+      "url": "https://www.powerpyx.com/gta-6-its-a-date-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-19"
+    },
+    {
+      "id": "theclick-its-a-date",
+      "name": "The Click — GTA 6 It's a Date Walkthrough",
+      "url": "https://www.theclick.gg/gta-6-its-a-date-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "games-gg-blood-sweat-gear",
+      "name": "games.gg — Grand Theft Auto 6: Blood Sweat and Gear Mission Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-blood-sweat-and-gear-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-24"
+    },
+    {
+      "id": "vgc-amateur-hour",
+      "name": "VGC — GTA 6: Amateur Hour mission walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-amateur-hour-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-06"
+    },
+    {
+      "id": "vgc-cash-injections",
+      "name": "VideoGamesChronicle — GTA 6 Cash Injections mission walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-cash-injections-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "id": "games-gg-cash-injections",
+      "name": "games.gg — Grand Theft Auto 6 Cash Injections Mission Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-cash-injections-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-24"
+    },
+    {
+      "id": "gtabase-es-cash-injections",
+      "name": "GTABase (ES) — Cash Injections (Inyecciones de efectivo)",
+      "url": "https://www.gtabase.com/es/gta-6/misiones/inyecciones-de-efectivo",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-dirty-work",
+      "name": "VideoGamesChronicle — GTA 6 Dirty Work walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-dirty-work-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "games-gg-dirty-work",
+      "name": "games.gg — Grand Theft Auto 6 Dirty Work Mission Walkthrough: Raina Photos",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-dirty-work-mission-walkthrough-raina-photos/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "games-gg-sunset",
+      "name": "games.gg — GTA 6 Sunset Mission: How to Start It and Full Walkthrough",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-sunset-mission-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "vgc-sunset",
+      "name": "VideoGamesChronicle — GTA 6 Sunset walkthrough: PSA for GTA 6 Chapter 4 Point of No Return",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-sunset-walkthrough-psa-for-gta-6-chapter-4-point-of-no-return/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "vgc-starting-from-zero",
+      "name": "VideoGamesChronicle — GTA 6 Starting From Zero walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-starting-from-zero-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "vgc-bird-in-the-hand",
+      "name": "VideoGamesChronicle — GTA 6 Bird in the Hand walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-bird-in-the-hand-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "games-gg-bird-in-the-hand",
+      "name": "games.gg — Bird in the Hand Mission Walkthrough: Grand Theft Auto 6",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/bird-in-the-hand-mission-walkthrough-grand-theft-auto-6/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "vgc-taking-liberties",
+      "name": "VideoGamesChronicle — GTA 6 Taking Liberties walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-taking-liberties-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "vgc-vc-baby",
+      "name": "VideoGamesChronicle — GTA 6 VC Baby walkthrough: Should you help Mattia?",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-vc-baby-walkthrough-should-you-help-mattia/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": "theclick-vc-baby",
+      "name": "The Click — GTA 6 VC Baby Walkthrough: Mattia Choice, Key Fob and Hospital",
+      "url": "https://www.theclick.gg/gta-6-vc-baby-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-22"
+    },
+    {
+      "id": "gtabase-es-vc-baby",
+      "name": "GTABase — VC Baby | Guía y tutorial de la misión de GTA 6",
+      "url": "https://www.gtabase.com/es/gta-6/missions/vc-baby",
+      "accessedAt": "2026-12-13",
+      "publishedAt": null
+    },
+    {
+      "id": "vgc-doggie-bag",
+      "name": "VideoGamesChronicle — GTA 6 Doggie Bag walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-doggie-bag-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "vgc-savage-glory",
+      "name": "VideoGamesChronicle — GTA 6: Operation Savage Glory walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-operation-savage-glory-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "theclick-honest-abe",
+      "name": "The Click — GTA 6 Honest Abe Walkthrough: Penthouse Lift, Pardon Deal and Lawyer Fee",
+      "url": "https://www.theclick.gg/gta-6-honest-abe-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "theclick-unfinished-business",
+      "name": "The Click — GTA 6 Unfinished Business Walkthrough: Abe's Fee, $2 Million Savings and the Finale",
+      "url": "https://www.theclick.gg/gta-6-unfinished-business-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "vgc-protective-custody",
+      "name": "VideoGamesChronicle — GTA 6 Protective Custody walkthrough: Should you proceed or postpone?",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-protective-custody-walkthrough-should-you-proceed-or-postpone/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "theclick-protective-custody",
+      "name": "The Click — GTA 6 Protective Custody Walkthrough: Precinct Escape and Méndez Fight",
+      "url": "https://www.theclick.gg/gta-6-protective-custody-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-22"
+    },
+    {
+      "id": "vgc-end-of-the-road",
+      "name": "VideoGamesChronicle — GTA 6 The End of the Road walkthrough",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-the-end-of-the-road-walkthrough/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "games-gg-end-of-the-road",
+      "name": "games.gg — Grand Theft Auto 6: The End of the Road Walkthrough: Bridge Choice",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-end-of-the-road-walkthrough-bridge-choice/",
+      "accessedAt": "2026-12-13",
+      "publishedAt": "2026-11-23"
     }
   ]
 }

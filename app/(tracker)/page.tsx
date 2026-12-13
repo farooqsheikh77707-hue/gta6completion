@@ -153,8 +153,8 @@ export default function HomePage() {
    * How many catalogue items move the homepage percentage.
    *
    * Equal to confirmedMissionCount today, because every required item in the
-   * catalogue happens to be a mission — the other 26 are 16 optional
-   * activities and 10 missions nobody can confirm. Deriving it separately
+   * catalogue happens to be a mission — the other 26 are 17 optional
+   * items and 9 missions nobody can confirm. Deriving it separately
    * anyway: the moment a collectible becomes required those two numbers
    * diverge, and reusing the mission figure would then be quietly wrong on
    * the homepage, which is the worst place for it.
@@ -202,7 +202,7 @@ export default function HomePage() {
       unit: COPY.systemCatalogueUnit,
       // Names the subset the meter below counts. The card and the meter were
       // both labelled "Atlas catalogue" with different numbers, which read as
-      // a contradiction even though 117 = 91 + 16 + 10 exactly.
+      // a contradiction even though 117 = 91 + 17 + 9 exactly.
       what: fill(COPY.systemCatalogueWhat, {
         counted: formatCount(catalogueCounted),
       }),
