@@ -54,11 +54,11 @@ export function VideoEmbed({
   return (
     <section className="mt-8">
       <h2 className="text-section">
-        Watch it played
+        La misión en vídeo
       </h2>
       <p className="mt-1 text-sm text-muted">
-        A full run of the mission by {creator}. Nothing loads from YouTube
-        until you press play.
+        Una partida completa de la misión, de {creator}. No se carga nada de
+        YouTube hasta que pulses reproducir.
       </p>
 
       <div className="mt-4 overflow-hidden rounded-card border border-line bg-surface">
@@ -94,13 +94,13 @@ export function VideoEmbed({
               </svg>
             </span>
             <span className="font-display text-lg font-semibold text-ink">
-              Play the full walkthrough
+              Reproducir la guía completa
             </span>
             <span className="text-sm text-muted">
-              {title} — by {creator}
+              {title}, de {creator}
             </span>
             <span className="text-xs text-muted">
-              Loads YouTube only when you press this
+              Solo carga YouTube cuando pulses aquí
             </span>
           </button>
         )}
@@ -109,12 +109,12 @@ export function VideoEmbed({
       {chapters.length > 0 ? (
         <>
           <h3 className="mt-4 text-sm font-semibold text-ink">
-            Jump to a part
+            Ir a una parte
           </h3>
           {/* Whose timings these are matters: they are the creator's own
               published markers, not timings we measured. */}
           <p className="mt-0.5 text-xs text-muted">
-            Chapter markers as published by {creator}.
+            Marcas de capítulo tal como las publicó {creator}.
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {chapters.map((chapter) => (
@@ -142,9 +142,9 @@ export function VideoEmbed({
           target="_blank"
           className="underline hover:text-ink"
         >
-          Watch on YouTube instead
-        </a>{" "}
-        — the video belongs to {creator} and is embedded, never re-hosted.
+          Verla en YouTube
+        </a>
+        . El vídeo es de {creator} y se inserta desde YouTube, nunca se aloja aquí.
       </p>
     </section>
   );

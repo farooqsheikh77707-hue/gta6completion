@@ -80,7 +80,7 @@ describe("the retired English routes", () => {
     // keeps it off /mapa, /map-tiles and the two /api/map/* routes, and the
     // leading one keeps it off every `@/lib/map` import.
     const retired =
-      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|map|gta-6-100-percent-completion)(?![\w-])/;
+      /(?<![\w@/.-])\/(?:cards|vehicles|trophies|map|missions|gta-6-100-percent-completion)(?![\w-])/;
 
     const found: string[] = [];
     for (const file of FILES) {
@@ -183,15 +183,16 @@ describe("the translation gate", () => {
   });
 
   it("is not fooled by a trailing slash or a query", () => {
-    expect(awaitingTranslation("/missions/")).toBe(true);
-    expect(awaitingTranslation("/missions?x=1")).toBe(true);
-    expect(awaitingTranslation("/missions#top")).toBe(true);
+    expect(awaitingTranslation("/collectibles/")).toBe(true);
+    expect(awaitingTranslation("/collectibles?x=1")).toBe(true);
+    expect(awaitingTranslation("/collectibles#top")).toBe(true);
+    expect(awaitingTranslation(`${PATHS.missions}/`)).toBe(false);
     expect(awaitingTranslation(`${PATHS.cards}/`)).toBe(false);
   });
 
   it("does not catch a route that merely starts the same way", () => {
-    // /missions is pending; a hypothetical /missions-faq is not the same route.
-    expect(awaitingTranslation("/missions-faq")).toBe(false);
+    // /collectibles is pending; a hypothetical /collectibles-faq is not the same route.
+    expect(awaitingTranslation("/collectibles-faq")).toBe(false);
   });
 
   it("gates nothing that does not exist", () => {

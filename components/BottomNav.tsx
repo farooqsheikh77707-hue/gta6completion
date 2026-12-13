@@ -58,7 +58,7 @@ export const BOTTOM_NAV: readonly Destination[] = [
     section: "tracker",
   },
   {
-    href: PENDING_PATHS.missions,
+    href: PATHS.missions,
     label: ui.nav.bottom.missions,
     icon: "list",
     section: "missions",

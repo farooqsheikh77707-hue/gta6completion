@@ -8,6 +8,7 @@ import {
   relatedStandouts,
   siblingVehicles,
   standoutHref,
+  standoutIsIndexable,
   standoutsOf,
   vehicleHref,
   vehicleIsIndexable,
@@ -15,11 +16,11 @@ import {
 import type { VehiclesData } from "@/lib/types";
 
 /**
- * The 558 individual vehicle pages, and the rule that keeps 130 of them out
+ * The 558 individual vehicle pages, and the rule that keeps 215 of them out
  * of search.
  *
  * The threshold is the point of these tests. A page saying "no spawn
- * published" for the 130th time is a thin page, and publishing 130 of them
+ * published" for the 215th time is a thin page, and publishing 215 of them
  * would have them compete with each other and drag the useful ones down. The
  * page still exists — somebody who lands on one deserves a real answer — it
  * just is not offered to Google until it has something to offer.
@@ -43,7 +44,9 @@ describe("which vehicle pages are offered to search", () => {
     }
   });
 
-  it("indexes a vehicle that standouts are built on", () => {
+  it("holds back a vehicle that only has standouts built on it", () => {
+    // The standouts have their own indexed pages. A base page whose own
+    // answer is "no reported spawn" adds nothing search cannot find there.
     const withStandouts = vehicles.base.filter(
       (vehicle) =>
         vehicle.whereFound === null &&
@@ -53,7 +56,7 @@ describe("which vehicle pages are offered to search", () => {
 
     for (const vehicle of withStandouts) {
       expect(vehicleIsIndexable(vehicles, vehicle).indexable, vehicle.slug).toBe(
-        true,
+        false,
       );
     }
   });
@@ -61,8 +64,7 @@ describe("which vehicle pages are offered to search", () => {
   it("holds back a vehicle with nothing to say", () => {
     const thin = vehicles.base.filter(
       (vehicle) =>
-        vehicle.whereFound === null &&
-        standoutsOf(vehicles, vehicle.slug).length === 0,
+        vehicle.whereFound === null,
     );
 
     // If this ever reaches zero, every page is indexable and the threshold
@@ -81,8 +83,20 @@ describe("which vehicle pages are offered to search", () => {
       (vehicle) => vehicleIsIndexable(vehicles, vehicle).indexable,
     );
 
-    expect(indexable).toHaveLength(147);
-    expect(vehicles.base.length - indexable.length).toBe(130);
+    expect(indexable).toHaveLength(62);
+    expect(vehicles.base.length - indexable.length).toBe(215);
+  });
+
+  it("indexes only the rare cars whose spot two guides agree on", () => {
+    // The other 268 stay published and linked, but noindex: one guide's
+    // two-word location is a stub, and 268 stubs are thin content.
+    const indexable = vehicles.standout.filter(
+      (entry) => standoutIsIndexable(entry).indexable,
+    );
+    expect(indexable).toHaveLength(13);
+    for (const entry of indexable) {
+      expect(entry.locationAgreement, entry.slug).toBe("two");
+    }
   });
 });
 
@@ -90,9 +104,11 @@ describe("the sitemap", () => {
   const section = sectionById("vehicles");
   const paths = indexableEntries(section).map((entry) => entry.path);
 
-  it("offers every standout, because each has a place and a source", () => {
+  it("offers exactly the standouts that say where they are", () => {
     for (const entry of vehicles.standout) {
-      expect(paths, entry.slug).toContain(standoutHref(entry));
+      expect(paths.includes(standoutHref(entry)), entry.slug).toBe(
+        standoutIsIndexable(entry).indexable,
+      );
     }
   });
 

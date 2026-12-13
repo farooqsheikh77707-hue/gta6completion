@@ -816,8 +816,8 @@ describe("collectRecentChanges", () => {
 
     expect(brief.spoiler).toBe(true);
     expect(brief.name).toBe("Big Twist");
-    expect(brief.placeholder).toBe("Chapter 1 · Mission 1");
-    expect(brief.href).toBe("/missions");
+    expect(brief.placeholder).toBe("Chapter 1 · Misión 1");
+    expect(brief.href).toBe("/misiones");
   });
 
   it("links a collectible item to its own category page", () => {

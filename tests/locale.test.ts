@@ -339,6 +339,23 @@ describe("the tracker machinery", () => {
        * strings had to be split rather than translated in place.
        */
       "components/DataPanel.tsx",
+      /*
+       * The mission list and the 101 walkthrough pages, moved from /missions
+       * to /misiones once their copy was translated. The prose itself comes
+       * from content/es/missions.json through lib/mission-copy.ts, and
+       * tests/mission-copy.test.ts checks every step has a Spanish version;
+       * these are the page templates and panels around it.
+       */
+      "app/(tracker)/misiones/page.tsx",
+      "app/(tracker)/misiones/[slug]/page.tsx",
+      "components/MissionWalkthrough.tsx",
+      "components/Walkthrough.tsx",
+      "components/WalkthroughIndex.tsx",
+      "components/MissionLocator.tsx",
+      "components/MissionImages.tsx",
+      "components/MissionShape.tsx",
+      "components/HeistChainDiagram.tsx",
+      "components/VideoEmbed.tsx",
   ];
 
   /**

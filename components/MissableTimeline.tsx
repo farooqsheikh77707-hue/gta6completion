@@ -18,6 +18,7 @@
  * than no diagram.
  */
 
+import { PATHS } from "@/lib/paths";
 import Link from "next/link";
 
 import { missionSlug } from "@/lib/missions";
@@ -225,7 +226,7 @@ export function MissableTimeline({ chapter }: { chapter: TrackedGroup }) {
                 <span key={w.id}>
                   {index > 0 ? ", " : ""}
                   <Link
-                    href={`/missions/${missionSlug(w.id)}`}
+                    href={`${PATHS.missions}/${missionSlug(w.id)}`}
                     className="text-accent hover:underline"
                   >
                     {w.name}

@@ -48,11 +48,11 @@ const VIDEOS: Record<string, MissionVideo> = {
      * ordinary citation. The UI says they are the creator's.
      */
     chapters: [
-      { at: 16, label: "Vice City, two years earlier" },
-      { at: 342, label: "Nine months earlier", spoiler: true },
-      { at: 400, label: "Present-day prison", spoiler: true },
-      { at: 642, label: "Back to the flashback", spoiler: true },
-      { at: 988, label: "Closing sequence", spoiler: true },
+      { at: 16, label: "Vice City, dos años antes" },
+      { at: 342, label: "Nueve meses antes", spoiler: true },
+      { at: 400, label: "La cárcel, en el presente", spoiler: true },
+      { at: 642, label: "Vuelta al flashback", spoiler: true },
+      { at: 988, label: "Secuencia final", spoiler: true },
     ],
   },
 };

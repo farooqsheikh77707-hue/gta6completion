@@ -171,7 +171,7 @@ describe("what each trophy resolves to", () => {
     expect(target.kind).toBe("mission");
     if (target.kind === "mission") {
       expect(target.missionId).toBe("m-gone-fishing");
-      expect(target.where.href).toBe("/missions/gone-fishing");
+      expect(target.where.href).toBe("/misiones/gone-fishing");
     }
   });
 });

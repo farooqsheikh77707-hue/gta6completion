@@ -43,6 +43,14 @@ export const PATHS = {
   /** The 281 one-offs. Top level: "coches raros" is how they are searched for. */
   rareCars: "/coches-raros",
 
+  /**
+   * The mission list and its walkthroughs, translated in December 2026.
+   * Mission slugs stay as they are (`/misiones/gone-fishing`): they are the
+   * missions' own names, which we keep in English like the game does, and
+   * renaming them would break every link already shared.
+   */
+  missions: "/misiones",
+
   completion: "/gta-6-100-por-ciento",
   trophies: "/trofeos",
 
@@ -75,7 +83,6 @@ export const PENDING_PATHS = {
   collectibles: "/collectibles",
   howItWorks: "/how-it-works",
   missables: "/missables",
-  missions: "/missions",
   overlaySetup: "/overlay-setup",
   regions: "/regions",
   requirements: "/requirements",
@@ -116,6 +123,10 @@ export function vehicleClassPath(slug: string): string {
 
 export function vehiclePath(classSlug: string, vehicleSlug: string): string {
   return `${PATHS.vehicles}/${classSlug}/${vehicleSlug}`;
+}
+
+export function missionPath(slug: string): string {
+  return `${PATHS.missions}/${slug}`;
 }
 
 export function rareCarPath(slug: string): string {
@@ -175,6 +186,8 @@ export const RENAMED: readonly { from: string; to: string }[] = [
   },
   { from: OLD("/vehi", "cles/:class"), to: `${PATHS.vehicles}/:class` },
   { from: OLD("/vehi", "cles"), to: PATHS.vehicles },
+  { from: OLD("/miss", "ions/:slug"), to: `${PATHS.missions}/:slug` },
+  { from: OLD("/miss", "ions"), to: PATHS.missions },
   { from: OLD("/gta-6-100", "-percent-completion"), to: PATHS.completion },
   { from: OLD("/trop", "hies"), to: PATHS.trophies },
   { from: OLD("/ma", "p"), to: PATHS.map },
@@ -197,6 +210,7 @@ export const RETIRED_PREFIXES: readonly string[] = [
   OLD("/vehi", "cles"),
   OLD("/gta-6-100", "-percent-completion"),
   OLD("/trop", "hies"),
+  OLD("/miss", "ions"),
   /*
    * The shortest retired prefix, and the only one that needs the test's
    * word-boundary guard to earn its keep: /mapa is the route that replaced

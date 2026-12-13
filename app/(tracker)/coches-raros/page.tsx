@@ -73,7 +73,7 @@ export default async function StandoutVehiclesPage() {
     {
       q: "¿Los vehículos standout cuentan para el 100% en GTA 6?",
       a:
-        `No. El requisito cuenta modelos base, 200 de los ${totals.base}, y los ${totals.standout} ` +
+        `No. El requisito cuenta modelos base: pide 200 de los ${totals.base} modelos base. Los ${totals.standout} ` +
         `standout se siguen en su propia pestaña. Vale la pena encontrar uno porque es un coche ` +
         `único, no porque mueva el contador.`,
     },
@@ -81,7 +81,7 @@ export default async function StandoutVehiclesPage() {
       q: "¿Cuántos vehículos standout hay?",
       a:
         `${totals.standout}, cada uno con su nombre y su sitio. Una guía contaba 280; nosotros ` +
-        `listamos 281 por su nombre con las fuentes de cada uno, y esa diferencia de uno no se ` +
+        `listamos ${totals.standout} por su nombre con las fuentes de cada uno, y esa diferencia de uno no se ` +
         `ha resuelto en el juego.`,
     },
     {

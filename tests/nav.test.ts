@@ -14,7 +14,7 @@ const PRE_M2_ENTRY_POINTS = [
   "/gta-6-100-por-ciento",
   "/what-next",
   "/stuck-at-99",
-  "/missions",
+  "/misiones", // was /missions before the Spanish move
   "/missables",
   "/collectibles",
   "/catalogue",
@@ -116,7 +116,7 @@ describe("the active section", () => {
   it("is the overview only on the homepage itself", () => {
     expect(activeSectionId("/")).toBe("overview");
     expect(activeSectionId("")).toBe("overview");
-    expect(activeSectionId("/missions")).not.toBe("overview");
+    expect(activeSectionId("/misiones")).not.toBe("overview");
   });
 
   it("follows a child page up to its section", () => {
@@ -144,7 +144,7 @@ describe("the active section", () => {
   });
 
   it("ignores a trailing slash", () => {
-    expect(activeSectionId("/missions/")).toBe("missions");
+    expect(activeSectionId("/misiones/")).toBe("missions");
     expect(activeSectionId("/")).toBe("overview");
   });
 
@@ -156,7 +156,7 @@ describe("the active section", () => {
 
 describe("active link marking", () => {
   it("marks the exact page", () => {
-    expect(isActiveLink("/missions", "/missions")).toBe(true);
+    expect(isActiveLink("/misiones", "/misiones")).toBe(true);
   });
 
   it("marks an ancestor of the page", () => {
@@ -164,7 +164,7 @@ describe("active link marking", () => {
   });
 
   it("does not let the homepage match everything", () => {
-    expect(isActiveLink("/missions", "/")).toBe(false);
+    expect(isActiveLink("/misiones", "/")).toBe(false);
     expect(isActiveLink("/", "/")).toBe(true);
   });
 

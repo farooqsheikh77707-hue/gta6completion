@@ -107,7 +107,10 @@ describe("the sitemap sections", () => {
     // here while carrying noindex means the two have come apart.
     const published = indexableEntries().map((entry) => entry.path);
 
-    expect(published.length).toBeGreaterThan(400);
+    // A floor, so an empty sitemap cannot pass. It was 400 while every rare
+    // car was listed; it dropped when only the cross-checked ones stayed
+    // (13 of 281), and the 102 Spanish mission pages came in.
+    expect(published.length).toBeGreaterThan(200);
     for (const path of published) {
       expect(awaitingTranslation(path), `${path} is not translated`).toBe(
         false,

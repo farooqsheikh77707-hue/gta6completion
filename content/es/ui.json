@@ -921,7 +921,7 @@
     "openPrefilled": "Abrir un informe rellenado →",
     "copy": "Copiar el informe",
     "copied": "Copiado",
-    "noDestination": "Todavía no hay una dirección de envío configurada, así que esto solo copia el informe para que lo mandes tú. Al pulsar el botón no se envía a ningún sitio.",
+    "noDestination": "El botón copia el informe para que lo pegues en tu mensaje; las formas de escribirnos están en la página de contacto. Desde aquí no se envía nada.",
     "hasDestination": "Esto abre un informe público al que puedes adjuntar una captura. No incluyas nada que no quieras que se publique.",
     "kind": {
       "confirmation": "Lo he confirmado en el juego",

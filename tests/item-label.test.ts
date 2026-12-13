@@ -11,13 +11,13 @@ import { firstParam, parseVersion } from "../lib/share-params";
 describe("spoiler placeholders", () => {
   it("name the group, the kind of thing and the position", () => {
     expect(spoilerPlaceholder("Chapter 3", "chapter", 4)).toBe(
-      "Chapter 3 · Mission 4",
+      "Chapter 3 · Misión 4",
     );
     expect(spoilerPlaceholder("Signals", "collectible", 2)).toBe(
-      "Signals · Item 2",
+      "Signals · Elemento 2",
     );
     expect(spoilerPlaceholder("Races", "activity", 1)).toBe(
-      "Races · Activity 1",
+      "Races · Actividad 1",
     );
   });
 });
@@ -46,7 +46,7 @@ describe("itemLabel", () => {
 
   it("returns the placeholder for a hidden spoiler", () => {
     expect(itemLabel(spoilerItem, "Chapter 3", "chapter", true, false)).toBe(
-      "Chapter 3 · Mission 4",
+      "Chapter 3 · Misión 4",
     );
   });
 
@@ -71,7 +71,7 @@ describe("itemLabel", () => {
 
 describe("groupHref", () => {
   it("sends chapters and activities to their single page", () => {
-    expect(groupHref("chapter", null)).toBe("/missions");
+    expect(groupHref("chapter", null)).toBe("/misiones");
     expect(groupHref("activity", null)).toBe("/activities");
   });
 

@@ -8,7 +8,7 @@ import { getManifest, getRegistry } from "@/lib/content";
  * write that detects whether storage works. It also keeps the share-link
  * registry off the /share bundle.
  *
- * A route group adds nothing to the URL: these are still /, /missions and so on.
+ * A route group adds nothing to the URL: these are still /, /misiones and so on.
  */
 export default function TrackerLayout({
   children,
