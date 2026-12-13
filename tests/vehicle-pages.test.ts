@@ -86,6 +86,18 @@ describe("which vehicle pages are offered to search", () => {
     expect(indexable).toHaveLength(62);
     expect(vehicles.base.length - indexable.length).toBe(215);
   });
+
+  it("indexes only the rare cars whose spot two guides agree on", () => {
+    // The other 268 stay published and linked, but noindex: one guide's
+    // two-word location is a stub, and 268 stubs are thin content.
+    const indexable = vehicles.standout.filter(
+      (entry) => standoutIsIndexable(entry).indexable,
+    );
+    expect(indexable).toHaveLength(13);
+    for (const entry of indexable) {
+      expect(entry.locationAgreement, entry.slug).toBe("two");
+    }
+  });
 });
 
 describe("the sitemap", () => {

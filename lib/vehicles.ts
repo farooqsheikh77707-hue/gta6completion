@@ -276,20 +276,28 @@ export function vehicleIsIndexable(
  * Whether a standout's own page has earned being indexed.
  *
  * A standout is one fixed car in one fixed place, so the page is worth
- * finding when it says where that place is. Every standout in the data has a
- * reported location or at least an area today, so this lets all of them
- * through; it exists so that one added without either is not indexed by
- * default, which is what the hard-coded `true` it replaces would have done.
+ * finding when it says where that place is AND that place is more than one
+ * guide's word. 267 of the 281 rest on a single guide, and for nearly all of
+ * those the whole page is a name, an area and a two- or three-word location
+ * ("Car wash", "Barn"): hundreds of near-identical stubs, which is the shape
+ * of thin content that drags a whole site down in search. Cross-checking is
+ * what this site sells, so the indexed pages are the ones where two guides
+ * agree on the spot. The rest stay published, linked from /coches-raros and
+ * noindex, and come back into the index as soon as a second source confirms
+ * them: the rule reads the data, so there is nothing to flip by hand.
  */
 export function standoutIsIndexable(entry: StandoutVehicle): {
   indexable: boolean;
   reason: string;
 } {
-  if (entry.location?.trim() || entry.area?.trim()) {
-    return { indexable: true, reason: "has a reported location" };
+  if (!entry.location?.trim()) {
+    return { indexable: false, reason: "no reported location" };
+  }
+  if (entry.locationAgreement !== "two") {
+    return { indexable: false, reason: "location rests on one guide" };
   }
 
-  return { indexable: false, reason: "no reported location" };
+  return { indexable: true, reason: "two guides agree on the location" };
 }
 
 /**
