@@ -72,7 +72,7 @@ const REVIEWED: Record<string, { note?: string; places: Entry[] }> = {
   },
   "m-yasmanis-jewelry-jobs": {
     places: [
-      { landmarkId: "L1909", step: 2, quote: "Donovan Banks & Co." },
+      { landmarkId: "L1909", step: 6, quote: "Donovan Banks & Co." },
     ],
   },
   "m-starting-from-zero": {

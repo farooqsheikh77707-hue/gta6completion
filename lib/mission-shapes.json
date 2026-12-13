@@ -31,8 +31,23 @@
       "reason": "moves"
     },
     "m-another-life": {
-      "summary": "Three steps, all inside the house, as Lucia.",
+      "summary": "A flashback inside Lucia's old house. Some guides add a morning at the pool as Jason.",
       "steps": [
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "talk"
+        },
+        {
+          "kind": "prepare"
+        },
         {
           "kind": "talk"
         },

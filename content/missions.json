@@ -325,32 +325,44 @@
           "walkthrough": {
             "steps": [
               {
-                "text": "Jason's Ganado has taken a beating and this short mission is the game showing you the repair shop. Get in and drive to Coastal Auto Care.",
+                "text": "Jason's Ganado has taken a beating and this short mission is the game showing you the repair shop. A phone message as you leave the house sets the objective. Mark Coastal Auto Care on the map and drive there. Vandal says the police will not stop you for the way you drive it.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Drive the Ganado to Coastal Auto Care"
+                "heading": "Drive the Ganado to Coastal Auto Care",
+                "sourceId": "vandal-es-solo-un-rasguno"
               },
               {
-                "text": "Joey handles the work. Take the engine restore — guides put it at about $100 — which is the repair the mission is actually asking for.",
+                "text": "Park outside the green shutter. Joey, the owner, greets you outside. Talk to him, then drive the car in once the door opens.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Pay Joey for the engine restore"
+                "heading": "Greet Joey and drive into the shop",
+                "sourceId": "beebom-just-a-scratch"
               },
               {
-                "text": "The respray is free here, so change the colour while you are in the bay even if you do not need to. It costs nothing and you will want to know where this shop is later, because a respray is how you drop police heat.",
-                "spoiler": false,
-                "optional": true,
-                "choice": null,
-                "heading": "Take the free respray while you are there"
-              },
-              {
-                "text": "Drive out to finish. The real payoff is the shop itself: from now on you know somewhere to repair and respray, which matters more than this mission does.",
+                "text": "In the repair menu, pick Full Engine, then Stock Engine (Restore). This is the repair the mission is actually asking for. Guides disagree on the price: one lists $100, another says repairs are free during this mission.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Leave the shop to finish"
+                "heading": "Restore the engine",
+                "sourceId": "vandal-es-solo-un-rasguno"
+              },
+              {
+                "text": "Switch menus with L1/R1 (LB/RB) to the appearance options and choose Respray, then any colour. Vandal lists the paint job as required, and one guide says it is free. Vandal's advice: do not spend more money on the car for now.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Respray the car",
+                "sourceId": "vandal-es-solo-un-rasguno"
+              },
+              {
+                "text": "Drive out to finish. A short cutscene plays and Joey mentions his tow service. You can call Coastal Auto Care from your phone to have the car towed and repaired; it costs money but saves the drive. The real payoff is the shop itself: from now on you know somewhere to repair and respray.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Leave the shop to finish",
+                "sourceId": "vgc-just-a-scratch"
               }
             ],
             "unlockedBy": [
@@ -358,18 +370,26 @@
             ],
             "unlocks": [],
             "rewards": [
-              "Introduces Coastal Auto Care for repairs and resprays"
+              "Introduces Coastal Auto Care for repairs and resprays",
+              "Joey's tow service, which you can call from your phone (it costs money)"
             ],
             "evidence": {
               "sources": [
                 "gtabase-missions",
-                "powerpyx"
+                "powerpyx",
+                "vandal-es-solo-un-rasguno",
+                "vgc-just-a-scratch",
+                "beebom-just-a-scratch",
+                "eliteguias-historia",
+                "keengamer-walkthrough"
               ],
               "agreement": 2,
               "conflicts": [
                 "No guide we read gives a full step list for this mission, which fits how short it is. The repair price of about $100 comes from a single source.",
                 "Guides place Coastal Auto Care in Key Lento, near Jason’s house; one county listing instead files it under Mariana County.",
-                "One guide places Just a Scratch AFTER Lab Fees; our own order has it before."
+                "One guide places Just a Scratch AFTER Lab Fees; our own order has it before.",
+                "Repair price: one guide lists $100 for the engine restore but also calls the repair free; another says repairs are free during this mission and only cost money on later visits.",
+                "Mission order: Vandal numbers this third in the chapter, before Lab Fees. EliteGuías and one English guide put it fourth, after Lab Fees; another English guide puts it after Gear Up and before Lab Fees."
               ]
             }
           },
@@ -577,18 +597,36 @@
                 "heading": "Drive to Key Lento to see Mandy"
               },
               {
-                "text": "The rent is not what you leave with. Mandy's kitchen sink is blocked, and the job turns into unblocking it — follow the prompts in her kitchen rather than looking for a way to press her about money.",
+                "text": "Talk to Mandy and follow her until you can ask about the plunger. Then take it from her bathroom.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Unblock the kitchen sink instead of collecting rent"
+                "heading": "Take the plunger from Mandy's bathroom",
+                "sourceId": "vandal-fontaneria"
               },
               {
-                "text": "Finish the plumbing and the mission closes. It is short, and it is mandatory for 100%, so do not skip it on the assumption that a sink is optional.",
+                "text": "Go back to the kitchen sink and use the plunger. One guide says the button here is R3. Next, get under the sink and clear the pipes. It is a short button-prompt minigame, and Mandy flirts with Jason while you work.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Finish the plumbing to close the mission"
+                "heading": "Unblock the sink and the pipes",
+                "sourceId": "vgc-pipework"
+              },
+              {
+                "text": "Once the sink is fixed, interrupt Mandy to move on. You can try to take things further with her, but Jason turns her down in the end, so she cannot be romanced. According to Vandal, your answers only change how inclined you are to betray Lucia.",
+                "spoiler": true,
+                "optional": false,
+                "choice": "Flirt back or keep it professional — the outcome is the same.",
+                "heading": "Interrupt Mandy — flirting changes nothing",
+                "sourceId": "vandal-fontaneria"
+              },
+              {
+                "text": "Collect the money from Mandy, then walk out of the house. Leaving ends the mission, and one guide adds that Brian calls as you drive away. It is short, and it is mandatory for 100%, so do not skip it on the assumption that a sink is optional.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Collect the money and leave the house",
+                "sourceId": "vgc-pipework"
               }
             ],
             "unlockedBy": [],
@@ -600,11 +638,14 @@
               "sources": [
                 "vgc-pipework",
                 "powerpyx",
-                "gtabase-missions"
+                "gtabase-missions",
+                "vandal-fontaneria",
+                "eliteguias-historia"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides number this sixth or seventh in the chapter depending on how they count the Prologue."
+                "Guides number this sixth or seventh in the chapter depending on how they count the Prologue.",
+                "Mission order: Vandal says Brian calls to start Pipework right after Lab Fees and puts Unwanted Attention next. EliteGuías and one English guide place Pipework after Unwanted Attention."
               ]
             }
           },
@@ -716,32 +757,68 @@
           "walkthrough": {
             "steps": [
               {
-                "text": "Kenton Rees runs a shop in Key Lento. Meet him there — this is your introduction to him, and he matters later: the Kenton treasure line and the underwater discoveries both run through him.",
+                "text": "Follow the marker in Key Lento to meet Kenton Rees. Vandal places it in the northeast of the island. This is your introduction to him, and he matters later: the Kenton treasure line and the underwater discoveries both run through him.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Meet Kenton Rees at his Key Lento shop"
+                "heading": "Meet Kenton Rees in Key Lento",
+                "sourceId": "vandal-island-dreams"
               },
               {
-                "text": "The job is leading a bachelor party out on a dive. Take them out to the wreck; the group follows you rather than the other way round.",
+                "text": "After the cutscene, three members of a bachelor party join you. Drive the boat to the marker out at sea. Use the yellow scuba gear at the back of the boat, then jump in. Kenton gives you a harpoon gun and a metal detector.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Take the bachelor party out to the wreck"
+                "heading": "Take the boat to the dive site and suit up",
+                "sourceId": "powerpyx-island-dreams"
               },
               {
-                "text": "This is the game teaching you to dive, so pay attention to the breath and descent controls here. The underwater discoveries on the 100% list use exactly these mechanics, and there is no gentler place to learn them.",
+                "text": "This is where the game teaches you to dive. Hold R1/RB to go down and press X to surface. Oxygen is the green bar at the top left, and one guide says you have plenty. Hold R1 near fish to study them; that guide says this counts toward 100% (100 of the 255 animals).",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Learn the diving controls you will need later"
+                "heading": "Learn the diving controls you will need later",
+                "sourceId": "powerpyx-island-dreams"
               },
               {
-                "text": "Finish the dive and return to close the job. Reported payout is around $400, and Feng Shui follows.",
+                "text": "Go down and swim through the trench, which is like an underwater tunnel. The group follows you to the wreck. Vandal suggests equipping the metal detector on the way, but not using it yet.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Escort the bachelor party through the trench",
+                "sourceId": "vandal-island-dreams"
+              },
+              {
+                "text": "Pick the metal detector from the bottom right of the weapon wheel and aim with L2/LT. Swim through the pink search area outside the wreck. Head where the light turns green. If it turns red, stop, turn and search again. The beeping speeds up when you are close. Interact with the gold chest icon on the seabed. One guide counts three treasures.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Search for treasure near the wreck",
+                "sourceId": "vandal-island-dreams"
+              },
+              {
+                "text": "When Dobbs gets into trouble, stop searching. He is stuck under a grate on the ship. Lift it quickly so he does not drown.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Rescue Dobbs from the grate",
+                "sourceId": "vandal-island-dreams"
+              },
+              {
+                "text": "Equip the harpoon from the weapon wheel and follow the divers back to the boat. A shark shows up on the way. Shoot it before it eats one of them. One guide says two hits drive it off. If it eats Dobbs, that guide says nothing carries over; only the final dialogue changes.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null,
-                "heading": "Finish the dive and collect your pay"
+                "heading": "Shoot the shark with the harpoon",
+                "sourceId": "powerpyx-island-dreams"
+              },
+              {
+                "text": "Swim back up to the surface. The mission ends after the cutscenes, and Jason agrees to keep working with Kenton. One guide gives the pay as $400. Feng Shui follows.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Surface and collect your pay",
+                "sourceId": "powerpyx-island-dreams"
               }
             ],
             "unlockedBy": [],
@@ -756,11 +833,15 @@
               "sources": [
                 "powerpyx",
                 "gtabase-missions",
-                "games-gg"
+                "games-gg",
+                "vandal-island-dreams",
+                "powerpyx-island-dreams"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides place this anywhere from eighth to tenth in the chapter."
+                "Guides place this anywhere from eighth to tenth in the chapter.",
+                "Where you meet Kenton: one guide says at his Island Dreams shop by the beach; Vandal says at his house in the northeast of Key Lento.",
+                "When Dobbs gets stuck: one guide says after you find all three treasures; Vandal says to keep digging until you hear he is in trouble."
               ]
             }
           },
@@ -790,32 +871,52 @@
           "walkthrough": {
             "steps": [
               {
-                "text": "Finish Island Dreams and Cal texts Jason. The marker appears at Jason's house in Key Lento, so there is nowhere to drive to — this one starts at home.",
+                "text": "After the previous mission, Cal gets in touch and waits for you at Jason's house in Key Lento. Head home if you are elsewhere. One guide says the mission starts as you walk through the door.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Answer Cal's text at Jason's house"
+                "heading": "Meet Cal at Jason's house",
+                "sourceId": "beebom-feng-shui"
               },
               {
-                "text": "Help Cal move the furniture around. Follow the prompts; there is no right arrangement to work out and nothing to get wrong.",
+                "text": "Talk to Cal, take beers from the fridge and sit on the couch with him. Keep talking until he asks you to move the furniture.",
                 "spoiler": false,
                 "optional": false,
                 "choice": null,
-                "heading": "Move the furniture with Cal"
+                "heading": "Grab beers and sit on the couch",
+                "sourceId": "vandal-feng-shui"
               },
               {
-                "text": "Then you play two in-game games with him, Tenebrae Lux and Street Trash 3. Neither can be lost, so play them for the scene rather than trying to win.",
+                "text": "Move the pieces in this order: the TV, the coffee table, the couch and the chair. Lift each one with the triggers. Put the TV near the door and the table in front of it. Cal objects to the table, but there is no right arrangement to work out and nothing to get wrong.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "When Cal objects to the coffee table, say \"It's fine\" (Square/X) or keep moving it (hold X/A) until he approves.",
+                "heading": "Move the TV, coffee table, couch and chair",
+                "sourceId": "beebom-feng-shui"
+              },
+              {
+                "text": "Sit on the couch and play Tenebrae Lux. Its small board puzzles are solved by destroying every piece. One guide's tip: spiked pieces and triple pieces both destroy flat pieces. After two puzzles, Jason asks to switch games.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Play Tenebrae Lux",
+                "sourceId": "vgc-feng-shui"
+              },
+              {
+                "text": "Street Trash 3 is a twin-stick zombie shooter. Pick whatever perks you like. Neither game can be lost: Vandal says how well you play does not matter, and the mission moves on by itself after a while.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Play Street Trash 3 until the scene takes over",
+                "sourceId": "vandal-feng-shui"
+              },
+              {
+                "text": "A montage of Jason and Cal follows, and one guide says the mission closes the next morning with a call from Lucia. There is no timer, no combat, no fail state and no reward at the end. Coming Home is next. Tip: the JoyStation at Jason's house can be played any time you are back there.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null,
-                "heading": "Play Tenebrae Lux and Street Trash 3"
-              },
-              {
-                "text": "That is the whole mission. There is no timer, no combat and no fail state, and no reward at the end — if you are chasing 100% this is a box to tick rather than a job to prepare for.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null,
-                "heading": "Finish — there is nothing to fail here"
+                "heading": "Finish — there is nothing to fail here",
+                "sourceId": "beebom-feng-shui"
               }
             ],
             "unlockedBy": [
@@ -827,11 +928,14 @@
               "sources": [
                 "vgc-feng-shui",
                 "beebom-feng-shui",
-                "gtabase-missions"
+                "gtabase-missions",
+                "vandal-feng-shui"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides number this anywhere from seventh to twelfth in the chapter, depending on whether they count optional errands. Taking it as the mission after Island Dreams is more reliable than any number."
+                "Guides number this anywhere from seventh to twelfth in the chapter, depending on whether they count optional errands. Taking it as the mission after Island Dreams is more reliable than any number.",
+                "What unlocks it: one guide says finishing Island Dreams; Vandal says finishing Hey Arnold!, after which Cal calls you. Our earlier text said Cal sends a text.",
+                "What ends Street Trash 3: one guide says play until you are killed, another until Cal takes the controller, and Vandal says the mission simply moves on after a while."
               ]
             }
           },
@@ -1138,45 +1242,121 @@
           "walkthrough": {
             "steps": [
               {
-                "text": "A smuggling run, flown with Lucia. You are the pilot: the job is to reach marked spots on the water and put the aircraft down at each one to drop packages.",
+                "text": "Brian calls the day after BuckMe. His marker is southwest of Jason's house, at his marina in Key Lento. Start in his office, then follow him out to the boat, where Cal is. On the way, Cal mentions drug bales marked on the map. You can leave them for later and sell them for extra money.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Meet Brian at his marina",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
+              },
+              {
+                "text": "Use the pressure washer next to Cal. It aims and fires like a weapon. It takes a few minutes, with short cutscenes, until Brian says it is done. If it stops progressing, wash the edges of the area you have cleaned. After that you cannot roam: go straight to the plane.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Clean the boat with the pressure washer",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
+              },
+              {
+                "text": "Lucia arrives and boards the seaplane with you. You are the pilot. Follow the marker to Bobcat Bay, northwest of Mariana County. Near the spot, use Focus to see the glint of the target boat. Then brake and land on the water beside it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Fly with Lucia to Bobcat Bay",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
+              },
+              {
+                "text": "The crew throws a package into the water. Lucia takes the controls while you grab it. Then the meeting goes wrong. Kill or knock out the dealers on the boat; one guide says the story moves on either way. Wait for the objective to send you back into the air.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null,
-                "heading": "Fly the smuggling run with Lucia"
+                "heading": "Pick up the cocaine and fight your way out",
+                "sourceId": "magicgameworld-down-to-earth"
               },
               {
-                "text": "Land on the water at each marker rather than flying over it. The drops do not happen from the air, which is the part people fight with on a first run.",
+                "text": "There are three pink markers across northwest Mariana. Land on the water at the first two to drop the package. The third is done from the air: Vandal says to fly over it, another guide says to fly alongside a boat.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Make the three drops",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
+              },
+              {
+                "text": "Line up early on a straight approach and slow down before the floats touch the water. One guide says to use L2 as you come in. Hitting the water too hard blows up the plane and fails the mission. If you touch down a little short, you can drive the plane over the water like a boat.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Land gently or the plane explodes",
+                "sourceId": "vgc-down-to-earth"
+              },
+              {
+                "text": "Lucia learns her parole officer is on the way to the house. Fly back and land near the dock.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null,
-                "heading": "Land on the water at each marker"
+                "heading": "Fly back and land near the dock",
+                "sourceId": "magicgameworld-down-to-earth"
               },
               {
-                "text": "Work through the markers until the run is done, then finish the flight.",
+                "text": "Go down the wooden ladder to the sheds under Jason's house. Enter the one on the left, with the punching bag. Use the washing machine at the back to stash the drugs. If you end up upstairs at the entrance, go back down.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Hide the drugs in the washing machine",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
+              },
+              {
+                "text": "Join Lucia out front for the visit. After a short chat, the mission ends. Vandal adds a job for later: take the drugs from the shed to Brian's hideout. The game does not mark it as required.",
                 "spoiler": true,
                 "optional": false,
                 "choice": null,
-                "heading": "Work through every drop"
+                "heading": "Back Lucia up with her parole officer",
+                "sourceId": "vgc-down-to-earth"
               },
               {
-                "text": "Then do this before you move on. The next morning, talk to Lucia at Jason's house and accept when she invites you to meditate on the balcony. It is easy to walk past and it is reported to be needed for the Positive Mental Attitude trophy — and it is gone once Chapter 1 ends.",
+                "text": "Then do this before you move on. Accept when Lucia invites you to meditate on the balcony. Guides disagree on when: one says the next morning at Jason's house, another right after the parole visit. It is easy to walk past and it is reported to be needed for the Positive Mental Attitude trophy — and it is gone once Chapter 1 ends.",
                 "spoiler": true,
                 "optional": true,
                 "choice": null,
-                "heading": "Take Lucia's balcony meditation the next morning"
+                "heading": "Take Lucia's balcony meditation",
+                "sourceId": "keengamer-walkthrough"
+              },
+              {
+                "text": "Optional. Fly the seaplane to four spots near Cottonmouth Lake, northwest of Jason's house. Each holds two packages, and one holds three. Listen for the beacon's beep. If you hear it but cannot see it, use Focus. Some spots have enemies. Each spot is worth about $200–600 in goods to sell to Brian or Donnie. No plane? Take the boat at your dock.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Find the lost drugs near Cottonmouth Lake",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
+              },
+              {
+                "text": "Optional. Use any ATM to move cash into your checking account. Vandal says this keeps it from being lost and lets you buy pricier items, such as some weapons. Messages from Lucia and Donnie then start the next jobs; Vandal suggests Clear Skies first.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Deposit your cash at a BuckMe ATM",
+                "sourceId": "vandal-con-los-pies-en-la-tierra"
               }
             ],
             "unlockedBy": [],
             "unlocks": [],
-            "rewards": [],
+            "rewards": [
+              "About $200–600 in goods per lost-drugs spot, to sell to Brian or Donnie (optional, according to Vandal)"
+            ],
             "evidence": {
               "sources": [
                 "keengamer-walkthrough",
-                "gtabase-missions"
+                "gtabase-missions",
+                "vandal-con-los-pies-en-la-tierra",
+                "vgc-down-to-earth",
+                "magicgameworld-down-to-earth"
               ],
               "agreement": 2,
               "conflicts": [
-                "The balcony meditation is reported by one chapter guide as being needed for the Positive Mental Attitude trophy and unavailable after Chapter 1. We have not found a second source confirming either half, so treat it as cheap insurance rather than a settled fact — it costs a minute to do and cannot be gone back for."
+                "The balcony meditation is reported by one chapter guide as being needed for the Positive Mental Attitude trophy and unavailable after Chapter 1. We have not found a second source confirming either half, so treat it as cheap insurance rather than a settled fact — it costs a minute to do and cannot be gone back for.",
+                "The last drop: Vandal says you just fly over the third marker; another guide says you fly alongside a boat; one chapter guide says you land at every marked spot.",
+                "When the balcony meditation happens: one guide says the next morning; another says you can follow Lucia onto the terrace right after the parole visit.",
+                "Where you land at the end: one guide says Brian's dock; Vandal says near the dock at Jason's house."
               ]
             }
           },
@@ -2980,39 +3160,81 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "It starts on the highway",
                 "text": "No travelling to do. Checking Out runs straight into this, on the road into Vice City.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "It starts on the highway"
               },
               {
-                "heading": "Meet Dre'Quan at the Jack of Hearts",
+                "text": "Stay on the road into the city. After a phone call with Dre'Quan, you get a marker for the Jack of Hearts in Crosstown.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Keep driving until the call with Dre'Quan",
+                "sourceId": "gtaboom-welcome-vice-city"
+              },
+              {
                 "text": "A call sends you to a strip club in Crosstown. Speak to the bouncer, then walk round to the entrance on the far side and follow your contact through to the stairs.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Dre'Quan at the Jack of Hearts"
               },
               {
-                "heading": "You can say no to the dancers",
-                "text": "You are offered money to throw. Declining costs you nothing and changes nothing later.",
+                "text": "Climb the stairs behind him. Upstairs you meet Boobie Ike, who owns the club. A scene plays.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Follow Dre'Quan up to Boobie Ike",
+                "sourceId": "outputlag-ch3"
+              },
+              {
+                "text": "You are offered money to throw. Declining costs you nothing and changes nothing later. To throw it, hold L2 (LT on Xbox) to focus on a dancer, then press R1 (RB).",
                 "spoiler": false,
                 "optional": true,
-                "choice": "Throw the money, or decline"
+                "choice": "Throw the money, or decline",
+                "heading": "You can say no to the dancers",
+                "sourceId": "gtaboom-welcome-vice-city"
               },
               {
-                "heading": "Park in the covered space at Bayside",
+                "text": "The mission is not over yet. Follow the new objective, Go to the apartment, to Bayside Apartments. A trophy may pop here, but one guide says it is for finishing Chapter 2.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Do not leave after the club scene",
+                "sourceId": "gtaboom-welcome-vice-city"
+              },
+              {
                 "text": "Drive to the apartment and use the covered parking. Cars you own are stored there for the rest of the chapter, so it is worth arriving in something you want to keep.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Park in the covered space at Bayside"
               },
               {
-                "heading": "Second floor, first door",
-                "text": "Go up to the second floor and take the first door in front of you. That ends the mission.",
-                "spoiler": true,
+                "text": "On foot, walk round the right side of the building to the glass doors. Pass the mailboxes and take the stairs to the second floor. Go through the arch and enter the red door on the left, marked 201. Going inside ends the mission.",
+                "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Second floor, apartment 201",
+                "sourceId": "gtaboom-welcome-vice-city"
+              },
+              {
+                "text": "Inside the apartment, check Vanessa's laptop. One guide says this unlocks her free garage and a pink Growler.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Check Vanessa's laptop for a free garage",
+                "sourceId": "gtaboom-welcome-vice-city"
+              },
+              {
+                "text": "A text from Moses says Pay 'n' Sprays now buy and register untracked cars and cars with Standard Trackers. The apartment is your base for the rest of Chapter 3. The next mission is Dealer's Choice.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "gtaboom-welcome-vice-city"
               }
             ],
             "unlockedBy": [
@@ -3021,12 +3243,15 @@
             "unlocks": [
               "m-dealers-choice"
             ],
-            "rewards": [],
+            "rewards": [
+              "The Bayside apartment, your base for the rest of Chapter 3"
+            ],
             "evidence": {
               "sources": [
                 "gtaboom-welcome-vice-city",
                 "sportskeeda-welcome-vice-city",
-                "outputlag-ch3"
+                "outputlag-ch3",
+                "vandal-bienvenidos-a-vice-city"
               ],
               "agreement": 3,
               "conflicts": [
@@ -3060,39 +3285,106 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Jason only",
                 "text": "Starts at the Jack of Hearts studio after Welcome to Vice City. Lucia cannot take this one.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Jason only"
               },
               {
+                "text": "It starts the morning after Welcome to Vice City. You have less freedom to roam, and you cannot switch to Lucia until it ends. Vandal says some unfinished missions, such as Billy's, disappear for now and come back later.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Before you start: some missions vanish for a while",
+                "sourceId": "vandal-a-eleccion-del-repartidor"
+              },
+              {
+                "text": "Drive to the Jack of Hearts and go up to the second-floor studio, where Dre'Quan is recording. If you wait, you can choose a lyric for his song. To skip it, look at Dre'Quan and pick Visit Boobie, but you lose the song choice.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Pick a lyric, or skip straight to Boobie",
+                "heading": "Go up to the studio to see Dre'Quan",
+                "sourceId": "metaforge-dealers-choice"
+              },
+              {
+                "text": "Follow Dre'Quan to Boobie's office. Boobie wants Jason to make a sale, and says cut product earns a bit more.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Meet Boobie in his office",
+                "sourceId": "metaforge-dealers-choice"
+              },
+              {
+                "text": "You pick up from a dealer called Tyrone and sell on to buyers around Vice City. Ride in Dre'Quan's car to a nearby apartment complex and follow him up the stairs to Tyrone. One guide places it at Imperial Plaza in La Perle.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
                 "heading": "Collect the product from Tyrone",
-                "text": "You pick up from a dealer called Tyrone and sell on to buyers around Vice City.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
+                "sourceId": "metaforge-dealers-choice"
               },
               {
+                "text": "Pure is the clean exchange and the buyers are satisfied. Cut is where the trouble starts, because they taste it. Several guides say this choice has no lasting effect on the story.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Cut the product, or keep it pure",
                 "heading": "Take Pure for a quiet run",
-                "text": "Pure is the clean exchange and the buyers are satisfied. Cut is where the trouble starts, because they taste it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": "Cut the product, or keep it pure"
+                "sourceId": "vandal-a-eleccion-del-repartidor"
               },
               {
-                "heading": "If you cut it, half price avoids the fight",
+                "text": "Drive a short way south of the Jack of Hearts to the drop in Crosstown. Park by the houses and walk to the buyers with Dre'Quan. Hand over the bag when he asks.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Drive to the buyers in Crosstown",
+                "sourceId": "vgc-dealers-choice"
+              },
+              {
+                "text": "A buyer checks the product in a car. You can wait or tell them to hurry. Take the money from the car. On the way back a man hassles Jason. Punch him when he comes at you with a wrench, because shooting him brings the police.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "With Pure: take the money and handle the man",
+                "sourceId": "metaforge-dealers-choice"
+              },
+              {
                 "text": "Having cut it, you are offered two lines. \"My bad, half price?\" ends it peacefully for less money. \"Take it or leave it\" pays most and buys you a shootout and a police chase.",
                 "spoiler": true,
                 "optional": false,
-                "choice": "Offer half price, or take it or leave it"
+                "choice": "Offer half price, or take it or leave it",
+                "heading": "If you cut it, half price avoids the fight"
               },
               {
-                "heading": "Hand off in Crosstown, then drive Dre'Quan south",
-                "text": "Drop the bag in Crosstown and take Dre'Quan to Southside to finish. Closing it without a fight is reported to earn the Professional bonus.",
+                "text": "If you do not pick a line in time, you get the shootout too. Press the prompt within a few seconds or Jason gets shot. Drop the rest fast, because more gang members join in. Grab the money bag from the back of the car, or you get nothing. An FRA Assault Rifle sits on the trunk. If you are slow, the police arrive with two stars.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "If the shooting starts, grab the money bag",
+                "sourceId": "metaforge-dealers-choice"
+              },
+              {
+                "text": "Any nearby car works, not only his. Dre'Quan gets in if he is close. If you leave without him, he sends you an angry message later. Lose the police or the gang before you move on.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Escape with Dre'Quan",
+                "sourceId": "metaforge-dealers-choice"
+              },
+              {
+                "text": "He wants a lift to Southside for a watch deal. A scene plays on the way and ends the mission. Closing it without a fight is reported to earn the Professional bonus. Your pay arrives later, as long as you picked up the money.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Drive Dre'Quan to Southside",
+                "sourceId": "metaforge-dealers-choice"
+              },
+              {
+                "text": "The next morning, Cal comes to the apartment to work on the encrypted hard drive. You can switch characters again. The next main mission is Dubious Provenance, at the antique store. Lucia can also catch up with Mia, which leads to Mami Knows Best.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "metaforge-dealers-choice"
               }
             ],
             "unlockedBy": [
@@ -3106,11 +3398,14 @@
               "sources": [
                 "vgc-dealers-choice",
                 "game8-dealers-choice",
-                "metaforge-dealers-choice"
+                "metaforge-dealers-choice",
+                "vandal-a-eleccion-del-repartidor",
+                "outputlag-ch3"
               ],
               "agreement": 3,
               "conflicts": [
-                "Whether the choice changes the payout is disputed: one guide ties money to the route, another says the $1,500 is fixed and only the encounter changes."
+                "Whether the choice changes the payout is disputed: one guide ties money to the route, another says the $1,500 is fixed and only the encounter changes.",
+                "Guides tie the bonus to different things: one says Boobie pays a bonus for passing off cut product, while another links the Professional bonus to finishing without a fight."
               ]
             }
           },
@@ -3140,39 +3435,74 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Meet Mia and ride to the house",
+                "text": "It opens after Dealer's Choice. Play as Lucia and pick Catch Up With Mia in the Story list. Jason cannot start it, even if he sees the marker. Vandal suggests doing it while you wait for time to pass in Dubious Provenance.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Lucia only: pick Catch Up With Mia",
+                "sourceId": "theclick-mami-knows-best"
+              },
+              {
                 "text": "Lucia's job from Mia. You meet, then ride in her car to a house in Hamlet that needs work. Follow her through it and help her up near the entrance.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Mia and ride to the house"
               },
               {
-                "heading": "Clear the lawn into the dumpster",
-                "text": "Move the junk off the front lawn into the blue dumpster.",
+                "text": "Pick up each piece of junk on the front lawn and carry it to the blue dumpster. Press R2/RT to throw it in. Keep going while Mia is on the phone. A scene with Jason ends this part.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Clear the lawn into the dumpster",
+                "sourceId": "theclick-mami-knows-best"
               },
               {
+                "text": "Go to the pool with Mia and pull the mattress out together. Hold L2 and R2 and tap Cross (LT, RT and A on Xbox). An alligator grabs Mia's leg. Have a weapon ready and shoot it at once. Speed matters more than aim. You do not need to finish pulling the mattress.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
                 "heading": "Shoot the alligator fast",
-                "text": "You and Mia pull a mattress out of the pool and there is an alligator underneath it. Speed matters here more than aim.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
+                "sourceId": "theclick-mami-knows-best"
               },
               {
+                "text": "Gang members from the M7 house next door threaten you at gunpoint. After they leave, Mia spots an excavator across the road and wants payback.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "The M7 neighbours threaten you",
+                "sourceId": "games-gg-mami-knows-best"
+              },
+              {
+                "text": "Take the excavator and drive it to the gang's property. Hit the marked building and the cars in the driveway with the arm. Press R1/RB to close the claw and grab a car. There is no set number of hits. Keep going until the objective changes to Get in Mia's car.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
                 "heading": "Use the excavator on the gang's house",
-                "text": "The M7 house across the way causes trouble. Take the excavator and use its claw on the building and the cars in the driveway until the objective clears.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
+                "sourceId": "theclick-mami-knows-best"
               },
               {
-                "heading": "Drive Mia to her office",
                 "text": "Back in her car, drive to the office to finish. No choices, no missables and no cash in this one.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive Mia to her office"
+              },
+              {
+                "text": "As Mia is taken to the office, a call sets up a separate task: send Lorena $5,000. Vandal says you can raise it by stealing cash in illegal operations, or by selling stolen cars at a Pay 'n' Spray. Each shop pays differently and wants different models. Lorena asks for money again during the chapter, and you have to pay each time.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Send Lorena $5,000",
+                "sourceId": "vandal-sabiduria-materna"
+              },
+              {
+                "text": "One guide says Mia's next job, South Leonida Real Estate, does not appear right away. Do other Chapter 3 jobs while you wait for her call.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "theclick-mami-knows-best"
               }
             ],
             "unlockedBy": [
@@ -3186,11 +3516,15 @@
               "sources": [
                 "egamers-mami-knows-best",
                 "theclick-mami-knows-best",
-                "games-gg-mami-knows-best"
+                "games-gg-mami-knows-best",
+                "vandal-sabiduria-materna",
+                "outputlag-ch3"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides disagree on where the first meeting happens — Peacock Bay in most, a café in one."
+                "Guides disagree on where the first meeting happens — Peacock Bay in most, a café in one.",
+                "Most guides open this mission after Dealer's Choice. One says it comes after the first part of Dubious Provenance.",
+                "Guides list different missions after this one: Vandal names Here, Kitty Kitty, another list names Boobie Time, and another says Mia's South Leonida Real Estate comes later, after her call."
               ]
             }
           },
@@ -3220,39 +3554,92 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Wait for Mia — it can take days",
                 "text": "Mia's next contact can be several in-game days coming. When it does, there is a note on her office door in Hamlet.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Wait for Mia — it can take days"
               },
               {
-                "heading": "Keep the tail indicator white",
+                "text": "Reading the note makes Lucia call Mia, and a new marker appears at a house. Search the house. When the objective changes, head back outside.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Read the note, then search the house"
+              },
+              {
                 "text": "Search the house she mentioned, then follow the kidnappers' car. Watch the indicator: white is fine, and once yellow starts filling you are too close. Back off.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Keep the tail indicator white"
               },
               {
-                "heading": "Take the south door of the alley",
+                "text": "On straight roads, hang further back. Use the marker to catch the turns you can no longer see.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Give the car more room on straights",
+                "sourceId": "magicgameworld-south-leonida"
+              },
+              {
                 "text": "The tail ends at an alley blocked by a van. Get out and use the door on the south side into the marked area.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Take the south door of the alley"
               },
               {
-                "heading": "Pick up dropped weapons — you only have a pistol",
+                "text": "Mia offers the gang a better base, and you drive them to each marked property in order. One guide counts three. Try not to damage the car. At the last house, follow Mia from room to room until the viewing ends.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Drive the group to the properties"
+              },
+              {
                 "text": "Gunmen attack during the property tour and you start with a pistol only. Take rifles off the men you drop rather than fighting the whole thing one shot at a time.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Pick up dropped weapons — you only have a pistol"
               },
               {
-                "heading": "Shoot the boss during his speech",
+                "text": "The fight starts in the backyard. Clear it, then move round to the front, then go back inside. Stay away from open doorways until nearby enemies are down.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Clear the backyard, then the front"
+              },
+              {
                 "text": "To finish, draw on him while he is talking to Mia and shoot him.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Shoot the boss during his speech"
+              },
+              {
+                "text": "Vandal says a slow-motion moment starts here. Shoot Viper in the hand that holds his gun. Hit anywhere else, such as a knee, and he shoots Mia. Then you restart from the checkpoint.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Aim for his gun hand",
+                "sourceId": "vandal-la-vivienda-en-leonida-sur"
+              },
+              {
+                "text": "Mia's $2,000 arrives many in-game days later, not at the end. You can start The Cartel Heist without waiting for it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Do not wait for Mia's money",
+                "sourceId": "theclick-south-leonida"
+              },
+              {
+                "text": "Vandal says The Cartel Heist is next and ends Chapter 3. It lists 17 side jobs to clear first, from Pete, Billy, Andy, Dodos Rising and Vanessa. It suggests sleeping a full night first. If the mission still does not start, do a robbery.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Finish loose ends before the chapter finale",
+                "sourceId": "vandal-la-vivienda-en-leonida-sur"
               }
             ],
             "unlockedBy": [
@@ -3266,11 +3653,16 @@
               "sources": [
                 "magicgameworld-south-leonida",
                 "theclick-south-leonida",
-                "games-gg-south-leonida"
+                "games-gg-south-leonida",
+                "vandal-la-vivienda-en-leonida-sur",
+                "eliteguias-historia"
               ],
               "agreement": 3,
               "conflicts": [
-                "The M7 boss is named Viper in most guides and Terro in one."
+                "The M7 boss is named Viper in most guides and Terro in one.",
+                "Vandal says this unlocks after Bricked Up (EliteGuías also lists it after Bricked Up); another guide says it follows Mami Knows Best.",
+                "On the names: one guide says Terro is the gang boss the houses are for and Viper is the one holding Mia; Vandal names only Viper.",
+                "Only Vandal says where to aim the final shot (the gun hand); the other guides just say shoot when you get an opening."
               ]
             }
           },
@@ -3396,39 +3788,66 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Jason only — talk to Boobie at the Jack of Hearts",
+                "text": "Vandal says Dre'Quan texts you after you deliver the statue, with a marker to meet Boobie. It suggests doing this mission while you wait for time to pass in Dubious Provenance.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "When it shows up",
+                "sourceId": "vandal-intimando-con-boobie"
+              },
+              {
                 "text": "Needs the first part of Dubious Provenance done. You are driving Boobie on his pick-up rounds.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Jason only — talk to Boobie at the Jack of Hearts"
               },
               {
-                "heading": "Two stops, and you wait in the car",
-                "text": "The first is a few blocks south, where he talks to men in a car park. The second is a short drive southwest — honk and wait while he speaks to a man on the stairs.",
+                "text": "Follow Boobie outside and take the driver's seat. The first stop is a few blocks south, where he talks to men in a car park. The second is a short drive southwest. Honk and wait while he speaks to a man on the stairs. One guide says you honk by clicking the left stick.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Two stops, and you wait in the car",
+                "sourceId": "vgc-boobie-time"
               },
               {
-                "heading": "Chase the bag on a Seashark",
-                "text": "His cash bag is snatched and the thieves run along the river. Steer the Seashark over the bag's marker and hit the pickup prompt. How you handle the thieves moves your Criminal Profile.",
+                "text": "Next, drive south toward the city centre, to a club by the river. Park on the side of the building that faces the river. In a scene, the cash bag is stolen from Boobie's car.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Park by the club on the river side",
+                "sourceId": "magicgameworld-boobie-time"
               },
               {
-                "heading": "Ride back and get in the car",
+                "text": "Jason jumps on a Seashark and the thieves flee along the river. Shoot them as you chase. If you do not stop them first, they reach a dead end, circle and shoot back. Then steer right over the bag's marker and press the pickup prompt. Being close is not enough. If the prompt will not appear, loop back, slow down and centre on the marker. How you handle the thieves moves your Criminal Profile.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Chase the bag on a Seashark",
+                "sourceId": "vgc-boobie-time"
+              },
+              {
                 "text": "Return up the river, get off, and climb back into Boobie's car.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Ride back and get in the car"
               },
               {
-                "heading": "Meet Yasmani at the smoke shop",
-                "text": "Drive Boobie across the river. Yasmani is the contact who buys stolen goods from then on, which is the real reward here.",
+                "text": "Drive Boobie across the river and follow him inside. Yasmani is the contact who buys stolen goods from then on, which is the real reward here. Guides say he pays more than other buyers for jewellery and marked bills. Narcotics sell better to Tyrone.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Yasmani at the smoke shop",
+                "sourceId": "vgc-boobie-time"
+              },
+              {
+                "text": "Yasmani's Jewelry Jobs open up. Vandal says you also get messages for side missions, including Yago's, and some of his can be missed. Soon after, Lucia and Jason talk about finding Halifax, which moves Dubious Provenance on.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "vandal-intimando-con-boobie"
               }
             ],
             "unlockedBy": [
@@ -3438,13 +3857,17 @@
               "m-yasmanis-jewelry-jobs"
             ],
             "rewards": [
-              "Yasmani unlocked, for selling stolen goods"
+              "Yasmani unlocked, for selling stolen goods",
+              "Yasmani's Jewelry Jobs unlocked"
             ],
             "evidence": {
               "sources": [
                 "game8-boobie-time",
                 "magicgameworld-boobie-time",
-                "theclick-boobie-time"
+                "theclick-boobie-time",
+                "vandal-intimando-con-boobie",
+                "vgc-boobie-time",
+                "outputlag-ch3"
               ],
               "agreement": 3,
               "conflicts": [
@@ -3478,39 +3901,114 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Park outside the red zone",
+                "text": "Two guides say this starts with a call from Boobie after Hidden Charges. Go back to the Bayside apartment and watch the scene. Then drive to Venture Apartments.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Boobie calls you to the Bayside apartment"
+              },
+              {
                 "text": "The map marks a red area. Leave your car outside it — parking out front gets it impounded during the mission.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Park outside the red zone"
               },
               {
-                "heading": "Ask for Raymond, then knock on the slotted door",
+                "text": "Members of San4San are at the door. Vandal says they will not give you trouble. Go in on foot.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Walk past the San4San gang",
+                "sourceId": "vandal-fardo-a-fardo"
+              },
+              {
                 "text": "Ask in the lobby, then go up and knock on the red door with a slot in the middle.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Ask for Raymond, then knock on the slotted door"
               },
               {
-                "heading": "Take the red bag before you leave the room",
                 "text": "This is the one thing to get right. The bag is in the first room, near the far end of the table. Taking it is what pays the $3,500 and earns the Professional bonus. Leave without it and the story carries on but the money does not arrive, and the police raid makes it easy to forget.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Take the red bag before you leave the room"
               },
               {
-                "heading": "Pick up police long arms on the way out",
+                "text": "A police raid breaks up the meeting. Take down the first wave of officers before you move. One guide says Captain Mendez leads the raid.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Hold off the first wave of police"
+              },
+              {
+                "text": "You can blow open a safe in the floor for some money. Vandal says it is not worth the trouble.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Skip the floor safe",
+                "sourceId": "vandal-fardo-a-fardo"
+              },
+              {
                 "text": "You start with pistols only. Take rifles off the officers who drop them rather than fighting the raid with a handgun.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Pick up police long arms on the way out"
               },
               {
-                "heading": "Finish at the Jack of Hearts",
+                "text": "Move from cover to cover. Zombix pill bottles are dotted along the way, so heal as you go.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Use cover and heal with Zombix",
+                "sourceId": "vandal-fardo-a-fardo"
+              },
+              {
+                "text": "Walk to the far end of the floor and take the stairs down to the lift. If the lift stops, mash X or A to force the doors open. One floor is dark, so a police gun with a flashlight helps.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Go down the stairs and the lift"
+              },
+              {
+                "text": "Raymond shows up and tells you which way to go. Leave through a window. Control switches to Lucia, who runs for a vehicle.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Follow Raymond out through the window"
+              },
+              {
+                "text": "Drive back and stop under the window. Wait for Jason to get in, then flee. One guide says leaving him behind can hurt their relationship.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Pick Jason up under the window"
+              },
+              {
+                "text": "A police helicopter is looking for you. Break its line of sight and steer clear of roadblocks. Swapping vehicles can help.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Lose the police helicopter",
+                "sourceId": "theclick-bricked-up"
+              },
+              {
                 "text": "Get there to end the mission.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Finish at the Jack of Hearts"
+              },
+              {
+                "text": "Vandal says the story pauses here. Rob a few stores while you wait; the game lists which ones you have already hit. Mia's call then opens South Leonida Real Estate.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Next: wait for Mia's call",
+                "sourceId": "vandal-fardo-a-fardo"
               }
             ],
             "unlockedBy": [
@@ -3518,17 +4016,23 @@
             ],
             "unlocks": [],
             "rewards": [
-              "$3,500, but only if you take the red bag"
+              "$3,500, but only if you take the red bag",
+              "Some money from the floor safe, if you open it (amount not given)"
             ],
             "evidence": {
               "sources": [
                 "game8-bricked-up",
                 "egamers-bricked-up",
                 "theclick-bricked-up",
-                "metaforge-ch3-missables"
+                "metaforge-ch3-missables",
+                "vandal-fardo-a-fardo",
+                "eliteguias-historia"
               ],
               "agreement": 3,
-              "conflicts": []
+              "conflicts": [
+                "Vandal and another guide say this starts after Hidden Charges (EliteGuías also lists it after Hidden Charges); our mission list unlocks it after Boobie Time.",
+                "What follows differs: Vandal says Mia's call opens South Leonida Real Estate; another guide says Raul's call leads to The Cartel Heist."
+              ]
             }
           },
           "missable": {
@@ -3962,39 +4466,89 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Lucia only — Raul texts from a blocked number",
-                "text": "About a day after Meet the Heders. Switch to Lucia, because only she can start it, and head for the marker in Salton.",
+                "text": "About a day after Meet the Heders. Switch to Lucia, because only she can start it, and head for the marker in Salton. In the Story list it shows as Steal the Car for Raul.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Lucia only — Raul texts from a blocked number",
+                "sourceId": "theclick-car-service"
               },
               {
-                "heading": "Open the trunk of the car nearby first",
                 "text": "There are flash grenades and a silenced pistol in it. The silencer is the reason to bother: you can drop a guard without the whole yard hearing it.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Open the trunk of the car nearby first"
               },
               {
-                "heading": "Climb the white van on the north side",
+                "text": "A dog may stand near a gate guard. Hurting a dog that is not attacking you counts heavily against your Criminal Profile.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Leave the dogs alone",
+                "sourceId": "games-gg-car-service"
+              },
+              {
                 "text": "Get onto the van, then onto the metal roof that runs round the edge of the yard.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Climb the white van on the north side"
               },
               {
-                "heading": "Take only the Schafter V12",
+                "text": "Vandal gives another way in. Climb the southwest corner, using the trash container to reach a small roof.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Or climb in at the southwest corner",
+                "sourceId": "vandal-servicio-de-vehiculos"
+              },
+              {
+                "text": "Vandal counts five guards. Three are on the right: two with their backs turned and one moving behind a van. Two are on the left by the gate: one sitting and one on patrol. It says staying hidden is almost impossible without help. Its plan is the silenced pistol and enough Concentration to drop the three on the right, then the two on the left. Shooting brings more gang members to the gates.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Spot the guards from the roof",
+                "sourceId": "vandal-servicio-de-vehiculos"
+              },
+              {
                 "text": "It is in the central covered section. The job is one car, not clearing the yard, so do not get drawn into a fight you can walk past.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Take only the Schafter V12"
               },
               {
-                "heading": "Deliver to Leonida Auto World in Balsero",
-                "text": "Drive off before the police arrive, and lose them if they spot you. Randy gives Lucia his number, which is what opens his jobs later.",
+                "text": "Drop down near the seated guard and take him out quietly. Press the button on the gatepost. An open gate gives you time to get away before the guards chase you. If several cars look alike, scan the target with WAiNK first.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Open the gate before you get in",
+                "sourceId": "games-gg-car-service"
+              },
+              {
+                "text": "One guide says destroying the car fails the mission. Leave right away: the longer you stay, the more police arrive. Do not stop nearby to fight officers.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Do not wreck the Schafter",
+                "sourceId": "theclick-car-service"
+              },
+              {
+                "text": "Drive off before the police arrive, and lose them if they spot you. Leonida Auto World is in the far northwest of Vice City. Drive into its parking lot, because stopping on the road outside does not count. Randy gives Lucia his number, which is what opens his jobs later.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Deliver to Leonida Auto World in Balsero",
+                "sourceId": "theclick-car-service"
+              },
+              {
+                "text": "You do not keep the Schafter, because it goes to Randy. He becomes a buyer for cars with Standard Trackers, and his list of wanted cars opens later in Chapter 3. Raul's next contacts lead to First Impressions and Crosstown Traffic, and Dre'Quan invites you to Top Billing.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "games-gg-car-service"
               }
             ],
             "unlockedBy": [
@@ -4006,13 +4560,15 @@
             ],
             "rewards": [
               "$3,000",
-              "Randy's number"
+              "Randy's number",
+              "Wanted areas in Port Gellhorn and Key Lento are cleared"
             ],
             "evidence": {
               "sources": [
                 "sportskeeda-car-service",
                 "theclick-car-service",
-                "games-gg-car-service"
+                "games-gg-car-service",
+                "vandal-servicio-de-vehiculos"
               ],
               "agreement": 3,
               "conflicts": [
@@ -4046,39 +4602,89 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Find Dre'Quan backstage",
+                "text": "This story mission opens after Car Service, when Dre'Quan invites you to the club. You can start it as Jason or Lucia. Both of them take part.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Before you start: either character works",
+                "sourceId": "vgc-top-billing"
+              },
+              {
                 "text": "Go to the Jack of Hearts in Crosstown and take the hallway to the right of the stairs.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Find Dre'Quan backstage"
               },
               {
-                "heading": "Following Roxy is scripted — a train stops you",
+                "text": "After the scene you control Lucia. Talk to the host at the club's front entrance. You learn that the Real Dimez were thrown out. Then go out to the parking lot, where Roxy and Bae are arguing.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Talk to the host at the front entrance",
+                "sourceId": "vgc-top-billing"
+              },
+              {
                 "text": "After the cutscene you play as Lucia and go after Roxy. A train blocks the route no matter how well you drive, so do not restart thinking you were too slow.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Following Roxy is scripted — a train stops you"
               },
               {
+                "text": "Dre'Quan suggests a stop at Peewees. Order food for everyone at the counter. Ordering fries for Dre'Quan is optional and changes little.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Stop at Peewees and order food",
+                "sourceId": "vgc-top-billing"
+              },
+              {
+                "text": "Most of this trip is story scenes with no instructions. Drive Bae-Luxe's car to the party house. One guide places the house near Vice City International Airport.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Drive to the house party",
+                "sourceId": "vgc-top-billing"
+              },
+              {
+                "text": "Lucia goes into the party alone. Jacki, in a red top, leans on the bathroom door in the northeast corner and blocks the way. Do not try to push past her. Cross to the kitchen on the other side of the house. Open the door where her dog is scratching. Jacki leaves to deal with the dog, and the way is clear. Vandal puts that door in the southwest corner.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
                 "heading": "Let the dog out to move Jacki",
-                "text": "At the house party, Jacki is in your way. Open the kitchen and let the dog out; she leaves her post to deal with it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
+                "sourceId": "vgc-top-billing"
               },
               {
+                "text": "Go into the room. Roxy is inside, talking to Kaamal. Wait until he stands up. Then knock him out with a melee attack.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
                 "heading": "Knock out Kaamal",
-                "text": "He is dealt with at the party by hand.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
+                "sourceId": "vgc-top-billing"
               },
               {
-                "heading": "Cut the power as Jason",
+                "text": "One guide says talking to Roxy gets you nowhere. Cutting the power is what brings her out with everyone else.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Talking Roxy out will not work",
+                "sourceId": "outputlag-ch3"
+              },
+              {
                 "text": "Switch to Jason, open the green power box on the pavement and flip the switch on its left side. Then switch back to Lucia and follow Roxy out of the house.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Cut the power as Jason"
+              },
+              {
+                "text": "The mission ends soon after Lucia takes Roxy out to the street. Guides list no cash reward for it. Vandal sends you on to Crosstown Traffic next. Another guide sends you to First Impressions.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Walk Roxy out to the street",
+                "sourceId": "vandal-artista-principal"
               }
             ],
             "unlockedBy": [
@@ -4091,11 +4697,14 @@
                 "vgc-top-billing",
                 "theclick-top-billing",
                 "outputlag-ch3",
-                "finalboss-ch3"
+                "finalboss-ch3",
+                "vandal-artista-principal"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides place the house party differently, one of them near VCIA in Salton. Kaamal's name is also spelled two ways."
+                "Guides place the house party differently, one of them near VCIA in Salton. Kaamal's name is also spelled two ways.",
+                "Vandal plays this after First Impressions and goes to Crosstown Traffic next; another guide has First Impressions straight after this mission.",
+                "Guides describe the power switch differently: a green electrical box on the street corner, or a transformer on the street (Vandal)."
               ]
             }
           },
@@ -4125,32 +4734,80 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Bring both characters to Waxman Island",
                 "text": "Unlocks after Car Service, and Raul needs Jason and Lucia both at the marker.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Bring both characters to Waxman Island"
               },
               {
-                "heading": "The garage code is 2404",
+                "text": "The marker is on Waxman Island, on the east side of Vice-Dale County. You can walk or order a RydeMe. Vandal suggests the RydeMe, because you pick up a car at the marker.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Take a RydeMe to the marker",
+                "sourceId": "vandal-primeras-impresiones"
+              },
+              {
                 "text": "Published by more than one guide, so you do not need to look for it.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "The garage code is 2404"
               },
               {
-                "heading": "Lucia drives, then Jason shoots",
+                "text": "Type the code into the wall panel to open the shutter. Lucia drives the car, a Schafter according to Vandal. Head for the marker on the south side of Ocean Beach. After a scene, Raul joins you and hands you a weapon.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Open the shutter and drive to Ocean Beach",
+                "sourceId": "egamers-first-impressions"
+              },
+              {
                 "text": "Lucia takes the wheel first. Control passes to Jason to fight off police while she keeps driving, then a second chase follows.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Lucia drives, then Jason shoots"
               },
               {
-                "heading": "Drop off in Bayside",
+                "text": "As Jason, shoot the tyres and engines of the police cars. That stops them without hurting the officers. One guide says this helps you keep a \"Professional\" or \"Hardened\" rating. Shooting the drivers crashes the cars, but doing it often can earn a \"Violent\" rating. Watch Jason's health and heal when you need to.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Hold off the police: aim for the tyres",
+                "sourceId": "egamers-first-impressions"
+              },
+              {
+                "text": "Control goes back to Lucia. Reverse up to the street and keep driving. Head for the Rialto Islands while Jason and Raul shoot. Dodge the police cars. Hit the partly raised bridge like a ramp to lose the police. Then drive to the parking lot marked on the map.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Second chase: reverse out and use the bridge",
+                "sourceId": "egamers-first-impressions"
+              },
+              {
+                "text": "Park in the marked garage. One guide names it the Redwood Suites parking garage. Take a molotov from the trunk and set the car on fire, so no prints are left. Get out fast and climb into the van nearby.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Burn the car and switch to the van",
+                "sourceId": "vandal-primeras-impresiones"
+              },
+              {
                 "text": "The route ends with a drop in Bayside. There is no mission replay, so if you want to retry this one, the save has to exist before you start.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drop off in Bayside"
+              },
+              {
+                "text": "Raul walks off when you reach the drop, and the mission ends. One guide puts the drop in an alley next to Dynamix Gym. Vandal sends you to Top Billing next. One guide says you need this mission and Boobie Time before Caught Slipping.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Raul walks off and the mission ends",
+                "sourceId": "egamers-first-impressions"
               }
             ],
             "unlockedBy": [
@@ -4165,11 +4822,13 @@
                 "egamers-first-impressions",
                 "theclick-first-impressions",
                 "finalboss-ch3",
-                "outputlag-ch3"
+                "outputlag-ch3",
+                "vandal-primeras-impresiones"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides order this differently against Top Billing and Crosstown Traffic. No choices and nothing missable is reported in it."
+                "Guides order this differently against Top Billing and Crosstown Traffic. No choices and nothing missable is reported in it.",
+                "Vandal sends you to Top Billing after this mission; another guide has Raul offer Crosstown Traffic next."
               ]
             }
           },
@@ -4201,32 +4860,66 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "It triggers when you next try to go home",
-                "text": "Finish Boobie Time and First Impressions, then walk up to the Bayside apartment. It starts on its own.",
+                "text": "Walk up to the Bayside apartment. A neighbour says you have visitors, and the mission starts. If nobody says anything, do other activities and come back later. Guides disagree on which missions you must finish first.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "It triggers when you next try to go home",
+                "sourceId": "vandal-pillados"
               },
               {
-                "heading": "One thief each",
+                "text": "Go up as Jason. A neighbour on the stairs warns you that shady people may be inside. Get through the jammed door. Two men are going through your things, and they run.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Get through the jammed door",
+                "sourceId": "outputlag-caught-slipping"
+              },
+              {
                 "text": "Jason chases one and Lucia the other, and each chase ends with a bag to search.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "One thief each"
               },
               {
-                "heading": "Drive south to Big House Storage",
-                "text": "Follow Jason inside and take the lift up to the unit he has bought. One guide puts the hard drive in locker A726 on floor 7.",
+                "text": "Draw your weapon and use Focus (L3 + R3) to aim at the thief's legs. A shot to the knee ends the chase early. Jason's thief runs through the building site next door. Lucia does the same in her chase.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Catch the thief: aim at the legs",
+                "sourceId": "powerpyx-caught-slipping"
+              },
+              {
+                "text": "The search only appears after you catch the thief. Check each bag quickly. The thieves took shoes and underwear, not your valuables. The hard drive and the statue are still in the apartment.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Search the thief's bag",
+                "sourceId": "outputlag-caught-slipping"
               },
               {
-                "heading": "No pay, no choices",
+                "text": "Drive south to Big House Storage, a big yellow building you can see from the highway. Park and go in through the front office. Follow Jason to the lift by the front desk. One guide says the locker is A726 on the seventh floor. Store the hard drive and the statue there. Each of you gets a key.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Drive south to Big House Storage",
+                "sourceId": "outputlag-caught-slipping"
+              },
+              {
+                "text": "Go back to the apartment. The door is fixed, and the mission ends. Two guides send you to Sinfrontera National Bank next. One guide says the hard drive stays in the locker until Lawyer Up in Chapter 4.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Head home to finish",
+                "sourceId": "outputlag-caught-slipping"
+              },
+              {
                 "text": "There is no cash reward and nothing in it can be missed.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "No pay, no choices"
               }
             ],
             "unlockedBy": [
@@ -4239,11 +4932,13 @@
               "sources": [
                 "powerpyx-caught-slipping",
                 "outputlag-caught-slipping",
-                "magicgameworld-caught-slipping"
+                "magicgameworld-caught-slipping",
+                "vandal-pillados"
               ],
               "agreement": 3,
               "conflicts": [
-                "Where this sits in the chapter varies a lot between guides — before Crosstown Traffic in one, after Security Expert in another. The locker number comes from a single guide."
+                "Where this sits in the chapter varies a lot between guides — before Crosstown Traffic in one, after Security Expert in another. The locker number comes from a single guide.",
+                "Guides disagree on what must come first: one says Boobie Time and First Impressions, Vandal says Ride or Die and Credit Check, and another says Crosstown Traffic and Credit Check."
               ]
             }
           },
@@ -4274,39 +4969,103 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Start at Casa de Empeño",
                 "text": "The jobs open after Boobie Time. You can take the three stores in any order, but start here, because taking its chain back to Yasmani is what gets you the Snap Gun for the other two.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Start at Casa de Empeño"
               },
               {
-                "heading": "All three safe codes",
+                "text": "You can do the jobs as Jason, as Lucia or with both. Vandal suggests going to Casa de Empeño at night, when fewer people are around. It also says this first store pays the least.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Pick a character and go at night",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
+              },
+              {
                 "text": "Casa de Empeño is 1680, Richardson Jewelry is 6815, and Donovan Banks & Co. is 0104. The leading zero on the Donovan code matters.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "All three safe codes"
               },
               {
-                "heading": "Kill the footage at Casa de Empeño",
+                "text": "Park right at the door. There are two clerks: one at the till and one at the back. Knock both out. Then head to the small back office where the safe is. If the alarm has not gone off, smash the counters for jewellery before the police arrive.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Casa de Empeño: knock out both clerks",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
+              },
+              {
                 "text": "There is a security box to the left of the safe. Destroying it takes out the video of you.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Kill the footage at Casa de Empeño"
               },
               {
-                "heading": "Targets to look for",
-                "text": "A buffalo skull chain at Casa de Empeño and a diamond ring at Richardson. Donovan Banks' rear door is what the Snap Gun is for.",
+                "text": "A buffalo skull chain at Casa de Empeño, a diamond ring at Richardson and an amethyst necklace at Donovan Banks & Co. Each one is in the store's safe. Donovan Banks' rear door is what the Snap Gun is for.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Targets to look for"
               },
               {
-                "heading": "ATM jobs come next",
+                "text": "Go back to Yasmani with this first piece. He gives you the Snap Gun. It opens locked doors quietly, without setting off alarms.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Take the chain to Yasmani for the Snap Gun",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
+              },
+              {
+                "text": "Go to the back alley and check nobody is in it. Open the back door with the Snap Gun and shut it behind you. Walk straight ahead and use the security panel to turn off the alarm. In the next room, destroy the recording first. Then open the safe with 6815. After that you can force the shop door, draw your weapon and rob the whole store.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Richardson Jewelry: turn off the alarm, then the safe",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
+              },
+              {
+                "text": "Vandal warns that the police get called once you leave Richardson. Change your outfit before you go to sell. You can also order a RydeMe at the door to take the loot to Yasmani without driving.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Change clothes before you sell",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
+              },
+              {
+                "text": "Use Focus before you reach the back door, because someone may be behind it. Go in with your weapon out. The first room has a civilian: threaten them so they stay still. The second room has a guard: shoot him in the knee before he reacts. Open the safe and take the necklace. The office across from the safe is where you destroy the recordings and turn off the alarm. Then rob freely and leave by the same back door.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Donovan Banks & Co.: deal with the civilian and the guard",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
+              },
+              {
+                "text": "Display-case jewellery alone does not complete a job. You need the named piece from each safe. Hand it to Yasmani himself: keeping it or selling it elsewhere does not count.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Hand Yasmani the three exact pieces",
+                "sourceId": "theclick-yasmani"
+              },
+              {
                 "text": "Finishing these opens Yasmani's ATM jobs. A tow truck does the work, or fit a winch to a pickup at a mod shop.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "ATM jobs come next"
+              },
+              {
+                "text": "Vandal says the story then moves on to meeting Evelyn in Dubious Provenance. If she does not show up, pass some time with another activity.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next in the story",
+                "sourceId": "vandal-trabajos-de-joyerias-de-yasmani"
               }
             ],
             "unlockedBy": [
@@ -4315,18 +5074,22 @@
             "unlocks": [],
             "rewards": [
               "The Snap Gun",
-              "Payouts reported from $6,300 up to $20,000 across the three jobs"
+              "Payouts reported from $6,300 up to $20,000 across the three jobs",
+              "$20,000 in total for the three requested pieces, plus extra for any other jewellery you take (according to two guides)"
             ],
             "evidence": {
               "sources": [
                 "magicgameworld-yasmani",
                 "theclick-yasmani",
                 "gtabase-yasmani",
-                "sportskeeda-yasmani"
+                "sportskeeda-yasmani",
+                "vandal-trabajos-de-joyerias-de-yasmani"
               ],
               "agreement": 3,
               "conflicts": [
-                "Payout figures do not reconcile between guides. GTABase files this under strangers rather than story missions, while our chapter list has it as one."
+                "Payout figures do not reconcile between guides. GTABase files this under strangers rather than story missions, while our chapter list has it as one.",
+                "Vandal gives no safe code for Donovan Banks & Co. and just says to open the safe; two other guides give 0104.",
+                "Vandal says Evelyn and Dubious Provenance come next; our mission list has Meet Karim next."
               ]
             }
           },
@@ -4427,39 +5190,104 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Either marker works",
+                "text": "Vandal says this opens a while after Top Billing and First Impressions. Raul calls you, and Jason and Lucia split up.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Wait for Raul's call",
+                "sourceId": "vandal-trafico-en-crosstown"
+              },
+              {
                 "text": "The map may show Meet Raul or Meet Karim. They lead to the same mission. Lucia's route goes to the Courtyard Bar in Stockyard.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Either marker works"
               },
               {
-                "heading": "You are meant to miss the train",
+                "text": "Jason's marker leads to the boatyard in La Perle, where Karim waits. Vandal says Jason's marker is often locked, so you will likely start as Lucia. When one character's part ends, the other's starts on its own.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Jason's marker is often locked",
+                "sourceId": "vandal-trafico-en-crosstown"
+              },
+              {
+                "text": "As Jason, ride the motorbike along the river. Stay on the dirt paths and keep the boats in sight. You cannot attack them yet. Losing the boats or crashing the bike into the water fails the mission.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Follow the boats on the motorbike",
+                "sourceId": "vgc-crosstown-traffic"
+              },
+              {
                 "text": "Lucia misses it and has to reach the next station on foot. Cut under the tracks as marked on the minimap until you reach the stairs, then board the rear car.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "You are meant to miss the train"
               },
               {
-                "heading": "Force the phone call",
-                "text": "Put the gang member on the floor and make him call, which hands Jason control of the boats. Two options appear here.",
+                "text": "A car or one of the e-scooters nearby gets you to the next station faster. Move quickly. If you fall too far behind the gang, the mission can fail.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Catch the train faster",
+                "sourceId": "vgc-crosstown-traffic"
+              },
+              {
+                "text": "Go to the front carriage and intimidate the Guardia Brothers member until he is on the floor. Take his phone and make him call the boat couriers. Two dialogue options appear, and either one works. The call lets Jason move in on the boats.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Force the phone call",
+                "sourceId": "vgc-crosstown-traffic"
               },
               {
-                "heading": "Emergency stop at the back of the carriage",
+                "text": "As Jason, beat the two armed men on the dock and get back on the motorbike. Follow the directions you are given, including a right turn at the bridge. Reach the ramp; the jump onto a boat is scripted. Defeat the crew, then jump across to the boat with the shipment.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Clear the dock and jump onto the boat",
+                "sourceId": "vgc-crosstown-traffic"
+              },
+              {
                 "text": "Clear the enemies in the carriage, then use the emergency stop at the rear.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Emergency stop at the back of the carriage"
               },
               {
-                "heading": "Jason drives the boat, Lucia defends it",
                 "text": "Lucia gets onto the boat and Jason takes the wheel. It ends when Karim blocks the river behind you.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Jason drives the boat, Lucia defends it"
+              },
+              {
+                "text": "Before the fight, check the boat's rear seats. There is an assault rifle and body armour. Ammo is unlimited, but you reload every 30 rounds.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Take the rifle and armour on the boat",
+                "sourceId": "vgc-crosstown-traffic"
+              },
+              {
+                "text": "Speedboats and jet skis come first. Shoot their drivers so they crash. It is faster than shooting the vehicles. When the helicopter shows up, shoot the pilot through the front windscreen straight away. Vandal warns that letting it keep chasing you is a bad idea.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Escape: shoot the drivers and the helicopter pilot",
+                "sourceId": "vgc-crosstown-traffic"
+              },
+              {
+                "text": "Once you are safe, wait a little. Raul sends a message that starts Credit Check.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Wait for Raul's message: Credit Check",
+                "sourceId": "vandal-trafico-en-crosstown"
               }
             ],
             "unlockedBy": [
@@ -4477,11 +5305,14 @@
                 "vgc-crosstown-traffic",
                 "rarethief-crosstown-traffic",
                 "magicgameworld-crosstown-traffic",
-                "powerpyx-here-kitty-kitty"
+                "powerpyx-here-kitty-kitty",
+                "vandal-trafico-en-crosstown",
+                "eliteguias-historia"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides differ on which emergency stop control to use and on what happens at the bridge. The mission shows on the map as Meet Raul or Meet Karim, and both markers start the same job."
+                "Guides differ on which emergency stop control to use and on what happens at the bridge. The mission shows on the map as Meet Raul or Meet Karim, and both markers start the same job.",
+                "Vandal says Raul gives the directions during the motorbike chase to the boat; another guide says Karim does."
               ]
             }
           },
@@ -4596,25 +5427,65 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "This is the scouting trip, not the robbery",
                 "text": "No payout and no fight. Jason and Lucia case the Tequesta branch of Sinfrontera National Bank.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "This is the scouting trip, not the robbery"
               },
               {
-                "heading": "Four things to check",
+                "text": "Raul gets in touch after Credit Check, so you may need to wait. Vandal says it opens a couple of days later. You can start it with either character.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Wait for Raul's message after Credit Check",
+                "sourceId": "theclick-sinfrontera"
+              },
+              {
+                "text": "Go to the marked bank in Tequesta. Walk up the main steps and in through the front entrance. Raul is already inside and talks to you over the earpiece. Act natural and keep your weapon away.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Walk in through the front entrance",
+                "sourceId": "theclick-sinfrontera"
+              },
+              {
+                "text": "Inside, follow Jason to the table near the main banking area. Interact with it to lean on it. Then press both sticks to turn on Focus. Hold R1 or RB on each target to study it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Lean on the table and turn on Focus",
+                "sourceId": "theclick-sinfrontera"
+              },
+              {
                 "text": "The cameras above the counter, the man in the pink suit, the two guards by the lift, and the security panel between the lifts. Clear all four before moving on.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Four things to check"
               },
               {
-                "heading": "Meet Raul and Andrea upstairs",
+                "text": "Targets with a pink dot are the ones the mission needs. Hold the button until the characters comment on each one. If the objective does not update, study all four again. Vandal says the targets are marked in colours: guards in blue, the camera in red, the panel in yellow. Raul ends this part by saying that is enough.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "If the objective does not update",
+                "sourceId": "theclick-sinfrontera"
+              },
+              {
+                "text": "After the checks, Raul calls you upstairs. Follow the new marker to him. Interact with the chair to sit down.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Go upstairs and take a seat",
+                "sourceId": "theclick-sinfrontera"
+              },
+              {
                 "text": "That ends it, and Security Expert starts straight afterwards.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Meet Raul and Andrea upstairs"
               }
             ],
             "unlockedBy": [
@@ -4628,11 +5499,15 @@
               "sources": [
                 "outputlag-sinfrontera",
                 "theclick-sinfrontera",
-                "games-gg-sinfrontera"
+                "games-gg-sinfrontera",
+                "vandal-sinfrontera-national-bank"
               ],
               "agreement": 3,
               "conflicts": [
-                "One guide says you play it as Lucia; others have both characters in the branch."
+                "One guide says you play it as Lucia; others have both characters in the branch.",
+                "Guides place the camera differently: above the counter, or on the ceiling behind you near the entrance (Vandal).",
+                "Guides describe the man to check differently: a man in a pink suit behind Jason, or a plainclothes agent moving between the lifts and Jason's back (Vandal).",
+                "One guide says Andrea is at the upstairs meeting; another says Andrea is not in this mission."
               ]
             }
           },
@@ -4662,39 +5537,87 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "It starts on its own",
                 "text": "Sinfrontera National Bank rolls straight into this. Raul wants Nicole Park, who has been skimming from La Polilla Negra — which is why she has guards.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "It starts on its own"
               },
               {
-                "heading": "Roll past the house slowly first",
+                "text": "Vandal says you play as Lucia, with Jason beside you. Other guides say either character can start it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Lucia goes in with Jason",
+                "sourceId": "vandal-especialista-en-seguridad"
+              },
+              {
                 "text": "Drive past the marked house in Waning Sands at low speed while Jason talks you through it, then park nearby.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Roll past the house slowly first"
               },
               {
-                "heading": "Follow a guard in through the back",
+                "text": "The stealth here is mostly following. Copy what Jason does and stay behind him the whole time. Vandal says being spotted fails the mission. Rushing ahead is what gets you seen.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Stay right behind Jason",
+                "sourceId": "vandal-especialista-en-seguridad"
+              },
+              {
                 "text": "Wait for one to come out of the back door and slip in behind him while he is looking the other way. This is a quiet mission until it is not.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Follow a guard in through the back"
               },
               {
-                "heading": "Northeast bedroom",
+                "text": "Vandal mentions a valuable clock on a dresser. It is behind the back door on the left, inside the house.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "A valuable clock on a dresser",
+                "sourceId": "vandal-especialista-en-seguridad"
+              },
+              {
                 "text": "Go down the hallway toward the bedrooms and open the closed door in the northeast corner. A scene plays and Nicole ends up unconscious; pick her up off the floor.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Northeast bedroom"
               },
               {
-                "heading": "Boot her and leave quickly",
+                "text": "Follow Jason out the back door and along the side of the house to the front. Stay directly behind him so the guards do not see you. Vandal says you are safe once you reach the neighbour's car outside. Walk behind it to reach your own car.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Carry Nicole out behind Jason",
+                "sourceId": "powerpyx-security-expert"
+              },
+              {
                 "text": "Put her in the trunk and get out before the guards react, then drive to the planning room in Stockyard.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Boot her and leave quickly"
+              },
+              {
+                "text": "Arriving completes the mission. Guides list no reward for it. Vandal says that after a couple of phone calls, at least two main missions open up.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "vandal-especialista-en-seguridad"
+              },
+              {
+                "text": "Yasmani may call with a tip about three ATMs full of cash. You have 24 in-game hours before the job is gone. Use Yasmani's Rancher, parked behind his shop. Reverse into an ATM until it hooks on. Drive off to rip it out, then keep ramming things until the cash comes loose. Explosives do not work. The cash is marked, so take it to Yasmani before you can use it. Vandal gives about $1,000 to $1,500 per full ATM. It does not recommend the job because of the police risk.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Optional: Yasmani's ATM jobs (24 in-game hours)",
+                "sourceId": "vandal-especialista-en-seguridad"
               }
             ],
             "unlockedBy": [
@@ -4708,11 +5631,15 @@
               "sources": [
                 "powerpyx-security-expert",
                 "egamers-security-expert",
-                "games-gg-security-expert"
+                "games-gg-security-expert",
+                "vandal-especialista-en-seguridad"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides give opposite directions through the neighbourhood, one south and one north. Follow the marker and Jason's directions rather than either."
+                "Guides give opposite directions through the neighbourhood, one south and one north. Follow the marker and Jason's directions rather than either.",
+                "Guides disagree on the way in: Vandal says to follow Jason across the garden and in through the house door; others say to wait for a guard to leave by the back door and slip in behind him.",
+                "Vandal describes Nicole's room as the closed door opposite the one you came in by; other guides call it the closed bedroom in the northeast corner.",
+                "Vandal calls the drop-off Karim's hideout; other guides call it the planning room in Stockyard."
               ]
             }
           },
@@ -4941,39 +5868,102 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Lucia goes alone to Sloppy Molly's",
                 "text": "In Watson Bay. Only Lucia can start it.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Lucia goes alone to Sloppy Molly's"
               },
               {
-                "heading": "Clear the warehouse across the street",
+                "text": "Her marker is in the west of Mariana County. It is a long drive. Vandal suggests a RydeMe and fast travel instead.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Meet Andrea",
+                "sourceId": "vandal-el-eslabon-perdido"
+              },
+              {
+                "text": "Cross the street with her to the warehouse. Wait for her text, then check in with her at the north door, by the bouncer. Follow her to the back to meet Monty and go into the back room when told.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Follow Andrea into the warehouse",
+                "sourceId": "powerpyx-missing-link"
+              },
+              {
+                "text": "You pose for Monty's social media. Move the left stick left or right to change pose. Press R2 or RT to take each photo. Then knock Monty out with melee.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Take Monty's photos",
+                "sourceId": "powerpyx-missing-link"
+              },
+              {
+                "text": "Outside the room, pick up the shotgun and take down the guard. Then go back in and pick Monty's 1922 up off the floor before anything else. Vandal says it is a weapon variant and stays yours even if you drop it. More weapons sit on the photo chair.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Grab Monty's 1922 first",
+                "sourceId": "vandal-el-eslabon-perdido"
+              },
+              {
                 "text": "Follow Andrea in and fight through. When everyone inside is down, the two of them put Monty in a car automatically.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Clear the warehouse across the street"
               },
               {
-                "heading": "Drive Monty to Vice City",
+                "text": "Vandal warns that the yard past the storeroom next to Monty's office is full of enemies. You can hold the storeroom and shoot from the door, but the angle is poor. Once the area is secure, skip the rest and get in the car.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Watch the yard outside the storeroom",
+                "sourceId": "vandal-el-eslabon-perdido"
+              },
+              {
+                "text": "Gang members chase you as you drive off. You can shake them as you leave Hamlet. About halfway, the game switches you to Jason.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Lose the gang on the way out",
+                "sourceId": "powerpyx-missing-link"
+              },
+              {
                 "text": "Head for the marker, then switch to Jason.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Drive Monty to Vice City"
               },
               {
-                "heading": "Walk him to the backyard at gunpoint",
                 "text": "Meet Lucia and Andrea at the front, pull Monty out of the trunk and march him round the back.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Walk him to the backyard at gunpoint"
               },
               {
-                "heading": "Do not kill him — get every answer first",
+                "text": "Knock Monty down when you are told to. Then get in the machine and swing him out over the water. Lower him very slowly so he talks, and lift him back up each time he is about to answer. Do not drop him all the way into the water, or he dies.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Raise and lower him slowly"
+              },
+              {
                 "text": "Jason interrogates him over a pool with alligators in it. Putting him back on land and dropping him in both complete the mission, but the Professional bonus is for getting every answer without killing him.",
                 "spoiler": true,
                 "optional": false,
-                "choice": "Put Monty back on land, or drop him in the pool"
+                "choice": "Put Monty back on land, or drop him in the pool",
+                "heading": "Do not kill him — get every answer first"
+              },
+              {
+                "text": "Vandal says Karim's message starts Hidden Charges. While you wait, it suggests robbing a couple of jewellery stores for money.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Next: wait for Karim's message",
+                "sourceId": "vandal-el-eslabon-perdido"
               }
             ],
             "unlockedBy": [
@@ -4989,11 +5979,14 @@
                 "game8-missing-link",
                 "rarethief-missing-link",
                 "powerpyx-missing-link",
-                "egamers-safe-word"
+                "egamers-safe-word",
+                "vandal-el-eslabon-perdido"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides unlock this after Company Property or after Safe Word. The pistol's year is given as 1922 in most and 1992 in one."
+                "Guides unlock this after Company Property or after Safe Word. The pistol's year is given as 1922 in most and 1992 in one.",
+                "Vandal describes an excavator and a final choice of water or cement (saying cement has no consequences); another guide describes a loader over a pool with an alligator and a choice of land or the pool.",
+                "Vandal says Karim's message after this mission starts Hidden Charges; another guide links Cooties as the next mission."
               ]
             }
           },
@@ -5108,32 +6101,91 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Jason alone — Lucia stays out of it",
                 "text": "About a day after Credit Check, Dre'Quan texts. Go to the Jack of Hearts in Crosstown as Jason.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Jason alone — Lucia stays out of it"
               },
               {
-                "heading": "Get the sneakers free with a basketball",
-                "text": "The shoes cost $1,580 from a man upstairs and haggling does not work. There is a basketball stand outside: hit him with a ball and he drops the bag, which saves you the money.",
+                "text": "Sit on the ledge outside the club until Dre'Quan comes out. Then go with him to the Eris store on the Downtown waterfront.",
                 "spoiler": false,
                 "optional": false,
-                "choice": "Pay $1,580, or knock the bag out of his hands"
+                "choice": null,
+                "heading": "Wait outside for Dre'Quan",
+                "sourceId": "games-gg-ride-or-die"
               },
               {
+                "text": "The shoes are sold out. Follow Dre'Quan until he stops to talk to the DJ. The reseller is the man with a bag on the DJ's right.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Find a pair of DWNPLY sneakers",
+                "sourceId": "vandal-correr-o-morir"
+              },
+              {
+                "text": "He wants $1,580. Two guides say haggling fails and he walks off. Follow him outside. Grab a basketball from the stand on the right and throw it at him. He drops the bag, and the shoes are free. Vandal warns that this may start a fight.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "Pay $1,580, or knock the bag out of his hands",
+                "heading": "Get the sneakers free with a basketball",
+                "sourceId": "games-gg-ride-or-die"
+              },
+              {
+                "text": "Follow Dre'Quan to the VIP lounge. At the bouncer, choose \"Show Shoes\" to get in free. Only Jason goes up. Follow the route to DWNPLY's group by the bar.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Show the shoes to get into the VIP lounge",
+                "sourceId": "theclick-ride-or-die"
+              },
+              {
+                "text": "Hand over the sneakers for an autograph. While he signs, hold Triangle or Y to reach for his keys. He stops to ask who the shoes are for. Answer, then hold the button again to take the keys. Vandal says to answer that they are for your nephew. It also says reaching too early gets you interrupted every time.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
                 "heading": "Take the keys while he signs",
-                "text": "Hand the sneakers over for an autograph in the Eris store's VIP lounge, and lift his car keys while he is signing.",
-                "spoiler": true,
-                "optional": false,
-                "choice": null
+                "sourceId": "theclick-ride-or-die"
               },
               {
-                "heading": "Find the car by its horn",
-                "text": "Use the horn to locate it, then drive to the Stockyard Speedshop. Cash City gang members and DWNPLY's bodyguard chase you the whole way.",
+                "text": "Run with Dre'Quan to the lift and go down to the parking lot. Security comes after you.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Run down to the parking lot",
+                "sourceId": "outputlag-ride-or-die"
+              },
+              {
+                "text": "Use the horn prompt and follow the sound. The car is a hot pink convertible in a lit VIP space on the east side of the lot. Vandal names the space VIP 02. Get in and wait for Dre'Quan. Leave before the goons arrive, or you will have to deal with them first.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Find the car by its horn",
+                "sourceId": "theclick-ride-or-die"
+              },
+              {
+                "text": "A gang member jumps onto the bonnet as you leave. Swerve left and right to throw him off. DWNPLY's bodyguard and the Cash City gang may follow you. Stay on wide roads and get out of the red area on the map. Then drive to the Stockyard Speedshop on Northeast 16th Street, not the nearest workshop.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Shake them off and drive to Stockyard",
+                "sourceId": "games-gg-ride-or-die"
+              },
+              {
+                "text": "Guides list no cash for this mission. One guide says Cooties follows, usually after a couple of in-game days. Another says that after Cooties, DWNPLY's car can turn up in free roam near a Pay 'n' Spray. You can register it there to keep it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "theclick-ride-or-die"
+              },
+              {
+                "text": "Vandal says this is a good moment for two side missions from this chapter: Spin On This for Tyrone, and one for Papa AudaCity. Papa AudaCity's missions can be missed. Vandal says that if you do them now, you finish them before the point of no return.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Papa AudaCity's missions can be missed",
+                "sourceId": "vandal-correr-o-morir"
               }
             ],
             "unlockedBy": [
@@ -5149,11 +6201,16 @@
               "sources": [
                 "outputlag-ride-or-die",
                 "theclick-ride-or-die",
-                "games-gg-ride-or-die"
+                "games-gg-ride-or-die",
+                "vandal-correr-o-morir",
+                "eliteguias-historia"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides place this between Security Expert and Company Property or straight after Credit Check."
+                "Guides place this between Security Expert and Company Property or straight after Credit Check.",
+                "One guide says haggling with the reseller drops the price to $1,200; two others say he refuses and walks off.",
+                "One guide calls the sneakers a mission item rather than a reward; another says it does not know whether Jason keeps them.",
+                "Vandal sends you to Caught Slipping next, after two side missions; another guide says Cooties comes next."
               ]
             }
           },
@@ -5183,32 +6240,88 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Wait a couple of days after Ride or Die",
                 "text": "Dre'Quan calls, then go to the marker in Crosstown. You play as Lucia.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Wait a couple of days after Ride or Die"
               },
               {
-                "heading": "Keep the accelerator held during the shoot",
+                "text": "Vandal says his call usually comes around the time you finish Safe Word. Keep playing the story until it arrives.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "If Dre'Quan has not called yet",
+                "sourceId": "vandal-cooties"
+              },
+              {
+                "text": "The marker is a studio in Crosstown. Dre'Quan and The Real Dimez are waiting. The video is built around the car you took from DWNPLY.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Meet Dre'Quan and the Dimez at the studio",
+                "sourceId": "vandal-cooties"
+              },
+              {
                 "text": "You drive the circuit for the music video. Hold R2 or RT so the car keeps moving and steer round the circle with the left stick.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Keep the accelerator held during the shoot"
               },
               {
-                "heading": "Pull the man off Roxy",
+                "text": "Just keep the car rolling and follow the prompts as the camera cuts between shots.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "You do not need full speed",
+                "sourceId": "theclick-cooties"
+              },
+              {
                 "text": "When the drive ends and the car stops, get out and press R2 or RT to drag him off her. A second man attacks, so fight him too.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Pull the man off Roxy"
               },
               {
-                "heading": "Drive DWNPLY's car until it dies",
-                "text": "You escape in his car under fire, and it gives out on the way. Then make it to the studio to finish.",
+                "text": "The women start wrecking the car and hand Lucia a bat. Take it and swing at the car too.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Hit DWNPLY's car with the bat",
+                "sourceId": "theclick-cooties"
+              },
+              {
+                "text": "Press X or A to shake the spray can first. Then use R2 or RT to paint the side of the car. If you skip the shake, nothing comes out. The prompts show in the bottom-right corner.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Shake the can, then spray the car",
+                "sourceId": "theclick-cooties"
+              },
+              {
+                "text": "DWNPLY and his crew turn up. Get back in his car and drive off. The red area on the minimap is the danger zone. Keep going until the chasers drop back and you are out of it. Stick to wide roads and brake before sharp corners: crashes cost time.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Escape the red zone in the car",
+                "sourceId": "theclick-cooties"
+              },
+              {
+                "text": "Guides describe the ending differently. One says the car stalls on its own, whatever you do, and leaves you stranded. Others say the objective changes to Drive to the studio: follow the GPS and leave the car there to finish.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "How the drive ends"
+              },
+              {
+                "text": "Cooties and Company Property are what open Hidden Charges. Karim calls you to the planning room. If he has not called, look for other Chapter 3 markers you still have open.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Next: wait for Karim's call",
+                "sourceId": "theclick-cooties"
               }
             ],
             "unlockedBy": [
@@ -5224,11 +6337,15 @@
               "sources": [
                 "egamers-cooties",
                 "theclick-cooties",
-                "outputlag-cooties"
+                "outputlag-cooties",
+                "vandal-cooties",
+                "eliteguias-historia"
               ],
               "agreement": 3,
               "conflicts": [
-                "PowerPyx lists no reward for this mission while others name the bat. One guide describes a spray-paint step the others do not mention."
+                "PowerPyx lists no reward for this mission while others name the bat. One guide describes a spray-paint step the others do not mention.",
+                "The end of the escape differs: one guide says the car stalls by script and leaves you stranded, two others say you drive it to the studio and the mission ends there.",
+                "Order differs: Vandal puts Cooties before The Missing Link, while EliteGuías lists The Missing Link first."
               ]
             }
           },
@@ -5258,39 +6375,104 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "One charge finishes the mission. Plant all three anyway",
                 "text": "You only need a single tower to complete this, which is exactly how people end up short at the bank. Every tower you bring down adds time during The Cartel Heist, and you have up to three charges — one fewer for each crate lost back in Company Property.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "One charge finishes the mission. Plant all three anyway"
               },
               {
-                "heading": "East tower first, it is above the van",
+                "text": "Karim calls you to Raul's hideout in Stockyard. Either Jason or Lucia can start it. After the talk, get in the van Raul is loading with explosives.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Meet Karim and Raul in the planning room",
+                "sourceId": "powerpyx-hidden-charges"
+              },
+              {
+                "text": "Karim sets a route downtown. Obey traffic rules and avoid bumps and crashes. Park the van inside the marked garage in the alley. According to Vandal, pick Ask for help when you arrive, so Jason brings Lucia in.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Drive the explosives van gently"
+              },
+              {
+                "text": "You can do the towers in any order. Using both characters is faster and raises their relationship. After the second charge, you pick who plants the last one. The other character goes back to the van.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Split the towers between both characters",
+                "sourceId": "powerpyx-hidden-charges"
+              },
+              {
+                "text": "Jason and Lucia carry one bag each. If you kept all three crates in Company Property, the third bag waits in the van for whoever is free.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Go back to the van for the third bag"
+              },
+              {
                 "text": "Any order works, but the east tower sits right over where you park. The route up is linear and leads to a walkway.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "East tower first, it is above the van"
               },
               {
-                "heading": "South tower is on the Banner Hotel & Spa roof",
+                "text": "Go in at the front of the building with the helipad. Take the lift to the roof, climb the stairs to the helipad and cross to the tower. Vandal warns not to steal the helicopter: it has an advanced tracker.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "East tower: take the lift to the helipad"
+              },
+              {
                 "text": "Switch character and they should already be near it.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "South tower is on the Banner Hotel & Spa roof"
               },
               {
-                "heading": "West tower needs a ladder",
+                "text": "Walk past the pool to the lifts and ride up to the roof. Then climb the ladder on the roof and plant the charge. Vandal says a call comes in during the lift ride: answer it.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "South tower: in past the pool, then the roof ladder"
+              },
+              {
                 "text": "It is the awkward one, further from the van. Look for a ladder around the building rather than trying to climb the face of it.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "West tower needs a ladder"
               },
               {
-                "heading": "Take the parachute off the roof",
+                "text": "It is a building under construction. Workers report trespassers to the police, so move fast. On the roof, go round the far side of the grey tower and climb the ladder to the box. Vandal's tip for a worker who will not move: put on a mask, call the lift and let him follow you in. A couple of punches stop him calling the police.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "West tower: do not let the workers report you"
+              },
+              {
                 "text": "There is a box with a parachute on the rooftop. Jumping and gliding is the cleanest way out once the charges are set.",
                 "spoiler": false,
                 "optional": true,
-                "choice": null
+                "choice": null,
+                "heading": "Take the parachute off the roof"
+              },
+              {
+                "text": "After the charges go in, police search the area. Leave it and wait for the search to end. The mission completes then.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Get clear of the police search"
+              },
+              {
+                "text": "Three guides say Bricked Up follows, starting with a call from Boobie.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next"
               }
             ],
             "unlockedBy": [
@@ -5300,16 +6482,21 @@
             "unlocks": [
               "m-the-cartel-heist"
             ],
-            "rewards": [],
+            "rewards": [
+              "More time in The Cartel Heist for each tower you bring down"
+            ],
             "evidence": {
               "sources": [
                 "powerpyx-hidden-charges",
                 "game8-hidden-charges",
-                "outputlag-hidden-charges"
+                "outputlag-hidden-charges",
+                "vandal-costes-explosivos"
               ],
               "agreement": 3,
               "conflicts": [
-                "Most guides have you climbing the towers; one says the charge goes in a red call box at the base of each. That guide's text is garbled, so we have followed the majority."
+                "Most guides have you climbing the towers; one says the charge goes in a red call box at the base of each. That guide's text is garbled, so we have followed the majority.",
+                "Entry to the west (construction) tower differs: one guide says go in on the north side with the lift on the left; Vandal says use the open back door from the alley to the south and take the lift on the right.",
+                "Three guides (Vandal, PowerPyx, Outputlag) say Bricked Up comes next; our mission list goes straight to The Cartel Heist."
               ]
             }
           },
@@ -5356,53 +6543,128 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Your prep decides your clock",
+                "text": "This is Chapter 3's point of no return. Vandal says to save by hand before you start and keep that save.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Make a manual save first",
+                "sourceId": "vandal-el-golpe-del-cartel"
+              },
+              {
+                "text": "Vandal lists what goes for good: the magazines in the Bayside apartment and Vanessa's laptop, Halifax's Dubious Provenance job, every Dodos Rising and Papa Audacity mission, and the 1955 Vapid Stanier with the Shore Court garage from the Vintage Vice City pack.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Clear what you lose when the chapter ends",
+                "sourceId": "vandal-el-golpe-del-cartel"
+              },
+              {
                 "text": "With all three towers down you get a little under eleven minutes before the police respond. Fewer charges means less time, and the time is the whole mission.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Your prep decides your clock"
               },
               {
-                "heading": "Lobby as Jason: the door-runners first",
+                "text": "Drive downtown to the towers, park and use the Detonate prompt. Karim says how many went down. A countdown then appears in the bottom-right corner. One guide says it is under 10 minutes with only one tower.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Detonate the charges"
+              },
+              {
                 "text": "Walk in and wait for Karim's signal. Knock out the marked guard, then threaten the marked people to move them to the middle of the room — and deal first with anyone Karim calls out as heading for the door.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Lobby as Jason: the door-runners first"
               },
               {
-                "heading": "Basement as Lucia: wait for Alarm Disabled",
+                "text": "If someone pulls a gun, shoot it out of their hand. Killing armed people costs you the Professional rating. Vandal says the tricky one is a man in the office: threaten him along with the group round a table.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Shoot weapons out of hands, do not kill"
+              },
+              {
                 "text": "Take the lift down with Raul and Nicole and keep your gun on Lex, the security guard. Wait until the screen says Alarm Disabled before you knock him out. Any earlier and the alarm goes.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Basement as Lucia: wait for Alarm Disabled"
               },
               {
-                "heading": "Hold both drill gauges in line",
+                "text": "More gunmen arrive. Take the lift to the roof and fight up to the highest marker.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Rooftop as Jason: reach the top marker"
+              },
+              {
                 "text": "At the vault, keep the two drilling indicators aligned and follow the cable to the gold hook, then hold the failsafe — L2 and R2, hammering X or A — while Nicole works the door open.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Hold both drill gauges in line"
               },
               {
-                "heading": "Opening the vault is an instant four stars",
-                "text": "So the plan that matters is the exit, not the entry. Know where you are going before you start drilling.",
+                "text": "Feed the cable in slowly and reach the hook without bumping the bolts. Touching the cable is the usual way this goes wrong. Ease off the drill before the heat reaches red.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Do not touch the cable or the bolts"
               },
               {
-                "heading": "Grab the bill stacks before the loose cash",
+                "text": "One guide says opening the vault gives you four stars at once,, so plan your exit before you drill.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Opening the vault may mean four stars"
+              },
+              {
                 "text": "In the vault, the stacks are worth more per second than scooping loose notes.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Grab the bill stacks before the loose cash"
               },
               {
-                "heading": "Search the SWAT truck on the way out",
+                "text": "According to Vandal, take at least all the centre piles. They are worth a bit over $9 million. If you have about 50 seconds left when the vault opens, you did it right. If you have less, Vandal suggests restarting. On this route the mission ends with everyone alive.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Perfect route: take every centre pile",
+                "sourceId": "vandal-el-golpe-del-cartel"
+              },
+              {
+                "text": "Vandal says missing the centre piles leads to a shootout, a long police chase and the death of a side character. It also opens a later Felipe side mission, so Vandal prefers it.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Imperfect route: a death and a long chase",
+                "sourceId": "vandal-el-golpe-del-cartel"
+              },
+              {
                 "text": "One account has a smoke grenade launcher in it, which helps with the run to the vehicle.",
                 "spoiler": true,
                 "optional": true,
-                "choice": null
+                "choice": null,
+                "heading": "Search the SWAT truck on the way out"
+              },
+              {
+                "text": "Follow Nicole down to the basement and out through the delivery bay. Take the armoured vehicle there. Pull up beside the bus and jump across. Fight off the police and the helicopter, then drive the bus down the freeway.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "Escape through the basement, then the bus"
+              },
+              {
+                "text": "When the scenes end, Vandal says you can pick Wait to do other things. Going back to the apartment starts Chapter 4.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "After the heist: wait or start Chapter 4",
+                "sourceId": "vandal-el-golpe-del-cartel"
               }
             ],
             "unlockedBy": [
@@ -5411,18 +6673,24 @@
             ],
             "unlocks": [],
             "rewards": [
-              "Reported as $120,000 or $150,000"
+              "Reported as $120,000 or $150,000",
+              "A bit over $9 million in the vault if you take all the centre piles (according to Vandal)",
+              "The Break the Bank trophy (bronze), on completion"
             ],
             "evidence": {
               "sources": [
                 "finalboss-cartel-heist",
                 "games-gg-cartel-heist",
                 "outputlag-cartel-heist",
-                "egamers-cartel-heist"
+                "egamers-cartel-heist",
+                "vandal-el-golpe-del-cartel"
               ],
               "agreement": 3,
               "conflicts": [
-                "The payout is given as $120,000 and $150,000. The escape is described three different ways — through the lobby to a transit bus, out through the basement in a Brigade, or defending a bus on the freeway. The basement alarm sequence is reported by a single guide."
+                "The payout is given as $120,000 and $150,000. The escape is described three different ways — through the lobby to a transit bus, out through the basement in a Brigade, or defending a bus on the freeway. The basement alarm sequence is reported by a single guide.",
+                "Vandal says the perfect route ends with everyone alive; one guide says Nicole leaves the crew in both endings.",
+                "The vault total differs: Vandal says the centre piles are worth a bit over $9 million; another guide says over $10 million with the full clock and about $5 million with a short one.",
+                "Vandal describes a clean ending with no shootout if the vault goes perfectly; other guides describe a police siege, smoke launcher and bus escape as part of the mission."
               ]
             }
           },
@@ -5568,32 +6836,67 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Go back to the apartment first",
                 "text": "This is the trigger people miss. Driving straight to the Y Hotel skips the thing that actually starts the mission — return to the Bayside apartment and pack up there.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Go back to the apartment first",
+                "sourceId": "magicgameworld-ocean-beach"
               },
               {
-                "heading": "Last call for Vanessa's laptop",
                 "text": "This mission is what closes the apartment for good. If the laptop puzzle and the free Growler are still outstanding, do them before you start it, not after.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Last call for Vanessa's laptop"
               },
               {
-                "heading": "Check in as Mr. and Mrs. Walker",
-                "text": "Leave the car with the valet at the Y on the Vice Beach side, check in under that name, and take the lift to suite 701. Press the seventh floor button or the lift will not move.",
+                "text": "Once you have packed up, text Valentina. Then follow the marker to the Y Hotel on the Vice Beach side of the city. Valentina is the contact Raul set you up with.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Text Valentina and drive to the Y Hotel",
+                "sourceId": "outputlag-ch4"
               },
               {
-                "heading": "Bring Lucia a glass from the counter",
-                "text": "You meet Valentina and look round the suite with Lucia. It ends on the balcony: go back inside, take two glasses off the counter and bring her one.",
+                "text": "Leave the car with the valet at the entrance. Find Valentina on the right side of the lobby. She checks you in as Mr. and Mrs. Walker. Then follow her to the lift.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Check in as Mr. and Mrs. Walker",
+                "sourceId": "outputlag-ch4"
+              },
+              {
+                "text": "Press the seventh floor button or the lift will not move. When the doors open, turn left and walk to the far end of the long hallway. Suite 701 is your new safe house.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Take the lift to suite 701",
+                "sourceId": "magicgameworld-ocean-beach"
+              },
+              {
+                "text": "Follow Lucia on her tour; she opens the rooms for you. In the bedroom, use the wardrobe. One guide says this is needed to move on, but changing clothes is optional. Vandal says some outfits come from the Ultimate Edition and the Vintage Vice City pack. Food sits on the bedside table, at a higher price than usual.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Explore the suite and check the wardrobe",
+                "sourceId": "vandal-ocean-beach"
+              },
+              {
+                "text": "Join Lucia on the balcony, where she mentions champagne. Go back inside, take two glasses off the counter and bring her one. If you stay outside looking at the sea, you miss the glasses. Two guides say this completes the mission.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Bring Lucia a glass from the counter",
+                "sourceId": "powerpyx-ocean-beach"
+              },
+              {
+                "text": "Vandal ends the mission differently: you go back to the bedroom, and that starts Another Life.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Return to the bedroom to end the day",
+                "sourceId": "vandal-ocean-beach"
               }
             ],
             "unlockedBy": [
@@ -5603,17 +6906,21 @@
               "m-another-life"
             ],
             "rewards": [
-              "The Y Hotel as your safe house"
+              "The Y Hotel as your safe house",
+              "BuckMe Premium accounts from Valentina, according to one guide"
             ],
             "evidence": {
               "sources": [
                 "powerpyx-ocean-beach",
                 "magicgameworld-ocean-beach",
-                "outputlag-ch4"
+                "outputlag-ch4",
+                "vandal-ocean-beach"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides name the giver variously as Raul or the pair themselves."
+                "Guides name the giver variously as Raul or the pair themselves.",
+                "How the mission ends: two guides end it when you hand Lucia the glass; Vandal ends it when you go back to the bedroom, which starts Another Life.",
+                "BuckMe upgrade: one guide says Valentina gives you BuckMe Premium accounts in this mission; two others tie the higher BuckMe limit to Another Life or the start of Chapter 4."
               ]
             }
           },
@@ -5659,25 +6966,68 @@
           "walkthrough": {
             "steps": [
               {
+                "text": "Control switches to Lucia and the mission is a flashback in her old house. Pick up the phone on the table (Triangle/Y). The calls are about an overdue electricity bill, and you do not need to pay it. Vandal says the mission starts by itself when Jason and Lucia go to sleep at the end of Ocean Beach.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
                 "heading": "Pick up the phone on the table",
-                "text": "Control switches to Lucia and the mission is a flashback in her house. The phone starts it.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
+                "sourceId": "theclick-another-life"
               },
               {
+                "text": "Go to the room at the end of the hallway and lift Tomás out of his crib. Carry him to the living room and settle him with the teddy bear and rattle (R2/RT). If he cries, check his nappy (Circle/B). If a feeding prompt appears, take him to the kitchen for a bottle. Guides note that Jason and Lucia both call him Tommy.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
                 "heading": "Check on Tomás and carry him through",
-                "text": "Look in on him, carry him to the living room, and put music on. Guides note that Jason and Lucia both call him Tommy.",
-                "spoiler": false,
-                "optional": false,
-                "choice": null
+                "sourceId": "theclick-another-life"
               },
               {
-                "heading": "It ends on the dance",
-                "text": "Lucia dances with him and that is the mission. If your game keeps going into the next morning, that is the version one guide describes — not something you did wrong.",
+                "text": "Turn up the radio on the counter. When the music starts, dance with Tomás (Triangle/Y) and follow the prompt until the scene takes over. There is no score and nothing hidden to collect.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Turn up the radio and dance with Tomás",
+                "sourceId": "theclick-another-life"
+              },
+              {
+                "text": "After the dance, cutscenes show Lucia's struggles with her RydeMe job and what led to her arrest. Two guides end the mission there. If your game keeps going into the next morning, that is the version other guides describe — not something you did wrong.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "It ends after the dance",
+                "sourceId": "theclick-another-life"
+              },
+              {
+                "text": "Optional. You can keep filling the family savings account toward $1,000,000. Deposit money now and then. According to Vandal, if you had $500,000 saved before the previous chapter ended, you get $100,000 extra, so you need $400,000 more.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Keep saving toward $1,000,000",
+                "sourceId": "vandal-otra-vida"
+              },
+              {
+                "text": "In the longer version, you are Jason on the balcony the next morning. Talk to Lucia and accept when she suggests the pool. One guide treats this as the start of Pool Day instead, and says accepting is optional.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Next morning: accept Lucia's pool invitation",
+                "sourceId": "vandal-otra-vida"
+              },
+              {
+                "text": "Optional. While you get drinks, a man pushing a crypto scam talks to you. Keep chatting until he invites you to a party, then accept. Vandal says a side mission with him comes later.",
+                "spoiler": false,
+                "optional": true,
+                "choice": null,
+                "heading": "Accept Eddie Acosta's party invitation",
+                "sourceId": "vandal-otra-vida"
+              },
+              {
+                "text": "Go back to Lucia, talk about the people at the pool and take a walk. A phone call sets up what comes next; one guide says it is Valentina. Answer that you will go later. Vandal says the call opens two missions and suggests starting with Company Cars.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Walk with Lucia and take the call",
+                "sourceId": "vandal-otra-vida"
               }
             ],
             "unlockedBy": [
@@ -5686,16 +7036,23 @@
             "unlocks": [
               "m-pool-day"
             ],
-            "rewards": [],
+            "rewards": [
+              "BuckMe checking limit rises to $2,000,000 — a higher limit, not cash (two guides; one notes the phone says BuckMe Black while the app says BuckMe Premium)",
+              "The Vice City, Baby! trophy/achievement, which one guide says unlocks after the first two Chapter 4 missions"
+            ],
             "evidence": {
               "sources": [
                 "powerpyx-another-life",
                 "theclick-another-life",
-                "readdork-walkthrough"
+                "readdork-walkthrough",
+                "vandal-otra-vida",
+                "outputlag-ch4"
               ],
               "agreement": 3,
               "conflicts": [
-                "Two guides end the mission with the dance; a third carries it into the next morning as Jason and ends it on a call at the beach."
+                "Two guides end the mission with the dance; a third carries it into the next morning as Jason and ends it on a call at the beach.",
+                "What comes next: one guide says Pool Day; Vandal folds the pool morning into this mission and suggests Company Cars next; another guide lists Lawyer Up.",
+                "Where the BuckMe limit comes from: two guides tie the $2,000,000 limit to this mission or the start of Chapter 4; another says Valentina hands over BuckMe Premium accounts in Ocean Beach."
               ]
             }
           },
@@ -5807,32 +7164,66 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Talk to Santino in the Y Hotel lobby",
                 "text": "Starts after Pool Day. One guide notes you can speak to him and begin even if the lock has not cleared yet.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Talk to Santino in the Y Hotel lobby"
               },
               {
-                "heading": "Follow Rob to the far side of the showroom",
+                "text": "Tell Santino you want to go now. The hotel's car service then drives you to Status Auto Imports. If you say no, you can drive to the dealership yourself later.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Say you want to go to the dealership now",
+                "sourceId": "vgc-company-cars"
+              },
+              {
+                "text": "Inside, speak to the salesman who is arguing with another man next to a red car. Rob hears Valentina's name and takes over the deal.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Talk to the salesman by the red car",
+                "sourceId": "vgc-company-cars"
+              },
+              {
                 "text": "At Status Auto Imports, the salesman leads you to the cars.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Follow Rob to the far side of the showroom"
               },
               {
+                "text": "According to one guide, Rob shows you five cars: the Pfister Comet S2, the Big Pfister '88 Comet, the Canis Kamacho, the Gallivanter Baller STD and the Grotti Carbonizzare. You pay nothing for them.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "See the five cars on offer",
+                "sourceId": "vgc-company-cars"
+              },
+              {
+                "text": "Sit in the driver's seat of the car you want and accept the prompt. Then do the same for the other character. They are yours to keep, upgrade or sell. For Jason, the Pfister Comet S2 has the best base stats on offer. Another guide suggests one sports car and one off-roader, for variety.",
+                "spoiler": false,
+                "optional": false,
+                "choice": "One car each from the showroom",
                 "heading": "Pick one for Jason, then one for Lucia",
-                "text": "They are yours to keep, upgrade or sell. For Jason, the Pfister Comet S2 has the best base stats on offer.",
-                "spoiler": false,
-                "optional": false,
-                "choice": "One car each from the showroom"
+                "sourceId": "games-gg-company-cars"
               },
               {
-                "heading": "The race back does not matter",
-                "text": "Lucia challenges you to a race to the Y Hotel. Winning and losing end the mission identically, so do not reload for it.",
+                "text": "Your partner drives off first. Stay behind them until you reach the highway, where the race starts.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Follow your partner onto the highway",
+                "sourceId": "vandal-coches-de-empresa"
+              },
+              {
+                "text": "Lucia challenges you to a race to the Y Hotel. Winning and losing end the mission identically, so do not reload for it. One guide warns that a truck blocks the road near the end. Park at the hotel and watch the scene to finish.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "The race back does not matter",
+                "sourceId": "vgc-company-cars"
               }
             ],
             "unlockedBy": [
@@ -5846,11 +7237,15 @@
               "sources": [
                 "game8-company-cars",
                 "games-gg-company-cars",
-                "outputlag-ch4"
+                "outputlag-ch4",
+                "vandal-coches-de-empresa",
+                "vgc-company-cars"
               ],
               "agreement": 3,
               "conflicts": [
-                "Guides split on whether this or Lawyer Up comes first, and credit the cars to Santino or to Valentina."
+                "Guides split on whether this or Lawyer Up comes first, and credit the cars to Santino or to Valentina.",
+                "Vandal says this mission starts at the end of Another Life, after a call from Valentina. Other guides say it starts after Pool Day.",
+                "Vandal says the race result does not matter as long as the car arrives in reasonable shape. Another guide says even wrecking the car changes nothing and you keep both cars."
               ]
             }
           },
@@ -5883,25 +7278,58 @@
           "walkthrough": {
             "steps": [
               {
-                "heading": "Wait for Valentina's call about a lawyer",
                 "text": "After Pool Day. The office is Abe Gonzalez's, Downtown.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Wait for Valentina's call about a lawyer"
               },
               {
-                "heading": "Receptionist, then Sandy at the back",
-                "text": "Speak to the receptionist, then walk to the back and talk to Abe's assistant Sandy before going upstairs.",
+                "text": "Drive to the marked building and go in. One guide calls it the Lucretia Law Group offices. You can start as Lucia or as Jason, and the other one always comes too.",
                 "spoiler": false,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Follow the marker to the law office",
+                "sourceId": "vgc-lawyer-up"
               },
               {
-                "heading": "Upstairs for the scene",
+                "text": "Speak to the receptionist, then walk to the back and talk to Abe's assistant Sandy before going upstairs. One guide says you tell the front desk you are friends of Valentina, Raul's friend.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Receptionist, then Sandy at the back",
+                "sourceId": "outputlag-ch4"
+              },
+              {
+                "text": "The stairs next to Sandy's desk lead to Abe's office on the second floor. There is no fight, so you do not need armour or heavy weapons.",
+                "spoiler": false,
+                "optional": false,
+                "choice": null,
+                "heading": "Take the stairs by Sandy's desk",
+                "sourceId": "vgc-lawyer-up"
+              },
+              {
                 "text": "Abe offers to help with your legal problems in return for a favour. Worth watching the part where Jason is out of the room.",
                 "spoiler": true,
                 "optional": false,
-                "choice": null
+                "choice": null,
+                "heading": "Upstairs for the scene"
+              },
+              {
+                "text": "Jason leaves the room. Then Abe tells Lucia her case would be easier to fix if she gave Jason up. She refuses. The mission ends when the scene does.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "What Abe tells Lucia",
+                "sourceId": "games-gg-lawyer-up"
+              },
+              {
+                "text": "One guide says Abe wants more money than you have. Valentina will call about a job tied to his Mega Mundo contract. Some guides list Heavy Lifting next, where you take the hard drive to Raul.",
+                "spoiler": true,
+                "optional": false,
+                "choice": null,
+                "heading": "What comes next",
+                "sourceId": "outputlag-ch4"
               }
             ],
             "unlockedBy": [
@@ -5915,11 +7343,15 @@
               "sources": [
                 "gtabase-lawyer-up",
                 "games-gg-lawyer-up",
-                "outputlag-ch4"
+                "outputlag-ch4",
+                "vandal-asesoramiento-juridico",
+                "vgc-lawyer-up",
+                "powerpyx-lawyer-up"
               ],
               "agreement": 3,
               "conflicts": [
-                "One guide adds a step collecting the hard drive for Raul and a security job for Abe's Mega Mundo contract; two others end the mission after the cutscene with no such step."
+                "One guide adds a step collecting the hard drive for Raul and a security job for Abe's Mega Mundo contract; two others end the mission after the cutscene with no such step.",
+                "Vandal says this mission starts at the end of Another Life, after a call from Valentina. Other guides say it starts after Pool Day."
               ]
             }
           },
