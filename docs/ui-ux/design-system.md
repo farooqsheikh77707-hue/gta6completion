@@ -1,19 +1,18 @@
-# Completion Atlas — Ink & Gold design system
+# Completion Atlas — Leonida Neon design system
 
 The single source of truth for colour, type, spacing and layout. Implemented
 in [app/globals.css](../../app/globals.css); nothing here is aspirational.
 
-> **Ink & Gold, 6 December 2026.** Third palette, and the first type change.
-> It replaces Vice City / Neon Night, which replaced the original Leonida
-> Night. The reason was not contrast — the pink passed — but reference: pink
-> on midnight is what every GTA fan site looks like, and this one is trying to
-> read as a reference work whose figures you can check. The hues are a printed
-> atlas instead. `tests/contrast.test.ts` recomputes every figure in the tables
-> below from the shipped stylesheet, so a number here that stops being true
-> fails the build.
-
-One decision from the M0 review gate has been reversed: **body text now pays
-for a webfont.** See [Typography](#typography) for why.
+> **Leonida Neon, 14 December 2026.** Fourth palette, and the second type
+> change. The owner asked for a next-generation look with a GTA 6 theme, so
+> the site goes back to a Vice City night: neon pink and cyan over a deep
+> violet ink, with a sunset gradient for the one thing on each screen that is
+> meant to be pressed. It replaces Ink & Gold (6 to 14 December), which had
+> moved away from pink to read as a printed atlas. Nothing here is
+> Rockstar's: the palms, floor grid and glow are drawn in CSS and SVG of our
+> own, and the type is open-licence. `tests/contrast.test.ts` recomputes every
+> figure in the tables below from the shipped stylesheet, so a number here that
+> stops being true fails the build.
 
 ## How theming works
 
@@ -22,7 +21,8 @@ for a webfont.** See [Typography](#typography) for why.
 layout applies the saved preference before first paint, which is why there is
 no flash and why hydration warnings are suppressed there.
 
-**Dark is the default.** The tracker gets used in dark rooms next to a TV.
+**Dark is the default.** The tracker gets used in dark rooms next to a TV, and
+the neon look is a night look.
 
 Tailwind 4 `@theme inline` maps utilities onto the custom properties, so
 `text-muted`, `bg-surface` and `border-line-strong` all resolve through the
@@ -31,101 +31,89 @@ theme rather than hardcoding a hex anywhere.
 ## Colour
 
 Every value below was checked with the WCAG 2.1 formula before it was
-committed. Ratios are the **worst case across all three backgrounds**
-(`--bg`, `--surface`, `--surface-2`), because a token that passes on the page
-background can still fail on an elevated card.
+committed. Ratios are against `--bg`, and the test also holds every text token
+to 4.5 on `--surface` and `--surface-2`, because a token that passes on the
+page background can still fail on an elevated card.
 
-Two things are deliberate rather than tasteful. **Warm neutrals, not grey:**
-`--bg` carries a little red and `--text` a little yellow, so the page reads as
-ink on stock rather than as a screen. Pure `#000` and `#fff` are never used for
-either — the hard-contrast look was considered and rejected because most of
-this site is long prose. **One brand colour:** the previous system had four
-accents competing, which is why status and identity kept colliding. Gold means
-identity or action. Everything else is status, and carries a text label.
+**One brand colour:** neon pink means identity or action. Cyan is the second
+voice (taglines, focus, small labels). Everything else is status, and carries
+a text label.
 
 ### Dark (default)
 
-| Token | Value | Worst ratio | Use |
+| Token | Value | Ratio on bg | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#0D0D10` | — | Page background. Warm near-black |
-| `--surface` | `#16161B` | — | Cards |
-| `--surface-2` | `#201F26` | — | A row inside a card inside the page |
-| `--border` | `#2C2B34` | **1.17** | **Decorative only.** See the rule below |
-| `--border-strong` | `#7E7C89` | 3.99 | Any edge that carries meaning |
-| `--text` | `#F5F2EC` | 14.62 | Body and headings. The colour of stock |
-| `--muted` | `#AAA6A0` | 6.75 | Secondary text |
-| `--accent` | `#E3A84A` | 7.75 | Gold. Identity and calls to action |
-| `--accent-strong` | `#EFB75F` | 9.03 | Hover and pressed. Brighter, not deeper |
-| `--accent-2` | `#86B8A8` | 7.34 | Muted sage, the second voice |
-| `--highlight` | `#E59267` | 6.72 | Warm clay, for pull-quotes and callouts |
-| `--done` | `#74C795` | 8.05 | Complete. Green is reserved for this |
-| `--progress` | `#E8D479` | 10.99 | In progress, reported |
-| `--disputed` | `#E5A05C` | 7.40 | Sources contradict |
-| `--unverified` | `#AAA6A0` | 6.75 | Nobody has checked. Neutral on purpose |
-| `--spoiler` | `#B9A2EF` | 7.37 | Hidden content |
-| `--danger` | `#F2787F` | 6.04 | Errors and destructive actions |
-| `--focus` | `#86B8A8` | 7.34 | Focus ring, never read as gold |
-
-`--progress` is paler and cooler than `--accent` on purpose, so a half-filled
-bar cannot be mistaken for the brand.
+| `--bg` | `#0A0612` | — | Page background. Violet-black night |
+| `--surface` | `#140C20` | — | Cards |
+| `--surface-2` | `#1E142E` | — | A row inside a card inside the page |
+| `--border` | `#2F2244` | **1.37** | **Decorative only.** See the rule below |
+| `--border-strong` | `#8A7AA6` | 5.17 | Any edge that carries meaning |
+| `--text` | `#FAF3FF` | 18.45 | Body and headings |
+| `--muted` | `#B8AACC` | 9.22 | Secondary text |
+| `--accent` | `#FF3D9A` | 6.10 | Neon pink. Identity and calls to action |
+| `--accent-strong` | `#FF6CB3` | 7.68 | Hover and pressed. Brighter, not deeper |
+| `--accent-2` | `#2FE6E0` | 12.90 | Neon cyan, the second voice |
+| `--highlight` | `#FF9F45` | 9.83 | Sunset orange, for callouts |
+| `--done` | `#4FE39A` | 12.20 | Complete. Green is reserved for this |
+| `--progress` / `--warn` | `#FFE066` | 15.37 | In progress, reported |
+| `--disputed` | `#FFAD5C` | 10.87 | Sources contradict |
+| `--unverified` | `#B8AACC` | 9.22 | Nobody has checked. Neutral on purpose |
+| `--spoiler` | `#C4A3FF` | 9.57 | Hidden content |
+| `--danger` | `#FF6273` | 6.92 | Errors and destructive actions |
+| `--focus` | `#2FE6E0` | 12.90 | Focus ring, never read as the brand |
 
 ### Light
 
-Every accent **must** darken here: the dark theme's gold on paper is 1.74 and
-fails badly — the same trap each previous palette fell into.
+Every accent **must** darken here: the dark theme's pink is 3.29 on white and
+3.11 on the light page, and fails for text — the same trap each previous
+palette fell into.
 
-| Token | Value | Worst ratio |
+| Token | Value | Ratio on bg |
 | --- | --- | --- |
-| `--bg` / `--surface` / `--surface-2` | `#FAF8F3` / `#FFFFFF` / `#F0ECE2` | — |
-| `--border` | `#DED8CA` | **1.20** — decorative only |
-| `--border-strong` | `#847F70` | 3.39 |
-| `--text` | `#14141A` | 15.55 |
-| `--muted` | `#58544A` | 6.40 |
-| `--accent` / `--accent-strong` | `#8A5E0F` / `#6F4A08` | 4.83 / 6.69 |
-| `--accent-2` / `--focus` | `#256B5B` | 5.34 |
-| `--done` | `#2E6A44` | 5.46 |
-| `--highlight` | `#9C4F2A` | 4.99 |
-| `--progress` / `--warn` | `#69591D` | 5.84 |
-| `--disputed` | `#8A5210` | 5.40 |
-| `--spoiler` | `#5E42AB` | 6.26 |
-| `--danger` | `#B32032` | 5.62 |
+| `--bg` / `--surface` / `--surface-2` | `#FBF7FF` / `#FFFFFF` / `#F1E9F9` | — |
+| `--border` | `#E2D6EE` | **1.32** — decorative only |
+| `--border-strong` | `#857899` | 3.86 |
+| `--text` | `#1A1226` | 17.14 |
+| `--muted` | `#5A4E6E` | 7.22 |
+| `--accent` / `--accent-strong` | `#B3106A` / `#8F0D55` | 6.21 / 8.42 |
+| `--accent-2` / `--focus` | `#0A6B74` | 5.89 |
+| `--done` | `#1D6E45` | 5.89 |
+| `--highlight` | `#A3460C` | 5.77 |
+| `--progress` / `--warn` | `#6B580A` | 6.56 |
+| `--disputed` | `#8A490E` | 6.53 |
+| `--spoiler` | `#6034B5` | 7.47 |
+| `--danger` | `#B01F3A` | 6.40 |
 
-The worst case for a light accent is always `--surface-2`, not the white card:
-an earlier palette passed on two surfaces and failed on the third, which is why
-the test checks all three.
-
-### Gradients
+### Gradients and glow
 
 | Token | Value |
 | --- | --- |
-| `--gradient-sunset` (dark) | `#E3A84A → #E59267 → #C2703C` |
-| `--gradient-night` (dark) | `#16161B → #1D1A18 → #141318` |
+| `--gradient-sunset` | `#FF3D9A → #FF6A5C → #FFB347`, at 115° |
+| `--gradient-night` | Pink and cyan radial glows over a violet linear wash |
+| `--glow` / `--glow-2` | Soft pink and cyan box-shadows for the pressed-looking things |
 
-Warm the whole way across. A first draft ended both on the sage, and a
-screenshot showed the hero's bottom-right corner going visibly green against a
-warm page: the one cool token in the system is fine as a text colour and wrong
-as half of a wash.
+The sunset fills the primary button (`.btn-neon`), the logo tile, the
+underline under the active nav link and the short bar before each section
+heading. `.text-neon` clips it to one or two words of a headline, never a
+sentence. The night gradient sits behind the hero only.
 
 Never behind body copy. A gradient under text makes contrast unmeasurable, and
-every other number in this file depends on being able to measure it.
+every other number in this file depends on being able to measure it. The
+`.btn-neon` label is `#0A0612` on the sunset, which passes on every stop.
 
 ### Three colour rules
 
 1. **An accent surface takes dark text in the dark theme, never white.**
-   White on `#E3A84A` is 2.11 and fails at every size; `#0D0D10` on it is 9.21
-   and passes. This rule has now outlived three palettes — white failed on the
-   pink at 3.04 and on the original coral at 2.84, for the same reason. In the
-   light theme the reverse holds: the accent darkens to `#8A5E0F`, where white
-   passes and dark text does not. So the button text colour flips with the
-   theme, and `tests/contrast.test.ts` asserts both directions.
-2. **`--border` is decorative.** At 1.17 worst case it cannot be the only
-   indication of a control's boundary — WCAG 1.4.11 wants 3:1 for that. Inputs,
-   checkboxes, toggles and anything whose edge is the affordance use
-   `--border-strong`. Card outlines and dividers may use `--border`.
-3. **The gold is never a status.** It is identity and calls to action. Status
-   uses `--done`, `--progress`, `--disputed`, `--unverified`. This matters
-   because a brand colour used for "confirmed in game" makes a verified item
-   read as an alert.
+   White on `#FF3D9A` is 3.29 and fails for text; `#0A0612` on it is 6.10. In
+   the light theme the reverse holds: the accent darkens to `#B3106A`, where
+   white passes and dark text does not. So the button text colour flips with
+   the theme, and `tests/contrast.test.ts` asserts both directions.
+2. **`--border` is decorative.** At 1.37 it cannot be the only indication of a
+   control's boundary — WCAG 1.4.11 wants 3:1 for that. Inputs, checkboxes,
+   toggles and anything whose edge is the affordance use `--border-strong`.
+   Card outlines and dividers may use `--border`.
+3. **The pink is never a status.** It is identity and calls to action. Status
+   uses `--done`, `--progress`, `--disputed`, `--unverified`.
 
 ### Status colour is never the only signal
 
@@ -133,77 +121,38 @@ Every status renders a text label beside its colour, and
 [components/Badge.tsx](../../components/Badge.tsx) also carries a
 plain-language explanation per status in a `title`.
 
-One correction was made while re-pointing the tones: `unverified` and
-`disputed` previously shared the danger red, which conflated *nobody has
-checked this* with *sources contradict each other*. Only the second is a
-warning. `unverified` is now neutral grey and `disputed` is amber. **Labels
-and help text are unchanged — this is a colour correction, not a change of
-status.**
-
 ## Typography
-
-Three faces, each doing one job.
 
 | Role | Face | Why |
 | --- | --- | --- |
-| Display | **Instrument Serif** 400 (+ italic) | The site's claim is that a person wrote and sourced this. A serif headline says so before the words do |
-| Body, UI | **Inter** | One voice on every machine |
-| Figures | **JetBrains Mono** 400/500/700, tabular | A column of numbers that does not dance as it updates |
+| Display | **Oswald** 600/700, uppercase at hero size | A tall condensed sans reads as a game title and fits long Spanish headings on a phone |
+| Body | **Inter** | Built for screens; long Spanish prose stays readable at 16px |
+| Figures | System monospace, `tabular-nums` | A column of numbers that does not dance as it updates, with no font download |
 
-All three are self-hosted by `next/font/google`, subset to Latin, with
-`display: swap` and a metric-matched fallback: **no request to Google at
-runtime and no layout shift.**
+Both webfonts come through `next/font/google`, self-hosted with the build and
+`display: swap`, so they load from our own domain. The redesign dropped two
+families (a display serif with its italic, and a mono), so the homepage
+preloads two font files instead of four.
 
-**Body text now pays for a webfont**, reversing the M0 decision. next/font
-emits a preloaded, same-origin, subset woff2, so the cost is one file from this
-domain rather than a round trip to someone else's. Against that, a serif
-heading over Segoe UI on Windows and -apple-system on a Mac gave the site a
-different voice on every machine, which is the opposite of what a design system
-is for.
+### The display face is attached to sizes
 
-### The display face is attached to sizes, not to tags
-
-This is the rule most likely to be "tidied" back, so: `.text-hero`,
-`.text-page-title`, `.text-section` and `.font-display` carry the serif.
-`h1`–`h6` do **not**.
-
-It was the other way round first, and a screenshot showed why it cannot be.
-Plenty of headings here are small by design — `<h2 class="font-semibold
-text-ink">` inside a card inherits 14px — and a 14px serif does not read as a
-choice, it reads as a font that failed to load. Tying the serif to the size
-means the document outline and the visual hierarchy stop having to be the same
-decision: a heading that is really a label keeps the body face.
-
-Instrument Serif ships **one weight**. `font-synthesis-weight: none` is set on
-all four display classes, so a leftover `font-bold` renders as drawn instead of
-having its stems smeared thicker by the browser. Headings that want emphasis
-get size or colour, never a heavier face.
+`.text-hero`, `.text-page-title`, `.text-section` and `.font-display` carry
+Oswald. The hero is 700 and uppercase; the other steps are 600 in sentence
+case. Every `h2.text-section` gets a short sunset bar before it.
 
 ### Responsive scale
 
-Defined as `--text-*` tokens so the hero needs no breakpoint overrides. The
-serif carries detail at size, so the top of the scale goes further than a
-grotesk could without shouting:
+| Step | Value |
+| --- | --- |
+| `--text-hero` | `clamp(2.5rem, 6.4vw, 4.75rem)` — 40 to 76px |
+| `--text-page-title` | `clamp(2rem, 4.4vw, 3rem)` — 32 to 48px |
+| `--text-section` | `clamp(1.5rem, 2.8vw, 2rem)` — 24 to 32px |
 
-| Utility | Value | Range |
-| --- | --- | --- |
-| `text-hero` | `clamp(2.5rem, 6vw, 4.25rem)` | 40 → 68px |
-| `text-page-title` | `clamp(1.875rem, 4vw, 2.75rem)` | 30 → 44px |
-| `text-section` | `clamp(1.375rem, 2.5vw, 1.875rem)` | 22 → 30px |
+### Motion
 
-Card titles (17–20px), body (15–16px) and supporting text (13–14px) use
-Tailwind's own `text-lg` / `text-base` / `text-sm`, which already match.
-
-Display tracking is `-0.005em`, not the `-0.015em` the grotesk used: Instrument
-Serif is already tightly fitted, and pulling it tighter collapses the gap
-between the serifs of adjacent letters at hero size. Leading is 1.1, and 1.02
-at `text-hero`.
-
-### Figures
-
-`.figure` pairs the mono face with `tabular-nums`. Every count, percentage,
-time and table column uses it, which on a tracker is most of what changes.
-Tailwind's own `font-mono` and `tabular-nums` cover one-offs.
+Cards lift by a few pixels and pick up a pink edge on hover; the primary
+button lifts and glows. `prefers-reduced-motion` turns every transform off.
+Nothing animates on its own.
 
 ## The mark
 
@@ -211,7 +160,7 @@ A tick knocked out of a map pin — "completion" and "atlas" in one shape.
 Nothing in it is Rockstar's: no Leonida coastline, no official typeface.
 
 The tick is a **hole** (`fill-rule: evenodd`), not a second coloured shape, so
-the mark works on the page, on a card, on a gold fill and in a browser tab
+the mark works on the page, on a card, on a sunset fill and in a browser tab
 without a theme-aware second colour. A two-colour mark would need light and
 dark variants, and they would drift.
 
@@ -221,8 +170,8 @@ repeated in four places that cannot import a React component — `app/icon.svg`,
 [tests/logo.test.ts](../../tests/logo.test.ts) pins the path data in all of
 them, so the duplication is deliberate and visible rather than a slow drift.
 
-The favicon is transparent on purpose: the gold is 9.21 on our ink and 5.36 on
-our paper, so one file is legible in both light and dark browser chrome. The
+The favicon is transparent on purpose: the pink is 6.10 on our night and 3.11
+on our light paper (over the 3:1 a graphic needs), so one file is legible in both light and dark browser chrome. The
 touch icon is separate because iOS composites transparency onto black.
 
 ## Layout
@@ -234,7 +183,7 @@ including the map — a 768px column. Pages now declare their own canvas with
 | Width | Token | Size | For |
 | --- | --- | --- | --- |
 | `reading` | `--container-reading` | 48rem / 768px | Prose and single records |
-| `content` | `--container-content` | 68rem / 1088px | Tracker, homepage sections |
+| `content` | `--container-content` | 72rem / 1152px | Tracker, homepage sections |
 | `wide` | `--container-wide` | 88rem / 1408px | Database grids, map |
 
 `reading` is the **default**, so adopting the component changed nothing

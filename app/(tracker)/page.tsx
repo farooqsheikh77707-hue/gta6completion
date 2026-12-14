@@ -56,6 +56,7 @@ import {
 } from "@/lib/seo";
 import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { formatCount } from "@/lib/locale";
 import { PATHS } from "@/lib/paths";
 import { displayName } from "@/lib/display-name";
@@ -444,6 +445,7 @@ export default function HomePage() {
         </div>
 
         <RelatedCategories categories={collectibles} />
+        <ExploreLinks heading="Guías para llegar al 100%" links={COMPLETION_GUIDES} />
         <MethodologySummary />
         <LastVerified updatedAt={manifest.updatedAt} />
 
@@ -475,3 +477,32 @@ export default function HomePage() {
     </>
   );
 }
+
+/* Guides the link audit found too few pages pointing at. */
+const COMPLETION_GUIDES = [
+  {
+    href: PATHS.stuckAt99,
+    label: "¿Atascado en el 99%?",
+    note: "Mete tus cifras del juego y mira qué requisito te falta.",
+  },
+  {
+    href: PATHS.trueCompletion,
+    label: "100% oficial vs. completado real",
+    note: "Qué significa cada cifra y qué queda fuera del contador.",
+  },
+  {
+    href: PATHS.whatNext,
+    label: "Qué hacer ahora",
+    note: "Tu siguiente paso según tu progreso, empezando por lo que se pierde.",
+  },
+  {
+    href: PATHS.cardsMostValuable,
+    label: "Las cartas más valiosas",
+    note: "Por cuánto se venden las repetidas en la casa de empeños.",
+  },
+  {
+    href: PATHS.catalogue,
+    label: "Vehículos, animales y armas",
+    note: "Cuántos hay y cuántos pide de verdad cada requisito.",
+  },
+];

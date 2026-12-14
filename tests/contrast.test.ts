@@ -265,6 +265,11 @@ describe("hardcoded colours still match the tokens", () => {
      * list holding only generation two would have missed them again.
      */
     const RETIRED = [
+      // 3 — Ink & Gold, 6 Dec to 14 Dec (replaced by Leonida Neon)
+      "#0d0d10", "#16161b", "#201f26", "#2c2b34", "#7e7c89", "#f5f2ec",
+      "#aaa6a0", "#e3a84a", "#efb75f", "#86b8a8", "#e59267", "#74c795",
+      "#e8d479", "#e5a05c", "#f2787f", "#b9a2ef", "#faf8f3", "#14141a",
+      "#58544a", "#8a5e0f", "#256b5b",
       // 2 — Vice City / Neon Night, 29 Nov to 5 Dec
       "#10131d", "#191e2b", "#222839", "#2b3245", "#78839a", "#f1f3f8",
       "#a1a9b9", "#ff4fa3", "#ff5aa9", "#36d6cf", "#ff8057", "#5fd68a",

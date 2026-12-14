@@ -65,13 +65,13 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     /*
-     * "dónde está" rather than "dónde encontrar este standout": the longer
-     * phrasing hit 67 characters on "Wyman's '67 Dominator Buggy" and was
-     * the last title over the 65-character budget. It also reads better —
-     * a standout sits in one fixed place, so "where it is" is the honest
-     * verb where the base models get "dónde aparece".
+     * "dónde está" rather than "dónde encontrar": the longer phrasing ran
+     * past the 65-character budget on "Wyman's '67 Dominator Buggy". It also
+     * reads better — a one-off sits in one fixed place, so "where it is" is
+     * the honest verb where the base models get "dónde aparece". "Coche raro"
+     * replaced the English "standout", which no Spanish reader searches for.
      */
-    title: `${entry.name} en GTA 6: dónde está este standout`,
+    title: `${entry.name} en GTA 6: dónde está este coche raro`,
     description:
       `Dónde está el ${entry.name} en GTA 6: ${where}` +
       (entry.area && entry.location ? `, ${entry.area}` : "") +
