@@ -27,17 +27,17 @@
     "The marker appears here, so this one starts at home.": "El marcador aparece aquí, así que esta empieza en casa.",
     "Lucia's call puts the marker here, out on Key Lento.": "La llamada de Lucia pone el marcador aquí, en Key Lento.",
     "Lucia comes back here to collect Jason's things.": "Lucia vuelve aquí a recoger las cosas de Jason.",
-    "Sleep here until Lucia calls. The prison marker will not appear before that.": "Duerme aquí hasta que llame Lucia. El marcador de la cárcel no aparece antes.",
     "Two Pindayho beers at the bar cost $6. Carry both out to Lucia.": "Dos cervezas Pindayho en la barra cuestan $6. Llévale las dos a Lucia.",
     "Walking out of the room starts it. The ambulance is in a barn a little east of here.": "Empieza al salir de la habitación. La ambulancia está en un granero un poco al este de aquí.",
     "The Alpha holding all eight of Lucia's supplies is directly across from here.": "El Alpha con los ocho suministros de Lucia está justo enfrente.",
     "The search area opens here. Zach is between the room and reception.": "La zona de búsqueda se abre aquí. Zach está entre la habitación y la recepción.",
     "Strip the place before you touch the marker. Starting this ends Chapter 2 and the motel stops being home for good.": "Vacía el lugar antes de tocar el marcador. Al empezarla termina el Capítulo 2 y el motel deja de ser tu casa para siempre.",
     "The nightclub you escort him through, before the night turns.": "La discoteca por la que lo escoltas antes de que la noche se tuerza.",
-    "The mission ends back here.": "La misión termina aquí.",
     "Where this one finishes, out on Key Lento.": "Donde termina esta, en Key Lento.",
-    "The mission opens here, where Burim takes the ankle monitor off.": "La misión empieza aquí, donde Burim le quita la tobillera electrónica.",
-    "Where the seaplane run ends, on the water at Key Lento.": "Donde termina el vuelo en hidroavión, en el agua de Key Lento."
+    "Where the seaplane run ends, on the water at Key Lento.": "Donde termina el vuelo en hidroavión, en el agua de Key Lento.",
+    "Sleep here until Lucia calls again. You cannot pick her up before that call.": "Duerme aquí hasta que Lucia vuelva a llamar. Antes de esa llamada no puedes recogerla.",
+    "The mission opens here. Order a drink at the bar to start it.": "La misión empieza aquí. Pide una bebida en la barra para empezar.",
+    "The $600 for this job turns up later in the mailbox here.": "Los $600 de este trabajo llegan más tarde al buzón de aquí."
   },
   "kinds": {
     "prepare": "Algo que hacer antes de empezar",
@@ -55,9 +55,9 @@
     "m-doggie-bag": "El paso 1 es una bifurcación: si hablas con Mattia, empiezas el otro trabajo.",
     "m-operation-savage-glory": "Dura casi cincuenta minutos según una guía, la misión más larga de su capítulo.",
     "m-the-end-of-the-road": "La última elección, en el puente, decide tu final. Si la pareja se ha separado, antes ve otra escena.",
-    "m-clear-skies": "Una intercepción en hidroavión que termina en una persecución en moto. Si Donnie muere en el paso 4, la misión se acaba.",
-    "m-swamped": "Un viaje hasta el campamento de los Kingfishers que se convierte en una persecución en helicóptero, y puede terminar de dos maneras.",
+    "m-clear-skies": "Una escolta en hidroavión y un aterrizaje, un rescate en una pista de moteros y una persecución en moto tras el avión. Fallas si pierdes a Pete, si estrellas el avión o si Donnie muere.",
+    "m-swamped": "Un viaje al campamento de los Kingfishers acaba en tiroteo, persecución en helicóptero y persecución en hidrodeslizador. Eliges cómo parar la barca de Lori y qué le cuentas a Lucia.",
     "m-tourist-trap": "El único momento del Capítulo 1 en el que ir sin preparar te cuesta dinero que no recuperas.",
-    "m-dubious-provenance": "Si te niegas en el paso 2, la llamada opcional que la sustituye desaparece con el Capítulo 3, y se lleva con ella la segunda y la tercera parte."
+    "m-dubious-provenance": "Si rechazas a Halifax en el paso 3, llámalo (paso 4) antes de que acabe el Capítulo 3. Si no, pierdes el resto del trabajo."
   }
 }

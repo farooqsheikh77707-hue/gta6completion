@@ -109,7 +109,7 @@
           "region": "Grayson",
           "x": 0.32357,
           "y": 0.12917,
-          "step": 5,
+          "step": 8,
           "quote": "meet Tyrone at the diner outside Grayson",
           "basedOn": 5,
           "status": []
@@ -121,7 +121,7 @@
           "region": "Balsero",
           "x": 0.61588,
           "y": 0.50777,
-          "step": 4,
+          "step": 6,
           "quote": "The Balsero lab has a keypad",
           "basedOn": 1,
           "status": []
