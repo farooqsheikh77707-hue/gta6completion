@@ -61,99 +61,150 @@ const COPY = ui.home;
  * The two gradient tokens still do their work: the night gradient is the
  * section's background and the sunset gradient the rule along the bottom.
  */
-export function Hero({ children }: { children?: React.ReactNode }) {
+export type HeroStat = { value: number; label: string; href: string };
+
+export function Hero({
+  stats = [],
+  children,
+}: {
+  /** A strip of headline counts under the actions. Passed in, never typed. */
+  stats?: readonly HeroStat[];
+  children?: React.ReactNode;
+}) {
+  const h1 = COPY.h1.replace("GTA 6", "GTA\u00a06");
+  // "100%" is the phrase the whole site is built around, so it is the one
+  // piece of the headline set in neon. The words stay one h1 either way.
+  const [before, after] = h1.includes("100%")
+    ? [h1.slice(0, h1.indexOf("100%")), h1.slice(h1.indexOf("100%") + 4)]
+    : [h1, null];
+
   return (
     <section
       className="relative isolate -mx-4 overflow-hidden border-b border-line px-4"
       style={{ backgroundImage: "var(--gradient-night)" }}
     >
-      <div className="mx-auto w-full max-w-content py-12 md:py-16">
-        <div className="gap-10 lg:grid lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-center">
+      {/* A neon floor grid fading up into the night. Pure CSS, no image
+          request, and nothing sits on it but the bottom of the section. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 opacity-40 [mask-image:linear-gradient(to_top,black,transparent)]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, color-mix(in oklab, var(--accent) 45%, transparent) 1px, transparent 1px), linear-gradient(to top, color-mix(in oklab, var(--accent-2) 40%, transparent) 1px, transparent 1px)",
+          backgroundSize: "56px 28px",
+          transform: "perspective(420px) rotateX(58deg)",
+          transformOrigin: "bottom",
+        }}
+      />
+      <Palms />
+
+      <div className="mx-auto w-full max-w-content py-12 md:py-20">
+        <div className="gap-12 lg:grid lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] lg:items-center">
           <div>
-        {/* The eyebrow is set in the body face, not the display serif: a
-            12px serif tracked out to 0.2em loses its serifs entirely and
-            just looks like a slightly wrong sans. */}
-        <p className="text-xs font-semibold tracking-[0.2em] text-accent-2 uppercase">
-          {COPY.eyebrow}
-        </p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]"
+              />
+              {COPY.eyebrow}
+            </p>
 
-        {/*
-          The h1 keeps the phrase people actually search for. The brief's
-          hero line, "Explore Leonida. Discover everything.", is the tagline
-          below it rather than the heading: this is the highest-intent page
-          on the site, and trading its h1 keyword for a slogan would be a
-          real SEO regression on the one page that can least afford it. The
-          brief's own performance-and-SEO section asks for exactly that
-          caution.
-        */}
-        {/* Non-breaking space: in the two-column hero the line broke between
-            "GTA" and "6", which reads as a typo at a glance. Seen in a
-            screenshot, not in the markup. */}
-        {/* No font-bold and no tracking-tight: the display face has one
-            weight, and it is already tightly fitted. Both were written for a
-            grotesk. */}
-        {/* The non-breaking space survives translation: "GTA 6" breaking
-            across two lines reads as a typo in any language. */}
-        <h1 className="mt-3 max-w-3xl text-hero text-balance">
-          {COPY.h1.replace("GTA 6", "GTA\u00a06")}
-        </h1>
+            {/*
+              The h1 keeps the phrase people actually search for; the slogan
+              is the tagline under it. Capitals are CSS only (.text-hero), so
+              the words in the markup are unchanged.
+            */}
+            <h1 className="mt-5 max-w-3xl text-hero text-balance">
+              {before}
+              {after !== null ? (
+                <>
+                  <span className="text-neon">100%</span>
+                  {after}
+                </>
+              ) : null}
+            </h1>
 
-        {/* Italic, which is the one bit of flourish in the system. A serif
-            italic reads as a byline under a headline, which is what this is. */}
-        <p className="mt-4 font-display text-xl text-accent italic md:text-2xl">
-          {COPY.tagline}
-        </p>
+            <p className="mt-4 font-display text-xl font-medium tracking-wide text-accent-2 uppercase md:text-2xl">
+              {COPY.tagline}
+            </p>
 
-        <p className="mt-3 max-w-2xl text-base text-muted">
-          {COPY.blurb.replace("GTA 6", "GTA\u00a06")}
-        </p>
+            <p className="mt-3 max-w-2xl text-base text-muted md:text-lg">
+              {COPY.blurb.replace("GTA 6", "GTA\u00a06")}
+            </p>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <HeroAction href={PATHS.map} tone="primary">
-            {COPY.actionMap}
-          </HeroAction>
-          <HeroAction href={PATHS.completion}>
-            {COPY.actionTracker}
-          </HeroAction>
-          <HeroAction href={PATHS.catalogue}>
-            {COPY.actionDatabase}
-          </HeroAction>
-        </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <HeroAction href={PATHS.completion} tone="primary">
+                {COPY.actionTracker}
+              </HeroAction>
+              <HeroAction href={PATHS.map}>{COPY.actionMap}</HeroAction>
+              <HeroAction href={PATHS.catalogue}>
+                {COPY.actionDatabase}
+              </HeroAction>
+            </div>
 
-        {/* Desktop only: a phone has no Ctrl key, and the screenshot at
-            390px showed this sitting under the buttons telling a thumb to
-            press one. The search button in the header is the mobile path. */}
-        <p className="mt-4 hidden text-xs text-muted md:block">
-          {COPY.searchHintLead}{" "}
-          <kbd className="rounded border border-line-strong px-1.5 py-0.5">
-            Ctrl
-          </kbd>{" "}
-          <kbd className="rounded border border-line-strong px-1.5 py-0.5">
-            K
-          </kbd>{" "}
-          {COPY.searchHintTail}
-        </p>
+            {stats.length > 0 ? (
+              <ul className="mt-8 grid max-w-xl grid-cols-3 gap-2">
+                {stats.map((stat) => (
+                  <li key={stat.href}>
+                    <Link
+                      href={stat.href}
+                      className="neon-card block rounded-card px-3 py-2.5"
+                    >
+                      <span className="block font-display text-2xl font-bold text-ink figure md:text-3xl">
+                        {formatCount(stat.value)}
+                      </span>
+                      <span className="block truncate text-xs text-muted">
+                        {stat.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
+            {/* Desktop only: a phone has no Ctrl key. The search button in
+                the header is the mobile path. */}
+            <p className="mt-5 hidden text-xs text-muted md:block">
+              {COPY.searchHintLead}{" "}
+              <kbd className="rounded border border-line-strong px-1.5 py-0.5 font-mono">
+                Ctrl
+              </kbd>{" "}
+              <kbd className="rounded border border-line-strong px-1.5 py-0.5 font-mono">
+                K
+              </kbd>{" "}
+              {COPY.searchHintTail}
+            </p>
           </div>
 
           {/*
-            Not decoration any more: nothing sits on top of it, so it is
-            shown at full strength and described properly. Width and height
-            are the file's own, so the space is reserved before it loads.
+            The photograph sits beside the text, never under it, so it can be
+            shown at full strength. A sunset frame and glow give it the neon
+            treatment without laying anything over the picture itself.
           */}
-          <figure className="mt-10 lg:mt-0">
-            <Image
-              src="/landmarks/hero-vice-city.jpg"
-              alt={COPY.heroAlt}
-              width={1600}
-              height={900}
-              priority
-              sizes="(max-width: 1024px) 100vw, 34rem"
-              className="w-full rounded-card border border-line object-cover"
+          <figure className="relative mt-12 lg:mt-0">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 -z-10 rounded-[1.25rem] opacity-60 blur-2xl"
+              style={{ backgroundImage: "var(--gradient-sunset)" }}
             />
+            <div
+              className="rounded-[1.1rem] p-[2px] shadow-2xl"
+              style={{ backgroundImage: "var(--gradient-sunset)" }}
+            >
+              <Image
+                src="/landmarks/hero-vice-city.jpg"
+                alt={COPY.heroAlt}
+                width={1600}
+                height={900}
+                priority
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 100vw, 36rem"
+                className="w-full rounded-[1rem] object-cover"
+              />
+            </div>
 
             {/* CC BY asks for credit, and it belongs with the picture. */}
-            <figcaption className="mt-2 text-[11px] text-muted">
+            <figcaption className="mt-3 text-[11px] text-muted">
               {COPY.heroCreditLead}{" "}
               <a
                 href="https://map.gtadb.org"
@@ -180,14 +231,47 @@ export function Hero({ children }: { children?: React.ReactNode }) {
         {children}
       </div>
 
-      {/* The brief's sunset gradient, as a hero accent. Carries no text, so
-          it needs no contrast of its own. */}
+      {/* The sunset line along the bottom. Carries no text. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-0.5"
+        className="absolute inset-x-0 bottom-0 h-[3px]"
         style={{ backgroundImage: "var(--gradient-sunset)" }}
       />
     </section>
+  );
+}
+
+/**
+ * Two palm silhouettes at the hero's edges, drawn here as plain SVG paths.
+ * Our own shapes, not traced from any artwork. Decorative and hidden from
+ * assistive tech; on phones they are dropped so they never crowd the text.
+ */
+function Palms() {
+  const palm = (
+    <g fill="currentColor">
+      <path d="M58 300 C62 240 66 180 78 120 L84 121 C74 182 70 242 68 300 Z" />
+      <path d="M80 118 C60 96 30 92 4 104 C30 82 62 84 82 112 Z" />
+      <path d="M80 118 C64 80 70 50 90 26 C82 54 82 84 86 114 Z" />
+      <path d="M82 116 C104 84 136 76 166 86 C138 90 112 100 86 120 Z" />
+      <path d="M82 118 C110 108 140 116 160 140 C134 124 108 122 84 122 Z" />
+      <path d="M80 120 C56 116 32 128 18 152 C36 126 58 118 80 116 Z" />
+    </g>
+  );
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden md:block">
+      <svg
+        viewBox="0 0 170 300"
+        className="absolute -bottom-2 -left-6 h-72 text-[#06030c] opacity-80 [[data-theme=light]_&]:text-accent/15"
+      >
+        {palm}
+      </svg>
+      <svg
+        viewBox="0 0 170 300"
+        className="absolute right-[-1.5rem] -bottom-2 h-56 -scale-x-100 text-[#06030c] opacity-70 [[data-theme=light]_&]:text-accent/15"
+      >
+        {palm}
+      </svg>
+    </div>
   );
 }
 
@@ -200,17 +284,18 @@ function HeroAction({
   children: React.ReactNode;
   tone?: "primary";
 }) {
-  // Dark text on coral, never white: white on this coral is 2.84 and fails.
-  // See docs/ui-ux/design-system.md.
+  // The primary action is the sunset fill with dark text (6.10 at its
+  // pinkest), never white: white on this pink is 3.29 and fails. See
+  // docs/ui-ux/design-system.md.
   const classes =
     tone === "primary"
-      ? "bg-accent text-bg hover:bg-accent-strong"
-      : "border border-line-strong text-ink hover:border-accent hover:text-accent";
+      ? "btn-neon font-semibold"
+      : "border border-line-strong bg-surface/50 font-medium text-ink backdrop-blur hover:border-accent hover:text-accent";
 
   return (
     <Link
       href={href}
-      className={`row-tap flex items-center rounded-card px-4 text-sm font-medium transition-colors ${classes}`}
+      className={`row-tap flex items-center rounded-full px-5 text-sm transition-colors ${classes}`}
     >
       {children}
     </Link>
@@ -250,9 +335,9 @@ export function ThreeSystems({ cards }: { cards: SystemCard[] }) {
           <li key={card.href}>
             <Link
               href={card.href}
-              className="flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+              className="flex h-full flex-col neon-card rounded-card p-4"
             >
-              <span className="figure text-3xl font-bold">
+              <span className="figure font-display text-4xl font-bold text-neon">
                 {formatCount(card.count)}
               </span>
               <span className="mt-0.5 text-xs text-muted">{card.unit}</span>
@@ -311,7 +396,7 @@ export function CardsFeature({
   return (
     <section className="mt-10">
       <div
-        className="rounded-card border border-accent/30 p-5 sm:p-6"
+        className="rounded-card border border-accent/40 p-5 shadow-[0_20px_60px_-30px_var(--glow)] sm:p-8"
         style={{ backgroundImage: "var(--gradient-night)" }}
       >
         <p className="font-display text-xs font-medium tracking-[0.18em] text-accent-2 uppercase">
@@ -345,7 +430,7 @@ export function CardsFeature({
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link
             href={PATHS.cards}
-            className="row-tap inline-flex items-center rounded-card bg-accent px-4 font-medium text-bg transition-colors hover:bg-accent-strong"
+            className="btn-neon row-tap inline-flex items-center rounded-full px-5 font-semibold"
           >
             {fill(COPY.cardsBrowse, { cards: formatCount(cards) })}
           </Link>
@@ -385,7 +470,7 @@ function Figure({ value, label }: { value: number; label: string }) {
     <div>
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="block figure text-2xl font-bold text-ink">
+        <span className="block figure font-display text-3xl font-bold text-ink">
           {formatCount(value)}
         </span>
         <span className="mt-0.5 block text-xs text-muted">{label}</span>
@@ -404,13 +489,13 @@ export function DatabaseGrid({ entries }: { entries: DatabaseEntry[] }) {
           <li key={entry.href}>
             <Link
               href={entry.href}
-              className="flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+              className="flex h-full flex-col neon-card rounded-card p-4"
             >
               <span className="flex items-baseline justify-between gap-2">
                 <span className="flex items-center gap-2 font-medium text-ink">
                   <Icon
                     name={entry.icon}
-                    className="size-5 shrink-0 text-accent-2"
+                    className="size-6 shrink-0 rounded-md bg-accent-2/10 p-0.5 text-accent-2"
                   />
                   {entry.title}
                 </span>
@@ -485,7 +570,7 @@ export function DatabaseFreshness({ rows }: { rows: readonly DatasetRow[] }) {
           <li key={row.href}>
             <Link
               href={row.href}
-              className="block rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+              className="block neon-card rounded-card p-4"
             >
               <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <span className="font-medium text-ink">{row.name}</span>
@@ -562,7 +647,7 @@ export function MapPreview({
 
       <Link
         href={PATHS.map}
-        className="mt-5 flex flex-col gap-4 rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong sm:flex-row sm:items-center sm:justify-between"
+        className="mt-5 flex flex-col gap-4 neon-card rounded-card p-5 sm:flex-row sm:items-center sm:justify-between"
       >
         {/* The island itself, from the same stitched zoom-0 tiles the mission
             locator maps use. The brief asks for a live map preview here; this
@@ -580,7 +665,7 @@ export function MapPreview({
 
         <span className="flex flex-wrap gap-x-8 gap-y-3">
           <span className="block">
-            <span className="block figure text-2xl font-bold text-ink">
+            <span className="block figure font-display text-3xl font-bold text-ink">
               {formatCount(landmarkCount)}
             </span>
             <span className="mt-0.5 block text-sm text-muted">
@@ -589,7 +674,7 @@ export function MapPreview({
           </span>
 
           <span className="block">
-            <span className="block figure text-2xl font-bold text-ink">
+            <span className="block figure font-display text-3xl font-bold text-ink">
               {formatCount(markerCount)}
             </span>
             <span className="mt-0.5 block text-sm text-muted">
@@ -626,7 +711,7 @@ export function MapPreview({
               <li key={filter.key}>
                 <Link
                   href={`${PATHS.map}?show=${filter.key}`}
-                  className="row-tap inline-flex items-center gap-1.5 rounded-card border border-line px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+                  className="row-tap inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/60 px-3.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
                 >
                   {filter.label}
                   <span className="tabular-nums text-xs opacity-70">

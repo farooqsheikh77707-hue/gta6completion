@@ -53,7 +53,7 @@ export function GlobalHeader() {
         {ui.common.skipToContent}
       </a>
 
-      <header className="z-30 border-b border-line bg-bg/95 backdrop-blur-sm md:sticky md:top-0">
+      <header className="relative z-30 border-b border-line bg-[var(--header-bg)] backdrop-blur-xl backdrop-saturate-150 md:sticky md:top-0">
         <div className="mx-auto flex h-[var(--header-h)] w-full max-w-wide items-center gap-3 px-4">
           {/* The lockup, not the brand string in a bold weight. The display
               face has one weight, so `font-bold` here was asking the browser
@@ -81,9 +81,9 @@ export function GlobalHeader() {
                       // pink against grey is the kind of distinction the
                       // design system forbids relying on alone, and
                       // aria-current only helps a screen reader.
-                      "row-tap relative flex items-center rounded px-2.5 transition-colors",
+                      "row-tap relative flex items-center rounded-lg px-3 font-medium transition-colors",
                       section.id === currentId
-                        ? "font-medium text-accent after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent after:content-['']"
+                        ? "font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-1 after:h-[3px] after:rounded-full after:bg-[image:var(--gradient-sunset)] after:shadow-[0_0_12px_var(--glow)] after:content-['']"
                         : "text-muted hover:bg-surface-2 hover:text-ink",
                     )}
                   >
@@ -103,18 +103,23 @@ export function GlobalHeader() {
               aria-expanded={menuOpen}
               aria-controls={menuId}
               onClick={() => setMenuOpen((value) => !value)}
-              className="row-tap shrink-0 rounded border border-line-strong px-2.5 text-sm text-muted md:hidden"
+              className="row-tap shrink-0 rounded-lg border border-line-strong px-3 text-sm font-medium text-ink md:hidden"
             >
               {menuOpen ? ui.nav.close : ui.nav.menu}
             </button>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-px h-px opacity-70"
+          style={{ backgroundImage: "var(--gradient-sunset)" }}
+        />
       </header>
 
       {/* Contextual, and not sticky. Desktop only — on mobile these links
           live in the menu panel, so they are not duplicated. */}
       {secondary.length > 0 ? (
-        <div className="hidden border-b border-line bg-surface md:block">
+        <div className="hidden border-b border-line bg-surface/80 md:block">
           <nav
             aria-label={fill(ui.nav.ariaSectionPages, {
               section: current?.label ?? "",
@@ -130,10 +135,10 @@ export function GlobalHeader() {
                       isActiveLink(pathname, child.href) ? "page" : undefined
                     }
                     className={cx(
-                      "row-tap flex items-center rounded px-2.5 transition-colors",
+                      "row-tap flex items-center rounded-full px-3 transition-colors",
                       isActiveLink(pathname, child.href)
-                        ? "text-accent underline underline-offset-4"
-                        : "text-muted hover:text-ink",
+                        ? "bg-accent/15 font-medium text-accent"
+                        : "text-muted hover:bg-surface-2 hover:text-ink",
                     )}
                   >
                     {child.label}

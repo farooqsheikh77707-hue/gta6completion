@@ -8,7 +8,7 @@ import { fill, ui } from "@/lib/ui";
  */
 
 /*
- * Status tones are deliberately NOT the brand accent. Gold is identity and
+ * Status tones are deliberately NOT the brand accent. Pink is identity and
  * calls to action; using it for "confirmed in game" would make a verified
  * item read as an alert. Green means settled, pale yellow means reported,
  * amber means contested, grey means nobody has checked.

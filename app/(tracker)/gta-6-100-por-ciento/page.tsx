@@ -32,6 +32,7 @@ import {
   pageGraphJsonLd,
 } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
+import { ExploreLinks } from "@/components/ExploreLinks";
 
 /*
  * "Completar GTA 6 al 100%" is the phrasing the Spanish results use, and it
@@ -165,6 +166,7 @@ export default function RequirementsPage() {
         contentVersion={manifest.contentVersion}
       />
 
+      <ExploreLinks heading="Más guías para el 100%" links={MORE_GUIDES} />
       <MethodologySummary />
       <LastVerified updatedAt={manifest.updatedAt} />
 
@@ -234,3 +236,27 @@ export default function RequirementsPage() {
     </Container>
   );
 }
+
+/* Guides the link audit found too few pages pointing at. */
+const MORE_GUIDES = [
+  {
+    href: PATHS.trueCompletion,
+    label: "100% oficial vs. completado real",
+    note: "Qué significa cada cifra y qué queda fuera del contador.",
+  },
+  {
+    href: PATHS.whatNext,
+    label: "Qué hacer ahora",
+    note: "Tu siguiente paso según tu progreso, empezando por lo que se pierde.",
+  },
+  {
+    href: PATHS.cardsMostValuable,
+    label: "Las cartas más valiosas",
+    note: "Por cuánto se venden las repetidas en la casa de empeños.",
+  },
+  {
+    href: PATHS.catalogue,
+    label: "Vehículos, animales y armas",
+    note: "Cuántos hay y cuántos pide de verdad cada requisito.",
+  },
+];

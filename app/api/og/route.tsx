@@ -43,13 +43,13 @@ const SIZE = { width: 1200, height: 630 };
 // resolves no CSS variables; tests/contrast.test.ts asserts these equal the
 // tokens, which is how this file was caught two palettes behind.
 const COLORS = {
-  bg: "#0d0d10",
-  surface: "#201f26",
-  line: "#2c2b34",
-  ink: "#f5f2ec",
-  muted: "#aaa6a0",
-  accent: "#e3a84a",
-  warn: "#e8d479",
+  bg: "#0a0612",
+  surface: "#1e142e",
+  line: "#2f2244",
+  ink: "#faf3ff",
+  muted: "#b8aacc",
+  accent: "#ff3d9a",
+  warn: "#ffe066",
 };
 
 // Payload-keyed and deterministic, so it can be cached hard.

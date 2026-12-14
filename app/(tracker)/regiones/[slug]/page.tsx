@@ -11,11 +11,16 @@ import {
   landmarkDistrict,
   landmarkSubject,
 } from "@/components/LandmarkPhoto";
-import { getManifest } from "@/lib/content";
+import { getManifest, getMissionGroups } from "@/lib/content";
+import { ExploreLinks } from "@/components/ExploreLinks";
+import { missionSlug, missionsWithPages } from "@/lib/missions";
+import { missionName } from "@/lib/mission-names";
+import { PATHS } from "@/lib/paths";
 import {
   allRegions,
   findRegion,
   regionIsIndexable,
+  regionSlugFor,
 } from "@/lib/regions-content";
 import { buildPageMetadata } from "@/lib/seo";
 import {
@@ -73,7 +78,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: full.length <= 65 ? full : `${base}: zona del mapa y sitios emblemáticos`,
-    description: `Un recorrido por ${region.name} en GTA 6, con fotos del juego de sus sitios emblemáticos y lo que hay en la zona.`,
+    description: `${region.name} en GTA 6: ${region.landmarksWithPhotos} sitios emblemáticos con nombre fotografiados en el juego, con capturas y dónde queda en el mapa de Leonida.`,
     path: `/regiones/${region.slug}`,
     indexable: regionIsIndexable(region),
   });
@@ -91,8 +96,20 @@ export default async function RegionPage({
 
   const manifest = getManifest();
   const others = allRegions()
-    .filter((r) => r.slug !== region.slug && regionIsIndexable(r))
-    .slice(0, 8);
+    .filter((r) => r.slug !== region.slug && regionIsIndexable(r));
+  // Every other region with a page, not the first eight: the audit found the
+  // smaller regions were linked from the /regiones list and nowhere else.
+  const missionsHere = missionsWithPages(getMissionGroups())
+    .map(({ mission }) => mission)
+    // Spoiler-marked missions stay off this list: the mission list hides
+    // their names until the reader asks, and a region page should not give
+    // them away either.
+    .filter(
+      (mission) =>
+        !mission.spoiler &&
+        mission.region !== null &&
+        regionSlugFor(mission.region) === region.slug,
+    );
 
   const [hero, ...rest] = region.photos;
 
@@ -179,6 +196,51 @@ export default async function RegionPage({
         structured={regionIsIndexable(region)}
       />
 
+      {missionsHere.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-section">
+            Misiones en {region.name}
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {missionsHere.map((mission) => (
+              <li key={mission.id}>
+                <Link
+                  href={`${PATHS.missions}/${missionSlug(mission.id)}`}
+                  className="row-tap flex items-center rounded-full border border-line bg-surface/60 px-3.5 text-sm text-ink hover:border-accent hover:text-accent"
+                >
+                  {missionName(mission)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <ExploreLinks
+        links={[
+          {
+            href: PATHS.map,
+            label: "Mapa de GTA 6",
+            note: `Dónde queda ${region.name} respecto al resto de Leonida.`,
+          },
+          {
+            href: PATHS.collectibles,
+            label: "Coleccionables",
+            note: "Todo lo que se puede recoger, con tu progreso guardado.",
+          },
+          {
+            href: PATHS.completion,
+            label: "Guía del 100% de GTA 6",
+            note: "Qué cuenta para el 100% y en qué orden hacerlo.",
+          },
+          {
+            href: PATHS.regions,
+            label: "Todas las regiones",
+            note: "Las zonas con nombre de Leonida, con capturas del juego.",
+          },
+        ]}
+      />
+
       {others.length > 0 ? (
         <section className="mt-8">
           <h2 className="text-section">
@@ -189,7 +251,7 @@ export default async function RegionPage({
               <li key={r.slug}>
                 <Link
                   href={`/regiones/${r.slug}`}
-                  className="row-tap flex items-center rounded-card border border-line px-3 text-sm text-muted hover:border-line-strong hover:text-ink"
+                  className="row-tap flex items-center rounded-full border border-line bg-surface/60 px-3.5 text-sm text-muted hover:border-accent hover:text-ink"
                 >
                   {r.name}
                 </Link>

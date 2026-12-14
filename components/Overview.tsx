@@ -169,7 +169,7 @@ export function Overview({
             <li key={card.href}>
               <Link
                 href={card.href}
-                className="block h-full rounded-lg border border-line bg-surface p-3 transition-colors hover:border-accent/50"
+                className="block h-full neon-card rounded-card p-3"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold">{card.title}</span>

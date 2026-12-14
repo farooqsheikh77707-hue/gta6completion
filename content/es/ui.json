@@ -174,9 +174,12 @@
   },
 
   "home": {
-    "eyebrow": "Completion Atlas",
+    "eyebrow": "Gratis · Sin registro · En español",
     "h1": "La base de datos de GTA 6 y el seguimiento completo del 100%",
     "tagline": "Explora Leonida. Descúbrelo todo.",
+    "heroStatMissions": "Misiones",
+    "heroStatCards": "Cartas",
+    "heroStatPlaces": "Sitios en el mapa",
     "blurb": "La base de datos, el mapa interactivo y el acompañante para completar GTA 6. Gratis, sin registro, sin spoilers por defecto y guardado en este navegador.",
     "actionMap": "Explorar el mapa",
     "actionTracker": "Empezar el seguimiento del 100%",

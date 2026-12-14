@@ -13,6 +13,8 @@ import { MissionShape, missionShape } from "@/components/MissionShape";
 import { missionImages } from "@/lib/mission-images";
 import { LastVerified } from "@/components/InfoSections";
 import { Faq, type FaqEntry } from "@/components/Faq";
+import { ExploreLinks, type ExploreLink } from "@/components/ExploreLinks";
+import { findRegion, regionIsIndexable, regionSlugFor } from "@/lib/regions-content";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { MissionWalkthrough } from "@/components/MissionWalkthrough";
@@ -60,9 +62,11 @@ export async function generateMetadata({
      * written for exactly the moment a search result is read: what kind of
      * mission is this and what am I in for. The template it replaced said the
      * same thing on all 101 pages, which is worth nothing in a snippet.
+     * It opens with the mission's name, because a snippet that never names
+     * the mission reads as belonging to some other page.
      */
     description: mission.hint
-      ? `${mission.hint} Guía paso a paso, con fuentes y con los spoilers ocultos hasta que los muestres.`
+      ? `Guía de ${missionName(mission)} en GTA 6. ${mission.hint} Paso a paso, con fuentes y sin spoilers.`
       : `Cómo completar ${missionName(mission)} en GTA 6, paso a paso. Forma parte del ${chapter.name}, con lo que la desbloquea y lo que desbloquea.`,
     path: `${PATHS.missions}/${missionSlug(mission.id)}`,
     indexable: missionPageIsIndexable(mission),
@@ -411,6 +415,8 @@ export default async function MissionPage({
           can it fail, does it count, do I need an account) answered the same
           way 101 times, which is the templated pattern Google's scaled
           content policy describes, and they are gone. */}
+      <ExploreLinks links={missionExploreLinks(mission.region)} />
+
       <Faq path={`${PATHS.missions}/${missionSlug(mission.id)}`}
         entries={missionFaq({
           name: missionName(mission),
@@ -539,4 +545,46 @@ function missionPageTitle(mission: { id: string; name: string }): string {
     `${missionName(mission)} en GTA 6: guía paso a paso`,
   ];
   return candidates.find((title) => title.length <= 65) ?? `${missionName(mission)} en GTA 6: guía`;
+}
+
+/*
+ * Where a reader goes after a mission guide. The region link comes first when
+ * the mission has one with a page of its own: it is the most specific next
+ * step, and it is how the smaller region pages get found at all. The rest are
+ * the guides a player working through the story reaches for next.
+ */
+function missionExploreLinks(regionName: string | null): ExploreLink[] {
+  const links: ExploreLink[] = [];
+  const slug = regionName ? regionSlugFor(regionName) : null;
+  const region = slug ? findRegion(slug) : null;
+  if (region && regionIsIndexable(region)) {
+    links.push({
+      href: `${PATHS.regions}/${region.slug}`,
+      label: `Dónde transcurre: ${region.name}`,
+      note: `Fotos del juego de los sitios con nombre de ${region.name}.`,
+    });
+  }
+  links.push(
+    {
+      href: PATHS.completion,
+      label: "Guía del 100% de GTA 6",
+      note: "Todo lo que cuenta para el 100% y en qué orden hacerlo.",
+    },
+    {
+      href: PATHS.map,
+      label: "Mapa de GTA 6",
+      note: "Sitios, coleccionables y regiones de Leonida en un solo mapa.",
+    },
+    {
+      href: PATHS.trophies,
+      label: "Trofeos y logros",
+      note: "Qué trofeos dan las misiones y cuáles se pueden perder.",
+    },
+    {
+      href: PATHS.stuckAt99,
+      label: "Atascado en el 99%",
+      note: "Qué suele faltar cuando el contador no llega al 100%.",
+    },
+  );
+  return links;
 }

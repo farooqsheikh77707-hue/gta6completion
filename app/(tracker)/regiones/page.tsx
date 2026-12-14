@@ -11,7 +11,7 @@ import { allRegions, regionIsIndexable } from "@/lib/regions-content";
 import { buildPageMetadata } from "@/lib/seo";
 import { pageGraphJsonLd } from "@/lib/structured-data";
 
-const TITLE = "Regiones del mapa de GTA 6: todas las zonas de Leonida, con capturas";
+const TITLE = "Regiones del mapa de GTA 6: todas las zonas de Leonida";
 const DESCRIPTION =
   "Todas las regiones con nombre de Leonida en GTA 6, con fotos del juego de los sitios emblemáticos de cada una y cuántos se han cartografiado hasta ahora.";
 const PATH = "/regiones";
@@ -46,7 +46,7 @@ export default function RegionsPage() {
             <li key={region.slug}>
               <Link
                 href={`/regiones/${region.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-line-strong"
+                className="group flex h-full flex-col overflow-hidden neon-card rounded-card"
               >
                 {cover ? (
                   <Image

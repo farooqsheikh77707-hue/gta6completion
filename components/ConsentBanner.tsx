@@ -22,7 +22,7 @@ const COPY = ui.consent;
  * The cookie notice.
  *
  * Both buttons are the same size, weight and prominence on purpose. A notice
- * where accepting is a filled gold button and refusing is grey six-point text
+ * where accepting is a filled pink button and refusing is grey six-point text
  * is the pattern regulators single out, and it is also simply dishonest about
  * how little rejecting costs you here — which, on this site, is nothing at all.
  *

@@ -345,7 +345,7 @@ function ShortcutCard({
     <li>
       <Link
         href={href}
-        className="block h-full rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent"
+        className="block h-full neon-card rounded-card p-4"
       >
         <span className="font-medium text-ink">{cardTitle}</span>
         <span className="mt-1 block text-xs text-muted">{blurb}</span>

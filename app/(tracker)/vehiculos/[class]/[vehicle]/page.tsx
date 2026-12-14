@@ -375,7 +375,7 @@ export default async function VehiclePage({
               <li key={other.slug}>
                 <Link
                   href={vehicleHref(other)}
-                  className="inline-flex rounded-card border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+                  className="inline-flex rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
                 >
                   {other.name}
                 </Link>

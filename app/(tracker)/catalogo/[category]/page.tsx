@@ -27,6 +27,7 @@ import { requirementMenuPath } from "@/lib/requirement-copy";
 import { buildPageMetadata, formatDate } from "@/lib/seo";
 import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
+import { ExploreLinks } from "@/components/ExploreLinks";
 
 type RouteParams = { category: string };
 
@@ -220,6 +221,16 @@ export default async function CatalogueCategoryPage({
         entityName={name}
         path={`/catalogo/${group.slug}`}
         contentVersion={manifest.contentVersion}
+      />
+
+      <ExploreLinks
+        heading="Más del catálogo"
+        links={getCatalogueGroups()
+          .filter((other) => other.slug !== null && other.id !== group.id)
+          .map((other) => ({
+            href: `/catalogo/${other.slug}`,
+            label: displayName(other.name),
+          }))}
       />
 
       <MethodologySummary />
