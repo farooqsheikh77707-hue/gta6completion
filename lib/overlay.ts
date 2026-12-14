@@ -63,19 +63,19 @@ export type OverlayColors = {
  */
 export const THEME_COLORS: Record<OverlayTheme, OverlayColors> = {
   dark: {
-    bg: "#0d0d10",
+    bg: "#0a0612",
     panel: "rgba(32, 31, 38, 0.92)",
-    ink: "#f5f2ec",
-    muted: "#aaa6a0",
-    accent: "#e3a84a",
+    ink: "#faf3ff",
+    muted: "#b8aacc",
+    accent: "#ff3d9a",
     border: "rgba(44, 43, 52, 0.9)",
   },
   light: {
-    bg: "#faf8f3",
+    bg: "#fbf7ff",
     panel: "rgba(255, 255, 255, 0.92)",
-    ink: "#14141a",
-    muted: "#58544a",
-    accent: "#8a5e0f",
+    ink: "#1a1226",
+    muted: "#5a4e6e",
+    accent: "#b3106a",
     border: "rgba(20, 20, 26, 0.12)",
   },
   transparent: {
@@ -85,9 +85,9 @@ export const THEME_COLORS: Record<OverlayTheme, OverlayColors> = {
     panel: "rgba(13, 13, 16, 0.72)",
     ink: "#ffffff",
     muted: "rgba(255, 255, 255, 0.72)",
-    // The dark-theme gold rather than the light one: this panel is always
+    // The dark-theme pink rather than the light one: this panel is always
     // dark, whatever the stream behind it is doing.
-    accent: "#e3a84a",
+    accent: "#ff3d9a",
     border: "rgba(255, 255, 255, 0.18)",
   },
 };

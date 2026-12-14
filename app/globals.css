@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Completion Atlas — Ink & Gold.
+ * Completion Atlas — Leonida Neon.
  *
  * Theming is driven by `data-theme` on <html>, not by the `dark:` variant, so
  * that a user toggle and `prefers-color-scheme` share one code path.
@@ -10,8 +10,9 @@
  * Every colour below was checked against WCAG 2.1 before being written here;
  * the ratios are recorded in docs/ui-ux/design-system.md. Two rules came out
  * of that and are not negotiable:
- *   1. A gold surface takes DARK text. White on gold is 2.11 and fails.
- *   2. `--border` is DECORATIVE (1.39 on the background). Anything whose edge
+ *   1. An accent surface in the dark theme takes DARK text. White on the neon
+ *      pink is 3.29 and fails.
+ *   2. `--border` is DECORATIVE (1.37 on the background). Anything whose edge
  *      carries meaning — inputs, checkboxes, focus — uses `--border-strong`.
  */
 @theme inline {
@@ -23,7 +24,7 @@
   --color-ink: var(--text);
   --color-muted: var(--muted);
 
-  /* Brand. Gold is for identity and calls to action, never for status. */
+  /* Brand. Neon pink is for identity and calls to action, never for status. */
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-2: var(--accent-2);
@@ -52,163 +53,149 @@
   /* Three widths, by page type. A 1400px line of prose is worse, not better,
      so reading pages stay narrow on purpose. */
   --container-reading: 48rem; /* 768px — requirements, explainers */
-  --container-content: 68rem; /* 1088px — tracker, homepage sections */
+  --container-content: 72rem; /* 1152px — tracker, homepage sections */
   --container-wide: 88rem; /* 1408px — database grids, map */
 
-  /* Responsive type, so the hero does not need breakpoint overrides.
-     The display face is a serif now and carries detail at size, so the top
-     of the scale goes further than a grotesk could without shouting. */
-  --text-hero: clamp(2.5rem, 6vw, 4.25rem); /* 40 → 68px */
-  --text-page-title: clamp(1.875rem, 4vw, 2.75rem); /* 30 → 44px */
-  --text-section: clamp(1.375rem, 2.5vw, 1.875rem); /* 22 → 30px */
+  /* Responsive type, so the hero does not need breakpoint overrides. The
+     display face is a condensed grotesk, so it can run larger than a serif
+     at the same line length without wrapping more. */
+  --text-hero: clamp(2.5rem, 6.4vw, 4.75rem); /* 40 → 76px */
+  --text-page-title: clamp(2rem, 4.4vw, 3rem); /* 32 → 48px */
+  --text-section: clamp(1.5rem, 2.8vw, 2rem); /* 24 → 32px */
 
-  /* Editorial rather than app-like: corners are softened, not rounded off.
-     The previous system sat at 12px, which reads as a card UI; a reference
-     work wants a squarer edge. */
-  --radius-card: 0.5rem; /* 8px */
+  /* Rounder than the old atlas edge: the neon system is a game UI, and a
+     12px corner reads as a panel you can press. */
+  --radius-card: 0.875rem; /* 14px */
 }
 
 :root {
   /*
-   * Three faces, each doing one job.
+   * Two webfonts, each a single variable file, both self-hosted and subset
+   * to Latin by next/font, so nothing here makes a runtime request to Google.
    *
-   * Display is a serif, because the site's whole claim is that a person wrote
-   * and sourced this rather than scraping it, and a serif headline says that
-   * before the words do. Body is Inter: the previous system kept body on the
-   * system stack to avoid a webfont, but next/font self-hosts and subsets, so
-   * the request goes to this origin and the saving was smaller than the cost
-   * of headings and body disagreeing on every page.
+   * Display is Oswald, a condensed grotesk: it carries the poster-and-
+   * billboard feel of a Leonida night without borrowing anybody's logo type,
+   * and being condensed it keeps long Spanish mission names on fewer lines.
+   * Body is Inter, which stays because long prose is most of this site.
    *
-   * Mono is for figures only — counts, percentages, times, table columns.
-   * Tabular digits stop a column of numbers from dancing as it updates, which
-   * on a tracker is most of what changes.
-   *
-   * Each falls back to the stack beneath it if the font fails to load or the
-   * build runs without network. A separate name avoids a specificity tie.
+   * Figures use Inter's own tabular digits. The previous system shipped a
+   * third webfont (a mono) only for numbers; dropping it saves three font
+   * files on every first visit, and tabular-nums already stops a column of
+   * counts from dancing as it updates. The mono stack below is system-only,
+   * for the odd keycap.
    */
   --font-app-sans:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji";
   --font-app-display:
-    var(--font-instrument-serif), ui-serif, Georgia, Cambria,
-    "Times New Roman", Times, serif;
+    var(--font-oswald), "Arial Narrow", "Roboto Condensed", ui-sans-serif,
+    system-ui, sans-serif;
   --font-app-mono:
-    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, "SF Mono",
-    Menlo, Consolas, "Liberation Mono", monospace;
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
 
   /* The primary header row is a fixed height so the three progress headers
      (Tracker, Requirements, Trophies) have a deterministic offset to stick
      below on desktop. Change it here and all four follow. */
-  --header-h: 3.5rem;
+  --header-h: 3.75rem;
 }
 
 /*
- * Ink & Gold, from the design decision of 5 December.
+ * Leonida Neon, 14 December 2026.
  *
- * The problem with the palette this replaces was not its contrast, which was
- * fine, but its reference: Vice City pink on midnight is what every GTA fan
- * site looks like, and this one is trying to read as a reference work whose
- * figures you can check. So the hues are a printed atlas instead — warm
- * near-black ink, paper off-white, and a single gold for identity, with a
- * muted sage as the only other voice.
+ * The owner asked for a next-generation look with a GTA 6 feel, so the
+ * printed-atlas palette (Ink & Gold) gives way to a Leonida night: a deep
+ * violet sky, one neon pink for identity and action, an electric cyan as the
+ * second voice and a sunset orange for callouts. No Rockstar artwork, logo or
+ * type is used; the mood comes from colour and layout alone.
  *
- * Two things are deliberate rather than tasteful.
+ * What carries over from every earlier palette:
  *
- * 1. Warm neutrals, not grey. --bg carries a little red and the text a little
- *    yellow, so the page reads as ink on stock rather than as a screen. Pure
- *    #000 and #fff are never used for either; the hard-contrast look was
- *    considered and rejected because most of this site is long prose.
- *
- * 2. Gold is the only brand colour. The previous system had four accents
- *    competing, which is why status and identity kept colliding — a pink
- *    "active" tab next to a pink "call to action" next to an orange
- *    "highlight". Gold means identity or action; everything else is status
- *    and carries a text label.
- *
- * The non-negotiable rule outlives its third palette. White on gold is 2.11
- * and fails, exactly as white on the pink failed at 3.04 and white on the
- * coral before it at 2.84; an accent fill takes dark text. tests/contrast.ts
- * asserts every pair below against all three surfaces, so these numbers are
- * measured rather than claimed, and an edit that breaks one fails the suite.
+ * 1. One brand colour. Pink means identity or action; everything else is
+ *    status and carries a text label.
+ * 2. An accent fill in the dark theme takes dark text. White on this pink is
+ *    3.29 and fails, as white on the gold, the old pink and the coral did
+ *    before it. tests/contrast.test.ts asserts every pair below against all
+ *    three surfaces, so these numbers are measured rather than claimed.
  */
 :root,
 [data-theme="dark"] {
-  --bg: #0d0d10; /* 1.00 — warm near-black, not grey */
-  --surface: #16161b; /* card */
-  --surface-2: #201f26; /* third level: a row inside a card inside the page */
-  --border: #2c2b34; /* 1.39 — decorative only, never a meaningful edge */
-  --border-strong: #7e7c89; /* 4.74 on --bg, 3.99 on --surface-2 — clears the
-                               3:1 that WCAG 1.4.11 wants for a real edge */
-  --text: #f5f2ec; /* 17.37 — warm off-white, the colour of stock */
-  --muted: #aaa6a0; /* 8.01 on --bg, 6.75 on the third surface */
+  --bg: #0a0612; /* 1.00 — violet night, not grey */
+  --surface: #140c20; /* card */
+  --surface-2: #1e142e; /* third level: a row inside a card inside the page */
+  --border: #2f2244; /* 1.37 — decorative only, never a meaningful edge */
+  --border-strong: #8a7aa6; /* 5.17 on --bg, 4.53 on --surface-2 */
+  --text: #faf3ff; /* 18.45 */
+  --muted: #b8aacc; /* 9.22 on --bg, 8.09 on the third surface */
 
-  --accent: #e3a84a; /* 9.21 — gold. Identity and action only. */
+  --accent: #ff3d9a; /* 6.10 — neon pink. Identity and action only. */
   /* Hover reads as brighter here, not deeper: on a dark interface a deeper
-     gold moves toward the background, which is the wrong direction, and the
-     previous palette's deeper-pink hover measured 4.23 and failed outright. */
-  --accent-strong: #efb75f; /* 10.73 — hover/pressed */
-  --accent-2: #86b8a8; /* 8.72 — muted sage, the second voice */
-  --highlight: #e59267; /* 7.98 — warm clay, for pull-quotes and callouts */
+     pink moves toward the background, which is the wrong direction. */
+  --accent-strong: #ff6cb3; /* 7.68 — hover/pressed */
+  --accent-2: #2fe6e0; /* 12.90 — electric cyan, the second voice */
+  --highlight: #ff9f45; /* 9.83 — sunset orange, for callouts */
 
   /* Status. Green is reserved for completed and nothing else, so "done" never
      shares a colour with a link or a focus ring. */
-  --done: #74c795; /* 9.56 */
-  --progress: #e8d479; /* 13.05 — paler and cooler than the brand gold, so a
-                          half-finished bar cannot be mistaken for identity */
-  --disputed: #e5a05c; /* 8.79 */
-  --unverified: #aaa6a0; /* 8.01 — neutral, not alarming */
-  --spoiler: #b9a2ef; /* 8.76 */
-  --warn: #e8d479; /* 13.05 */
-  --danger: #f2787f; /* 7.18 */
-  --focus: #86b8a8; /* 8.72 — sage, so a focus ring is never read as gold */
+  --done: #4fe39a; /* 12.20 */
+  --progress: #ffe066; /* 15.37 — yellow, so a half-finished bar cannot be
+                          mistaken for the pink of identity */
+  --disputed: #ffad5c; /* 10.87 */
+  --unverified: #b8aacc; /* 9.22 — neutral, not alarming */
+  --spoiler: #c4a3ff; /* 9.57 */
+  --warn: #ffe066; /* 15.37 */
+  --danger: #ff6273; /* 6.92 */
+  --focus: #2fe6e0; /* 12.90 — cyan, so a focus ring is never read as pink */
 
-  /* Large washes only, never behind body copy: a gradient under text makes
-     contrast unmeasurable, which is the whole reason the hero photograph sits
-     beside the words rather than under them. */
-  /* Warm the whole way across. A first draft ended both gradients on the sage,
-     and in a screenshot the hero's bottom-right corner went visibly green
-     against a warm page — the one cool token in the system is fine as a text
-     colour and wrong as fifty per cent of a wash. */
-  --gradient-sunset: linear-gradient(135deg, #e3a84a 0%, #e59267 55%, #c2703c 100%);
-  --gradient-night: linear-gradient(160deg, #16161b 0%, #1d1a18 55%, #141318 100%);
+  /* Large washes only, never behind body copy. The sunset runs pink to
+     orange, the two warm tokens, and carries dark text at every stop. */
+  --gradient-sunset: linear-gradient(115deg, #ff3d9a 0%, #ff6a5c 48%, #ffb347 100%);
+  --gradient-night:
+    radial-gradient(60rem 28rem at 85% -10%, rgb(255 61 154 / 0.22), transparent 60%),
+    radial-gradient(48rem 24rem at 0% 0%, rgb(47 230 224 / 0.12), transparent 55%),
+    linear-gradient(180deg, #160b26 0%, #0a0612 100%);
+  --glow: rgb(255 61 154 / 0.35);
+  --glow-2: rgb(47 230 224 / 0.25);
+  --header-bg: rgb(10 6 18 / 0.72);
 
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #faf8f3; /* 1.00 — warm paper, not white */
+  --bg: #fbf7ff; /* 1.00 — lilac paper, not white */
   --surface: #ffffff;
-  --surface-2: #f0ece2;
-  --border: #ded8ca; /* 1.34 — decorative only */
-  --border-strong: #847f70; /* 3.77 on --bg */
-  --text: #14141a; /* 17.28 */
-  --muted: #58544a; /* 7.11 */
+  --surface-2: #f1e9f9;
+  --border: #e2d6ee; /* 1.32 — decorative only */
+  --border-strong: #857899; /* 3.86 on --bg */
+  --text: #1a1226; /* 17.14 */
+  --muted: #5a4e6e; /* 7.22 */
 
-  /* Every accent darkens on paper. The dark theme's gold is 1.74 here and
-     fails badly, the same trap each previous palette fell into. Hue is
-     preserved and lightness walked down until each clears AA with margin.
+  /* Every accent darkens in daylight. The night theme's pink is too light to
+     sit on paper, so hue is kept and lightness walked down until each clears
+     AA on the third surface with margin. */
+  --accent: #b3106a; /* 6.21 */
+  --accent-strong: #8f0d55; /* 8.42 */
+  --accent-2: #0a6b74; /* 5.89 */
+  --highlight: #a3460c; /* 5.77 */
 
-     Every ratio in this file is measured against --bg. The light theme's
-     cards are pure white and run a little higher than the figure beside each
-     colour, while the third surface runs about 0.5 lower; the test checks all
-     three, and an earlier palette that passed on two failed on the third. */
-  --accent: #8a5e0f; /* 5.36 */
-  --accent-strong: #6f4a08; /* 7.44 */
-  --accent-2: #256b5b; /* 5.94 */
-  --highlight: #9c4f2a; /* 5.55 */
+  --done: #1d6e45; /* 5.89 */
+  --progress: #6b580a; /* 6.56 */
+  --disputed: #8a490e; /* 6.53 */
+  --unverified: #5a4e6e; /* 7.22 */
+  --spoiler: #6034b5; /* 7.47 */
+  --warn: #6b580a; /* 6.56 */
+  --danger: #b01f3a; /* 6.40 */
+  --focus: #0a6b74; /* 5.89 */
 
-  --done: #2e6a44; /* 6.07 */
-  --progress: #69591d; /* 6.49 */
-  --disputed: #8a5210; /* 6.00 */
-  --unverified: #58544a; /* 7.11 */
-  --spoiler: #5e42ab; /* 6.96 */
-  --warn: #69591d; /* 6.49 */
-  --danger: #b32032; /* 6.24 */
-  --focus: #256b5b; /* 5.94 */
-
-  --gradient-sunset: linear-gradient(135deg, #e0a53f 0%, #cf7f52 55%, #b0632f 100%);
-  --gradient-night: linear-gradient(160deg, #f5f1e7 0%, #efe7d8 55%, #f7f4ec 100%);
+  --gradient-sunset: linear-gradient(115deg, #ff3d9a 0%, #ff6a5c 48%, #ffb347 100%);
+  --gradient-night:
+    radial-gradient(60rem 28rem at 85% -10%, rgb(255 61 154 / 0.16), transparent 60%),
+    radial-gradient(48rem 24rem at 0% 0%, rgb(47 230 224 / 0.14), transparent 55%),
+    linear-gradient(180deg, #f6eefe 0%, #fbf7ff 100%);
+  --glow: rgb(179 16 106 / 0.18);
+  --glow-2: rgb(10 107 116 / 0.16);
+  --header-bg: rgb(251 247 255 / 0.8);
 
   color-scheme: light;
 }
@@ -226,6 +213,11 @@ body {
   -webkit-font-smoothing: antialiased;
   /* Avoid iOS Safari auto-zoom on the search input added in phase 1. */
   text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
 /*
@@ -246,46 +238,34 @@ body {
 /*
  * The display voice is attached to the three display SIZES, not to h1–h6.
  *
- * This was the other way round first, and a screenshot showed why it cannot
- * be. Plenty of headings here are small by design — `<h2 class="font-semibold
- * text-ink">` inside a card inherits 14px — and a 14px serif does not read as
- * a choice, it reads as a font that failed to load. Tying the serif to the
- * tag made every one of those fuzzy.
+ * Plenty of headings here are small by design — `<h2 class="font-semibold
+ * text-ink">` inside a card inherits 14px — and a heading that is really a
+ * label should stay in the body face. If something is set at a display step,
+ * it speaks in the display face; the document outline and the visual
+ * hierarchy stop having to be the same decision.
  *
- * Tying it to the size instead means the rule is: if something is set at a
- * display step, it speaks in the display face. A heading that is really a
- * label stays in the body face, which is what it wanted all along. The
- * document outline and the visual hierarchy stop having to be the same
- * decision.
- *
- * The negative tracking that suited a grotesk is gone too: Instrument Serif is
- * already tightly fitted, and pulling it tighter collapses the gap between the
- * serifs of adjacent letters at hero size. Line height comes down instead,
- * because a serif set at 68px on default leading looks like body copy that
- * grew.
+ * Oswald is a variable font, so `font-semibold` and `font-bold` on the
+ * display steps now pick real weights instead of asking the browser to
+ * smear one.
  */
 .text-hero,
 .text-page-title,
 .text-section,
 .font-display {
   font-family: var(--font-app-display);
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 1.1;
-  /*
-   * Instrument Serif ships one weight. Asking for another makes the browser
-   * smear the stems, and several of these call sites still carry `font-bold`
-   * or `font-semibold` from when the display face was a grotesk that had
-   * them. This makes the request a no-op rather than a defect, so those
-   * classes can be left alone where removing them would be churn.
-   */
-  font-synthesis-weight: none;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
 }
 
-/* The hero is the one place big enough to want tighter leading still: at 68px
-   even 1.1 opens a visible gap between the lines of a four-line headline. */
+/* The hero is set in capitals, poster style. Only the rendering changes:
+   the words in the markup, which is what search engines read, stay as
+   written. */
 .text-hero {
-  line-height: 1.02;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
 }
 
 /* Small headings keep the body face and want normal leading, not the tight
@@ -301,23 +281,88 @@ h6 {
  * Figures.
  *
  * Every number the tracker shows — counts, percentages, times, table columns
- * — goes in the mono face with tabular digits, so a column stays in line as
- * values change and "11/35" does not jump when it becomes "12/35". Tailwind's
- * built-in `tabular-nums` and `font-mono` utilities cover the one-off cases;
- * this class is the pairing used often enough to name.
+ * — uses tabular digits, so a column stays in line as values change and
+ * "11/35" does not jump when it becomes "12/35".
  */
 .figure {
-  font-family: var(--font-app-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
 /*
- * The hairline above a section heading.
- *
- * An atlas separates its sections with a rule, not with a drop shadow. This
- * is the one piece of decoration in the system and it is a single line, so it
- * cannot compete with the content the way a card border does.
+ * Neon text, for one or two words of a headline at most. Both ends of the
+ * gradient clear AA on the page in the dark theme (6.10 and 10+), and the
+ * light theme swaps to its own darkened pink, so the words are never less
+ * legible than plain accent text.
+ */
+.text-neon {
+  background-image: var(--gradient-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .text-neon {
+  background-image: linear-gradient(115deg, #b3106a 0%, #a3460c 100%);
+}
+
+/*
+ * The primary action: a sunset fill with dark text. Dark text on the
+ * pink end measures 6.10 and on the orange end more than 9, so every point
+ * along the fill clears AA. Hover lifts it and adds the glow rather than
+ * changing hue.
+ */
+.btn-neon {
+  background-image: var(--gradient-sunset);
+  color: #0a0612;
+  box-shadow: 0 6px 24px -8px var(--glow);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-neon:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 32px -8px var(--glow);
+}
+
+/*
+ * A card that lights up. The resting edge is the decorative border; on
+ * hover or keyboard focus it picks up the brand pink and a soft glow, so the
+ * whole tile reads as one target.
+ */
+.neon-card {
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--surface) 92%, var(--accent) 8%) 0%, var(--surface) 55%);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.neon-card:hover,
+.neon-card:focus-visible {
+  border-color: color-mix(in oklab, var(--accent) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent),
+    0 12px 40px -16px var(--glow);
+  transform: translateY(-2px);
+}
+
+/* A short sunset bar above a section heading: the one piece of decoration
+   most sections carry. It holds no text, so it needs no contrast. */
+.kicker-bar {
+  display: block;
+  width: 2.75rem;
+  height: 4px;
+  border-radius: 999px;
+  background-image: var(--gradient-sunset);
+}
+
+/*
+ * The hairline above a section heading. Kept for the reading pages, where a
+ * single line separates sections without competing with the prose.
  */
 .rule-above {
   border-top: 1px solid var(--border);
@@ -336,12 +381,31 @@ h6 {
   min-height: 44px;
 }
 
+/* Prose links in the body copy read as links without shouting. */
+.prose-links a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Thin, themed scrollbars on the browsers that allow it. */
+* {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .neon-card:hover,
+  .btn-neon:hover {
+    transform: none;
   }
 }
 
@@ -441,4 +505,19 @@ div.leaflet-container {
 
 .leaflet-popup-content a {
   color: var(--accent);
+}
+
+/*
+ * Every section heading on the site carries the short sunset bar above it.
+ * Done here rather than in markup so the 40-odd section headings pick it up
+ * in one place, and so a heading's text is still just its text.
+ */
+h2.text-section::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background-image: var(--gradient-sunset);
 }

@@ -81,7 +81,7 @@ describe("the logo", () => {
     // hex. tests/contrast.test.ts proves that hex is --accent; this proves
     // they have not drifted to some other gold.
     for (const file of ["app/icon.svg", "app/apple-icon.tsx"]) {
-      expect(read(file).toLowerCase(), `${file}`).toContain("#e3a84a");
+      expect(read(file).toLowerCase(), `${file}`).toContain("#ff3d9a");
     }
   });
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 
 import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Chrome";
@@ -23,38 +23,21 @@ import "./globals.css";
 const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 /*
- * Three faces, all self-hosted by next/font and subset to Latin, so nothing
- * here makes a runtime request to Google. See globals.css for which face does
- * which job.
- *
- * Why body text now pays for a webfont, having previously stayed on the
- * system stack: next/font emits a preloaded, same-origin, subset woff2, so the
- * cost is one render-blocking file from this domain rather than a round trip
- * to someone else's. Against that, headings in a serif over body text in
- * Segoe UI on Windows and -apple-system on a Mac meant the site had a
- * different voice on every machine, which is the opposite of what a design
- * system is for.
+ * Two faces, both variable, both self-hosted by next/font and subset to
+ * Latin, so nothing here makes a runtime request to Google and every weight
+ * of each face comes from one file. See globals.css for which face does
+ * which job, and why the old third face (a mono for figures) went.
  */
-const displayFont = Instrument_Serif({
+const displayFont = Oswald({
   subsets: ["latin"],
-  weight: ["400"], // the family ships one weight; see globals.css
-  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-oswald",
 });
 
 const bodyFont = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
-});
-
-/* Figures only — counts, percentages, table columns. */
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
@@ -91,8 +74,8 @@ export const viewport: Viewport = {
   // Literal hex because a manifest cannot read a custom property. Kept in step
   // with --bg in both themes by tests/contrast.test.ts.
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d10" },
-    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0612" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf7ff" },
   ],
 };
 
@@ -109,7 +92,7 @@ export default function RootLayout({
     <html
       lang={HTML_LANG}
       data-theme="dark"
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable}`}
       suppressHydrationWarning
     >
       <head>

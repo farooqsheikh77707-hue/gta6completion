@@ -73,7 +73,7 @@ export function CategoryCards({
             {href ? (
               <Link
                 href={href}
-                className="flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+                className="flex h-full flex-col neon-card rounded-card p-4"
               >
                 {card}
               </Link>

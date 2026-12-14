@@ -113,7 +113,7 @@ export function RegionMap({
         <path
           d={`M0 0 H${W} V${H} H0 Z M${x} ${y} h${w} v${h} h${-w} Z`}
           fillRule="evenodd"
-          fill="#0d0d10"
+          fill="#0a0612"
           opacity="0.55"
         />
 
@@ -123,7 +123,7 @@ export function RegionMap({
           width={w}
           height={h}
           fill="none"
-          stroke="#e3a84a"
+          stroke="#ff3d9a"
           strokeWidth="4"
           rx="6"
         />

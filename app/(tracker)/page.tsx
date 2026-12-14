@@ -370,7 +370,25 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero
+        stats={[
+          {
+            value: itemCount(missions),
+            label: COPY.heroStatMissions,
+            href: PATHS.missions,
+          },
+          {
+            value: cardFigures.cards,
+            label: COPY.heroStatCards,
+            href: PATHS.cards,
+          },
+          {
+            value: landmarkSummary.points,
+            label: COPY.heroStatPlaces,
+            href: PATHS.map,
+          },
+        ]}
+      />
 
       <Container width="content">
         {/* The first thing under the hero, for both kinds of visitor: where
@@ -385,9 +403,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <ThreeSystems cards={systems} />
-
-        <Overview allGroups={allGroups} cards={cards} />
+        <DatabaseGrid entries={database} />
 
         <CardsFeature
           cards={cardFigures.cards}
@@ -398,15 +414,17 @@ export default function HomePage() {
           shortRoute={cardRoute.cheapestCards}
         />
 
-        <DatabaseGrid entries={database} />
+
+        <ThreeSystems cards={systems} />
+
+        <Overview allGroups={allGroups} cards={cards} />
+
 
         <MapPreview
           landmarkCount={landmarkSummary.points}
           markerCount={getPublicMarkers().length}
           filters={mapFilters}
         />
-
-        <DatabaseFreshness rows={datasets} />
 
         {/* Changelog supplies its own "Recently updated" heading, so this
             section deliberately has no wrapper heading of its own. */}
@@ -418,6 +436,8 @@ export default function HomePage() {
           {/* Three, not ten. The full history is a page of its own. */}
           <Changelog entries={getChangelog()} limit={3} showAllLink />
         </div>
+
+        <DatabaseFreshness rows={datasets} />
 
         <div className="mt-10">
           <DataPanel contentVersion={manifest.contentVersion} />

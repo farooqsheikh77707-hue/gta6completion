@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/site-config";
  *
  * Until now every shared link — Discord, Reddit, X, WhatsApp — rendered as
  * bare text, because there was no `og:image` anywhere on the site. Competitors
- * all have one. This is drawn by us from the Ink & Gold tokens, so there is
+ * all have one. This is drawn by us from the Leonida Neon tokens, so there is
  * no question about where the artwork came from.
  *
  * Sitting at `app/` means it applies to every route that does not define its
@@ -27,13 +27,13 @@ export const contentType = "image/png";
 // variables. tests/contrast.test.ts asserts these equal the tokens, so a
 // palette change that misses this file fails the suite rather than shipping
 // a social card in last season's colours.
-const BG = "#0d0d10";
-const SURFACE_2 = "#201f26";
-const TEXT = "#f5f2ec";
-const MUTED = "#aaa6a0";
-const ACCENT = "#e3a84a";
-const SAGE = "#86b8a8";
-const WARN = "#e8d479";
+const BG = "#0a0612";
+const SURFACE_2 = "#1e142e";
+const TEXT = "#faf3ff";
+const MUTED = "#b8aacc";
+const ACCENT = "#ff3d9a";
+const SAGE = "#2fe6e0";
+const WARN = "#ffe066";
 
 /* The mark, as a data URI: see app/apple-icon.tsx for why it is an <img>. */
 const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="44" height="44"><path fill="${ACCENT}" fill-rule="evenodd" d="M16 2.667 C10.84 2.667, 6.667 6.84, 6.667 12 c0 7, 9.333 17.333, 9.333 17.333 s9.333-10.333, 9.333-17.333 c0-5.16, -4.173-9.333, -9.333-9.333 z M10.13 12.88 L14.39 17.13 L22.16 9.36 L20.25 7.45 L14.39 13.32 L12.04 10.97 z"/></svg>`;

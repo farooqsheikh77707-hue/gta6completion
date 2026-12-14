@@ -46,7 +46,7 @@ export default function RegionsPage() {
             <li key={region.slug}>
               <Link
                 href={`/regiones/${region.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-line-strong"
+                className="group flex h-full flex-col overflow-hidden neon-card rounded-card"
               >
                 {cover ? (
                   <Image

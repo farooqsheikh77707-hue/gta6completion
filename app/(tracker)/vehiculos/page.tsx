@@ -184,7 +184,7 @@ export default async function VehiclesHubPage() {
               <li key={entry.slug}>
                 <Link
                   href={vehicleClassPath(entry.slug)}
-                  className="block h-full rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent"
+                  className="block h-full neon-card rounded-card p-4"
                 >
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-medium text-ink">{entry.name}</span>

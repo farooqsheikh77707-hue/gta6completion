@@ -84,7 +84,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={ui.nav.ariaMain}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[var(--header-bg)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden"
     >
       <ul className="mx-auto flex max-w-content items-stretch">
         {BOTTOM_NAV.map((destination) => {

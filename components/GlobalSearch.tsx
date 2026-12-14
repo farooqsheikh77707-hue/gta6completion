@@ -176,7 +176,7 @@ export function GlobalSearch() {
       <button
         type="button"
         onClick={show}
-        className="row-tap flex min-w-0 flex-1 items-center gap-2 rounded-card border border-line-strong bg-surface px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink md:max-w-xs"
+        className="row-tap flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line-strong bg-surface/70 px-4 text-sm text-muted transition-colors hover:border-accent hover:text-ink hover:shadow-[0_0_0_3px_var(--glow)] md:max-w-xs"
       >
         <SearchIcon />
         <span className="truncate">{ui.search.label}</span>

@@ -46,7 +46,7 @@ export default function CataloguePage() {
             <li key={group.id}>
               <Link
                 href={`/catalogo/${group.slug}`}
-                className="block h-full rounded-lg border border-line bg-surface p-3 transition-colors hover:border-accent/50"
+                className="block h-full neon-card rounded-card p-3"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold">{displayName(group.name)}</span>

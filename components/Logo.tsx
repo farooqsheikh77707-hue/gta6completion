@@ -7,7 +7,7 @@
  * own and specific enough to mean something.
  *
  * Why the tick is a hole rather than a second coloured shape: a knockout shows
- * whatever is behind it, so the mark works on the page, on a card, on a gold
+ * whatever is behind it, so the mark works on the page, on a card, on a pink
  * fill and in a browser tab without needing a theme-aware second colour. A
  * two-colour mark would need light and dark variants and they would drift.
  *
@@ -54,26 +54,32 @@ export function LogoMark({
 /**
  * Mark plus wordmark, for the header and anywhere the brand is stated.
  *
- * "Completion Atlas" is set in the display serif at a size where its serifs
- * survive, and tracked out slightly because a short two-word lockup set tight
- * reads as one word. The mark is gold; the words are ink. Two gold elements
- * side by side made the mark invisible — it stopped being a logo and became a
- * bullet point.
+ * The mark sits knocked out of a small sunset tile, like an app icon, so the
+ * pin keeps its shape against the pink of the word beside it. The wordmark
+ * is set in the condensed display face in capitals, with "Atlas" in the
+ * neon gradient. The pink tile and the pink word are separated by the dark
+ * mark, which is what keeps the logo from reading as a bullet point.
  */
 export function LogoLockup({
   className,
-  wordmarkClassName = "text-[1.0625rem]",
+  wordmarkClassName = "text-[1.125rem]",
 }: {
   className?: string;
   wordmarkClassName?: string;
 }) {
   return (
-    <span className={`flex items-center gap-2 ${className ?? ""}`}>
-      <LogoMark className="h-[1.375rem] w-[1.375rem] shrink-0 text-accent" />
+    <span className={`flex items-center gap-2.5 ${className ?? ""}`}>
       <span
-        className={`font-display leading-none tracking-[0.005em] text-ink ${wordmarkClassName}`}
+        aria-hidden="true"
+        className="grid size-8 shrink-0 place-items-center rounded-[0.6rem] shadow-[0_4px_18px_-6px_var(--glow)]"
+        style={{ backgroundImage: "var(--gradient-sunset)" }}
       >
-        Completion Atlas
+        <LogoMark className="h-[1.2rem] w-[1.2rem] text-[#0a0612]" />
+      </span>
+      <span
+        className={`font-display leading-none font-bold tracking-[0.04em] text-ink uppercase ${wordmarkClassName}`}
+      >
+        Completion <span className="text-neon">Atlas</span>
       </span>
     </span>
   );
