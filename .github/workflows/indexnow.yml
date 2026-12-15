@@ -1,0 +1,51 @@
+# Tells IndexNow (Bing and the other participating engines) about the site's
+# pages after every production deploy, so they are recrawled quickly.
+#
+# Vercel reports each deploy back to GitHub as a commit status named "Vercel".
+# This runs when that status turns green on the commit at the head of main,
+# which is the production deploy. Preview deploys of other branches are
+# skipped. See scripts/indexnow.ts and docs/deploy.md.
+
+name: IndexNow
+
+on:
+  status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      startsWith(github.event.context, 'Vercel') &&
+      github.event.state == 'success' &&
+      contains(github.event.branches.*.name, 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Only for the commit that is live on main
+        id: gate
+        env:
+          SHA: ${{ github.event.sha }}
+        run: |
+          head="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$head" = "$SHA" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping: $SHA is not the head of main ($head)."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          node-version: 22
+
+      - name: Submit the sitemap's URLs to IndexNow
+        if: steps.gate.outputs.go == 'true'
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/indexnow.ts

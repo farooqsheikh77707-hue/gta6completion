@@ -36,6 +36,7 @@ Fixtures are read from disk, so editing `/fixtures/*.json` shows up on reload.
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run registry:snapshot` | Accept a deliberate append to the item registry |
+| `npm run indexnow` | Tell Bing (IndexNow) about every page in the live sitemap. Also runs by itself after each production deploy |
 
 ## Adding content
 

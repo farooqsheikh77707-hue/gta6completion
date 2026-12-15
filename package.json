@@ -24,7 +24,8 @@
     "import:dataset": "tsx scripts/import-dataset.ts",
     "registry:snapshot": "tsx scripts/update-registry-snapshot.ts",
     "build:cards": "tsx scripts/build-cards.ts",
-    "build:vehicles": "tsx scripts/build-vehicles.ts"
+    "build:vehicles": "tsx scripts/build-vehicles.ts",
+    "indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
