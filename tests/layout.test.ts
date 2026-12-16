@@ -58,6 +58,12 @@ const EXPECTED: Record<string, "reading" | "content" | "wide"> = {
   // Region pages are image-led, so they need the room a gallery wants.
   "regiones/page.tsx": "content",
   "regiones/[slug]/page.tsx": "content",
+  // Guides and news. The indexes are lists of cards, so they take the list
+  // measure; a post is prose read top to bottom, so it takes the reading one.
+  "guias/page.tsx": "content",
+  "guias/[slug]/page.tsx": "reading",
+  "noticias/page.tsx": "content",
+  "noticias/[slug]/page.tsx": "reading",
   "trofeos/page.tsx": "content",
   "que-hacer-ahora/page.tsx": "content",
   "como-funciona/page.tsx": "reading",

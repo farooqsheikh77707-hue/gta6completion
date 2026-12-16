@@ -23,6 +23,7 @@ import {
   parseContentBundle,
 } from "../lib/content-core";
 import type { RawContent } from "../lib/content-core";
+import { checkPosts } from "./check-posts";
 import {
   checkRegistryAgainstSnapshot,
   findIdsMissingFromRegistry,
@@ -146,6 +147,11 @@ function main(): void {
   );
   issues.push(...registryCheck.errors);
 
+  // Guides and news: format, sources, and every internal link landing on a
+  // page that the build will produce.
+  const postCheck = checkPosts(ROOT);
+  issues.push(...postCheck.issues);
+
   if (issues.length > 0) fail(issues);
 
   const activeItems = bundle.allGroups.reduce(
@@ -169,7 +175,8 @@ function main(): void {
       `${activeRequirements} requirements, ` +
       `${bundle.trophies.filter((t) => t.status === "active").length} trophies, ` +
       `${bundle.sources.length} sources, ` +
-      `${ITEM_REGISTRY.length} registry ids` +
+      `${ITEM_REGISTRY.length} registry ids, ` +
+      `${postCheck.posts.length} posts` +
       (appended > 0 ? ` (${appended} appended since the snapshot)` : ""),
   );
 }

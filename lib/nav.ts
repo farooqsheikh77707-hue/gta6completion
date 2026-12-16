@@ -102,6 +102,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     href: PATHS.howItWorks,
     label: sections.guides,
     children: [
+      // The dated writing, first: it is what changes from one visit to the
+      // next, so it is what a returning reader is looking for here.
+      { href: PATHS.guides, label: links.guides },
+      { href: PATHS.news, label: links.news },
       { href: PATHS.stuckAt99, label: links.stuckAt99 },
       { href: PATHS.trueCompletion, label: links.trueCompletion },
       { href: PATHS.whatNext, label: links.whatNext },

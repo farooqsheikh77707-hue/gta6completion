@@ -27,6 +27,7 @@ import {
   missionsWithPages,
 } from "@/lib/missions";
 import { awaitingTranslation, missionPath, PATHS } from "@/lib/paths";
+import { getPosts, POST_BASE } from "@/lib/posts";
 import { allRegions, regionIsIndexable } from "@/lib/regions-content";
 import { requirementSlug } from "@/lib/requirements";
 import {
@@ -48,6 +49,13 @@ export type SitemapEntry = {
   path: string;
   indexable: boolean;
   priority: number;
+  /**
+   * ISO date-time of the page's own last change, where the page has one.
+   * Only posts do: every other page changes with the content bundle and takes
+   * its date from the manifest. A dated post that reported the bundle's date
+   * instead would tell a crawler that a week-old guide changed this morning.
+   */
+  lastModified?: string;
 };
 
 export type SitemapSection = {
@@ -320,6 +328,37 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
         priority: 0.8,
       },
     ],
+  },
+  /*
+   * Guides and news, one Markdown file each in content/posts/.
+   *
+   * Each index is listed once it has a post to list: an empty "Noticias"
+   * page is a thin page, and it carries noindex until the first news post
+   * lands. Posts are always indexable — a post that is not ready to be
+   * indexed is a post that is not ready to be merged.
+   */
+  {
+    id: "posts",
+    label: "Guides and news",
+    entries: () =>
+      (["guia", "noticia"] as const).flatMap((kind) => {
+        const posts = getPosts(kind);
+
+        return [
+          {
+            path: POST_BASE[kind],
+            indexable: posts.length > 0,
+            priority: 0.7,
+            lastModified: posts[0]?.dateModified,
+          },
+          ...posts.map((post) => ({
+            path: post.path,
+            indexable: true,
+            priority: kind === "guia" ? 0.7 : 0.6,
+            lastModified: post.dateModified,
+          })),
+        ];
+      }),
   },
 ] as const;
 

@@ -328,3 +328,56 @@ export function standaloneBreadcrumbJsonLd(
   if (trail.length === 0) return null;
   return { "@context": "https://schema.org", ...breadcrumbNode(path, trail) };
 }
+
+/** The `@id` for a post's Article node. */
+export const articleId = (path: string): string =>
+  `${absoluteUrl(path)}#article`;
+
+export type ArticleInput = {
+  path: string;
+  /** NewsArticle for news, Article for guides. */
+  type: "Article" | "NewsArticle";
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  wordCount: number;
+  /** The outside pages the post compiles. Listed on the page too. */
+  citations: ReadonlyArray<{ name: string; url: string }>;
+};
+
+/**
+ * A guide or a news post, as the page's main entity.
+ *
+ * Author and publisher are the site, by reference. There is no person to
+ * name: the posts are compiled by the site from the sources they cite, and
+ * inventing a byline would be the first-hand claim the content guidelines
+ * rule out (§7). `citation` mirrors the "Fuentes" list on the page, which is
+ * the post's real provenance.
+ *
+ * `image` is the site's own share card. Google asks for an image on an
+ * Article, and we have no licence to use the game's artwork.
+ */
+export function articleNode(input: ArticleInput): Record<string, unknown> {
+  return {
+    "@type": input.type,
+    "@id": articleId(input.path),
+    headline: input.headline,
+    description: input.description,
+    inLanguage: HTML_LANG,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    wordCount: input.wordCount,
+    mainEntityOfPage: { "@id": webPageId(input.path) },
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": GAME_ID },
+    author: { "@id": PUBLISHER_ID },
+    publisher: { "@id": PUBLISHER_ID },
+    image: [absoluteUrl("/opengraph-image")],
+    citation: input.citations.map((entry) => ({
+      "@type": "CreativeWork",
+      name: entry.name,
+      url: entry.url,
+    })),
+  };
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { BackupReminder } from "@/components/BackupReminder";
 import { DataPanel } from "@/components/DataPanel";
@@ -57,6 +58,8 @@ import {
 import { pageGraphJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/Container";
 import { ExploreLinks } from "@/components/ExploreLinks";
+import { PostList } from "@/components/PostList";
+import { getAllPosts } from "@/lib/posts";
 import { formatCount } from "@/lib/locale";
 import { PATHS } from "@/lib/paths";
 import { displayName } from "@/lib/display-name";
@@ -130,6 +133,7 @@ export default function HomePage() {
   const activities = getActivityGroups();
   const catalogue = getCatalogueGroups();
   const allGroups = toSlimGroups(getAllGroups());
+  const latestPosts = getAllPosts().slice(0, 4);
 
   // Every figure below is derived here, from the content bundle, so none of
   // them can drift out of step with the data.
@@ -446,6 +450,22 @@ export default function HomePage() {
 
         <RelatedCategories categories={collectibles} />
         <ExploreLinks heading="Guías para llegar al 100%" links={COMPLETION_GUIDES} />
+
+        {/* The newest guides and news, so a returning reader sees what is
+            new without opening the menu. Nothing renders until there is a
+            post to show. */}
+        {latestPosts.length > 0 ? (
+          <section className="mt-10">
+            <h2 className="text-section">Últimas guías y noticias</h2>
+            <PostList posts={latestPosts} showKind />
+            <p className="prose-links mt-3 text-sm">
+              <Link href={PATHS.guides}>Todas las guías</Link>
+              {" · "}
+              <Link href={PATHS.news}>Todas las noticias</Link>
+            </p>
+          </section>
+        ) : null}
+
         <MethodologySummary />
         <LastVerified updatedAt={manifest.updatedAt} />
 
