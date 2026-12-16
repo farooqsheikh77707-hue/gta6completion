@@ -95,7 +95,7 @@ Sí. VidaExtra e Infobae dicen que con un truco activo no se ganan trofeos ni lo
 
 Si vas a por el platino, mira antes qué [trofeos](/trofeos) te faltan.
 
-## ¿Qué códigos coinciden en todas las guías?
+## ¿Qué códigos coinciden entre las guías?
 
 Estos 17 aparecen igual en VidaExtra y en Infobae. La columna del medio es la combinación de la cruceta.
 
