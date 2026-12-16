@@ -55,7 +55,11 @@ export async function GET(
       (entry) =>
         `  <url>\n` +
         `    <loc>${escapeXml(absoluteUrl(entry.path))}</loc>\n` +
-        `    <lastmod>${lastModified}</lastmod>\n` +
+        `    <lastmod>${
+          entry.lastModified
+            ? new Date(entry.lastModified).toISOString()
+            : lastModified
+        }</lastmod>\n` +
         `    <changefreq>daily</changefreq>\n` +
         `    <priority>${entry.priority}</priority>\n` +
         `  </url>`,

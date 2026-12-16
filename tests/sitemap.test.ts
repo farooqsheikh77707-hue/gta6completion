@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { awaitingTranslation, PATHS } from "@/lib/paths";
+import { getPosts } from "@/lib/posts";
 import {
   indexableEntries,
   sectionById,
@@ -86,6 +87,7 @@ describe("the sitemap sections", () => {
       "regions",
       "legal",
       "trophies",
+      "posts",
     ]);
   });
 
@@ -140,7 +142,15 @@ describe("the sitemap sections", () => {
     const published = new Set(indexableEntries().map((entry) => entry.path));
     // The search page lists results for whatever was typed. It is `noindex`
     // on purpose: a search result page in a search result helps nobody.
-    const NOT_LISTED: readonly string[] = [PATHS.search];
+    //
+    // The guides and news indexes are listed once they have a post. Until the
+    // first one of a kind is merged, that index is a page with nothing on it
+    // and carries noindex, so it is left out here for the same reason.
+    const NOT_LISTED: readonly string[] = [
+      PATHS.search,
+      ...(getPosts("guia").length === 0 ? [PATHS.guides] : []),
+      ...(getPosts("noticia").length === 0 ? [PATHS.news] : []),
+    ];
     const missing = Object.entries(PATHS).filter(
       ([, path]) => !published.has(path) && !NOT_LISTED.includes(path),
     );

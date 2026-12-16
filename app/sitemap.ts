@@ -21,7 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return indexableEntries().map((entry) => ({
     url: absoluteUrl(entry.path),
-    lastModified,
+    lastModified: entry.lastModified
+      ? new Date(entry.lastModified)
+      : lastModified,
     changeFrequency: "daily" as const,
     priority: entry.priority,
   }));

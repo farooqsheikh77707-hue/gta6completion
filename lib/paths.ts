@@ -93,6 +93,16 @@ export const PATHS = {
   stuckAt99: "/atascado-en-el-99",
   trueCompletion: "/completado-real",
   whatNext: "/que-hacer-ahora",
+
+  /*
+   * Dated writing, added December 2026: step-by-step guides and news, one
+   * Markdown file per post in content/posts/. Two folders rather than one
+   * /blog because they answer different searches — "trucos gta 6" wants a
+   * reference that stays true, "gta 6 pc" wants what happened this week —
+   * and the URL says which one a reader is getting.
+   */
+  guides: "/guias",
+  news: "/noticias",
 } as const;
 
 /**
