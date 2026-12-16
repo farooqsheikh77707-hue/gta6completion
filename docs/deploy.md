@@ -98,6 +98,35 @@ The specification lists ten. Current status is in [quality.md](quality.md);
 the ones that cannot be met without infrastructure are named there rather
 than quietly marked done.
 
+## IndexNow (Bing)
+
+The site uses [IndexNow](https://www.indexnow.org/) so Bing, and the other
+engines that share submissions with it, recrawl new and changed pages within
+hours instead of waiting for their crawler.
+
+- **The key** is `17fc8aca200f43479f96e48ec87cc17f`, served as plain text at
+  `/17fc8aca200f43479f96e48ec87cc17f.txt` from `public/`. It is public by
+  design: an engine fetches that file to confirm the submission came from
+  whoever controls the domain. It is not a secret and is not an environment
+  variable. `tests/indexnow.test.ts` fails if the file and the key in
+  `scripts/indexnow.ts` ever disagree.
+- **Automatic:** `.github/workflows/indexnow.yml` runs after every production
+  deploy (when Vercel's commit status turns green on the head of `main`). It
+  checks the key file is live, then posts every URL in `/sitemap.xml` to
+  `api.indexnow.org` in one request. Preview deploys are skipped. Its log is
+  under the repository's **Actions** tab.
+- **By hand:** `npm run indexnow` does the same from your machine.
+  `npm run indexnow -- --dry-run` lists what would be sent, and
+  `npm run indexnow -- /misiones/a-casa /cartas` submits only those pages.
+
+Response codes: `200` or `202` means accepted (`202` while the engine is still
+checking the key). `403` means the key file was not found or did not match;
+`422` means a URL was not on this host; `429` means too many submissions.
+
+To change the key: rename the file in `public/`, change `INDEXNOW_KEY` in
+`scripts/indexnow.ts`, and update this section. Bing Webmaster Tools shows
+IndexNow submissions under its IndexNow page once the site is verified there.
+
 ## Backup
 
 ### Content
