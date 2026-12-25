@@ -5,7 +5,7 @@
   "description": "Take-Two hace que GitHub retire VODKA, el port no oficial de GTA 6 a PC, y otros proyectos. Caen 2.441 repositorios, pero su autor ya ha sacado otra versión.",
   "summary": "El 22 de diciembre GitHub publicó un aviso de Take-Two contra VODKA, el port no oficial de GTA 6 a PC, y otros proyectos parecidos. Solo la red de VODKA sumaba 2.441 repositorios. Take-Two dice que usan versiones filtradas de PS5 y Xbox. Al día siguiente, su autor sacó la versión 0.9.1 desde su propio servidor.",
   "datePublished": "2026-12-24T13:00:00+05:00",
-  "dateModified": "2026-12-24T13:00:00+05:00",
+  "dateModified": "2026-12-25T13:00:00+05:00",
   "sources": [
     {
       "publisher": "GitHub (aviso DMCA de Take-Two)",
@@ -81,6 +81,8 @@
 **Take-Two ha tumbado en GitHub a VODKA, el port no oficial de GTA 6 a PC más conocido.** El aviso se publicó el 22 de diciembre y solo la red de VODKA sumaba **2.441 repositorios**. Lo cuentan VGTimes y ShiftDelete, y el aviso está en el registro público de GitHub.
 
 No ha durado mucho. Al día siguiente, su autor sacó otra versión desde su propio servidor.
+
+> Actualización del 25 de diciembre: el 24 de diciembre, el autor de VODKA anunció que deja el proyecto. Lo contamos en [esta noticia](/noticias/gta-6-vodka-cierra-ports-pc).
 
 ## ¿Qué ha pedido Take-Two?
 
