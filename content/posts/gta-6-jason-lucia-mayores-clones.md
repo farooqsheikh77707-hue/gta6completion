@@ -32,9 +32,9 @@
       "note": "Cómo funciona la pareja protagonista."
     },
     {
-      "href": "/guias/como-robar-tiendas-gta-6",
-      "label": "Cómo robar tiendas",
-      "note": "Aquí la adrenalina también te salva."
+      "href": "/guias/como-perder-estrellas-gta-6",
+      "label": "Cómo perder las estrellas",
+      "note": "Por si la pelea acaba con la policía detrás."
     },
     {
       "href": "/mapa",
