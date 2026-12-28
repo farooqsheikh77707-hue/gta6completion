@@ -48,9 +48,9 @@
       "note": "Robar tiendas cuenta para completarlo."
     },
     {
-      "href": "/misiones/girls-trip",
-      "label": "Misión Girls' Trip",
-      "note": "MetaForge dice que tras ella se abren los atracos."
+      "href": "/misiones",
+      "label": "Todas las misiones",
+      "note": "Para ver por dónde vas en la historia."
     }
   ],
   "faq": [
@@ -88,7 +88,7 @@ Aquí las guías no coinciden:
 | Guía | Cuándo se abren |
 | --- | --- |
 | GAMES.GG | Desde el principio: tiendas, gasolineras, licorerías y restaurantes |
-| MetaForge | En el capítulo 2, tras la misión [Girls' Trip](/misiones/girls-trip) |
+| MetaForge | En el capítulo 2, tras la misión Girls' Trip |
 
 Otros robos van más tarde. GAMES.GG dice que las casas de empeño se abren tras Coffee Break, y las joyerías tras Yasmani's Jewelry Jobs.
 
