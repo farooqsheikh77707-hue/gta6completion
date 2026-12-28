@@ -50,6 +50,20 @@ export const PLAUSIBLE_DOMAIN =
 export const ANALYTICS_ENABLED = PLAUSIBLE_DOMAIN !== "";
 
 /**
+ * Vercel Web Analytics: page views counted without cookies or an identifier.
+ *
+ * Added December 2026 because Google Tag Manager runs with consent denied by
+ * default, so GA4 sees most visits only as anonymous pings and its visitor
+ * counts are partial. Vercel's script sets no cookie and stores nothing on the
+ * device, so it needs no consent and counts every visit the same way.
+ *
+ * Keyed on `VERCEL`, which Vercel sets on every build it runs. The script is
+ * served from the deployment's own path, which only exists on Vercel, so a
+ * build anywhere else must not load it. The privacy page reads this too.
+ */
+export const VERCEL_ANALYTICS_ENABLED = process.env.VERCEL === "1";
+
+/**
  * Google Tag Manager — the one thing on this site that sets a cookie.
  *
  * Hardcoded rather than read from an env var, for the reason the Search Console

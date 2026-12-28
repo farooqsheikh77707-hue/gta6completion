@@ -28,6 +28,7 @@
     "indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "leaflet": "^1.9.4",
     "next": "16.4.6",
     "pako": "^3.0.3",
