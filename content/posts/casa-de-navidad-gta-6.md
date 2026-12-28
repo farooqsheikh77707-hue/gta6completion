@@ -39,7 +39,7 @@
       "note": "La lancha navideña, en nuestra lista de vehículos raros."
     },
     {
-      "href": "/catalogo/animals",
+      "href": "/catalogo/animales",
       "label": "Animales de GTA 6",
       "note": "El caniche suma una entrada."
     },

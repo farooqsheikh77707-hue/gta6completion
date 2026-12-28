@@ -18,7 +18,7 @@ import {
   computeCompletion,
 } from "@/lib/completion";
 import type { CompletionGroupInput, GroupCompletion } from "@/lib/completion";
-import { PATHS } from "@/lib/paths";
+import { cataloguePath, collectiblePath, PATHS } from "@/lib/paths";
 import { isDisputed } from "@/lib/types";
 import type { TrackedGroup } from "@/lib/types";
 import { fill, ui } from "@/lib/ui";
@@ -694,11 +694,11 @@ function categoryHref(group: TrackedGroup): string | null {
 
   switch (group.kind) {
     case "collectible":
-      return `${PATHS.collectibles}/${group.slug}`;
+      return collectiblePath(group.slug);
     case "activity":
       return PATHS.activities;
     case "catalogue":
-      return `${PATHS.catalogue}/${group.slug}`;
+      return cataloguePath(group.slug);
     case "chapter":
       return null;
   }

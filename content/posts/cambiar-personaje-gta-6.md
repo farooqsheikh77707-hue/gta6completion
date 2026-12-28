@@ -28,12 +28,12 @@
   ],
   "related": [
     {
-      "href": "/misiones/coffee-break",
+      "href": "/misiones/pausa-para-el-cafe",
       "label": "Misión Coffee Break",
       "note": "La que abre el cambio libre, según Beebom."
     },
     {
-      "href": "/misiones/breakfast-run",
+      "href": "/misiones/desayuno-turbulento",
       "label": "Misión Breakfast Run",
       "note": "La que va justo antes."
     },
@@ -92,8 +92,8 @@ En el capítulo 2, pero las guías no se ponen de acuerdo en la misión:
 
 | Guía | Se desbloquea después de |
 | --- | --- |
-| KeenGamer | [Breakfast Run](/misiones/breakfast-run) |
-| Beebom | [Coffee Break](/misiones/coffee-break), la misión que va justo después |
+| KeenGamer | [Breakfast Run](/misiones/desayuno-turbulento) |
+| Beebom | [Coffee Break](/misiones/pausa-para-el-cafe), la misión que va justo después |
 
 Beebom añade que Lucía ya se puede usar por el mundo desde el principio del capítulo 2, tras Coming Home. Pero todavía no puedes cambiar cuando quieras. Nuestra ficha de Coffee Break también dice que es la misión que abre el cambio.
 

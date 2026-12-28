@@ -44,7 +44,7 @@
       "note": "Otro golpe a los Kolt con el código en el mismo mapa."
     },
     {
-      "href": "/misiones/coffee-break",
+      "href": "/misiones/pausa-para-el-cafe",
       "label": "Misión Coffee Break",
       "note": "Tras ella aparece la bolera en el mapa."
     },
@@ -91,7 +91,7 @@ La bolera es uno de los negocios de **Kolt & Associates** en el sur de Port Gell
 
 En el **sur de Port Gellhorn**. KeenGamer la sitúa al sur del negocio de matrículas de Moses y al norte de la casa de empeños Buck's.
 
-Según KeenGamer, aparece en el mapa tras la misión [Coffee Break](/misiones/coffee-break). El golpe es la misión opcional **Hit Kingpin Bowling**, como la llaman PC Gamer y KeenGamer.
+Según KeenGamer, aparece en el mapa tras la misión [Coffee Break](/misiones/pausa-para-el-cafe). El golpe es la misión opcional **Hit Kingpin Bowling**, como la llaman PC Gamer y KeenGamer.
 
 PC Gamer añade que puedes asaltarla antes con Lucia, sin esperar a esa misión.
 

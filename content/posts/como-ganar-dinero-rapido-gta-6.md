@@ -90,7 +90,7 @@ No hay un único método: cada capítulo abre uno nuevo y el que más paga cambi
 
 Pásalo a la cuenta **Family Savings**. Al final del capítulo 1 pierdes casi todo: el efectivo, lo que tengas en BuckMe y el dinero escondido. Lo de Family Savings, unos 5.000 dólares, se queda. Hablamos de Gamers y TecnoBits coinciden en esto.
 
-Hazlo antes de la misión [Trampa para turistas](/misiones/tourist-trap).
+Hazlo antes de la misión [Trampa para turistas](/misiones/trampa-para-turistas).
 
 ## ¿Dónde está el almacén de Apollo Aggregates?
 
@@ -119,7 +119,7 @@ Paga alrededor de 1.000 dólares por coche. Vandal dice que las furgonetas dan e
 
 ## ¿Merece la pena cazar para Bret?
 
-Sí, para sumar poco a poco. Se abre tras la misión [Pausa para el café](/misiones/coffee-break). Bret paga más si la pieza está en buen estado. No hemos encontrado una cifra en la que coincidan las guías.
+Sí, para sumar poco a poco. Se abre tras la misión [Pausa para el café](/misiones/pausa-para-el-cafe). Bret paga más si la pieza está en buen estado. No hemos encontrado una cifra en la que coincidan las guías.
 
 ## ¿Cuánto dan las joyerías de Yasmani?
 

@@ -11,15 +11,24 @@
  *  1. **Slugs are ASCII.** Lowercase, hyphenated, no accents — `vehiculos`,
  *     not `vehículos`. A percent-encoded accent in a URL is ugly in a search
  *     result, fragile when pasted, and inconsistent across clients.
- *  2. **Entity slugs do not translate.** `/cartas/vice-city-flamingos` keeps
- *     the set's own slug, and vehicle class slugs stay as they are. They are
- *     the game's names for things; translating them would invent terms the
- *     game does not use and would break every share link that holds one.
+ *  2. **Entity slugs do not translate, with three exceptions.**
+ *     `/cartas/vice-city-flamingos` keeps the set's own slug, and vehicle class
+ *     slugs stay as they are. They are the game's names for things. The
+ *     exceptions, since December 2026, are missions, collectible categories
+ *     and catalogue categories, which Spanish players search for by their
+ *     Spanish names: those use the slugs frozen in content/es/slugs.json, with
+ *     a redirect from each old one (lib/public-slugs.ts).
  *  3. **Renames are recorded, not just applied.** `RENAMED` below is read by
  *     `next.config.ts` to emit a permanent redirect for every old path, and by
  *     `tests/paths.test.ts` to prove no old literal survives in the source.
  *     A rename you forget to record is a rename that silently 404s.
  */
+
+import {
+  ENTITY_RENAMES,
+  publicCatalogueSlug,
+  publicCollectibleSlug,
+} from "./public-slugs";
 
 /** Routes whose Spanish copy is in scope now. */
 export const PATHS = {
@@ -45,9 +54,9 @@ export const PATHS = {
 
   /**
    * The mission list and its walkthroughs, translated in December 2026.
-   * Mission slugs stay as they are (`/misiones/gone-fishing`): they are the
-   * missions' own names, which we keep in English like the game does, and
-   * renaming them would break every link already shared.
+   * Mission slugs use the agreed Spanish name (`/misiones/dia-de-pesca`) since
+   * late December 2026; a mission whose Spanish name is still open keeps its
+   * English slug. Old slugs redirect. See lib/public-slugs.ts.
    */
   missions: "/misiones",
 
@@ -181,8 +190,22 @@ export function requirementPath(slug: string): string {
  * English vehicle route — `tests/paths.test.ts` flags it, correctly. Passing
  * the slug without a leading slash keeps the one literal unambiguous.
  */
-export function cataloguePath(category: string): string {
-  return `${PATHS.catalogue}/${category}`;
+export function cataloguePath(category: string | null): string {
+  return category === null
+    ? PATHS.catalogue
+    : `${PATHS.catalogue}/${publicCatalogueSlug(category)}`;
+}
+
+/**
+ * A collectible category's page, by category id (`cocaine-flamingos`).
+ *
+ * The id stays English in the data; the URL uses the Spanish slug
+ * (`/coleccionables/flamencos-de-cocaina`). See lib/public-slugs.ts.
+ */
+export function collectiblePath(category: string | null): string {
+  return category === null
+    ? PATHS.collectibles
+    : `${PATHS.collectibles}/${publicCollectibleSlug(category)}`;
 }
 
 /**
@@ -200,7 +223,32 @@ export function cataloguePath(category: string): string {
  */
 const OLD = (...parts: string[]) => parts.join("");
 
+/*
+ * One redirect per entity whose slug moved to Spanish in December 2026, from
+ * both the old Spanish-route path and the retired English route, so an old
+ * link takes one hop rather than two. They come first: Next stops at the
+ * first match, and `/missions/:slug` below would otherwise catch them.
+ */
+const ENTITY_REDIRECTS: { from: string; to: string }[] = [
+  ...ENTITY_RENAMES.missions.flatMap(({ from, to }) => [
+    { from: `${PATHS.missions}/${from}`, to: `${PATHS.missions}/${to}` },
+    { from: `${OLD("/miss", "ions")}/${from}`, to: `${PATHS.missions}/${to}` },
+  ]),
+  ...ENTITY_RENAMES.collectibles.flatMap(({ from, to }) => [
+    { from: `${PATHS.collectibles}/${from}`, to: `${PATHS.collectibles}/${to}` },
+    {
+      from: `${OLD("/collect", "ibles")}/${from}`,
+      to: `${PATHS.collectibles}/${to}`,
+    },
+  ]),
+  ...ENTITY_RENAMES.catalogue.flatMap(({ from, to }) => [
+    { from: `${PATHS.catalogue}/${from}`, to: `${PATHS.catalogue}/${to}` },
+    { from: `${OLD("/catal", "ogue")}/${from}`, to: `${PATHS.catalogue}/${to}` },
+  ]),
+];
+
 export const RENAMED: readonly { from: string; to: string }[] = [
+  ...ENTITY_REDIRECTS,
   { from: OLD("/car", "ds/safe-codes"), to: PATHS.cardsSafeCodes },
   { from: OLD("/car", "ds/most-valuable"), to: PATHS.cardsMostValuable },
   { from: OLD("/car", "ds/missable"), to: PATHS.cardsMissable },

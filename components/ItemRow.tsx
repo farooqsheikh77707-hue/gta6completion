@@ -16,6 +16,7 @@ import { Walkthrough } from "@/components/Walkthrough";
 import { cx } from "@/lib/cx";
 import { isSpoilerHidden, spoilerPlaceholder } from "@/lib/item-label";
 import { PATHS } from "@/lib/paths";
+import { publicMissionSlug } from "@/lib/public-slugs";
 import {
   isConfirmed,
   isCrossChecked,
@@ -125,7 +126,7 @@ export function ItemRow({
          */}
         {!hidden && item.walkthrough && item.walkthrough.steps.length > 0 ? (
           <Link
-            href={`${PATHS.missions}/${item.id.replace(/^m-/, "")}`}
+            href={`${PATHS.missions}/${publicMissionSlug(item.id)}`}
             className="row-tap flex shrink-0 items-center gap-1 border-l border-line px-3 text-xs font-medium text-accent transition-colors hover:bg-surface-2"
             title={fill(ui.item.guideTitle, {
               steps: String(item.walkthrough.steps.length),

@@ -34,12 +34,12 @@
   ],
   "related": [
     {
-      "href": "/misiones/gone-fishing",
+      "href": "/misiones/dia-de-pesca",
       "label": "Misión Gone Fishing",
       "note": "Después de ella ya puedes llamar al taxi."
     },
     {
-      "href": "/misiones/buck-me",
+      "href": "/misiones/buckme",
       "label": "Misión Buck Me",
       "note": "Abre tu cuenta del banco y la app RydeMe."
     },
@@ -94,7 +94,7 @@ El taxi y RydeMe vienen en las cuatro guías. El autobús y el tren solo salen e
 
 ## ¿Cómo llamo a un taxi?
 
-Paradise Taxi está disponible después de **[Gone Fishing](/misiones/gone-fishing)**, la primera misión de Jason. Lo dicen KeenGamer, GTABase y Player.One. Vandal solo dice que llega cuando tienes cierta libertad de movimiento.
+Paradise Taxi está disponible después de **[Gone Fishing](/misiones/dia-de-pesca)**, la primera misión de Jason. Lo dicen KeenGamer, GTABase y Player.One. Vandal solo dice que llega cuando tienes cierta libertad de movimiento.
 
 1. Pon un marcador en el mapa con el destino.
 2. Pulsa arriba en la cruceta para abrir el móvil.
@@ -110,7 +110,7 @@ GTABase y Player.One añaden que también puedes parar un taxi en la calle.
 
 ## ¿Cómo pido un RydeMe?
 
-RydeMe es una app de coches con conductor. La tienes al terminar **[Buck Me](/misiones/buck-me)**, la misión en la que abres tu cuenta del banco en el móvil. Lo dicen GTABase, KeenGamer y Player.One.
+RydeMe es una app de coches con conductor. La tienes al terminar **[Buck Me](/misiones/buckme)**, la misión en la que abres tu cuenta del banco en el móvil. Lo dicen GTABase, KeenGamer y Player.One.
 
 1. Abre el móvil y entra en **RydeMe**.
 2. Elige tu casa, un marcador del mapa o un destino nuevo.

@@ -1,6 +1,7 @@
 {
   "note": "Spanish display names for generic category and breakdown-row names in the content files (\"Vehicles\", \"Luxury watches\"), keyed by the exact English. The data keeps the English because validators compare those names against vehicle classes and card sets, so they are translated where they are printed, through displayName() in lib/display-name.ts. Card set, trophy, character, place and mission names have no entry and stay in English. Kept apart from prose.json so browser code can import it without the large prose dictionaries.",
   "names": {
+    "Ahol Street Art": "Arte urbano de Ahol",
     "Aircraft": "Aeronaves",
     "Animals": "Animales",
     "Aquatic": "Acuáticos",

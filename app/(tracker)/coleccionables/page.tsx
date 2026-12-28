@@ -1,3 +1,4 @@
+import { collectiblePath } from "@/lib/paths";
 import type { Metadata } from "next";
 
 import {
@@ -76,7 +77,7 @@ export default function CollectiblesPage() {
         <CategoryCards
           groups={collectibles}
           hrefFor={(group) =>
-            group.slug ? `/coleccionables/${group.slug}` : null
+            group.slug ? collectiblePath(group.slug) : null
           }
         />
       )}

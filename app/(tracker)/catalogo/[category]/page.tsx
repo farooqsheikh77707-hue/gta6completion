@@ -1,3 +1,5 @@
+import { cataloguePath } from "@/lib/paths";
+import { catalogueIdForSlug, publicCatalogueSlug } from "@/lib/public-slugs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -34,7 +36,7 @@ type RouteParams = { category: string };
 export function generateStaticParams(): RouteParams[] {
   return getCatalogueGroups()
     .filter((group) => group.slug !== null)
-    .map((group) => ({ category: group.slug as string }));
+    .map((group) => ({ category: publicCatalogueSlug(group.slug as string) }));
 }
 
 export const dynamicParams = false;
@@ -70,7 +72,7 @@ export async function generateMetadata({
   params: Promise<RouteParams>;
 }): Promise<Metadata> {
   const { category } = await params;
-  const group = getCatalogueGroup(category);
+  const group = getCatalogueGroup(catalogueIdForSlug(category));
 
   if (!group) return { title: "Página no encontrada", robots: { index: false } };
 
@@ -85,7 +87,7 @@ export async function generateMetadata({
       `${capitalise(words.how)} ${words.noun} hay en GTA 6` +
       (group.total === null ? "" : ` (${group.total} en total)`) +
       `, ${words.how} pide de verdad el requisito del 100% y de qué se compone ese total.`,
-    path: `/catalogo/${group.slug}`,
+    path: cataloguePath(group.slug),
     indexable: catalogueGroupIsIndexable(group).indexable,
   });
 }
@@ -96,7 +98,7 @@ export default async function CatalogueCategoryPage({
   params: Promise<RouteParams>;
 }) {
   const { category } = await params;
-  const group = getCatalogueGroup(category);
+  const group = getCatalogueGroup(catalogueIdForSlug(category));
 
   if (!group) notFound();
 
@@ -211,7 +213,7 @@ export default async function CatalogueCategoryPage({
         }
       />
 
-      <Faq path={`/catalogo/${group.slug}`}
+      <Faq path={cataloguePath(group.slug)}
         entries={faqs}
         structured={catalogueGroupIsIndexable(group).indexable}
       />
@@ -219,7 +221,7 @@ export default async function CatalogueCategoryPage({
       <SubmitEvidence
         entityId={group.id}
         entityName={name}
-        path={`/catalogo/${group.slug}`}
+        path={cataloguePath(group.slug)}
         contentVersion={manifest.contentVersion}
       />
 
@@ -228,7 +230,7 @@ export default async function CatalogueCategoryPage({
         links={getCatalogueGroups()
           .filter((other) => other.slug !== null && other.id !== group.id)
           .map((other) => ({
-            href: `/catalogo/${other.slug}`,
+            href: cataloguePath(other.slug),
             label: displayName(other.name),
           }))}
       />
@@ -239,7 +241,7 @@ export default async function CatalogueCategoryPage({
       <JsonLd
         data={pageGraphJsonLd([
           { name: "Catálogo", path: "/catalogo" },
-          { name, path: `/catalogo/${group.slug}` },
+          { name, path: cataloguePath(group.slug) },
         ])}
       />
     </Container>

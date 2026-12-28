@@ -28,7 +28,7 @@
   ],
   "related": [
     {
-      "href": "/misiones/boobie-time",
+      "href": "/misiones/intimando-con-boobie",
       "label": "Misión Boobie Time",
       "note": "Una de las misiones de Boobie Ike en el capítulo 3."
     },
@@ -90,7 +90,7 @@ Infobae añade que Forbs entiende que la gente rechace al personaje. Pero separa
 
 ## ¿Quién es Boobie Ike en GTA 6?
 
-Es uno de los personajes que conoces al llegar a Vice City. Da algunas de las misiones del capítulo 3, como [Boobie Time](/misiones/boobie-time).
+Es uno de los personajes que conoces al llegar a Vice City. Da algunas de las misiones del capítulo 3, como [Boobie Time](/misiones/intimando-con-boobie).
 
 Infobae cuenta que Boobie ayuda a Lucia a conseguir un piso, pero que su actitud con ella molestó a muchos jugadores.
 

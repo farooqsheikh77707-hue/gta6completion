@@ -7,6 +7,7 @@ import {
   PostParseError,
 } from "../lib/posts-core";
 import type { Post } from "../lib/posts-core";
+import { publicMissionSlug } from "../lib/public-slugs";
 
 /**
  * Checks for content/posts/, run by scripts/validate-content.ts and so by
@@ -41,7 +42,8 @@ function missionSlugsWithPages(root: string): Set<string> {
     for (const mission of chapter.items) {
       const steps = mission.walkthrough?.steps?.length ?? 0;
       if (mission.status === "active" && steps >= MIN_WALKTHROUGH_STEPS) {
-        slugs.add(mission.id.replace(/^m-/, ""));
+        // The public slug, Spanish where agreed: what a link must point at.
+        slugs.add(publicMissionSlug(mission.id));
       }
     }
   }
