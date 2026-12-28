@@ -38,9 +38,9 @@
       "note": "La meditación del capítulo 1 es una de ellas."
     },
     {
-      "href": "/misiones/coffee-break",
-      "label": "Misión Coffee Break",
-      "note": "Tras ella puedes meditar con los dos."
+      "href": "/misiones",
+      "label": "Todas las misiones",
+      "note": "Coffee Break, tras la que meditas con los dos, está en el capítulo 2."
     },
     {
       "href": "/gta-6-100-por-ciento",
@@ -105,7 +105,7 @@ Hay dos zonas en las que las guías no coinciden:
 
 ## ¿Cuándo puedo hacerlas con los dos?
 
-Después de la misión [Coffee Break](/misiones/coffee-break), del capítulo 2. A partir de ahí puedes jugar con Lucia, y cada sitio acepta una meditación de cada uno. Lo dicen PowerPyx y KeenGamer.
+Después de la misión Coffee Break, del capítulo 2. A partir de ahí puedes jugar con Lucia, y cada sitio acepta una meditación de cada uno. Lo dicen PowerPyx y KeenGamer.
 
 **Truco para ir rápido:** medita con uno, cambia de personaje allí mismo y medita con el otro. Así haces el doble con el mismo viaje.
 
