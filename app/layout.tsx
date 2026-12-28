@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Oswald } from "next/font/google";
 
 import { BottomNav } from "@/components/BottomNav";
@@ -15,6 +16,7 @@ import {
   GTM_CONTAINER_ID,
   GTM_ENABLED,
   siteConfig,
+  VERCEL_ANALYTICS_ENABLED,
 } from "@/lib/site-config";
 import { siteGraphJsonLd } from "@/lib/structured-data";
 
@@ -174,6 +176,14 @@ export default function RootLayout({
           is to be true about exactly that.
         */}
         {COOKIES_POSSIBLE ? <ConsentBanner /> : null}
+
+        {/*
+          Vercel Web Analytics: cookieless page views, including client-side
+          navigation, so it needs no consent and counts every visit, which GTM's
+          denied-by-default setup does not. Only on Vercel builds; see
+          VERCEL_ANALYTICS_ENABLED in lib/site-config.ts.
+        */}
+        {VERCEL_ANALYTICS_ENABLED ? <Analytics /> : null}
       </body>
     </html>
   );

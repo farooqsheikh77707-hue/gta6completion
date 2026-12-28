@@ -18,6 +18,7 @@ import {
   GTM_ENABLED,
   LEGAL_ENTITY,
   siteConfig,
+  VERCEL_ANALYTICS_ENABLED,
 } from "@/lib/site-config";
 import { submissionDestination } from "@/lib/submission";
 import { ui } from "@/lib/ui";
@@ -273,6 +274,19 @@ export default function PrivacyPage() {
             que empiece a funcionar.
           </p>
         )}
+        {VERCEL_ANALYTICS_ENABLED ? (
+          <p>
+            Además, las visitas se cuentan con Vercel Web Analytics, la
+            medición de la empresa que aloja el sitio. No pone cookies, no
+            guarda nada en tu dispositivo y no sirve para saber quién eres:
+            registra la página, el sitio desde el que llegas, tu país y el tipo
+            de dispositivo, solo como recuentos. Su política está aquí:{" "}
+            <Out href="https://vercel.com/docs/analytics/privacy-policy">
+              vercel.com/docs/analytics/privacy-policy
+            </Out>
+            .
+          </p>
+        ) : null}
       </LegalSection>
 
       <LegalSection heading="Publicidad y cookies">
