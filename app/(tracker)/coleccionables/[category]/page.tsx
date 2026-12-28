@@ -180,7 +180,7 @@ export default async function CollectibleCategoryPage({
         />
       )}
 
-      <h2 className="mt-10 text-section">
+      <h2 id="lista" className="mt-10 text-section">
         Lleva la cuenta de tus {nameInSentence(group.name)}
       </h2>
 
@@ -195,7 +195,16 @@ export default async function CollectibleCategoryPage({
       />
 
       <CategoryEvidence group={group} />
-      <CategoryTracking group={group} />
+      {/* Once a category's items are published one by one, the tracking note
+          points at the list above instead of saying there is none. */}
+      <CategoryTracking
+        group={group}
+        records={
+          group.items.length > 0
+            ? { href: "#lista", label: "Ir a la lista de esta página" }
+            : null
+        }
+      />
 
       <SubmitEvidence
         entityId={group.id}

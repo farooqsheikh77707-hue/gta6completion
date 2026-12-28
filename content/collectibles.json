@@ -372,7 +372,7 @@
         },
         {
           "heading": "Where they are",
-          "body": "They are spread across Leonida rather than sitting in one district. Belpoint, Watson Bay and La Perle all have them, and they are thickest across Mariana County and Vice City. Nobody has mapped all 125 yet, so rather than pad a list with guesses, work an area at a time: check gardens, porches, pool decks and the strips of lawn outside motels, where the ornaments are common enough that a real one blends in.",
+          "body": "All 125 are listed below, county by county, in the order PowerPyx numbers them: 37 in Mariana, 39 in Vice-Dale, 19 in Kelly, 13 in Leonard and 17 in Lummox. Each one is in the list only because both PowerPyx and games.gg describe it in the same place. Nobody here has checked them in the game, and there are no map pins yet, because neither guide publishes coordinates we can place. The pairs are easy to miss: at the north dock of Belpoint, the Catalan Key aquarium, a Waning Sands back yard and a Featherstone beach, two flamingos stand together.",
           "sourceIds": [
             "powerpyx-flamingos",
             "games-gg-flamingos"
@@ -388,7 +388,2383 @@
         ],
         "agreement": 3
       },
-      "items": []
+      "items": [
+        {
+          "id": "cf-001",
+          "status": "active",
+          "name": "Flamenco 1",
+          "region": "Riquezas Keys, Mariana",
+          "hint": "Dentro de un edificio al este de la estructura redonda del radar.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-002",
+          "status": "active",
+          "name": "Flamenco 2",
+          "region": "Permit Keys, Mariana",
+          "hint": "Delante de una caseta junto a la fiesta en la playa, donde está el escaneo de WAiNK.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-003",
+          "status": "active",
+          "name": "Flamenco 3",
+          "region": "Mile Zero Air Station, Mariana",
+          "hint": "En una pequeña caseta al suroeste de la base militar, cerca del puente roto.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-004",
+          "status": "active",
+          "name": "Flamenco 4",
+          "region": "Mile Zero Air Station, Mariana",
+          "hint": "En la playa, justo al sur de esa misma caseta.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-005",
+          "status": "active",
+          "name": "Flamenco 5",
+          "region": "Abismo Key, Mariana",
+          "hint": "Entre un grupo de flamencos de plástico, al sur de la carretera de la costa.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-006",
+          "status": "active",
+          "name": "Flamenco 6",
+          "region": "Key Lento, Mariana",
+          "hint": "Junto a una casa decorada con animales, al sur de la tienda Wonder Whale.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-007",
+          "status": "active",
+          "name": "Flamenco 7",
+          "region": "Key Lento, Mariana",
+          "hint": "En las rocas de la orilla, al noroeste de Wonder Whale.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-008",
+          "status": "active",
+          "name": "Flamenco 8",
+          "region": "Key Lento, Mariana",
+          "hint": "En el jardín delantero de una casa, junto a un bebedero para pájaros, al oeste de Nifty Threads.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-009",
+          "status": "active",
+          "name": "Flamenco 9",
+          "region": "Key Lento, Mariana",
+          "hint": "Delante de una casa al sur de Key Lento Kahuna.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-010",
+          "status": "active",
+          "name": "Flamenco 10",
+          "region": "Key Lento, Mariana",
+          "hint": "Tirado junto a la carretera, al este de The Rusty Anchor.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-011",
+          "status": "active",
+          "name": "Flamenco 11",
+          "region": "Corsair Key, Mariana",
+          "hint": "En el pantano de la punta sur, entre flamencos de verdad.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-012",
+          "status": "active",
+          "name": "Flamenco 12",
+          "region": "Grassrivers, Mariana",
+          "hint": "Al oeste de unos edificios quemados, al suroeste del lago Cottonmouth.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-013",
+          "status": "active",
+          "name": "Flamenco 13",
+          "region": "Grassrivers, Mariana",
+          "hint": "En el agua, en medio del pantano Gullet Marsh, entre flamencos de plástico.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-014",
+          "status": "active",
+          "name": "Flamenco 14",
+          "region": "Grassrivers, Mariana",
+          "hint": "Dentro de una caja, en la parte norte de Gullet Marsh.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-015",
+          "status": "active",
+          "name": "Flamenco 15",
+          "region": "Watson Bay, Mariana",
+          "hint": "En una esquina de un motel rodeado de basura.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-016",
+          "status": "active",
+          "name": "Flamenco 16",
+          "region": "Watson Bay, Mariana",
+          "hint": "En un hoyo detrás de una casa tapiada, al sureste de la gasolinera Globe Oil.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-017",
+          "status": "active",
+          "name": "Flamenco 17",
+          "region": "Watson Bay, Mariana",
+          "hint": "En una pequeña plataforma junto al agua, al oeste del Pay'n'Spray.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-018",
+          "status": "active",
+          "name": "Flamenco 18",
+          "region": "Watson Bay, Mariana",
+          "hint": "Junto a una casa con banderas en el balcón, al norte de Jim's Mini Mart.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-019",
+          "status": "active",
+          "name": "Flamenco 19",
+          "region": "Watson Bay, Mariana",
+          "hint": "En la esquina este de una casa destartalada, al norte del pueblo.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-020",
+          "status": "active",
+          "name": "Flamenco 20",
+          "region": "Watson Bay, Mariana",
+          "hint": "En la plataforma de una casita blanca, en la carretera del norte.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-021",
+          "status": "active",
+          "name": "Flamenco 21",
+          "region": "Grassrivers, Mariana",
+          "hint": "En una cueva entre dos estanques, al noroeste de Animal Crackers.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-022",
+          "status": "active",
+          "name": "Flamenco 22",
+          "region": "Capri, Mariana",
+          "hint": "En el jardín delantero de la casa de Halloween, al norte de Capri Classic.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-023",
+          "status": "active",
+          "name": "Flamenco 23",
+          "region": "Capri, Mariana",
+          "hint": "En el césped delante de un hotel, al suroeste de Hair by Clair.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-024",
+          "status": "active",
+          "name": "Flamenco 24",
+          "region": "Capri, Mariana",
+          "hint": "En un jardín lleno de flamencos de plástico, al oeste de Volcano Coffee.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-025",
+          "status": "active",
+          "name": "Flamenco 25",
+          "region": "Capri, Mariana",
+          "hint": "Delante de unas tiendas cerradas, al oeste de la gasolinera LTD.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-026",
+          "status": "active",
+          "name": "Flamenco 26",
+          "region": "Capri, Mariana",
+          "hint": "Bajo la esquina noreste de un puente, al oeste de la gasolinera LTD.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-027",
+          "status": "active",
+          "name": "Flamenco 27",
+          "region": "Capri, Mariana",
+          "hint": "En el lado oeste de una casa pintada de colores, al oeste de la gasolinera LTD.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-028",
+          "status": "active",
+          "name": "Flamenco 28",
+          "region": "Belpoint, Mariana",
+          "hint": "En el muelle del extremo sureste de la isla.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-029",
+          "status": "active",
+          "name": "Flamenco 29",
+          "region": "Belpoint, Mariana",
+          "hint": "Delante de la casa blanca grande, en el grupo de casas del sureste.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-030",
+          "status": "active",
+          "name": "Flamenco 30",
+          "region": "Belpoint, Mariana",
+          "hint": "En la esquina de la casita blanca del suroeste.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-031",
+          "status": "active",
+          "name": "Flamenco 31",
+          "region": "Belpoint, Mariana",
+          "hint": "En lo alto del faro.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-032",
+          "status": "active",
+          "name": "Flamenco 32",
+          "region": "Belpoint, Mariana",
+          "hint": "En la bahía al noroeste de las casas, junto a una barca volcada.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-033",
+          "status": "active",
+          "name": "Flamenco 33",
+          "region": "Belpoint, Mariana",
+          "hint": "En la playa oeste, junto a una hoguera.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-034",
+          "status": "active",
+          "name": "Flamenco 34",
+          "region": "Belpoint, Mariana",
+          "hint": "En la playa oeste, dentro de un contenedor abierto.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-035",
+          "status": "active",
+          "name": "Flamenco 35",
+          "region": "Belpoint, Mariana",
+          "hint": "En la playa oeste, sobre un contenedor amarillo medio hundido en el agua.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-036",
+          "status": "active",
+          "name": "Flamenco 36",
+          "region": "Belpoint, Mariana",
+          "hint": "En el extremo norte, junto a un muelle cerca de una casa en el agua.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-037",
+          "status": "active",
+          "name": "Flamenco 37",
+          "region": "Belpoint, Mariana",
+          "hint": "En el mismo muelle del norte: hay dos flamencos juntos y este es el segundo.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-038",
+          "status": "active",
+          "name": "Flamenco 38",
+          "region": "South Vice-Dale, Vice-Dale",
+          "hint": "En la punta norte de un pantano con caimanes, al oeste de la central T.H. Power.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-039",
+          "status": "active",
+          "name": "Flamenco 39",
+          "region": "Hamlet, Vice-Dale",
+          "hint": "Delante de una casa verde al oeste de la comisaría.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-040",
+          "status": "active",
+          "name": "Flamenco 40",
+          "region": "Hamlet, Vice-Dale",
+          "hint": "En la esquina sureste de una casa en forma de L, al oeste de Ramon's Groceries.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-041",
+          "status": "active",
+          "name": "Flamenco 41",
+          "region": "Hamlet, Vice-Dale",
+          "hint": "En un patio vacío lleno de basura, en la salida del BMX Stunt Run.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-042",
+          "status": "active",
+          "name": "Flamenco 42",
+          "region": "Bluegrass, Vice-Dale",
+          "hint": "En un contenedor junto a unas pérgolas blancas, al oeste del Ammu-Nation de Phil.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-043",
+          "status": "active",
+          "name": "Flamenco 43",
+          "region": "Peacock Bay, Vice-Dale",
+          "hint": "En el patio de una iglesia de piedra, junto a un estanque, al norte de Peacock Estates.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-044",
+          "status": "active",
+          "name": "Flamenco 44",
+          "region": "Southside, Vice-Dale",
+          "hint": "En una casa del lado este de la carretera, al noroeste de la casa de empeños.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-045",
+          "status": "active",
+          "name": "Flamenco 45",
+          "region": "Southside, Vice-Dale",
+          "hint": "En un solar vacío de esquina, junto a un montón de basura, al norte de Reggie's.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-046",
+          "status": "active",
+          "name": "Flamenco 46",
+          "region": "Southside, Vice-Dale",
+          "hint": "Delante de una casa al norte del centro comunitario Kamar Devon.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-047",
+          "status": "active",
+          "name": "Flamenco 47",
+          "region": "Peacock Bay, Vice-Dale",
+          "hint": "En una casa frente al escaneo de WAiNK, al sureste de Los Bollos.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-048",
+          "status": "active",
+          "name": "Flamenco 48",
+          "region": "Catalan Key, Vice-Dale",
+          "hint": "En la zona del acuario, en el lado norte del estanque largo de flamencos, junto a un carrito verde.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-049",
+          "status": "active",
+          "name": "Flamenco 49",
+          "region": "Catalan Key, Vice-Dale",
+          "hint": "En el mismo sitio del acuario, junto al carrito verde: hay dos flamencos juntos y este es el segundo.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-050",
+          "status": "active",
+          "name": "Flamenco 50",
+          "region": "Gloriana Key, Vice-Dale",
+          "hint": "En la playa de la bahía, al sur de la depuradora.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-051",
+          "status": "active",
+          "name": "Flamenco 51",
+          "region": "Tequesta, Vice-Dale",
+          "hint": "Sobre una fuente de roca delante de un edificio cuadrado, al este del Fleeca.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-052",
+          "status": "active",
+          "name": "Flamenco 52",
+          "region": "Salton, Vice-Dale",
+          "hint": "Delante de la casa amarilla al oeste de Marbles.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-053",
+          "status": "active",
+          "name": "Flamenco 53",
+          "region": "Salton, Vice-Dale",
+          "hint": "Dentro de un edificio de formas angulosas junto al río; se entra por una puerta de garaje.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-054",
+          "status": "active",
+          "name": "Flamenco 54",
+          "region": "West Vice-Dale, Vice-Dale",
+          "hint": "En la esquina de un edificio de aseos verde, al oeste del 24/7.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-055",
+          "status": "active",
+          "name": "Flamenco 55",
+          "region": "West Vice-Dale, Vice-Dale",
+          "hint": "En la esquina noreste de una obra, al noreste del Pay'n'Spray.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-056",
+          "status": "active",
+          "name": "Flamenco 56",
+          "region": "Little Cuba, Vice-Dale",
+          "hint": "En el jardín delantero de una casa beige, al suroeste de la tienda de recuerdos.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-057",
+          "status": "active",
+          "name": "Flamenco 57",
+          "region": "Downtown, Vice-Dale",
+          "hint": "En el lado este de unas carpas naranjas, al sur de Top Fun Drones.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-058",
+          "status": "active",
+          "name": "Flamenco 58",
+          "region": "Balsero, Vice-Dale",
+          "hint": "En el mercadillo, entre plantas junto a una caja eléctrica de la valla sur.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-059",
+          "status": "active",
+          "name": "Flamenco 59",
+          "region": "Balsero, Vice-Dale",
+          "hint": "En un pasillo del mercadillo, al oeste de Crown Jewels, junto a otro flamenco.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-060",
+          "status": "active",
+          "name": "Flamenco 60",
+          "region": "Balsero, Vice-Dale",
+          "hint": "En una estantería del pasillo que lleva al muro exterior del mercadillo, al oeste de Crown Jewels.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-061",
+          "status": "active",
+          "name": "Flamenco 61",
+          "region": "Balsero, Vice-Dale",
+          "hint": "Junto a una barrera de hormigón al lado de la carretera, al sur del bar Zotico's.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-062",
+          "status": "active",
+          "name": "Flamenco 62",
+          "region": "Rockridge, Vice-Dale",
+          "hint": "En la orilla del río, entre más flamencos, al oeste de Salon Belle.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-063",
+          "status": "active",
+          "name": "Flamenco 63",
+          "region": "Rockridge, Vice-Dale",
+          "hint": "Apoyado en la pared del pasillo trasero de la casa de empeños Dorado.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-064",
+          "status": "active",
+          "name": "Flamenco 64",
+          "region": "Bayside, Vice-Dale",
+          "hint": "En la quinta planta del hotel Sumerian, al sur de un tablero de ajedrez gigante.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-065",
+          "status": "active",
+          "name": "Flamenco 65",
+          "region": "Crosstown, Vice-Dale",
+          "hint": "En un solar vacío detrás de un edificio, al este de Cross My Heart Tattoos.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-066",
+          "status": "active",
+          "name": "Flamenco 66",
+          "region": "Crosstown, Vice-Dale",
+          "hint": "En un solar de esquina con un cartel de «Se vende», al sureste de Jack of Hearts.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-067",
+          "status": "active",
+          "name": "Flamenco 67",
+          "region": "La Perle, Vice-Dale",
+          "hint": "En un jardín delantero con adornos, al sureste de Aunt Zola's.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-068",
+          "status": "active",
+          "name": "Flamenco 68",
+          "region": "La Perle, Vice-Dale",
+          "hint": "A ras de suelo, en el centro de un edificio en forma de C.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-069",
+          "status": "active",
+          "name": "Flamenco 69",
+          "region": "Balsero, Vice-Dale",
+          "hint": "En una pasarela de madera bajo el puente, al oeste de Drip Drops.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-070",
+          "status": "active",
+          "name": "Flamenco 70",
+          "region": "La Perle, Vice-Dale",
+          "hint": "Junto al muro norte del patio de un almacén, al noreste de Zak's Liquor.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-071",
+          "status": "active",
+          "name": "Flamenco 71",
+          "region": "Decor District, Vice-Dale",
+          "hint": "En una azotea con césped, al suroeste de Nola.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-072",
+          "status": "active",
+          "name": "Flamenco 72",
+          "region": "Ocean Beach, Vice-Dale",
+          "hint": "En la esquina suroeste de un edificio de apartamentos estrecho, al este de la gasolinera LTD.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-073",
+          "status": "active",
+          "name": "Flamenco 73",
+          "region": "Ocean Beach, Vice-Dale",
+          "hint": "En un balcón al que se sube por la escalera del lado este, al oeste de Callus.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-074",
+          "status": "active",
+          "name": "Flamenco 74",
+          "region": "Ocean Beach, Vice-Dale",
+          "hint": "En una casa que da al parque por detrás.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-075",
+          "status": "active",
+          "name": "Flamenco 75",
+          "region": "Rialto Islands, Vice-Dale",
+          "hint": "En las rocas del extremo sur de la isla Vespucci, en la zona de obras.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-076",
+          "status": "active",
+          "name": "Flamenco 76",
+          "region": "Washington Beach, Vice-Dale",
+          "hint": "Detrás de un arbusto junto a un edificio alargado, al sureste del Pay'n'Spray.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-077",
+          "status": "active",
+          "name": "Flamenco 77",
+          "region": "Buckskin Swamp, Kelly",
+          "hint": "En medio de un campamento destrozado, al noreste del Kowaachobee Cafe.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-078",
+          "status": "active",
+          "name": "Flamenco 78",
+          "region": "Buckskin Swamp, Kelly",
+          "hint": "En el suelo junto a un árbol caído, cerca de otros flamencos.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-079",
+          "status": "active",
+          "name": "Flamenco 79",
+          "region": "Draper Island, Kelly",
+          "hint": "Debajo de una nevera volcada, en la isla pequeña del vertedero.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-080",
+          "status": "active",
+          "name": "Flamenco 80",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "Delante de la casa rosa al noroeste de Dirt Merchants.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-081",
+          "status": "active",
+          "name": "Flamenco 81",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "En la esquina de la casa verde al norte de la tienda de Moses.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-082",
+          "status": "active",
+          "name": "Flamenco 82",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "Delante de la oficina del Avery Inn, al noreste de Delights Cabaret.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-083",
+          "status": "active",
+          "name": "Flamenco 83",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "Delante de la caravana morada al oeste de Dunk's Trailer.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-084",
+          "status": "active",
+          "name": "Flamenco 84",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "Dentro de una piscina, frente a la casa de los globos.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-085",
+          "status": "active",
+          "name": "Flamenco 85",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "Delante de una caseta blanca junto al puente del tren, al este del motel La Cascara.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-086",
+          "status": "active",
+          "name": "Flamenco 86",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "Dentro del edificio largo del medio, al norte de Cash Flow.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-087",
+          "status": "active",
+          "name": "Flamenco 87",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "En el jardín de una casa azul, al suroeste de Wasteland Off-Road.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-088",
+          "status": "active",
+          "name": "Flamenco 88",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "En el tejado de una casa amarilla, junto a un sofá, al norte de Wasteland Off-Road.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-089",
+          "status": "active",
+          "name": "Flamenco 89",
+          "region": "Port Gellhorn, Kelly",
+          "hint": "En el barro de la orilla del río, hacia Manifest Canyon.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-090",
+          "status": "active",
+          "name": "Flamenco 90",
+          "region": "Ambrosia, Kelly",
+          "hint": "Sobre una losa de hormigón bajo el puente del sur.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-091",
+          "status": "active",
+          "name": "Flamenco 91",
+          "region": "Ambrosia, Kelly",
+          "hint": "En la esquina norte de una casa azul de una granja, al este de Top Fun Drones.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-092",
+          "status": "active",
+          "name": "Flamenco 92",
+          "region": "Ambrosia, Kelly",
+          "hint": "Dentro de un edificio de puestos cubierto de banderas, al oeste de The Thirsty Wolf.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-093",
+          "status": "active",
+          "name": "Flamenco 93",
+          "region": "Ambrosia, Kelly",
+          "hint": "En la esquina delantera de una casa al sureste de la barbería Captain Starling's.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-094",
+          "status": "active",
+          "name": "Flamenco 94",
+          "region": "Ambrosia, Kelly",
+          "hint": "En un jardín delantero frente al edificio de techo en arco, al sur de Biff's.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-095",
+          "status": "active",
+          "name": "Flamenco 95",
+          "region": "Ambrosia, Kelly",
+          "hint": "Delante de una casa adosada verde en la calle curva, al suroeste de Biff's.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-096",
+          "status": "active",
+          "name": "Flamenco 96",
+          "region": "Belville, Leonard",
+          "hint": "En un patio trasero junto a un flamenco rosa, al sur del Druthers State Bank.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-097",
+          "status": "active",
+          "name": "Flamenco 97",
+          "region": "Belville, Leonard",
+          "hint": "En el césped delantero de una casa grande, al norte de Empowered Electronics.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-098",
+          "status": "active",
+          "name": "Flamenco 98",
+          "region": "Waning Sands, Leonard",
+          "hint": "En el barro de la orilla del río, al sur del barrio.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-099",
+          "status": "active",
+          "name": "Flamenco 99",
+          "region": "Waning Sands, Leonard",
+          "hint": "En un patio trasero junto al estanque con piscina cubierta.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-100",
+          "status": "active",
+          "name": "Flamenco 100",
+          "region": "Waning Sands, Leonard",
+          "hint": "En el mismo patio trasero: hay dos flamencos juntos y este es el segundo.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-101",
+          "status": "active",
+          "name": "Flamenco 101",
+          "region": "Waning Sands, Leonard",
+          "hint": "En el lado este de una fila de casas rectangulares, al sureste de Alpha Sports.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-102",
+          "status": "active",
+          "name": "Flamenco 102",
+          "region": "Waning Sands, Leonard",
+          "hint": "En la pared del fondo del garaje de la casa rosa; se entra por la puerta lateral.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-103",
+          "status": "active",
+          "name": "Flamenco 103",
+          "region": "Waning Sands, Leonard",
+          "hint": "Entre arbustos de flores rosas detrás de la casa rosa.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-104",
+          "status": "active",
+          "name": "Flamenco 104",
+          "region": "Lake Leonida, Leonard",
+          "hint": "En una islita redonda del lago, junto a una barca volcada.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-105",
+          "status": "active",
+          "name": "Flamenco 105",
+          "region": "Richard Barebone State Park, Leonard",
+          "hint": "Sobre una roca al norte del barco naufragado, en la orilla este.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-106",
+          "status": "active",
+          "name": "Flamenco 106",
+          "region": "Richard Barebone State Park, Leonard",
+          "hint": "En el suelo, dentro del barco naufragado.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-107",
+          "status": "active",
+          "name": "Flamenco 107",
+          "region": "Little Hardin Island, Leonard",
+          "hint": "En un hueco entre las rocas junto al agua, al sur del faro de la punta norte.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-108",
+          "status": "active",
+          "name": "Flamenco 108",
+          "region": "Little Hardin Island, Leonard",
+          "hint": "En otro hueco entre las rocas, un poco más al norte que el anterior.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-109",
+          "status": "active",
+          "name": "Flamenco 109",
+          "region": "Mount Kalaga National Park, Lummox",
+          "hint": "En la esquina noreste de una cueva a la que se llega nadando desde el puente.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-110",
+          "status": "active",
+          "name": "Flamenco 110",
+          "region": "Grayson, Lummox",
+          "hint": "En el jardín delantero de una casa, al noreste del taller de motos Ledford.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-111",
+          "status": "active",
+          "name": "Flamenco 111",
+          "region": "Moreau, Lummox",
+          "hint": "Sobre una roca en la zona llena de chatarra al norte del río, al noreste de la gasolinera 24/7.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-112",
+          "status": "active",
+          "name": "Flamenco 112",
+          "region": "Moreau, Lummox",
+          "hint": "Junto a una hoguera, al otro lado de los vagones de tren.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-113",
+          "status": "active",
+          "name": "Flamenco 113",
+          "region": "Moreau, Lummox",
+          "hint": "En la orilla al este de la caseta de los guardabosques, cerca de otros flamencos.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-114",
+          "status": "active",
+          "name": "Flamenco 114",
+          "region": "Saint Attaway Islands, Lummox",
+          "hint": "Nada más entrar en una cueva de la isla del sur.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-115",
+          "status": "active",
+          "name": "Flamenco 115",
+          "region": "Saint Attaway Islands, Lummox",
+          "hint": "Más al fondo de esa misma cueva.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-116",
+          "status": "active",
+          "name": "Flamenco 116",
+          "region": "Bonanza, Lummox",
+          "hint": "En unas rocas junto al muelle, frente al lugar del atraco.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-117",
+          "status": "active",
+          "name": "Flamenco 117",
+          "region": "Bonanza, Lummox",
+          "hint": "En la punta oeste de una isla pequeña del borde sur.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-118",
+          "status": "active",
+          "name": "Flamenco 118",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "En el lado este del pecio del Meerwunder, junto a un brazo metálico.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-119",
+          "status": "active",
+          "name": "Flamenco 119",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "Encima de un contenedor, al oeste del anterior, en el pecio del Meerwunder.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-120",
+          "status": "active",
+          "name": "Flamenco 120",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "En el agua entre dos contenedores del pecio.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-121",
+          "status": "active",
+          "name": "Flamenco 121",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "En la playa al oeste de los contenedores.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-122",
+          "status": "active",
+          "name": "Flamenco 122",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "En la misma playa: hay dos flamencos juntos y este es el segundo.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-123",
+          "status": "active",
+          "name": "Flamenco 123",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "En la playa de la isla siguiente, al noroeste del pecio.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-124",
+          "status": "active",
+          "name": "Flamenco 124",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "En la playa de la bahía al norte de la anterior.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        },
+        {
+          "id": "cf-125",
+          "status": "active",
+          "name": "Flamenco 125",
+          "region": "Featherstone Islands, Lummox",
+          "hint": "De pie en el agua, en la punta noreste de la isla grande.",
+          "addedIn": 57,
+          "verification": {
+            "status": "community-reported",
+            "verifiedAt": null
+          },
+          "evidence": {
+            "sources": [
+              "powerpyx-flamingos",
+              "games-gg-flamingos"
+            ],
+            "agreement": 2
+          }
+        }
+      ]
     },
     {
       "id": "underwater-discoveries",
