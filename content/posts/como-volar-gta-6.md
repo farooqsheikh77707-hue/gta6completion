@@ -40,7 +40,7 @@
   ],
   "related": [
     {
-      "href": "/misiones/gone-fishing",
+      "href": "/misiones/dia-de-pesca",
       "label": "Misión Gone Fishing",
       "note": "La misión de tu primer vuelo."
     },
@@ -90,7 +90,7 @@ Aquí tienes dónde encontrar cada aparato, los controles de PS5 y Xbox, y cómo
 
 ## ¿Cuándo vuelas por primera vez?
 
-En la misión **[Gone Fishing](/misiones/gone-fishing)**, del capítulo 1. Jason pilota el hidroavión de Brian. Lo cuenta Gamer Tweak, y games.gg dice que la misión te enseña a volar.
+En la misión **[Gone Fishing](/misiones/dia-de-pesca)**, del capítulo 1. Jason pilota el hidroavión de Brian. Lo cuenta Gamer Tweak, y games.gg dice que la misión te enseña a volar.
 
 Hay una diferencia en los botones. games.gg cuenta que, en ese tutorial, el timón va con L1 o R1 en PlayStation. Fuera de él, el timón va con Cuadrado y Círculo. Si ves otra cosa en pantalla, haz caso a lo que te dice el juego.
 

@@ -10,7 +10,7 @@ import { LandmarkPhoto } from "@/components/LandmarkPhoto";
 import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { getCards, getManifest, getRequirementGroups } from "@/lib/content";
 import { cardTotals, trophyPlan } from "@/lib/cards";
-import { cardSetPath, PATHS } from "@/lib/paths";
+import { cardSetPath, collectiblePath, PATHS } from "@/lib/paths";
 import { buildPageMetadata } from "@/lib/seo";
 import { ui } from "@/lib/ui";
 import {
@@ -265,7 +265,7 @@ export default async function CardsHubPage() {
           Los dieciocho sets también se siguen como parte del 100%, donde
           cuentan como sets terminados y no como cartas sueltas:{" "}
           <Link
-            href={`${PATHS.collectibles}/collectible-card-sets`}
+            href={collectiblePath("collectible-card-sets")}
             className="text-accent hover:underline"
           >
             mira el desglose set a set

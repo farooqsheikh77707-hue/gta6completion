@@ -1,3 +1,5 @@
+import { collectiblePath } from "@/lib/paths";
+import { collectibleIdForSlug, publicCollectibleSlug } from "@/lib/public-slugs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -45,7 +47,7 @@ type RouteParams = { category: string };
 export function generateStaticParams(): RouteParams[] {
   return getCollectibleGroups()
     .filter((group) => group.slug !== null)
-    .map((group) => ({ category: group.slug as string }));
+    .map((group) => ({ category: publicCollectibleSlug(group.slug as string) }));
 }
 
 /** Nothing outside generateStaticParams is a real category. */
@@ -61,7 +63,7 @@ export async function generateMetadata({
   params: Promise<RouteParams>;
 }): Promise<Metadata> {
   const { category } = await params;
-  const group = getCollectibleGroup(category);
+  const group = getCollectibleGroup(collectibleIdForSlug(category));
 
   if (!group) {
     return { title: "Categoría no encontrada", robots: { index: false } };
@@ -72,7 +74,7 @@ export async function generateMetadata({
     description:
       group.blurb ??
       `Lista y pistas de ubicación para cada elemento de ${nameInSentence(group.name)} en GTA 6, con cuántos hay confirmados hasta ahora.`,
-    path: `/coleccionables/${group.slug}`,
+    path: collectiblePath(group.slug),
     // Each category earns its own indexing.
     indexable: groupIsIndexable(group).indexable,
   });
@@ -84,7 +86,7 @@ export default async function CollectibleCategoryPage({
   params: Promise<RouteParams>;
 }) {
   const { category } = await params;
-  const group = getCollectibleGroup(category);
+  const group = getCollectibleGroup(collectibleIdForSlug(category));
 
   if (!group) notFound();
 
@@ -200,7 +202,7 @@ export default async function CollectibleCategoryPage({
       <SubmitEvidence
         entityId={group.id}
         entityName={displayName(group.name)}
-        path={`/coleccionables/${group.slug}`}
+        path={collectiblePath(group.slug)}
         contentVersion={manifest.contentVersion}
       />
 
@@ -211,14 +213,14 @@ export default async function CollectibleCategoryPage({
       <JsonLd
         data={itemListJsonLd(
           titleFor(group.name),
-          `/coleccionables/${group.slug}`,
+          collectiblePath(group.slug),
           [group],
         )}
       />
       <JsonLd
         data={pageGraphJsonLd([
           { name: "Coleccionables", path: "/coleccionables" },
-          { name: displayName(group.name), path: `/coleccionables/${group.slug}` },
+          { name: displayName(group.name), path: collectiblePath(group.slug) },
         ])}
       />
     </Container>

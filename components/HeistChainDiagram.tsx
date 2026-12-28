@@ -1,4 +1,5 @@
 import { PATHS } from "@/lib/paths";
+import { publicMissionSlug } from "@/lib/public-slugs";
 import Link from "next/link";
 
 /**
@@ -246,7 +247,7 @@ export function HeistChainDiagram({ currentId }: { currentId: string }) {
           <span key={stage.id}>
             {index > 0 ? " · " : ""}
             <Link
-              href={`${PATHS.missions}/${stage.slug}`}
+              href={`${PATHS.missions}/${publicMissionSlug(stage.id)}`}
               className="font-medium text-accent hover:underline"
             >
               {stage.name}

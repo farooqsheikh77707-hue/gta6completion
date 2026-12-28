@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { VERIFICATION_HELP, VERIFICATION_LABEL } from "@/components/Badge";
 import { displayName } from "@/lib/display-name";
-import { PATHS } from "@/lib/paths";
+import { collectiblePath, PATHS } from "@/lib/paths";
 import { formatDate } from "@/lib/seo";
 import type {
   ChangelogEntry,
@@ -222,7 +222,7 @@ export function RelatedCategories({
         {categories.map((group) => (
           <li key={group.id}>
             <Link
-              href={`${PATHS.collectibles}/${group.slug}`}
+              href={collectiblePath(group.slug)}
               className="row-tap inline-flex items-center rounded border border-line bg-surface px-3 transition-colors hover:border-accent/50 hover:text-accent"
             >
               {displayName(group.name)}

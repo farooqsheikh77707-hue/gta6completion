@@ -34,7 +34,7 @@
   ],
   "related": [
     {
-      "href": "/catalogo/animals",
+      "href": "/catalogo/animales",
       "label": "Animales de GTA 6",
       "note": "Los 255 y cuántos pide el 100%."
     },
@@ -136,7 +136,7 @@ Para estudiar un animal, según Vida Extra:
 
 Gfinity da dos detalles útiles. El **caimán joven cuenta como entrada aparte**. Y en el zoo puede salir una variante rara del pato moteado.
 
-Tienes el reparto de los 255 en la [página de animales](/catalogo/animals).
+Tienes el reparto de los 255 en la [página de animales](/catalogo/animales).
 
 ## ¿Hay otros zoos en GTA 6?
 

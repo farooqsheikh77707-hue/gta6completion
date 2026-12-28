@@ -32,7 +32,7 @@
       "note": "Lo que pasó con los directos."
     },
     {
-      "href": "/misiones/day-release",
+      "href": "/misiones/libertad-por-un-dia",
       "label": "Misión Day Release",
       "note": "Pierde dos escenas en Japón."
     },
@@ -90,7 +90,7 @@ VGTimes recuerda algo que se supo el día del lanzamiento: en Japón, Jason y Lu
 
 LibertyCity añade que quizá falte una escena en la que Jason baila para Lucia. Lucas7yoshi no está seguro.
 
-La misión es [Day Release](/misiones/day-release), si quieres ver dónde cae en la historia.
+La misión es [Day Release](/misiones/libertad-por-un-dia), si quieres ver dónde cae en la historia.
 
 ## ¿Qué clasificación tiene en Japón?
 

@@ -26,7 +26,7 @@ import {
   missionSlug,
   missionsWithPages,
 } from "@/lib/missions";
-import { awaitingTranslation, missionPath, PATHS } from "@/lib/paths";
+import { awaitingTranslation, cataloguePath, collectiblePath, missionPath, PATHS } from "@/lib/paths";
 import { getPosts, POST_BASE } from "@/lib/posts";
 import { allRegions, regionIsIndexable } from "@/lib/regions-content";
 import { requirementSlug } from "@/lib/requirements";
@@ -177,7 +177,7 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           priority: 0.9,
         },
         ...groups.map((group) => ({
-          path: `/coleccionables/${group.slug}`,
+          path: collectiblePath(group.slug),
           indexable: groupIsIndexable(group).indexable,
           priority: 0.7,
         })),
@@ -259,7 +259,7 @@ export const SITEMAP_SECTIONS: readonly SitemapSection[] = [
           priority: 0.8,
         },
         ...groups.map((group) => ({
-          path: `/catalogo/${group.slug}`,
+          path: cataloguePath(group.slug),
           indexable: catalogueGroupIsIndexable(group).indexable,
           priority: 0.7,
         })),

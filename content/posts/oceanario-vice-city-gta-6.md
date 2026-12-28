@@ -39,7 +39,7 @@
       "note": "Wildland Zoo y el zoo de Emerald Springs."
     },
     {
-      "href": "/catalogo/animals",
+      "href": "/catalogo/animales",
       "label": "Animales de GTA 6",
       "note": "Los 255 y cuántos pide el 100%."
     },

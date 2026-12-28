@@ -1,4 +1,5 @@
 import type { TrackedGroup, TrackedItem } from "./types";
+import { missionIdForSlug, publicMissionSlug } from "./public-slugs";
 
 /**
  * Mission pages.
@@ -77,13 +78,17 @@ export function missionVideo(missionId: string): MissionVideo | null {
  * so it stays out of the manifest too.
  */
 
-/** `m-prologue` becomes `prologue`, matching how requirement slugs work. */
+/**
+ * A mission page's public slug: the agreed Spanish name where there is one
+ * (`dia-de-pesca`), else the English one (`gone-fishing`). See
+ * lib/public-slugs.ts for why, and for the redirects from the old slugs.
+ */
 export function missionSlug(id: string): string {
-  return id.startsWith("m-") ? id.slice(2) : id;
+  return publicMissionSlug(id);
 }
 
 export function missionIdFromSlug(slug: string): string {
-  return slug.startsWith("m-") ? slug : `m-${slug}`;
+  return missionIdForSlug(slug);
 }
 
 export function findMission(

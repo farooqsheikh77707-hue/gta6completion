@@ -61,7 +61,7 @@ import { ExploreLinks } from "@/components/ExploreLinks";
 import { PostList } from "@/components/PostList";
 import { getAllPosts } from "@/lib/posts";
 import { formatCount } from "@/lib/locale";
-import { PATHS } from "@/lib/paths";
+import { collectiblePath, PATHS } from "@/lib/paths";
 import { displayName } from "@/lib/display-name";
 import type { ItemBrief, VersionChanges } from "@/lib/content-core";
 import { fill, ui } from "@/lib/ui";
@@ -353,7 +353,7 @@ export default function HomePage() {
       groupIds: activities.map((group) => group.id),
     },
     ...collectibles.map((group) => ({
-      href: `${PATHS.collectibles}/${group.slug}`,
+      href: collectiblePath(group.slug),
       title: displayName(group.name),
       groupIds: [group.id],
     })),

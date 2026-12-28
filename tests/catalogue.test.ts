@@ -7,6 +7,7 @@ import {
   hubIsIndexable,
   MIN_BREAKDOWN_PARTS,
 } from "../lib/indexable";
+import { cataloguePath } from "../lib/paths";
 import { groupHref } from "../lib/routes";
 import { CROSS_CHECK_AGREEMENT, isCrossChecked } from "../lib/types";
 import type { TrackedGroup } from "../lib/types";
@@ -30,9 +31,9 @@ describe("the catalogue domains in the repo", () => {
     for (const group of groups) {
       expect(group.kind).toBe("catalogue");
       expect(group.slug).toBeTruthy();
-      expect(groupHref(group.kind, group.slug)).toBe(
-        `/catalogo/${group.slug}`,
-      );
+      // The URL carries the Spanish slug (`/catalogo/vehiculos`), not the id.
+      expect(groupHref(group.kind, group.slug)).toBe(cataloguePath(group.slug));
+      expect(cataloguePath(group.slug)).toMatch(/^\/catalogo\/[a-z0-9-]+$/);
     }
   });
 

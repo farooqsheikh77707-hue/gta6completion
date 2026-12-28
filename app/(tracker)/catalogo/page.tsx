@@ -5,7 +5,7 @@ import { LastVerified, MethodologySummary } from "@/components/InfoSections";
 import { JsonLd } from "@/components/JsonLd";
 import { getCatalogueGroups, getManifest } from "@/lib/content";
 import { catalogueGroupIsIndexable, hubIsIndexable } from "@/lib/indexable";
-import { PATHS } from "@/lib/paths";
+import { cataloguePath, PATHS } from "@/lib/paths";
 import { displayName } from "@/lib/display-name";
 import { buildPageMetadata } from "@/lib/seo";
 import { pageGraphJsonLd } from "@/lib/structured-data";
@@ -45,7 +45,7 @@ export default function CataloguePage() {
           return (
             <li key={group.id}>
               <Link
-                href={`/catalogo/${group.slug}`}
+                href={cataloguePath(group.slug)}
                 className="block h-full neon-card rounded-card p-3"
               >
                 <div className="flex items-baseline justify-between gap-2">
