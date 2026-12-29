@@ -24,6 +24,12 @@
       "title": "GTA 6 Randy's Wish List: Car Locations, Payouts, and Rewards",
       "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-randys-wish-list",
       "date": "2026-11-30"
+    },
+    {
+      "publisher": "Vandal",
+      "title": "GTA 6: Lista de deseos de Randy y cómo encontrar los coches",
+      "url": "https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/lista-de-deseos-de-randy",
+      "date": "2026-12-17"
     }
   ],
   "related": [
