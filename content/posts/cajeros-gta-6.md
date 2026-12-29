@@ -27,11 +27,6 @@
       "note": "Para tener algo que ingresar."
     },
     {
-      "href": "/guias/como-robar-tiendas-gta-6",
-      "label": "Cómo robar tiendas",
-      "note": "El botín llega en efectivo, y conviene ingresarlo."
-    },
-    {
       "href": "/mapa",
       "label": "Mapa de GTA 6",
       "note": "Key Lento, Hamlet, Tequesta, Capri y más."
